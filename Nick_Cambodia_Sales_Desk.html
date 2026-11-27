@@ -7670,7 +7670,7 @@
     <!-- MAIN TABS: 4 primary + Tools dropdown -->
     <div class="main-tabs">
       <div class="main-tabs-inner">
-        <div class="mtab" onclick="goTab('inventory', 0)">
+        <div class="mtab active" onclick="goTab('inventory', 0)">
           <svg
             fill="none"
             stroke="currentColor"
@@ -7686,7 +7686,7 @@
             <path d="M16.5 4.5v15" /></svg
           >Inventory
         </div>
-        <div class="mtab active" onclick="goTab('calculator', 1)">
+        <div class="mtab" onclick="goTab('calculator', 1)">
           <svg
             fill="none"
             stroke="currentColor"
@@ -7802,7 +7802,7 @@
     </div>
     <!-- BOTTOM NAV: 5 primary items -->
     <div class="bot-nav">
-      <button class="bnav" onclick="goTab('inventory', 0)">
+      <button class="bnav active" onclick="goTab('inventory', 0)">
         <svg
           fill="none"
           stroke="currentColor"
@@ -7818,7 +7818,7 @@
           <path d="M16.5 4.5v15" /></svg
         >Stock
       </button>
-      <button class="bnav active" onclick="goTab('calculator', 1)">
+      <button class="bnav" onclick="goTab('calculator', 1)">
         <svg
           fill="none"
           stroke="currentColor"
@@ -7906,11 +7906,11 @@
       </div>
       <nav class="sb-nav">
         <div class="sb-section-label">Sales Desk</div>
-        <a class="sb-item active" data-tab="calculator" onclick="goTab('calculator',1)">
-          <span class="sb-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h4"/></svg></span><span class="sb-label">Calculator</span>
-        </a>
-        <a class="sb-item" data-tab="inventory" onclick="goTab('inventory',0)">
+        <a class="sb-item active" data-tab="inventory" onclick="goTab('inventory',0)">
           <span class="sb-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7.5h18"/><path d="M3 12h18"/><path d="M3 16.5h18"/><path d="M7.5 4.5v15"/><path d="M16.5 4.5v15"/></svg></span><span class="sb-label">Inventory</span>
+        </a>
+        <a class="sb-item" data-tab="calculator" onclick="goTab('calculator',1)">
+          <span class="sb-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h4"/></svg></span><span class="sb-label">Calculator</span>
         </a>
         <a class="sb-item" data-tab="pipeline" onclick="goTab('pipeline',2)">
           <span class="sb-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0"/><path d="M13.5 18.5a3.5 3.5 0 0 1 7 0"/></svg></span><span class="sb-label">Pipeline</span><span class="sb-badge" id="sbTabAlert" style="display:none">!</span>
@@ -7956,7 +7956,7 @@
     </aside>
     <div class="container">
       <!-- ═══ CALCULATOR ═══ -->
-      <div id="tab-calculator" class="tab-panel active">
+      <div id="tab-calculator" class="tab-panel">
         <div class="card">
           <div class="card-title">Client & Transaction Details</div>
           <div class="g3">
@@ -8317,7 +8317,7 @@
       </div>
 
       <!-- ═══ INVENTORY ═══ -->
-      <div id="tab-inventory" class="tab-panel">
+      <div id="tab-inventory" class="tab-panel active">
         <div class="card">
           <div class="card-title">Inventory</div>
           <div class="inventory-layout">
@@ -16344,8 +16344,14 @@ tr:nth-child(even) td{background:#faf8f4}
               const match = rows.find((r) => (r.uid || "").toUpperCase() === qUnit);
               if (match) {
                 selectInventoryUnit(match.proj, match.type, match.floor);
+              } else {
+                goTab("inventory", 0);
               }
+            } else {
+              goTab("inventory", 0);
             }
+          } else {
+            goTab("inventory", 0);
           }
         } catch (e) {}
         fetchLatestFxRates();
@@ -16674,13 +16680,13 @@ tr:nth-child(even) td{background:#faf8f4}
 
       <div class="drawer-scroll-body">
         <div class="drawer-sec-title">SALES DESK</div>
-        <a class="drawer-item" onclick="goTab('calculator', 1); closeNavDrawer();">
-          <span class="d-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h4"/></svg></span>
-          <span>Calculator (お見積もり)</span>
-        </a>
         <a class="drawer-item" onclick="goTab('inventory', 0); closeNavDrawer();">
           <span class="d-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7.5h18M3 12h18M3 16.5h18M7.5 4.5v15M16.5 4.5v15"/></svg></span>
           <span>Inventory Matrix (空室・価格一覧)</span>
+        </a>
+        <a class="drawer-item" onclick="goTab('calculator', 1); closeNavDrawer();">
+          <span class="d-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h4"/></svg></span>
+          <span>Calculator (お見積もり)</span>
         </a>
         <a class="drawer-item" onclick="goTab('pipeline', 2); closeNavDrawer();">
           <span class="d-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0M13.5 18.5a3.5 3.5 0 0 1 7 0"/></svg></span>
