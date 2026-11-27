@@ -12370,6 +12370,7 @@
       }
       function switchProj(id) {
         activeProjId = id;
+        try { localStorage.setItem("phc_recent_project", id); } catch(e) {}
         buildProjTabs();
         buildUnitTypeSelect();
         buildDiscountSelect();
@@ -16351,6 +16352,12 @@ tr:nth-child(even) td{background:#faf8f4}
               goTab("inventory", 0);
             }
           } else {
+            try {
+              const recent = localStorage.getItem("phc_recent_project");
+              if (recent && PROJECTS[recent] && recent !== activeProjId) {
+                switchProj(recent);
+              }
+            } catch(e) {}
             goTab("inventory", 0);
           }
         } catch (e) {}
