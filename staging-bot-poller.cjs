@@ -3430,13 +3430,17 @@ async function pollUpdates() {
             const bedTxt = u.bedrooms ? (typeof u.bedrooms === 'string' && u.bedrooms.includes('Bed') ? u.bedrooms : u.bedrooms + ' Bed') : '3 Bed';
             const colTxt = u.column || (u.unitCode ? u.unitCode.replace(/[0-9]/g, '') : 'A');
             const floorVal = parseInt(u.floor, 10) || 39;
-            const handoverSeason = pr.projectDetails?.handover || 'Q4 2027';
+            const projectName = pr.name || pr.projectName || 'Time Square 9';
+            const handoverSeason = pr.projectDetails?.handover || pr.handover || pr.completionDate || 'Q4 2027';
 
-            const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
-
-            const pdfCaption = '📄 <b>Official VIP Quotation PDF</b>\n' +
-              '🏢 <b>' + (pr.name || pr.projectName || 'Time Square 9') + ' · Unit ' + u.unitCode + '</b>\n\n' +
-              '🌐 <a href="' + deskUrl + '">Open in VIP Sales Desk</a>';
+            const pdfCaption = '📄 <b>VIP BUYER QUOTATION</b>\n\n' +
+              '<b>' + projectName + ' · Unit ' + u.unitCode + '</b>\n' +
+              '▫️ <b>List Price:</b> $' + listPriceFormatted + ' USD\n' +
+              '▫️ <b>Discount:</b> -$' + discountFormatted + ' USD (' + discPct + '%)\n' +
+              '▫️ <b>Final Purchase Price:</b> $' + netPriceFormatted + ' USD\n' +
+              '▫️ <b>Size:</b> ' + grossArea + ' sqm (Gross)\n' +
+              '▫️ <b>Completion:</b> ' + handoverSeason + '\n\n' +
+              '🌐 <a href="' + deskUrl + '"><b>Open in Interactive VIP Sales Desk</b></a>';
 
             formData.append('caption', pdfCaption);
             formData.append('parse_mode', 'HTML');
