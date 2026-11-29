@@ -83,130 +83,185 @@ function getTS8OverviewFlyerPath() {
   return null;
 }
 
-function getTS8UnitLayoutImage(unit) {
+function getProjectUnitLayoutImage(project, unit) {
+  if (!project || !unit) return null;
+  const pid = project.projectId || '';
   const col = (unit.column || '').toUpperCase();
+  const floor = parseInt(unit.floor, 10) || 0;
 
-  // 1. NickCambodia Project Assets (Canonical source)
   const ncProjectsDir = '/Users/macbook/Documents/GitHub/nickcambodia/public/assets/projects';
-  if (fs.existsSync(ncProjectsDir)) {
+  const phcDir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
+    ? path.join(__dirname, '..', 'phc-website', 'Property Listing')
+    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing');
+
+  // 1. TIME SQUARE 7
+  if (pid === 'time-square-7') {
+    if (floor >= 40) {
+      const p1 = path.join(phcDir, 'Time Square 7', 'Unit Layout', '2026-10-21_TS7_1Bed_Duplex_Layout.jpg');
+      if (fs.existsSync(p1)) return p1;
+      const p2 = path.join(ncProjectsDir, 'time-square-7', 'layouts', 'TS7 Duplex Layout (1st Level)_wm.webp');
+      if (fs.existsSync(p2)) return p2;
+    }
+    const pKey = path.join(ncProjectsDir, 'time-square-7', 'layouts', '2026-10-21_TS7_FloorPlate_KeyPlan.jpg');
+    if (fs.existsSync(pKey)) return pKey;
+    const pFloor = path.join(phcDir, 'Time Square 7', 'Floor Plan', '2026-10-21_TS7_FloorPlate_KeyPlan.jpg');
+    if (fs.existsSync(pFloor)) return pFloor;
+    const pHero = path.join(ncProjectsDir, 'time-square-7', 'hero', 'TS7_Main.jpg');
+    if (fs.existsSync(pHero)) return pHero;
+    return null;
+  }
+
+  // 2. TIME SQUARE 8
+  if (pid === 'time-square-8') {
+    const ts8Dir = path.join(ncProjectsDir, 'time-square-8', 'layouts');
+    const ts8Local = path.join(phcDir, 'Time Square 8', 'Unit Layout');
+    if (col === 'A') {
+      const p = path.join(ts8Dir, '3 Bed Type A.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '3 Bed Type A.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    if (['B', 'C'].includes(col)) {
+      const p = path.join(ts8Dir, '2 Bed Type B, C.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '2 Bed Type B, C.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    if (['D', 'E', 'F', 'G', 'H', 'I'].includes(col)) {
+      const p = path.join(ts8Dir, '1 Bed Type D,E,F,G,H,I.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '1 Bed Type D,E,F,G,H,I.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    if (col === 'K') {
+      const p = path.join(ts8Dir, '1 Bed Type K.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '1 Bed Type K.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    if (['L', 'M', 'N', 'O', 'P'].includes(col)) {
+      const p = path.join(ts8Dir, '1 Bed Type L,M,N,O,P.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '1 Bed Type L,M,N,O,P.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    if (['Q', 'R'].includes(col)) {
+      const p = path.join(ts8Dir, '2 Bed Type Q, R.jpg');
+      if (fs.existsSync(p)) return p;
+      const pl = path.join(ts8Local, '2 Bed Type Q, R.jpg');
+      if (fs.existsSync(pl)) return pl;
+    }
+    const pHero = path.join(ncProjectsDir, 'time-square-8', 'hero', 'TS8_Main.jpg');
+    if (fs.existsSync(pHero)) return pHero;
+    return null;
+  }
+
+  // 3. TIME SQUARE 9
+  if (pid === 'time-square-9') {
+    const ts9Dir = path.join(ncProjectsDir, 'time-square-9', 'layouts');
+    const ts9Phc = path.join(phcDir, 'Time Square 9');
+    if (col === 'A') {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type A.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (col === 'B') {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type B.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (col === 'C') {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type C.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['D', 'E', 'F', 'G', 'H', 'I', 'J'].includes(col)) {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type DEFGHIJ.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (col === 'L') {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type L.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['M', 'K', 'M1', 'M2'].includes(col)) {
+      const pFlyer = path.join(ts9Phc, 'Price List', '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg');
+      if (fs.existsSync(pFlyer)) return pFlyer;
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type MK.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['N', 'O', 'P', 'Q', 'R', 'S', 'T'].includes(col)) {
+      const p = path.join(ts9Dir, 'TS9 Unit Layout Type NOPQRST.webp');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['X', 'X1', 'X2', 'X3', 'X5'].includes(col)) {
+      const p = path.join(ncProjectsDir, 'time-square-9', 'price-lists', '2026-11-20_TS9_Type_X_Flyer_Promo.jpg');
+      if (fs.existsSync(p)) return p;
+    }
+    return null;
+  }
+
+  // 4. TIME SQUARE 11
+  if (pid === 'time-square-11') {
+    const ts11Dir = path.join(ncProjectsDir, 'time-square-11', 'layouts');
+    const ts11Local = path.join(__dirname, '..', 'Price List', 'TS11');
+    if (['A', 'A1', 'A2', 'A3', 'A5'].includes(col)) {
+      const p = path.join(ts11Dir, 'Type_A_2Bed_75sqm.jpg');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['B', 'B1', 'B2', 'B3'].includes(col)) {
+      const p = path.join(ts11Dir, 'Type_B_1Bed_50sqm.jpg');
+      if (fs.existsSync(p)) return p;
+    }
+    if (['C', 'C1', 'C2', 'C3', 'C5'].includes(col)) {
+      const p = path.join(ts11Dir, 'Type_C_1Bed_45sqm.jpg');
+      if (fs.existsSync(p)) return p;
+    }
+    if (col === 'D') {
+      const p = path.join(ts11Dir, 'Type_D_1Bed_38sqm.jpg');
+      if (fs.existsSync(p)) return p;
+    }
     if (['S1', 'S3'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'time-square-11', 'layouts', 'S1_S3_30sqm.jpg');
+      const p1 = path.join(ts11Local, 'TS11 Type S1_S3 30sqm.jpg');
+      if (fs.existsSync(p1)) return p1;
+      const p = path.join(ts11Dir, 'S1_S3_30sqm.jpg');
       if (fs.existsSync(p)) return p;
     }
     if (['S2', 'S5'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'time-square-11', 'layouts', 'S2_S5_40sqm.jpg');
+      const p1 = path.join(ts11Local, 'TS11 Type S2_S5 40sqm.jpg');
+      if (fs.existsSync(p1)) return p1;
+      const p = path.join(ts11Dir, 'S2_S5_40sqm.jpg');
       if (fs.existsSync(p)) return p;
     }
-    if (['A1', 'A2', 'A3', 'A5', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'C5', 'D'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'time-square-11', 'layouts', 'Floor_Plate_Directions.jpg');
-      if (fs.existsSync(p)) return p;
-    }
-    if (['01', '02', '03', '05', '06', '07', '08', '09', '10A', '11', '12', '16', '16A', '17', '18'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'mekong-view-6', 'layouts', 'MVT6_Sales_Table.jpg');
-      if (fs.existsSync(p)) return p;
-    }
-    if (['A06', 'A07', 'A08', 'B02', 'B03'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'mekong-view-2', 'layouts', 'MVT2_Sales_Table.jpg');
-      if (fs.existsSync(p)) return p;
-    }
-    if (['B1', 'B2', 'B3', 'C2', 'C5', 'L2', 'K1', 'J1', 'J2'].includes(col)) {
-      const p = path.join(ncProjectsDir, 'time-square-10', 'hero', 'TS10_Main.png');
-      if (fs.existsSync(p)) return p;
-    }
+    const pPlate = path.join(ts11Dir, 'Floor_Plate_Directions.jpg');
+    if (fs.existsSync(pPlate)) return pPlate;
+    const pHero = path.join(ncProjectsDir, 'time-square-11', 'hero', 'TS11_Main.jpg');
+    if (fs.existsSync(pHero)) return pHero;
+    return null;
   }
 
-  const baseDir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
-    ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'Time Square 8', 'Unit Layout')
-    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 8', 'Unit Layout');
-
-  // MVT2 & MVT6 layout and sales table matching
-  const mvt2Table = path.join(__dirname, '..', 'Price List', 'MVT2', 'All Mekong View Towers Sales Table.jpg');
-  const mvt6Table = path.join(__dirname, '..', 'Price List', 'MVT6', 'All Mekong View Towers Sales Table.jpg');
-  if (['A06', 'A07', 'A08', 'B02', 'B03'].includes(col) && fs.existsSync(mvt2Table)) {
-    return mvt2Table;
-  }
-  if (['01', '02', '03', '05', '06', '07', '08', '09', '10A', '11', '12', '16', '16A', '17', '18'].includes(col) && fs.existsSync(mvt6Table)) {
-    return mvt6Table;
+  // 5. TIME SQUARE 10
+  if (pid === 'time-square-10') {
+    const pHero = path.join(ncProjectsDir, 'time-square-10', 'hero', 'TS10_Main.png');
+    if (fs.existsSync(pHero)) return pHero;
+    return null;
   }
 
-  // TS10 oceanfront layout / main image
-  const ts10Img = path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'TS10 Main.png');
-  if (['B1', 'B2', 'B3', 'C2', 'C5', 'L2', 'K1', 'J1', 'J2'].includes(col) && fs.existsSync(ts10Img)) {
-    return ts10Img;
+  // 6. MEKONG VIEW TOWER 6
+  if (pid === 'mekong-view-6') {
+    const p = path.join(ncProjectsDir, 'mekong-view-6', 'layouts', 'MVT6_Sales_Table.jpg');
+    if (fs.existsSync(p)) return p;
+    const pTable = path.join(__dirname, '..', 'Price List', 'MVT6', 'All Mekong View Towers Sales Table.jpg');
+    if (fs.existsSync(pTable)) return pTable;
+    return null;
   }
 
-  // TS11 layout matching
-  const ts11Dir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
-    ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'Time Square 11', 'Floor Plan')
-    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 11', 'Floor Plan');
-  const ts11Local = path.join(__dirname, '..', 'Price List', 'TS11');
-
-  if (['S1', 'S3'].includes(col)) {
-    const p1 = path.join(ts11Local, 'TS11 Type S1_S3 30sqm.jpg');
-    if (fs.existsSync(p1)) return p1;
-    const p = path.join(ts11Dir, 'TS11_Layout_Type_S1_S3_30sqm.jpg');
+  // 7. MEKONG VIEW TOWER 2
+  if (pid === 'mekong-view-2') {
+    const p = path.join(ncProjectsDir, 'mekong-view-2', 'layouts', 'MVT2_Sales_Table.jpg');
     if (fs.existsSync(p)) return p;
-  }
-  if (['S2', 'S5'].includes(col)) {
-    const p1 = path.join(ts11Local, 'TS11 Type S2_S5 40sqm.jpg');
-    if (fs.existsSync(p1)) return p1;
-    const p = path.join(ts11Dir, 'TS11_Layout_Type_S2_S5_40sqm.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['A1', 'A2', 'A3', 'A5', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'C5', 'D'].includes(col)) {
-    const p1 = path.join(ts11Local, 'TS11 7-39F Directions.jpg');
-    if (fs.existsSync(p1)) return p1;
-    const p = path.join(ts11Dir, 'TS11_Overall_Floor_Plate_Master_Plan.jpg');
-    if (fs.existsSync(p)) return p;
+    const pTable = path.join(__dirname, '..', 'Price List', 'MVT2', 'All Mekong View Towers Sales Table.jpg');
+    if (fs.existsSync(pTable)) return pTable;
+    return null;
   }
 
-  // TS9 layout and flyer matching
-  const ts9Dir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
-    ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'Time Square 9')
-    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 9');
-
-  if (['M1', 'M2'].includes(col)) {
-    const pFlyer = path.join(ts9Dir, 'Price List', '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg');
-    if (fs.existsSync(pFlyer)) return pFlyer;
-    const pLayout = path.join(ts9Dir, 'Unit Layout', 'TS9 Unit Layout Type MK.webp');
-    if (fs.existsSync(pLayout)) return pLayout;
-  }
-  if (['X1', 'X2', 'X3', 'X5'].includes(col)) {
-    const p = path.join(ts9Dir, 'Price List', '2026-11-20_TS9_Type_X_Flyer_Promo.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-
-  if (['L', 'M', 'N', 'O', 'P'].includes(col)) {
-    const p = path.join(baseDir, '1 Bed Type L,M,N,O,P.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['K'].includes(col)) {
-    const p = path.join(baseDir, '1 Bed Type K.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['B', 'C', 'B1', 'B2', 'C1', 'C2'].includes(col)) {
-    const p = path.join(baseDir, '2 Bed Type B, C.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['Q', 'R'].includes(col)) {
-    const p = path.join(baseDir, '2 Bed Type Q, R.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['A', 'AA'].includes(col)) {
-    const p = path.join(baseDir, '3 Bed Type A.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-  if (['D', 'E', 'F', 'G', 'H', 'I'].includes(col)) {
-    const p = path.join(baseDir, '1 Bed Type D,E,F,G,H,I.jpg');
-    if (fs.existsSync(p)) return p;
-  }
-
-  const main3D = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
-    ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'TS8 Main.jpg')
-    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'TS8 Main.jpg');
-  if (fs.existsSync(main3D)) return main3D;
-
-  return getTS8UnitImagePath(unit);
+  return null;
 }
 
 async function sendTS8OverviewMenu(chatId) {
@@ -608,7 +663,7 @@ async function sendTS8UnitProposal(chatId, unit, project) {
     ]
   };
 
-  const layoutPath = getTS8UnitLayoutImage(unit);
+  const layoutPath = getProjectUnitLayoutImage(project, unit);
   if (layoutPath && fs.existsSync(layoutPath)) {
     try {
       const fileData = fs.readFileSync(layoutPath);
