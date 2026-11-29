@@ -16387,7 +16387,17 @@ tr:nth-child(even) td{background:#faf8f4}
         renderInventory();
         try {
           const params = new URLSearchParams(window.location.search);
-          const qProj = (params.get("project") || "").toLowerCase();
+          let qProj = (params.get("project") || "").toLowerCase();
+          const projAlias = {
+            "time-square-9": "ts9",
+            "time-square-8": "ts8",
+            "time-square-11": "ts11",
+            "time-square-10": "ts10",
+            "time-square-7": "ts7",
+            "mekong-view-2": "mvt2",
+            "mekong-view-6": "mvt6"
+          };
+          if (projAlias[qProj]) qProj = projAlias[qProj];
           const qUnit = (params.get("unit") || "").toUpperCase();
           if (qProj && PROJECTS[qProj]) {
             if (qProj !== activeProjId) switchProj(qProj);

@@ -588,8 +588,9 @@ async function sendTS8UnitProposal(chatId, unit, project) {
     backLabel = '« Back to TS7 Inventory';
   }
 
+  const shortProjId = project.projectId ? project.projectId.replace('time-square-', 'ts').replace('mekong-view-', 'mvt') : 'ts9';
   const pdfCallback = `unit_pdf_${project.projectId}__${unit.unitCode}`;
-  const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${project.projectId}&unit=${encodeURIComponent(unit.unitCode)}`;
+  const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${shortProjId}&unit=${encodeURIComponent(unit.unitCode)}`;
 
   const replyMarkup = {
     inline_keyboard: [
@@ -1755,25 +1756,21 @@ function generateUnitProposalPDF(project, unit, calculation, options = {}) {
         execFileSync(chromePath, [
           '--headless',
           '--disable-gpu',
+          '--no-sandbox',
+          '--disable-crashpad',
+          '--disable-features=Crashpad',
+          '--crash-dumps-dir=/tmp',
+          '--user-data-dir=/tmp/c_data_bot',
           '--no-pdf-header-footer',
           `--print-to-pdf=${outputPath}`,
           `file://${tempHtmlPath}`
         ]);
         return resolve(outputPath);
       }
-      throw new Error('Chrome binary not found');
+      throw new Error('Chrome binary not found at ' + chromePath);
     } catch (err) {
-      console.warn('Chrome PDF generation failed, falling back to PDFKit:', err.message);
-      const PDFDocument = require('pdfkit');
-      const doc = new PDFDocument({ size: 'A4', margin: 40 });
-      const stream = fs.createWriteStream(outputPath);
-      doc.pipe(stream);
-      const projName = project.name || project.projectName || 'Cambodia Property';
-      doc.fillColor('#073642').fontSize(16).font('Helvetica-Bold').text(projName, 40, 50);
-      doc.fillColor('#64748b').fontSize(10).font('Helvetica').text(`Unit ${unit.unitCode} · ${fUSD(calculation.netPrice || unit.price || 0)}`, 40, 75);
-      doc.end();
-      stream.on('finish', () => resolve(outputPath));
-      stream.on('error', (e) => reject(e));
+      console.error('Chrome PDF generation error:', err.message);
+      reject(err);
     }
   });
 }
@@ -3396,27 +3393,70 @@ async function pollUpdates() {
             const pdfPath = await generateUnitProposalPDF(pr, u, calculation);
             const fsMod = require('fs');
             const fileData = fsMod.readFileSync(pdfPath);
+            const shortProjId = pr.projectId ? pr.projectId.replace('time-square-', 'ts').replace('mekong-view-', 'mvt') : 'ts9';
+            const pdfFileName = `VIP_Quotation_${shortProjId.toUpperCase()}_${u.unitCode}.pdf`;
+
             const formData = new FormData();
             formData.append('chat_id', msg.chat.id);
-            formData.append('document', new Blob([fileData], { type: 'application/pdf' }), `VIP_Quotation_${pr.projectId}_${u.unitCode}.pdf`);
+            formData.append('document', new Blob([fileData], { type: 'application/pdf' }), pdfFileName);
 
-            const listPriceFormatted = (u.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 0)).toLocaleString();
-            const discountFormatted = (calculation.discountAmount || ((u.listPrice || calculation.listPrice || 0) - (calculation.netPrice || 0))).toLocaleString();
-            const netPriceFormatted = (calculation.netPrice || u.price || u.listPrice || 0).toLocaleString();
-            const downPaymentFormatted = ((calculation.schedule && calculation.schedule.downPaymentTotal) ? calculation.schedule.downPaymentTotal : Math.round(calculation.netPrice * 0.2)).toLocaleString();
-            const sizeVal = u.grossAreaSqm || u.grossSize || calculation.grossAreaSqm || 45;
-            const handoverVal = pr.projectDetails?.handover || 'Q4 2027';
-            const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${pr.projectId}&unit=${encodeURIComponent(u.unitCode)}`;
+            const listPriceVal = Number(u.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 0));
+            const netPriceVal = Number(calculation.netPrice || u.price || listPriceVal);
+            const discountVal = Number(calculation.discountAmount || (listPriceVal - netPriceVal));
+            const discPct = calculation.discountPercent || (listPriceVal ? Math.round((discountVal / listPriceVal) * 100) : 10);
 
-            let captionText = `📄 <b>VIP BUYER QUOTATION</b>\n\n` +
-              `🏢 <b>${pr.name || pr.projectName} · Unit ${u.unitCode}</b>\n` +
-              `▫️ <b>List Price:</b> $${listPriceFormatted} USD\n` +
-              (calculation.discountAmount ? `▫️ <b>Discount:</b> -$${discountFormatted} USD (${calculation.discountPercent || 10}%)\n` : '') +
-              `▫️ <b>Final Purchase Price:</b> $${netPriceFormatted} USD\n` +
-              `▫️ <b>Area:</b> ${sizeVal} sqm Gross\n` +
-              `▫️ <b>Down Payment (20%):</b> $${downPaymentFormatted} USD\n` +
-              `▫️ <b>Completion:</b> ${handoverVal}\n\n` +
-              `🌐 <a href="${deskUrl}">Open in Interactive VIP Sales Desk</a>`;
+            const listPriceFormatted = listPriceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const discountFormatted = discountVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const netPriceFormatted = netPriceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const bookingVal = 1000;
+            const spaTotalVal = Math.round(netPriceVal * 0.2);
+            const spaNetVal = spaTotalVal - bookingVal;
+            const durationMos = 45;
+            const moTotalVal = Math.round(netPriceVal * 0.45);
+            const moAmtVal = Math.round(moTotalVal / durationMos);
+            const hoVal = netPriceVal - spaTotalVal - moTotalVal;
+
+            const bookingFormatted = bookingVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const spaTotalFormatted = spaTotalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const spaNetFormatted = spaNetVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const moAmtFormatted = moAmtVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const moTotalFormatted = moTotalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const hoFormatted = hoVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const grossArea = u.grossAreaSqm || u.grossSize || 130;
+            const netArea = u.netAreaSqm || (u.netSize ? parseInt(u.netSize, 10) : (grossArea === 130 ? 90 : Math.round(grossArea * 0.7)));
+            const bedTxt = u.bedrooms ? (typeof u.bedrooms === 'string' && u.bedrooms.includes('Bed') ? u.bedrooms : u.bedrooms + ' Bed') : (grossArea >= 120 ? '3 Bed' : '1 Bed');
+            const colTxt = u.column || (u.unitCode ? u.unitCode.replace(/[0-9]/g, '') : 'A');
+            const floorVal = parseInt(u.floor, 10) || 39;
+            const zoneTxt = floorVal >= 35 ? 'High Zone' : (floorVal >= 20 ? 'Mid Zone' : 'Low Zone');
+
+            let oriTxt = u.orientation || '';
+            if (!oriTxt) {
+              if (shortProjId === 'ts9' && colTxt === 'A') oriTxt = 'South-East (Street 51)';
+              else if (shortProjId === 'ts9' && colTxt === 'B') oriTxt = 'East Facing (Street 51)';
+              else oriTxt = 'City View';
+            }
+
+            const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
+
+            const captionText = '📄 <b>OFFICIAL VIP BUYER QUOTATION</b>\n\n' +
+              '🏢 <b>' + (pr.name || pr.projectName) + ' · Unit ' + u.unitCode + '</b>\n' +
+              '▫️ <b>Layout:</b> ' + bedTxt + ' · Type ' + colTxt + '\n' +
+              '▫️ <b>Floor:</b> ' + floorVal + 'F (' + zoneTxt + ')\n' +
+              '▫️ <b>Orientation:</b> ' + oriTxt + '\n' +
+              '▫️ <b>Area:</b> ' + grossArea + ' sqm Gross (' + netArea + ' sqm Net)\n\n' +
+              '💰 <b>PRICING BREAKDOWN</b>\n' +
+              '▫️ <b>List Price:</b> $' + listPriceFormatted + ' USD\n' +
+              '▫️ <b>Discount:</b> -$' + discountFormatted + ' USD (' + discPct + '%)\n' +
+              '▫️ <b>Final Purchase Price:</b> $' + netPriceFormatted + ' USD\n\n' +
+              '📅 <b>PAYMENT SCHEDULE</b>\n' +
+              '① <b>Booking Fee:</b> $' + bookingFormatted + ' USD (Upon reservation)\n' +
+              '② <b>SPA Down Payment (20%):</b> $' + spaTotalFormatted + ' USD (Less booking: Net $' + spaNetFormatted + ' USD)\n' +
+              '③ <b>Monthly Instalments (45 mos):</b> $' + moAmtFormatted + ' USD / mo (Total: $' + moTotalFormatted + ' USD)\n' +
+              '④ <b>Handover Payment (35%):</b> $' + hoFormatted + ' USD (Upon key collection)\n' +
+              '▫️ <b>Full Acquisition:</b> 100% · $' + netPriceFormatted + ' USD\n\n' +
+              '🌐 <b>Interactive VIP Sales Desk:</b>\n' + deskUrl;
 
             formData.append('caption', captionText);
             formData.append('parse_mode', 'HTML');

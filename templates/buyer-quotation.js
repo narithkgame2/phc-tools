@@ -23,39 +23,73 @@
     const clientName = options.clientName || (isJa ? 'お客様' : 'Valued Client');
 
     // Project metadata
-    const projName = (project.name || project.projectName || 'Time Square 9').toUpperCase();
-    const projLoc = project.location?.district 
-      ? `PHNOM PENH, ${project.location.district.toUpperCase()}`
-      : (project.location?.city ? `${project.location.city.toUpperCase()}` : 'PHNOM PENH, BKK1');
+    const rawProjId = (project.projectId || project.id || '').toLowerCase();
+    const isTS9 = rawProjId === 'ts9' || rawProjId === 'time-square-9' || (project.name && project.name.includes('9'));
+    const isTS = rawProjId.includes('ts') || rawProjId.includes('time-square');
+
+    const projName = (project.name || project.projectName || (isTS9 ? 'Time Square 9' : 'Time Square')).toUpperCase();
+    let projLoc = 'PHNOM PENH, BKK1';
+    if (isTS9) {
+      projLoc = 'PHNOM PENH, BKK1';
+    } else if (project.location?.district) {
+      projLoc = `PHNOM PENH, ${project.location.district.toUpperCase()}`;
+    } else if (project.location?.city) {
+      projLoc = project.location.city.toUpperCase();
+    }
 
     // Unit specifications
     const unitCode = unit.unitCode || 'Unit';
     const grossVal = unit.grossAreaSqm || calculation.grossAreaSqm || (unit.grossSize ? parseInt(unit.grossSize, 10) : 130);
-    const netVal = unit.netAreaSqm || (unit.netSize ? parseInt(unit.netSize, 10) : Math.round(grossVal * 0.7));
-    const bedLabel = unit.bedrooms || (grossVal >= 60 ? '3 Bed' : '1 Bed');
-    const typeLabel = unit.unitType ? `Type ${unit.unitType}` : (unit.column ? `Type ${unit.column}` : 'Type A');
-    const floorLabel = unit.floor ? `Floor ${unit.floor}F` : 'Floor 39F';
-    const oriLabel = unit.orientation ? unit.orientation : 'South-East';
+    const netVal = unit.netAreaSqm || (unit.netSize ? parseInt(unit.netSize, 10) : (grossVal === 130 ? 90 : Math.round(grossVal * 0.7)));
+    
+    let bedLabel = unit.bedrooms ? `${unit.bedrooms} Bed` : (grossVal >= 120 ? '3 Bed' : (grossVal >= 80 ? '2 Bed' : '1 Bed'));
+    if (typeof unit.bedrooms === 'string' && unit.bedrooms.includes('Bed')) bedLabel = unit.bedrooms;
+
+    const rawCol = unit.column || (unit.unitCode ? unit.unitCode.replace(/[0-9]/g, '') : 'A');
+    const typeLabel = unit.unitType ? `Type ${unit.unitType}` : `Type ${rawCol || 'A'}`;
+    const floorNum = parseInt(unit.floor, 10) || 39;
+    const floorLabel = `Floor ${floorNum}F`;
+    const zoneLabel = floorNum >= 35 ? 'High Zone' : (floorNum >= 20 ? 'Mid Zone' : 'Low Zone');
+
+    let oriLabel = unit.orientation || '';
+    if (!oriLabel) {
+      if (isTS9 && rawCol === 'A') oriLabel = 'South-East (Street 51)';
+      else if (isTS9 && rawCol === 'B') oriLabel = 'East Facing (Street 51)';
+      else if (isTS9 && rawCol === 'C') oriLabel = 'North-East (Street 278 & 51)';
+      else oriLabel = 'South-East';
+    }
 
     // Pricing
-    const listPrice = unit.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 100000);
-    const netPrice = calculation.netPrice || unit.price || listPrice;
-    const discountAmt = calculation.discountAmount || (listPrice - netPrice);
+    const listPrice = Number(unit.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 315000));
+    const netPrice = Number(calculation.netPrice || unit.price || listPrice);
+    const discountAmt = Number(calculation.discountAmount || (listPrice - netPrice));
 
-    // Schedule
+    // Schedule: match VIP Sales Desk 20% SPA / 45 mos (45%) / 35% Handover for Time Square standard
     const sched = calculation.schedule || {};
-    const bookingDeposit = sched.bookingDeposit || 1000;
-    const downPaymentTotal = sched.downPaymentTotal || Math.round(netPrice * 0.2);
-    const downPaymentDue = sched.downPaymentDue || (downPaymentTotal - bookingDeposit);
-    const downPaymentPct = calculation.downPaymentPercent || 20;
+    const bookingDeposit = Number(sched.bookingDeposit || 1000);
 
-    const durationMonths = sched.durationMonths || 45;
-    const monthlyInstallment = sched.monthlyInstallment || Math.round((netPrice * 0.45) / durationMonths);
-    const totalInstallments = sched.totalInstallments || (monthlyInstallment * durationMonths);
-    const monthlyPct = Math.round((totalInstallments / netPrice) * 100);
+    let downPaymentPct = Number(calculation.downPaymentPercent || sched.downPaymentPercent || (isTS ? 20 : 20));
+    // If standard Time Square, down payment is 20%
+    if (isTS && (!calculation.downPaymentPercent || calculation.downPaymentPercent === 10)) {
+      downPaymentPct = 20;
+    }
 
-    const handoverBalance = sched.handoverBalance || (netPrice - bookingDeposit - downPaymentDue - totalInstallments);
-    const handoverPct = 100 - downPaymentPct - monthlyPct;
+    let downPaymentTotal = Math.round(netPrice * (downPaymentPct / 100));
+    let downPaymentDue = downPaymentTotal - bookingDeposit;
+
+    let durationMonths = Number(sched.durationMonths || (isTS ? 45 : 45));
+    if (isTS && (!sched.durationMonths || sched.durationMonths === 40)) durationMonths = 45;
+
+    let monthlyPct = isTS ? 45 : Math.round(100 - downPaymentPct - 35);
+    let totalInstallments = Math.round(netPrice * (monthlyPct / 100));
+    let monthlyInstallment = Math.round(totalInstallments / durationMonths);
+
+    let handoverPct = 100 - downPaymentPct - monthlyPct;
+    let handoverBalance = netPrice - downPaymentTotal - totalInstallments;
+    if (handoverBalance <= 0 || handoverPct <= 0) {
+      handoverPct = 35;
+      handoverBalance = Math.round(netPrice * 0.35);
+    }
 
     const today = options.issueDate || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
@@ -141,16 +175,16 @@ body {
   margin-bottom: 14px;
 }
 .unit-id {
-  font-family: Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 26px;
   font-weight: 700;
-  color: #8C4A28;
+  color: #073642;
 }
 .pill {
   display: inline-block;
   background: #073642;
   color: #FAF8F5;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
   padding: 3px 10px;
@@ -158,9 +192,10 @@ body {
   margin: 4px 0;
 }
 .unit-specs {
-  font-size: 9px;
+  font-size: 9.5px;
   color: #64748b;
-  margin-top: 2px;
+  margin-top: 3px;
+  line-height: 1.5;
 }
 .prep-lbl {
   font-size: 8px;
@@ -171,7 +206,7 @@ body {
 .prep-val {
   font-weight: 700;
   color: #073642;
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 2px;
 }
 .price-grid {
@@ -184,46 +219,47 @@ body {
   background: #FAF8F5;
   border: 1px solid #E2DDD2;
   border-radius: 8px;
-  padding: 12px 10px;
+  padding: 14px 12px;
   text-align: center;
 }
 .price-box-navy {
   background: #073642;
   border: 1px solid #073642;
   border-radius: 8px;
-  padding: 12px 10px;
+  padding: 14px 12px;
   text-align: center;
   box-shadow: 0 3px 10px rgba(7,54,66,0.15);
 }
 .price-lbl {
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #8c8577;
-  font-weight: 700;
-  margin-bottom: 5px;
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 .price-lbl-gold {
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: rgba(250,248,245,0.7);
-  font-weight: 700;
-  margin-bottom: 5px;
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 .price-val-list {
+  font-family: 'Inter', sans-serif;
   font-size: 17px;
   font-weight: 700;
-  color: #64748b;
-  text-decoration: line-through;
-  text-decoration-color: rgba(14,30,53,0.35);
+  color: #073642;
 }
 .price-val-save {
+  font-family: 'Inter', sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: #70A33A;
 }
 .price-val-final {
+  font-family: 'Inter', sans-serif;
   font-size: 18px;
   font-weight: 800;
   color: #FAF8F5;
@@ -324,7 +360,7 @@ body {
     <div>
       <div class="unit-id">${unitCode}</div>
       <div><span class="pill">${bedLabel} · ${typeLabel}</span></div>
-      <div class="unit-specs">${floorLabel} · High Zone · ${oriLabel} · Gross Size: ${grossVal}㎡ · Net Size: ${netVal}㎡</div>
+      <div class="unit-specs">${floorLabel} · ${zoneLabel} · ${oriLabel} · Gross Size ${grossVal}㎡ · Net Size ${netVal}㎡</div>
     </div>
     <div style="text-align:right;">
       <div class="prep-lbl">${prepForLabel}</div>
@@ -377,7 +413,7 @@ body {
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">2</td>
         <td>
           <div style="font-size:11px;font-weight:700;color:#073642;">SPA (Down Payment)</div>
-          <div style="font-size:9px;color:#8c8577;margin-top:1px;">Less booking · Net ${fUSD(downPaymentDue)}</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">Less booking: Net ${fUSD(downPaymentDue)}</div>
         </td>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${downPaymentPct}%</td>
         <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(downPaymentTotal)}</td>
@@ -386,7 +422,7 @@ body {
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">3</td>
         <td>
           <div style="font-size:11px;font-weight:700;color:#073642;">Monthly Instalments</div>
-          <div style="font-size:9px;color:#8c8577;margin-top:1px;">${durationMonths} months × ${fUSD(monthlyInstallment)} / month</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">${durationMonths} months x ${fUSD(monthlyInstallment)} / month</div>
         </td>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${monthlyPct}%</td>
         <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(totalInstallments)}</td>
