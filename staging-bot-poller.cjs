@@ -2836,16 +2836,122 @@ async function pollUpdates() {
           return;
         }
 
-        // ── DIRECT UNIT CODE QUERY (TS7, TS8, TS9, TS10, TS11, MVT2, MVT6) ──
+        // ── SMART PROJECT PREFIX & DIRECT UNIT CODE QUERY ──
         try {
-          const projectIds = ['time-square-8', 'time-square-9', 'time-square-11', 'time-square-7', 'time-square-10', 'mekong-view-2', 'mekong-view-6'];
-          for (const pid of projectIds) {
-            const proj = projectEngine.loadProject(pid);
-            const directUnit = projectEngine.findUnit(proj, text);
-            if (directUnit) {
-              console.log(`🎯 Direct proposal requested for unit ${directUnit.unitCode} (${proj.name}) from ${senderName} (${chatId})`);
-              await sendTS8UnitProposal(chatId, directUnit, proj);
-              return;
+          function parseUnitQuery(input) {
+            if (!input || typeof input !== 'string') return null;
+            let q = input.trim();
+            if (q.startsWith('/')) return null;
+
+            const projectPatterns = [
+              { pid: 'time-square-9', regex: /^(?:time\s*square\s*9|ts\s*9)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'time-square-8', regex: /^(?:time\s*square\s*8|ts\s*8)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'time-square-7', regex: /^(?:time\s*square\s*7|ts\s*7)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'time-square-10', regex: /^(?:time\s*square\s*10|ts\s*10)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'time-square-11', regex: /^(?:time\s*square\s*11|ts\s*11|time\s*castle\s*(?:xi|11))\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'mekong-view-6', regex: /^(?:mekong\s*view\s*(?:tower\s*)?6|mvt\s*6)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+              { pid: 'mekong-view-2', regex: /^(?:mekong\s*view\s*(?:tower\s*)?2|mvt\s*2)\b\s*[-·:]*\s*(?:unit\s*|#)?/i },
+            ];
+
+            for (const p of projectPatterns) {
+              if (p.regex.test(q)) {
+                const code = q.replace(p.regex, '').trim().replace(/^[#]/, '');
+                if (code) return { projectId: p.pid, unitCode: code, explicitProject: true };
+              }
+            }
+
+            const endPatterns = [
+              { pid: 'time-square-9', regex: /\s+(?:in\s+|at\s+)?(?:time\s*square\s*9|ts\s*9)$/i },
+              { pid: 'time-square-8', regex: /\s+(?:in\s+|at\s+)?(?:time\s*square\s*8|ts\s*8)$/i },
+              { pid: 'time-square-7', regex: /\s+(?:in\s+|at\s+)?(?:time\s*square\s*7|ts\s*7)$/i },
+              { pid: 'time-square-10', regex: /\s+(?:in\s+|at\s+)?(?:time\s*square\s*10|ts\s*10)$/i },
+              { pid: 'time-square-11', regex: /\s+(?:in\s+|at\s+)?(?:time\s*square\s*11|ts\s*11|time\s*castle\s*(?:xi|11))$/i },
+              { pid: 'mekong-view-6', regex: /\s+(?:in\s+|at\s+)?(?:mekong\s*view\s*(?:tower\s*)?6|mvt\s*6)$/i },
+              { pid: 'mekong-view-2', regex: /\s+(?:in\s+|at\s+)?(?:mekong\s*view\s*(?:tower\s*)?2|mvt\s*2)$/i },
+            ];
+
+            for (const p of endPatterns) {
+              if (p.regex.test(q)) {
+                const code = q.replace(p.regex, '').trim().replace(/^(?:unit\s*|#)/i, '').trim();
+                if (code) return { projectId: p.pid, unitCode: code, explicitProject: true };
+              }
+            }
+
+            const clean = q.replace(/^(?:unit\s*|#)/i, '').trim();
+            if (clean && clean.length <= 10) {
+              return { projectId: null, unitCode: clean, explicitProject: false };
+            }
+            return null;
+          }
+
+          const parsed = parseUnitQuery(text);
+          if (parsed && parsed.unitCode) {
+            const projectIds = ['time-square-8', 'time-square-9', 'time-square-11', 'time-square-7', 'time-square-10', 'mekong-view-2', 'mekong-view-6'];
+
+            if (parsed.explicitProject && parsed.projectId) {
+              const proj = projectEngine.loadProject(parsed.projectId);
+              const directUnit = proj ? projectEngine.findUnit(proj, parsed.unitCode) : null;
+              if (directUnit) {
+                console.log(`🎯 Explicit unit requested: ${proj.name} ${directUnit.unitCode} from ${senderName} (${chatId})`);
+                await sendTS8UnitProposal(chatId, directUnit, proj);
+                return;
+              } else if (proj) {
+                const shortPid = parsed.projectId.replace('time-square-', 'ts').replace('mekong-view-', 'mvt');
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    chat_id: chatId,
+                    text: `⚠️ Unit <b>${parsed.unitCode}</b> was not found in <b>${proj.name}</b>.\n\nPlease check the unit code or explore available units:`,
+                    parse_mode: 'HTML',
+                    reply_markup: {
+                      inline_keyboard: [
+                        [{ text: `« Back to ${proj.name} Inventory`, callback_data: `menu_${shortPid}` }],
+                        [{ text: '🏛️ All Projects Directory', callback_data: 'menu_projects' }]
+                      ]
+                    }
+                  })
+                });
+                return;
+              }
+            } else {
+              // Search across all projects
+              const matches = [];
+              for (const pid of projectIds) {
+                const proj = projectEngine.loadProject(pid);
+                if (!proj) continue;
+                const u = projectEngine.findUnit(proj, parsed.unitCode);
+                if (u) {
+                  matches.push({ project: proj, unit: u });
+                }
+              }
+
+              if (matches.length === 1) {
+                console.log(`🎯 Unique unit match found: ${matches[0].project.name} ${matches[0].unit.unitCode} from ${senderName} (${chatId})`);
+                await sendTS8UnitProposal(chatId, matches[0].unit, matches[0].project);
+                return;
+              } else if (matches.length > 1) {
+                console.log(`🏢 Disambiguation needed for unit ${parsed.unitCode} (${matches.length} matches) for ${senderName} (${chatId})`);
+                const buttons = matches.map(m => [
+                  {
+                    text: `🏢 ${m.project.name} · Unit ${m.unit.unitCode}`,
+                    callback_data: `prop_unit_${m.project.projectId}__${m.unit.unitCode}`
+                  }
+                ]);
+                buttons.push([{ text: '🏛️ All Projects Directory', callback_data: 'menu_projects' }]);
+
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    chat_id: chatId,
+                    text: `🏢 <b>Multiple Projects Found for Unit "${parsed.unitCode}"</b>\n\nPlease select which project you would like to view:`,
+                    parse_mode: 'HTML',
+                    reply_markup: { inline_keyboard: buttons }
+                  })
+                });
+                return;
+              }
             }
           }
         } catch (e) {
@@ -3330,11 +3436,20 @@ async function pollUpdates() {
 
         // ── DIRECT PROPOSAL TAP FROM OVERVIEW MENUS ───────────────
         if (dataStr.startsWith('prop_unit_')) {
-          const unitCode = dataStr.replace('prop_unit_', '');
+          const raw = dataStr.replace('prop_unit_', '');
+          let [projId, unitCode] = raw.includes('__') ? raw.split('__') : ['', raw];
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId, text: `Loading proposal for ${unitCode}...` })
           });
+          if (projId) {
+            const pr = projectEngine.loadProject(projId);
+            const u = pr ? projectEngine.findUnit(pr, unitCode) : null;
+            if (u) {
+              await sendTS8UnitProposal(msg.chat.id, u, pr);
+              return;
+            }
+          }
           for (const pid of ['time-square-8', 'time-square-9', 'time-square-11', 'time-square-7', 'time-square-10', 'mekong-view-2', 'mekong-view-6']) {
             const pr = projectEngine.loadProject(pid);
             const u = projectEngine.findUnit(pr, unitCode);
