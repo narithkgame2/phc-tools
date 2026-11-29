@@ -11501,6 +11501,10 @@
             </div>
           </div>` : ""}
           <button class="inventory-side-cta" type="button" onclick="selectInventoryUnit('${row.proj}','${row.type}',${row.floor})">Use In Calculator</button>
+          <button type="button" id="copyShareBtn_${row.uid}" onclick="copyClientShareLink('${row.proj}','${row.uid}','${row.type}',${row.floor},${row.price},'${grossSize}','${netSize}')" style="margin-top:8px;width:100%;background:#ffffff;border:1.5px solid #073642;color:#073642;font-weight:700;padding:10px 12px;border-radius:10px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Copy VIP Client Share Link</span>
+          </button>
         `;
       }
       function focusInventoryUnit(projectId, uid) {
@@ -11847,26 +11851,72 @@
           window.history.replaceState({}, "", url.toString());
         } catch (e) {}
       }
+      
+      function copyClientShareLink(projId, uid, type, floor, price, grossSize, netSize) {
+        const p = PROJECTS[projId] || (typeof proj === "function" ? proj() : null);
+        const projName = p ? p.name : projId.toUpperCase();
+        const shortProj = (p && p.tabLabel) ? p.tabLabel.toLowerCase().replace(/[^a-z0-9]/g, "") : projId;
+        const url = `https://www.nickcambodia.com/vip-desk/?project=${projId}&unit=${encodeURIComponent(uid)}`;
+        const handover = (p && p.completionMonth) ? p.completionMonth : "Dec 2027";
+        const formattedPrice = typeof fUSD === "function" ? fUSD(price) : ("$" + Number(price).toLocaleString());
+        
+        const shareText = `🏢 ${projName}\n▫️ Unit: ${uid} (Floor ${floor}F) · ${type}\n▫️ Size: ${grossSize} Gross / ${netSize} Net\n▫️ Purchase Price: ${formattedPrice}\n▫️ Completion: ${handover}\n\n👉 View Interactive Payment Schedule:\n${url}`;
+
+        const btn = document.getElementById(`copyShareBtn_${uid}`);
+        const setCopied = () => {
+          if (!btn) return;
+          const origHtml = btn.innerHTML;
+          btn.innerHTML = `<span style="color:#15803d;font-weight:700;">✓ Copied VIP Link to Clipboard!</span>`;
+          btn.style.borderColor = "#15803d";
+          setTimeout(() => {
+            btn.innerHTML = origHtml;
+            btn.style.borderColor = "#073642";
+          }, 2500);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).then(setCopied).catch(() => {
+            prompt("Copy VIP Client Share Link:", shareText);
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); setCopied(); } catch (e) { prompt("Copy VIP Client Share Link:", shareText); }
+          ta.remove();
+        }
+      }
+
       function copyUnitShareLink() {
         const projId = lastCalc?.proj || activeProjId;
         const uid = lastCalc?.uid || ($("floor")?.value && $("unitType")?.value ? `${$("floor").value}${$("unitType").value}` : "");
         syncUnitUrl(projId, uid);
-        const link = window.location.href;
+        const p = PROJECTS[projId] || proj();
+        const projName = p ? p.name : projId.toUpperCase();
+        const url = `https://www.nickcambodia.com/vip-desk/?project=${projId}&unit=${encodeURIComponent(uid)}`;
+        const handover = (p && p.completionMonth) ? p.completionMonth : "Dec 2027";
+        const price = lastCalc?.finalPrice ? fUSD(lastCalc.finalPrice) : (lastCalc?.basePrice ? fUSD(lastCalc.basePrice) : "Price on request");
+        const type = lastCalc?.type || ($("unitType")?.value || "Unit");
+        const shareText = `🏢 ${projName}\n▫️ Unit: ${uid} · ${type}\n▫️ Purchase Price: ${price}\n▫️ Completion: ${handover}\n\n👉 View Interactive Payment Schedule:\n${url}`;
+
         const btn = $("copyUnitLinkBtn");
         const setCopied = () => {
           if (!btn) return;
           const prev = btn.innerHTML;
-          btn.textContent = "✓ Link Copied";
-          setTimeout(() => { btn.innerHTML = prev; }, 2000);
+          btn.textContent = "✓ Copied VIP Link";
+          setTimeout(() => { btn.innerHTML = prev; }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(setCopied).catch(() => {});
+          navigator.clipboard.writeText(shareText).then(setCopied).catch(() => {
+            prompt("Copy VIP Client Share Link:", shareText);
+          });
         } else {
           const ta = document.createElement("textarea");
-          ta.value = link;
+          ta.value = shareText;
           document.body.appendChild(ta);
           ta.select();
-          try { document.execCommand("copy"); setCopied(); } catch (e) {}
+          try { document.execCommand("copy"); setCopied(); } catch (e) { prompt("Copy VIP Client Share Link:", shareText); }
           ta.remove();
         }
       }
