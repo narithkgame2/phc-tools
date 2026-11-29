@@ -161,8 +161,9 @@ body {
 .badge-box {
   background: #FAF8F5;
   border: 1px solid #E2DDD2;
-  border-radius: 8px;
-  padding: 14px 18px;
+  border-left: 3px solid #9E8052;
+  border-radius: 6px;
+  padding: 12px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -225,7 +226,7 @@ body {
   border-radius: 8px;
   padding: 14px 12px;
   text-align: center;
-  box-shadow: 0 3px 10px rgba(7,54,66,0.15);
+  box-shadow: none !important;
 }
 .price-lbl {
   font-size: 9px;
@@ -248,6 +249,8 @@ body {
   font-size: 17px;
   font-weight: 700;
   color: #55686C;
+  text-decoration: line-through;
+  text-decoration-color: rgba(14,30,53,0.35);
 }
 .price-val-save {
   font-family: 'Plus Jakarta Sans', sans-serif;
