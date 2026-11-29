@@ -595,8 +595,8 @@ async function sendTS8UnitProposal(chatId, unit, project) {
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: '📄 Official PDF Quotation', callback_data: pdfCallback },
-        { text: '🌐 View in VIP Desk', url: deskUrl }
+        { text: '📄 Download Formal PDF', callback_data: pdfCallback },
+        { text: '🌐 Open in VIP Desk', url: deskUrl }
       ],
       soldButton,
       [

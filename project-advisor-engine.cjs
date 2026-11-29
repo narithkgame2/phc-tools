@@ -470,24 +470,23 @@ function formatProposalCard(analysis) {
 
   return (
     budgetWarning +
-    `<b>${escapeHtml(pName)}</b>\n\n` +
+    `📄 <b>VIP BUYER QUOTATION</b>\n\n` +
+    `<b>${escapeHtml(pName)}</b>\n` +
     `▫️ Unit: ${escapeHtml(bestUnit.unitCode)} (${escapeHtml(unitBadge)})\n` +
-    `▫️ Specs: Floor ${escapeHtml(floorDisplay)}\n` +
-    (orientationDisplay ? `▫️ ${escapeHtml(orientationDisplay)}\n` : '') +
-    `▫️ ${escapeHtml(sizeLine)}\n` +
+    `▫️ Floor: ${escapeHtml(floorDisplay)}\n` +
+    `▫️ Gross size: ${calculation.grossAreaSqm} sqm\n` +
     `▫️ ${escapeHtml(statusLine)}\n` +
-    `▫️ ${escapeHtml(titleType)}\n\n` +
+    `▫️ Foreign Strata Title (Freehold)\n\n` +
     `▫️ List Price: $${listPrice}\n` +
     `▫️ You Save: $${discAmt} (${escapeHtml(discountStr)} Discount)\n` +
     `▫️ Final Price: $${netPrice} ($${pricePerSqm} / sqm)\n\n` +
-    `<b>PAYMENT SCHEDULE</b>\n\n` +
+    `<b>PAYMENT SCHEDULE</b>\n` +
     `① Booking : $${booking}\n` +
     `② SPA (${downPaymentPercent}%): $${downPaymentTotal}\n` +
-    `③ Installments (${monthlyTotalPercent}%): ${duration} months × $${monthly} / mo ($${totalInstallments})\n` +
-    `④ Handover Payment (${handoverPercent}%): $${handoverBalance}\n` +
-    `▫️ Total Purchase Price: $${netPrice} (0% Interest)\n` +
+    `③ Installments (${monthlyTotalPercent}%): $${monthly}  x ${duration} mo\n` +
+    `④ Handover (${handoverPercent}%): $${handoverBalance}\n` +
     feeSection +
-    `\nLink to VIP-Desk:\n${vipUrl}`
+    `\n🌐 Link to VIP-Desk:\n${vipUrl}`
   );
 }
 
