@@ -1737,112 +1737,16 @@ function generateCoBrokePDF(agentName, agentPhone) {
 
 function generateUnitProposalPDF(project, unit, calculation) {
   return new Promise((resolve, reject) => {
-    const PDFDocument = require('pdfkit');
     const fs = require('fs');
+    const { execFileSync } = require('child_process');
     const safeUnit = (unit.unitCode || 'Unit').replace(/[^a-zA-Z0-9]/g, '_');
     const safeProj = (project.projectId || 'Project').replace(/[^a-zA-Z0-9]/g, '_');
+    const tempHtmlPath = `/tmp/VIP_Quotation_${safeProj}_${safeUnit}.html`;
     const outputPath = `/tmp/VIP_Quotation_${safeProj}_${safeUnit}.pdf`;
-    const doc = new PDFDocument({ size: 'A4', margin: 40 });
-    const stream = fs.createWriteStream(outputPath);
-    doc.pipe(stream);
 
-    const fontRegular = 'Helvetica';
-    const fontBold = 'Helvetica-Bold';
-
-    // Letterhead
-    doc.fillColor('#073642').fontSize(14).font(fontBold)
-       .text('NICK | Cambodia Property Investment', 40, 40);
-    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
-       .text('Compare with real numbers before you buy', 40, 58);
-
-    // Right: Date & Ref
-    const today = new Date().toISOString().split('T')[0];
-    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
-       .text(`Issue Date: ${today}`, 380, 40, { align: 'right', width: 175 });
-    doc.fillColor('#94a3b8').fontSize(8).font(fontRegular)
-       .text(`Ref: NC-Q-${unit.unitCode}`, 380, 54, { align: 'right', width: 175 });
-
-    // Top border line
-    doc.rect(40, 75, 515.28, 1).fill('#e2ddd2');
-
-    // Project Name & Location
-    const projName = project.name || project.projectName || 'Cambodia Property';
-    const location = project.location?.street 
-      ? `${project.location.street}, ${project.location.district || ''}, Phnom Penh`
-      : (project.location?.district ? `${project.location.district}, Phnom Penh` : 'Phnom Penh, Cambodia');
-
-    doc.fillColor('#073642').fontSize(18).font(fontBold)
-       .text(projName, 40, 92);
-    doc.fillColor('#64748b').fontSize(9).font(fontRegular)
-       .text(location, 40, 114);
-
-    // Unit Badge Bar (Card at y = 132)
-    doc.rect(40, 132, 515.28, 52).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
-
-    // Unit Code (Large Navy)
-    doc.fillColor('#073642').fontSize(18).font(fontBold)
-       .text(unit.unitCode, 52, 142);
-
-    // Pill badge next to Unit Code
-    const bedLabel = unit.bedrooms || (unit.grossAreaSqm >= 60 ? '2-Bed' : '1-Bed');
-    const typeLabel = unit.unitType ? `Type ${unit.unitType}` : (unit.column ? `Type ${unit.column}` : 'Standard');
-    doc.rect(110, 144, 95, 18).fill('#073642');
-    doc.fillColor('#faf8f5').fontSize(8.5).font(fontBold)
-       .text(`${bedLabel} · ${typeLabel}`, 110, 148, { width: 95, align: 'center' });
-
-    // Unit Meta Specs
-    const floorText = unit.floor ? `Floor ${unit.floor}F` : 'High Floor';
-    const grossVal = unit.grossAreaSqm || calculation.grossAreaSqm || 45;
-    const netVal = unit.netAreaSqm || Math.round(grossVal * 0.74);
-    const oriText = unit.orientation ? `${unit.orientation} View` : 'City Skyline View';
-    const metaLine = `${floorText} · ${oriText} · Gross Size: ${grossVal} sqm · Net Size: ${netVal} sqm`;
-    doc.fillColor('#64748b').fontSize(8).font(fontRegular)
-       .text(metaLine, 52, 166);
-
-    // Prepared for (Right side of badge bar)
-    doc.fillColor('#94a3b8').fontSize(7.5).font(fontRegular)
-       .text('PREPARED FOR', 360, 142, { align: 'right', width: 180 });
-    doc.fillColor('#073642').fontSize(13).font(fontBold)
-       .text('Valued Client', 360, 153, { align: 'right', width: 180 });
-
-    // ── 3-BOX PRICE SUMMARY ──
     const listPrice = unit.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 100000);
     const netPrice = calculation.netPrice || unit.price || listPrice;
     const discountAmt = calculation.discountAmount || (listPrice - netPrice);
-
-    // Box 1: List Price
-    doc.rect(40, 196, 162, 54).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
-    doc.fillColor('#8c8577').fontSize(7.5).font(fontBold)
-       .text('LIST PRICE', 40, 206, { width: 162, align: 'center' });
-    doc.fillColor('#64748b').fontSize(14).font(fontBold)
-       .text(`$${listPrice.toLocaleString()} USD`, 40, 222, { width: 162, align: 'center' });
-
-    // Box 2: You Save (Discount)
-    doc.rect(216, 196, 162, 54).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
-    doc.fillColor('#8c8577').fontSize(7.5).font(fontBold)
-       .text('YOU SAVE (DISCOUNT)', 216, 206, { width: 162, align: 'center' });
-    doc.fillColor('#15803d').fontSize(14).font(fontBold)
-       .text(`-$${discountAmt.toLocaleString()} USD`, 216, 222, { width: 162, align: 'center' });
-
-    // Box 3: Final Purchase Price (Navy Background)
-    doc.rect(393, 196, 162, 54).fill('#073642');
-    doc.fillColor('#d4af37').fontSize(7.5).font(fontBold)
-       .text('FINAL PURCHASE PRICE', 393, 206, { width: 162, align: 'center' });
-    doc.fillColor('#ffffff').fontSize(15).font(fontBold)
-       .text(`$${netPrice.toLocaleString()} USD`, 393, 221, { width: 162, align: 'center' });
-
-    // ── PAYMENT SCHEDULE TABLE ──
-    doc.fillColor('#c5a059').fontSize(9).font(fontBold)
-       .text('PAYMENT SCHEDULE', 40, 268);
-    doc.rect(145, 273, 410.28, 1).fill('#e2ddd2');
-
-    // Table Header
-    let ty = 286;
-    doc.rect(40, ty, 515.28, 22).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
-    doc.fillColor('#073642').fontSize(8).font(fontBold).text('#', 52, ty + 6, { width: 25, align: 'center' });
-    doc.fillColor('#073642').fontSize(8).font(fontBold).text('STAGE', 85, ty + 6, { width: 260 });
-    doc.fillColor('#073642').fontSize(8).font(fontBold).text('%', 355, ty + 6, { width: 50, align: 'center' });
-    doc.fillColor('#073642').fontSize(8).font(fontBold).text('AMOUNT (USD)', 415, ty + 6, { width: 125, align: 'right' });
 
     const sched = calculation.schedule || {};
     const bookingDeposit = sched.bookingDeposit || 1000;
@@ -1850,89 +1754,414 @@ function generateUnitProposalPDF(project, unit, calculation) {
     const downPaymentDue = sched.downPaymentDue || (downPaymentTotal - bookingDeposit);
     const downPaymentPct = calculation.downPaymentPercent || 20;
 
-    const durationMonths = sched.durationMonths || 40;
-    const monthlyInstallment = sched.monthlyInstallment || Math.round((netPrice * 0.4) / durationMonths);
+    const durationMonths = sched.durationMonths || 45;
+    const monthlyInstallment = sched.monthlyInstallment || Math.round((netPrice * 0.45) / durationMonths);
     const totalInstallments = sched.totalInstallments || (monthlyInstallment * durationMonths);
     const monthlyPct = Math.round((totalInstallments / netPrice) * 100);
 
     const handoverBalance = sched.handoverBalance || (netPrice - bookingDeposit - downPaymentDue - totalInstallments);
     const handoverPct = 100 - downPaymentPct - monthlyPct;
 
-    const rows = [
-      {
-        num: '1',
-        title: 'Booking Fee',
-        sub: 'Payable upon reservation to lock unit',
-        pct: '—',
-        amt: `$${bookingDeposit.toLocaleString()}`
-      },
-      {
-        num: '2',
-        title: 'SPA (Down Payment)',
-        sub: `Less booking deposit · Net balance due: $${downPaymentDue.toLocaleString()}`,
-        pct: `${downPaymentPct}%`,
-        amt: `$${downPaymentTotal.toLocaleString()}`
-      },
-      {
-        num: '3',
-        title: 'Monthly Instalments',
-        sub: `${durationMonths} months × $${monthlyInstallment.toLocaleString()} / month`,
-        pct: `${monthlyPct}%`,
-        amt: `$${totalInstallments.toLocaleString()}`
-      },
-      {
-        num: '4',
-        title: 'Handover Payment',
-        sub: 'Upon building completion and key collection',
-        pct: `${handoverPct}%`,
-        amt: `$${handoverBalance.toLocaleString()}`
+    const fUSD = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const grossVal = unit.grossAreaSqm || calculation.grossAreaSqm || 130;
+    const netVal = unit.netAreaSqm || Math.round(grossVal * 0.7);
+    const bedLabel = unit.bedrooms || (grossVal >= 60 ? '3 Bed' : '1 Bed');
+    const typeLabel = unit.unitType ? `Type ${unit.unitType}` : (unit.column ? `Type ${unit.column}` : 'Type A');
+    const floorLabel = unit.floor ? `Floor ${unit.floor}F` : 'Floor 39F';
+    const oriLabel = unit.orientation ? unit.orientation : 'South-East';
+
+    const projName = (project.name || project.projectName || 'TIME SQUARE 9').toUpperCase();
+    const projLoc = (project.location?.district ? `PHNOM PENH, ${project.location.district.toUpperCase()}` : 'PHNOM PENH, BKK1');
+    const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+    const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+<style>
+@page {
+  size: A4;
+  margin: 14mm 14mm 12mm;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #ffffff;
+  color: #073642;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.lh {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #C09A59;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.banner {
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(135deg, #05232b, #073642);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(200,164,90,0.06) 0, rgba(200,164,90,0.06) 1px, transparent 0, transparent 40px);
+}
+.banner-txt {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  color: #ffffff;
+  font-style: italic;
+  position: relative;
+  z-index: 2;
+}
+.proj-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #073642;
+  letter-spacing: 1px;
+}
+.proj-sub {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  color: #64748b;
+  text-transform: uppercase;
+  margin: 4px 0 14px;
+}
+.badge-box {
+  background: #FAF8F5;
+  border: 1px solid #E2DDD2;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.unit-id {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #8C4A28;
+}
+.pill {
+  display: inline-block;
+  background: #073642;
+  color: #FAF8F5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin: 4px 0;
+}
+.unit-specs {
+  font-size: 9px;
+  color: #64748b;
+  margin-top: 2px;
+}
+.prep-lbl {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+.prep-val {
+  font-weight: 700;
+  color: #073642;
+  font-size: 15px;
+  margin-top: 2px;
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.price-box {
+  background: #FAF8F5;
+  border: 1px solid #E2DDD2;
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.price-box-navy {
+  background: #073642;
+  border: 1px solid #073642;
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(7,54,66,0.15);
+}
+.price-lbl {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8c8577;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.price-lbl-gold {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(250,248,245,0.7);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.price-val-list {
+  font-size: 17px;
+  font-weight: 700;
+  color: #64748b;
+  text-decoration: line-through;
+  text-decoration-color: rgba(14,30,53,0.35);
+}
+.price-val-save {
+  font-size: 17px;
+  font-weight: 700;
+  color: #70A33A;
+}
+.price-val-final {
+  font-size: 18px;
+  font-weight: 800;
+  color: #FAF8F5;
+}
+.sec-hdr {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #C09A59;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: #E2DDD2;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #E2DDD2;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.tbl th {
+  background: #073642;
+  color: #FAF8F5;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 8px 10px;
+}
+.tbl td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #E2DDD2;
+  vertical-align: middle;
+}
+.row-tot {
+  background: #FAF8F5;
+  border-top: 1.5px solid #C09A59;
+}
+.ftr {
+  text-align: center;
+  margin-top: 26px;
+}
+</style>
+</head>
+<body>
+  <!-- Letterhead -->
+  <div class="lh">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;">
+        <svg viewBox="0 0 1250 1250" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="lc_en"><circle cx="625" cy="625" r="612"/></clipPath></defs>
+          <g clip-path="url(#lc_en)"><rect width="1250" height="1250" fill="#073642"/></g>
+          <g transform="translate(0 105)">
+            <g fill="none" stroke="#86BE3F" stroke-width="38" stroke-linecap="butt" stroke-linejoin="miter">
+              <path d="M 362 652 A 315 315 0 1 1 925 582"/>
+              <path d="M 912 636 A 315 315 0 0 1 418 718"/>
+              <path d="M 452 488 L 628 312 L 804 488"/>
+              <path d="M 480 505 L 480 648 L 362 648"/>
+              <path d="M 776 505 L 776 648 L 912 648"/>
+            </g>
+            <g fill="#86BE3F">
+              <path d="M 628 212 L 660 318 L 596 318 Z"/>
+              <path d="M 404 520 Q 402 470 424 438 Q 440 470 452 488 L 470 505 L 418 540 Z"/>
+              <path d="M 846 520 Q 848 470 826 438 Q 810 470 798 488 L 780 505 L 832 540 Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div style="font-family:'Shippori Mincho',Georgia,serif;font-size:15px;font-weight:700;color:#073642;letter-spacing:0.04em;">NICK | Cambodia Property Investment</div>
+        <div style="font-size:9.5px;color:#64748b;letter-spacing:0.04em;margin-top:2px;">Compare with real numbers before you buy</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:8.5px;letter-spacing:1.5px;color:#94a3b8;font-weight:700;text-transform:uppercase;">ISSUE DATE</div>
+      <div style="font-size:11px;color:#073642;font-weight:600;margin-top:2px;">${today}</div>
+    </div>
+  </div>
+
+  <!-- Buyer Quotation Banner -->
+  <div class="banner">
+    <div class="banner-txt">Buyer Quotation</div>
+  </div>
+
+  <!-- Project Name & Location -->
+  <div class="proj-title">${projName}</div>
+  <div class="proj-sub">${projLoc}</div>
+
+  <!-- Unit Badge Card -->
+  <div class="badge-box">
+    <div>
+      <div class="unit-id">${unit.unitCode}</div>
+      <div><span class="pill">${bedLabel} · ${typeLabel}</span></div>
+      <div class="unit-specs">${floorLabel} · High Zone · ${oriLabel} · Gross Size: ${grossVal}㎡ · Net Size: ${netVal}㎡</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="prep-lbl">PREPARED FOR</div>
+      <div class="prep-val">Valued Client</div>
+    </div>
+  </div>
+
+  <!-- 3-Box Price Summary -->
+  <div class="price-grid">
+    <div class="price-box">
+      <div class="price-lbl">LIST PRICE</div>
+      <div class="price-val-list">${fUSD(listPrice)}</div>
+    </div>
+    <div class="price-box">
+      <div class="price-lbl">YOU SAVE</div>
+      <div class="price-val-save">${fUSD(discountAmt)}</div>
+    </div>
+    <div class="price-box-navy">
+      <div class="price-lbl-gold">FINAL PRICE</div>
+      <div class="price-val-final">${fUSD(netPrice)}</div>
+    </div>
+  </div>
+
+  <!-- Payment Schedule Section -->
+  <div class="sec-hdr">
+    <span>PAYMENT SCHEDULE</span>
+    <span class="sec-line"></span>
+  </div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th style="width:35px;text-align:center;">#</th>
+        <th style="text-align:left;">STAGE</th>
+        <th style="width:70px;text-align:center;">%</th>
+        <th style="width:130px;text-align:right;">AMOUNT (USD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">1</td>
+        <td>
+          <div style="font-size:11px;font-weight:700;color:#073642;">Booking Fee</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">Upon reservation</div>
+        </td>
+        <td style="text-align:center;color:#8c8577;font-size:10.5px;">—</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(bookingDeposit)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">2</td>
+        <td>
+          <div style="font-size:11px;font-weight:700;color:#073642;">SPA (Down Payment)</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">Less booking · Net ${fUSD(downPaymentDue)}</div>
+        </td>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${downPaymentPct}%</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(downPaymentTotal)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">3</td>
+        <td>
+          <div style="font-size:11px;font-weight:700;color:#073642;">Monthly Instalments</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">${durationMonths} months × ${fUSD(monthlyInstallment)} / month</div>
+        </td>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${monthlyPct}%</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(totalInstallments)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">4</td>
+        <td>
+          <div style="font-size:11px;font-weight:700;color:#073642;">Handover Payment</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">Upon key collection</div>
+        </td>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${handoverPct}%</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(handoverBalance)}</td>
+      </tr>
+      <tr class="row-tot">
+        <td></td>
+        <td>
+          <div style="font-size:11.5px;font-weight:800;color:#073642;">Total Purchase Price</div>
+          <div style="font-size:9px;color:#8c8577;margin-top:1px;">100% full acquisition price</div>
+        </td>
+        <td style="text-align:center;font-weight:800;color:#073642;font-size:11px;">100%</td>
+        <td style="text-align:right;font-size:13px;font-weight:800;color:#073642;">${fUSD(netPrice)}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Footer Sign-off -->
+  <div class="ftr">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px;">
+      <span style="height:1px;width:32px;background:#C09A59;"></span>
+      <span style="color:#C09A59;font-size:9px;">◆</span>
+      <span style="height:1px;width:32px;background:#C09A59;"></span>
+    </div>
+    <div style="font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:3px;color:#073642;">N I C K</div>
+    <div style="font-size:9.5px;color:#64748b;letter-spacing:0.5px;margin-top:2px;">Cambodia Property Advisor</div>
+  </div>
+</body>
+</html>`;
+
+    try {
+      fs.writeFileSync(tempHtmlPath, html);
+      const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+      if (fs.existsSync(chromePath)) {
+        execFileSync(chromePath, [
+          '--headless',
+          '--disable-gpu',
+          '--no-pdf-header-footer',
+          `--print-to-pdf=${outputPath}`,
+          `file://${tempHtmlPath}`
+        ]);
+        return resolve(outputPath);
       }
-    ];
-
-    ty += 22;
-    for (const r of rows) {
-      doc.rect(40, ty, 515.28, 38).fill('#ffffff').strokeColor('#e2ddd2').stroke();
-      doc.fillColor('#073642').fontSize(9).font(fontBold).text(r.num, 52, ty + 12, { width: 25, align: 'center' });
-      
-      doc.fillColor('#073642').fontSize(9).font(fontBold).text(r.title, 85, ty + 8, { width: 260 });
-      doc.fillColor('#64748b').fontSize(7.5).font(fontRegular).text(r.sub, 85, ty + 20, { width: 260 });
-
-      doc.fillColor('#073642').fontSize(8.5).font(fontBold).text(r.pct, 355, ty + 12, { width: 50, align: 'center' });
-      doc.fillColor('#073642').fontSize(9.5).font(fontBold).text(r.amt, 415, ty + 12, { width: 125, align: 'right' });
-
-      ty += 38;
+      throw new Error('Chrome binary not found');
+    } catch (err) {
+      console.warn('Chrome PDF generation failed, falling back to PDFKit:', err.message);
+      // Fallback to PDFKit
+      const PDFDocument = require('pdfkit');
+      const doc = new PDFDocument({ size: 'A4', margin: 40 });
+      const stream = fs.createWriteStream(outputPath);
+      doc.pipe(stream);
+      doc.fillColor('#073642').fontSize(16).font('Helvetica-Bold').text(projName, 40, 50);
+      doc.fillColor('#64748b').fontSize(10).font('Helvetica').text(`Unit ${unit.unitCode} · ${fUSD(netPrice)}`, 40, 75);
+      doc.end();
+      stream.on('finish', () => resolve(outputPath));
+      stream.on('error', (e) => reject(e));
     }
-
-    // Total Row
-    doc.rect(40, ty, 515.28, 28).fill('#faf8f5').strokeColor('#073642').stroke();
-    doc.fillColor('#073642').fontSize(9.5).font(fontBold)
-       .text('TOTAL PURCHASE PRICE', 85, ty + 8, { width: 260 });
-    doc.fillColor('#073642').fontSize(9).font(fontBold)
-       .text('100%', 355, ty + 8, { width: 50, align: 'center' });
-    doc.fillColor('#073642').fontSize(11).font(fontBold)
-       .text(`$${netPrice.toLocaleString()} USD`, 415, ty + 7, { width: 125, align: 'right' });
-
-    // ── FOOTER SIGN-OFF ──
-    ty += 55;
-    doc.fillColor('#c5a059').fontSize(10).font(fontRegular)
-       .text('◆', 40, ty, { width: 515.28, align: 'center' });
-    
-    ty += 14;
-    doc.fillColor('#073642').fontSize(12).font(fontBold)
-       .text('Nick', 40, ty, { width: 515.28, align: 'center' });
-
-    ty += 15;
-    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
-       .text('Cambodia Property Advisor', 40, ty, { width: 515.28, align: 'center' });
-
-    ty += 14;
-    const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${project.projectId}&unit=${unit.unitCode}`;
-    doc.fillColor('#0891b2').fontSize(8).font(fontRegular)
-       .text(`Interactive Sales Desk: ${deskUrl}`, 40, ty, { width: 515.28, align: 'center' });
-
-    doc.end();
-    stream.on('finish', () => resolve(outputPath));
-    stream.on('error', (err) => reject(err));
   });
 }
 
