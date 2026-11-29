@@ -3434,8 +3434,8 @@ async function pollUpdates() {
 
             const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
 
-            const captionText = '📄 <b>VIP BUYER QUOTATION</b>\n' +
-              '<b>' + (pr.name || pr.projectName || 'TIME SQUARE 9').toUpperCase() + '</b>\n\n' +
+            const captionText = '📄 <b>VIP BUYER QUOTATION</b>\n\n' +
+              '<b>' + (pr.name || pr.projectName || 'TIME SQUARE 9').toUpperCase() + '</b>\n' +
               '▫️ <b>Unit:</b> ' + u.unitCode + ' (' + bedTxt + ' · Type ' + colTxt + ')\n' +
               '▫️ <b>Floor:</b> ' + floorVal + 'F\n' +
               '▫️ <b>Gross size:</b> ' + grossArea + ' sqm\n' +
@@ -3444,10 +3444,10 @@ async function pollUpdates() {
               '▫️ <b>List Price:</b> $' + listPriceFormatted + '\n' +
               '▫️ <b>You Save:</b> $' + discountFormatted + ' (' + discPct + '% Discount)\n' +
               '▫️ <b>Final Price:</b> $' + netPriceFormatted + ' ($' + psmFormatted + ' / sqm)\n\n' +
-              '<b>PAYMENT SCHEDULE</b>\n\n' +
+              '<b>PAYMENT SCHEDULE</b>\n' +
               '① <b>Booking :</b> $' + bookingFormatted + '\n' +
               '② <b>SPA (' + spaPct + '%):</b> $' + spaTotalFormatted + '\n' +
-              '③ <b>Installments (' + monthlyPct + '%):</b> ' + durationMos + ' months × $' + moAmtFormatted + '\n' +
+              '③ <b>Installments (' + monthlyPct + '%):</b> $' + moAmtFormatted + '  x ' + durationMos + ' mo\n' +
               '④ <b>Handover (' + hoPct + '%):</b> $' + hoFormatted + '\n\n' +
               '🌐 <b>Link to VIP-Desk:</b>\n' +
               deskUrl;
