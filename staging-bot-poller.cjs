@@ -588,8 +588,15 @@ async function sendTS8UnitProposal(chatId, unit, project) {
     backLabel = '« Back to TS7 Inventory';
   }
 
+  const pdfCallback = `unit_pdf_${project.projectId}__${unit.unitCode}`;
+  const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${project.projectId}&unit=${encodeURIComponent(unit.unitCode)}`;
+
   const replyMarkup = {
     inline_keyboard: [
+      [
+        { text: '📄 Official PDF Quotation', callback_data: pdfCallback },
+        { text: '🌐 View in VIP Desk', url: deskUrl }
+      ],
       soldButton,
       [
         { text: 'Developer Price Sheet', callback_data: isPrem ? 'ts8_img_prem' : 'ts8_img_std' },
@@ -1721,6 +1728,168 @@ function generateCoBrokePDF(agentName, agentPhone) {
        .text(`Direct Contact / WhatsApp: ${agentPhone} · Verified Sub-Agent Representative`, 60, y + 52);
     doc.fillColor('#64748b').fontSize(8).font('Helvetica')
        .text('Realestate.com.kh guarantees 50/50 commission protection on all verified client registrations.', 60, y + 70);
+
+    doc.end();
+    stream.on('finish', () => resolve(outputPath));
+    stream.on('error', (err) => reject(err));
+  });
+}
+
+function generateUnitProposalPDF(project, unit, calculation) {
+  return new Promise((resolve, reject) => {
+    const PDFDocument = require('pdfkit');
+    const fs = require('fs');
+    const safeUnit = (unit.unitCode || 'Unit').replace(/[^a-zA-Z0-9]/g, '_');
+    const safeProj = (project.projectId || 'Project').replace(/[^a-zA-Z0-9]/g, '_');
+    const outputPath = `/tmp/VIP_Quotation_${safeProj}_${safeUnit}.pdf`;
+    const doc = new PDFDocument({ size: 'A4', margin: 35 });
+    const stream = fs.createWriteStream(outputPath);
+    doc.pipe(stream);
+
+    const cjkFontPath = '/System/Library/Fonts/Supplemental/Arial Unicode.ttf';
+    const hasCJK = fs.existsSync(cjkFontPath);
+    if (hasCJK) {
+      doc.registerFont('CJK', cjkFontPath);
+    }
+    const fontRegular = 'Helvetica';
+    const fontBold = 'Helvetica-Bold';
+    const fontCJK = hasCJK ? 'CJK' : fontRegular;
+
+    // Header Background (Deep Brand Navy)
+    doc.rect(0, 0, 595.28, 110).fill('#073642');
+
+    // Brand Tagline
+    doc.fillColor('#d4af37').fontSize(9).font(fontBold)
+       .text('NICK CAMBODIA · VIP CLIENT ADVISORY DESK', 40, 25, { characterSpacing: 1 });
+
+    // Project & Unit Title
+    const projName = (project.name || project.projectName || 'CAMBODIA PROPERTY').toUpperCase();
+    doc.fillColor('#ffffff').fontSize(18).font(fontBold)
+       .text(`${projName} · UNIT ${unit.unitCode}`, 40, 42);
+
+    // Location & Title Type
+    const locText = `${project.location?.district || 'Central District'}, Phnom Penh, Cambodia · 100% Foreign Freehold Strata Title`;
+    doc.fillColor('#94a3b8').fontSize(9).font(fontRegular)
+       .text(locText, 40, 68);
+
+    // Date & Ref
+    const today = new Date().toISOString().split('T')[0];
+    doc.fillColor('#cbd5e1').fontSize(8).font(fontRegular)
+       .text(`Ref: NC-VIP-${unit.unitCode} · Issued: ${today}`, 40, 85);
+
+    // 4 Key Metrics Cards in a Row
+    doc.rect(35, 125, 525.28, 62).fill('#f8fafc').strokeColor('#cbd5e1').stroke();
+
+    const netPrice = calculation.netPrice || unit.price || unit.listPrice || 0;
+    const grossArea = calculation.grossAreaSqm || unit.grossAreaSqm || 45;
+    const pricePerSqm = calculation.pricePerSqmNet || Math.round(netPrice / grossArea);
+    const downPaymentTotal = (calculation.schedule && calculation.schedule.downPaymentTotal) 
+      ? calculation.schedule.downPaymentTotal 
+      : Math.round(netPrice * 0.2);
+    const handoverDate = project.projectDetails?.handover || 'Q4 2027';
+
+    // Col 1: Net Price
+    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('NET PURCHASE PRICE', 50, 137);
+    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`$${netPrice.toLocaleString()} USD`, 50, 153);
+
+    // Col 2: Gross Area
+    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('GROSS AREA / SQM', 185, 137);
+    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`${grossArea} sqm ($${pricePerSqm}/m²)`, 185, 153);
+
+    // Col 3: Down Payment (20%)
+    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('20% SPA DOWN PAYMENT', 320, 137);
+    doc.fillColor('#0891b2').fontSize(14).font(fontBold).text(`$${downPaymentTotal.toLocaleString()} USD`, 320, 153);
+
+    // Col 4: Handover
+    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('TARGET HANDOVER', 455, 137);
+    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`${handoverDate}`, 455, 153);
+
+    // Section 1: Property Specifications
+    let y = 205;
+    doc.fillColor('#073642').fontSize(11).font(fontBold).text('PROPERTY & UNIT SPECIFICATIONS', 40, y);
+    doc.rect(40, y + 16, 515.28, 1).fill('#e2e8f0');
+
+    y += 24;
+    const specs = [
+      ['Unit Number & Floor:', `Unit #${unit.unitCode} · Floor ${unit.floor || 'High'} (${unit.orientation || 'City Skyline'} Facing)`],
+      ['Bedroom & Layout:', `${unit.bedrooms || (grossArea >= 60 ? '2 Bedrooms' : '1 Bedroom')} · Living Suite · Kitchen · Balcony`],
+      ['Gross / Floor Area:', `${grossArea} sqm Gross ${unit.netAreaSqm ? '(' + unit.netAreaSqm + ' sqm Net)' : '(Standard Cadastral Area)'}`],
+      ['Ownership Legal Title:', '100% Foreign Freehold Strata Title (Indefinite Cadastral Ownership)'],
+      ['Developer Entity:', `${project.developer || 'Megakim World Corp'}`],
+      ['Building Amenities:', `${project.projectDetails?.facilities ? project.projectDetails.facilities.slice(0, 3).join(', ') : 'Sky Infinity Pool, Fitness Center, 24/7 Security'}`]
+    ];
+
+    for (const [label, val] of specs) {
+      doc.fillColor('#475569').fontSize(9).font(fontBold).text(label, 40, y, { width: 155 });
+      doc.fillColor('#1e293b').fontSize(9).font(fontRegular).text(val, 200, y, { width: 355 });
+      y += 18;
+    }
+
+    // Section 2: Off-Plan Payment Schedule
+    y += 10;
+    doc.fillColor('#073642').fontSize(11).font(fontBold).text('PAYMENT STRUCTURE & INSTALLMENT SCHEDULE', 40, y);
+    doc.rect(40, y + 16, 515.28, 1).fill('#e2e8f0');
+
+    y += 24;
+    const sched = calculation.schedule || {};
+    const bookingDeposit = sched.bookingDeposit || 1000;
+    const downPaymentDue = sched.downPaymentDue || (downPaymentTotal - bookingDeposit);
+    const durationMonths = sched.durationMonths || 40;
+    const monthlyInstallment = sched.monthlyInstallment || Math.round((netPrice * 0.4) / durationMonths);
+    const totalInstallments = sched.totalInstallments || (monthlyInstallment * durationMonths);
+    const handoverBalance = sched.handoverBalance || (netPrice - bookingDeposit - downPaymentDue - totalInstallments);
+    const handoverPercent = sched.handoverPercent || Math.round((handoverBalance / netPrice) * 100);
+
+    const paymentRows = [
+      ['Step 1: Reservation Deposit', `$${bookingDeposit.toLocaleString()} USD (Secures unit lock-in upon reservation)`],
+      [`Step 2: SPA Signing (${calculation.downPaymentPercent || 20}%)`, `$${downPaymentDue.toLocaleString()} USD (Due upon Sales & Purchase Agreement signing)`],
+      [`Step 3: Monthly Installments`, `${durationMonths} Monthly Installments @ $${monthlyInstallment.toLocaleString()}/month ($${totalInstallments.toLocaleString()} USD total)`],
+      [`Step 4: Completion Balance (${handoverPercent}%)`, `$${handoverBalance.toLocaleString()} USD upon building completion (Cash or Bank Loan)`]
+    ];
+
+    for (const [label, val] of paymentRows) {
+      doc.fillColor('#475569').fontSize(9).font(fontBold).text(label, 40, y, { width: 175 });
+      doc.fillColor('#1e293b').fontSize(9).font(fontRegular).text(val, 220, y, { width: 335 });
+      y += 18;
+    }
+
+    // Section 3: Legal & International Advisory Box
+    y += 12;
+    doc.rect(35, y, 525.28, 85).fill('#f1f5f9').strokeColor('#cbd5e1').stroke();
+
+    doc.fillColor('#073642').fontSize(9).font(fontBold)
+       .text('INTERNATIONAL TRANSACTION & SIGNING GUIDELINES', 45, y + 10);
+
+    const guidelines = [
+      'Original contracts are signed by hand on physical documents sent via international courier (DHL/FedEx).',
+      'The developer countersigns the original documents and returns the executed legal deed.',
+      'Power of Attorney (POA) signing is also available upon request through licensed legal counsel.',
+      '※利回り・価格は参考値であり、将来の収益を保証するものではありません。'
+    ];
+
+    let gy = y + 26;
+    for (const g of guidelines) {
+      doc.fillColor('#475569').fontSize(7.5).font(g.includes('※') ? fontCJK : fontRegular)
+         .text(`▫️ ${g}`, 45, gy, { width: 505 });
+      gy += 13;
+    }
+
+    // Branded Footer Box
+    y += 98;
+    doc.rect(35, y, 525.28, 82).fill('#073642');
+
+    doc.fillColor('#d4af37').fontSize(9).font(fontCJK)
+       .text('NICK | カンボジア不動産投資 · VIP ADVISORY DESK', 45, y + 12);
+
+    doc.fillColor('#ffffff').fontSize(8.5).font(fontRegular)
+       .text('Direct Advisory Desk: Nick · Telegram: @Nick_REAKH · Official LINE: https://line.me/ti/p/@615ueovq', 45, y + 28);
+
+    const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${project.projectId}&unit=${unit.unitCode}`;
+    doc.fillColor('#38bdf8').fontSize(8).font(fontRegular)
+       .text(`Interactive VIP Sales Desk: ${deskUrl}`, 45, y + 44);
+
+    doc.fillColor('#94a3b8').fontSize(7).font(fontRegular)
+       .text('Confidential Client Memorandum · Phnom Penh, Kingdom of Cambodia · Realestate.com.kh Network', 45, y + 60);
 
     doc.end();
     stream.on('finish', () => resolve(outputPath));
@@ -3295,6 +3464,84 @@ async function pollUpdates() {
               await sendTS8UnitProposal(msg.chat.id, u, pr);
               return;
             }
+          }
+          return;
+        }
+
+        // ── 1-CLICK OFFICIAL VIP PDF QUOTATION GENERATOR ──────────
+        if (dataStr.startsWith('unit_pdf_')) {
+          const raw = dataStr.replace('unit_pdf_', '');
+          let [projId, unitCode] = raw.includes('__') ? raw.split('__') : ['', ''];
+          if (!unitCode && raw.includes('_')) {
+            const lastUnderscore = raw.lastIndexOf('_');
+            projId = raw.substring(0, lastUnderscore);
+            unitCode = raw.substring(lastUnderscore + 1);
+          }
+          if (!unitCode) unitCode = raw;
+
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId, text: `📄 Generating official VIP PDF quotation for ${unitCode}...` })
+          });
+
+          let pr = projId ? projectEngine.loadProject(projId) : null;
+          let u = pr ? projectEngine.findUnit(pr, unitCode) : null;
+          if (!u) {
+            for (const pid of ['time-square-8', 'time-square-9', 'time-square-11', 'time-square-7', 'time-square-10', 'mekong-view-2', 'mekong-view-6']) {
+              const testPr = projectEngine.loadProject(pid);
+              const testU = projectEngine.findUnit(testPr, unitCode);
+              if (testU) {
+                pr = testPr;
+                u = testU;
+                break;
+              }
+            }
+          }
+
+          if (!pr || !u) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: msg.chat.id,
+                text: `⚠️ Could not find unit specifications for <b>${unitCode}</b>.`,
+                parse_mode: 'HTML'
+              })
+            });
+            return;
+          }
+
+          try {
+            const calculation = projectEngine.calculatePaymentPlan(pr, u);
+            const pdfPath = await generateUnitProposalPDF(pr, u, calculation);
+            const fsMod = require('fs');
+            const fileData = fsMod.readFileSync(pdfPath);
+            const formData = new FormData();
+            formData.append('chat_id', msg.chat.id);
+            formData.append('document', new Blob([fileData], { type: 'application/pdf' }), `VIP_Quotation_${pr.projectId}_${u.unitCode}.pdf`);
+
+            const netPriceFormatted = (calculation.netPrice || u.price || u.listPrice || 0).toLocaleString();
+            const downPaymentFormatted = ((calculation.schedule && calculation.schedule.downPaymentTotal) ? calculation.schedule.downPaymentTotal : Math.round(calculation.netPrice * 0.2)).toLocaleString();
+            const sizeVal = u.grossAreaSqm || u.grossSize || calculation.grossAreaSqm || 45;
+            const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${pr.projectId}&unit=${encodeURIComponent(u.unitCode)}`;
+
+            formData.append('caption', `📄 <b>OFFICIAL VIP INVESTMENT QUOTATION</b>\n\n🏢 <b>${pr.name || pr.projectName} · Unit ${u.unitCode}</b>\n▫️ <b>Net Price:</b> $${netPriceFormatted} USD\n▫️ <b>Area:</b> ${sizeVal} sqm\n▫️ <b>Down Payment (20%):</b> $${downPaymentFormatted} USD\n\n<blockquote>※利回り・価格は参考値であり、将来の収益を保証するものではありません。\nOriginal contracts are signed by hand on physical documents sent via courier.</blockquote>\n\n🌐 <a href="${deskUrl}">Open in Interactive VIP Sales Desk</a>`);
+            formData.append('parse_mode', 'HTML');
+
+            await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+              method: 'POST',
+              body: formData
+            });
+            console.log(`📄 Dispatched official VIP quotation PDF for ${u.unitCode} to ${userName}`);
+          } catch (pdfErr) {
+            console.error('Failed to generate or dispatch VIP proposal PDF:', pdfErr);
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: msg.chat.id,
+                text: `⚠️ Error generating quotation PDF: ${pdfErr.message}`,
+                parse_mode: 'HTML'
+              })
+            });
           }
           return;
         }
