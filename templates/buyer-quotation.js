@@ -64,31 +64,28 @@
     const netPrice = Number(calculation.netPrice || unit.price || listPrice);
     const discountAmt = Number(calculation.discountAmount || (listPrice - netPrice));
 
-    // Schedule: match VIP Sales Desk 20% SPA / 45 mos (45%) / 35% Handover for Time Square standard
+    // Schedule: Nick's defined standard Time Square 9 schedule
+    // ① Booking: $1,000
+    // ② SPA (10%): $28,350 (Less booking: Net $27,350)
+    // ③ Installments (40%): 40 months x $2,835 / month ($113,400)
+    // ④ Handover (50%): $141,750
     const sched = calculation.schedule || {};
     const bookingDeposit = Number(sched.bookingDeposit || 1000);
 
-    let downPaymentPct = Number(calculation.downPaymentPercent || sched.downPaymentPercent || (isTS ? 20 : 20));
-    // If standard Time Square, down payment is 20%
-    if (isTS && (!calculation.downPaymentPercent || calculation.downPaymentPercent === 10)) {
-      downPaymentPct = 20;
-    }
-
+    let downPaymentPct = Number(calculation.downPaymentPercent || sched.downPaymentPercent || 10);
     let downPaymentTotal = Math.round(netPrice * (downPaymentPct / 100));
     let downPaymentDue = downPaymentTotal - bookingDeposit;
 
-    let durationMonths = Number(sched.durationMonths || (isTS ? 45 : 45));
-    if (isTS && (!sched.durationMonths || sched.durationMonths === 40)) durationMonths = 45;
-
-    let monthlyPct = isTS ? 45 : Math.round(100 - downPaymentPct - 35);
+    let durationMonths = Number(sched.durationMonths || 40);
+    let monthlyPct = Number(sched.monthlyPercent ? (sched.monthlyPercent * durationMonths) : 40);
     let totalInstallments = Math.round(netPrice * (monthlyPct / 100));
     let monthlyInstallment = Math.round(totalInstallments / durationMonths);
 
     let handoverPct = 100 - downPaymentPct - monthlyPct;
     let handoverBalance = netPrice - downPaymentTotal - totalInstallments;
     if (handoverBalance <= 0 || handoverPct <= 0) {
-      handoverPct = 35;
-      handoverBalance = Math.round(netPrice * 0.35);
+      handoverPct = 50;
+      handoverBalance = Math.round(netPrice * 0.5);
     }
 
     const today = options.issueDate || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -412,7 +409,7 @@ body {
       <tr>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">2</td>
         <td>
-          <div style="font-size:11px;font-weight:700;color:#073642;">SPA (Down Payment)</div>
+          <div style="font-size:11px;font-weight:700;color:#073642;">SPA (${downPaymentPct}%)</div>
           <div style="font-size:9px;color:#8c8577;margin-top:1px;">Less booking: Net ${fUSD(downPaymentDue)}</div>
         </td>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${downPaymentPct}%</td>
@@ -421,7 +418,7 @@ body {
       <tr>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">3</td>
         <td>
-          <div style="font-size:11px;font-weight:700;color:#073642;">Monthly Instalments</div>
+          <div style="font-size:11px;font-weight:700;color:#073642;">Installments (${monthlyPct}%)</div>
           <div style="font-size:9px;color:#8c8577;margin-top:1px;">${durationMonths} months x ${fUSD(monthlyInstallment)} / month</div>
         </td>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${monthlyPct}%</td>
@@ -430,7 +427,7 @@ body {
       <tr>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">4</td>
         <td>
-          <div style="font-size:11px;font-weight:700;color:#073642;">Handover Payment</div>
+          <div style="font-size:11px;font-weight:700;color:#073642;">Handover (${handoverPct}%)</div>
           <div style="font-size:9px;color:#8c8577;margin-top:1px;">Upon key collection</div>
         </td>
         <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">${handoverPct}%</td>

@@ -3400,63 +3400,57 @@ async function pollUpdates() {
             formData.append('chat_id', msg.chat.id);
             formData.append('document', new Blob([fileData], { type: 'application/pdf' }), pdfFileName);
 
-            const listPriceVal = Number(u.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 0));
+            const listPriceVal = Number(u.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 315000));
             const netPriceVal = Number(calculation.netPrice || u.price || listPriceVal);
             const discountVal = Number(calculation.discountAmount || (listPriceVal - netPriceVal));
             const discPct = calculation.discountPercent || (listPriceVal ? Math.round((discountVal / listPriceVal) * 100) : 10);
 
-            const listPriceFormatted = listPriceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const discountFormatted = discountVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const netPriceFormatted = netPriceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const listPriceFormatted = listPriceVal.toLocaleString('en-US');
+            const discountFormatted = discountVal.toLocaleString('en-US');
+            const netPriceFormatted = netPriceVal.toLocaleString('en-US');
+            const psmFormatted = Math.round(netPriceVal / (u.grossAreaSqm || 130)).toLocaleString('en-US');
 
-            const bookingVal = 1000;
-            const spaTotalVal = Math.round(netPriceVal * 0.2);
-            const spaNetVal = spaTotalVal - bookingVal;
-            const durationMos = 45;
-            const moTotalVal = Math.round(netPriceVal * 0.45);
+            const sched = calculation.schedule || {};
+            const bookingVal = Number(sched.bookingDeposit || 1000);
+            const spaPct = Number(calculation.downPaymentPercent || sched.downPaymentPercent || 10);
+            const spaTotalVal = Math.round(netPriceVal * (spaPct / 100));
+            const durationMos = Number(sched.durationMonths || 40);
+            const monthlyPct = Number(sched.monthlyPercent ? (sched.monthlyPercent * durationMos) : 40);
+            const moTotalVal = Math.round(netPriceVal * (monthlyPct / 100));
             const moAmtVal = Math.round(moTotalVal / durationMos);
+            const hoPct = 100 - spaPct - monthlyPct;
             const hoVal = netPriceVal - spaTotalVal - moTotalVal;
 
-            const bookingFormatted = bookingVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const spaTotalFormatted = spaTotalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const spaNetFormatted = spaNetVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const moAmtFormatted = moAmtVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const moTotalFormatted = moTotalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            const hoFormatted = hoVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const bookingFormatted = bookingVal.toLocaleString('en-US');
+            const spaTotalFormatted = spaTotalVal.toLocaleString('en-US');
+            const moAmtFormatted = moAmtVal.toLocaleString('en-US');
+            const hoFormatted = hoVal.toLocaleString('en-US');
 
             const grossArea = u.grossAreaSqm || u.grossSize || 130;
-            const netArea = u.netAreaSqm || (u.netSize ? parseInt(u.netSize, 10) : (grossArea === 130 ? 90 : Math.round(grossArea * 0.7)));
-            const bedTxt = u.bedrooms ? (typeof u.bedrooms === 'string' && u.bedrooms.includes('Bed') ? u.bedrooms : u.bedrooms + ' Bed') : (grossArea >= 120 ? '3 Bed' : '1 Bed');
+            const bedTxt = u.bedrooms ? (typeof u.bedrooms === 'string' && u.bedrooms.includes('Bed') ? u.bedrooms : u.bedrooms + ' Bed') : '3 Bed';
             const colTxt = u.column || (u.unitCode ? u.unitCode.replace(/[0-9]/g, '') : 'A');
             const floorVal = parseInt(u.floor, 10) || 39;
-            const zoneTxt = floorVal >= 35 ? 'High Zone' : (floorVal >= 20 ? 'Mid Zone' : 'Low Zone');
-
-            let oriTxt = u.orientation || '';
-            if (!oriTxt) {
-              if (shortProjId === 'ts9' && colTxt === 'A') oriTxt = 'South-East (Street 51)';
-              else if (shortProjId === 'ts9' && colTxt === 'B') oriTxt = 'East Facing (Street 51)';
-              else oriTxt = 'City View';
-            }
+            const handoverSeason = pr.projectDetails?.handover || 'Q4 2027';
 
             const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
 
-            const captionText = '📄 <b>OFFICIAL VIP BUYER QUOTATION</b>\n\n' +
-              '🏢 <b>' + (pr.name || pr.projectName) + ' · Unit ' + u.unitCode + '</b>\n' +
-              '▫️ <b>Layout:</b> ' + bedTxt + ' · Type ' + colTxt + '\n' +
-              '▫️ <b>Floor:</b> ' + floorVal + 'F (' + zoneTxt + ')\n' +
-              '▫️ <b>Orientation:</b> ' + oriTxt + '\n' +
-              '▫️ <b>Area:</b> ' + grossArea + ' sqm Gross (' + netArea + ' sqm Net)\n\n' +
-              '💰 <b>PRICING BREAKDOWN</b>\n' +
-              '▫️ <b>List Price:</b> $' + listPriceFormatted + ' USD\n' +
-              '▫️ <b>Discount:</b> -$' + discountFormatted + ' USD (' + discPct + '%)\n' +
-              '▫️ <b>Final Purchase Price:</b> $' + netPriceFormatted + ' USD\n\n' +
-              '📅 <b>PAYMENT SCHEDULE</b>\n' +
-              '① <b>Booking Fee:</b> $' + bookingFormatted + ' USD (Upon reservation)\n' +
-              '② <b>SPA Down Payment (20%):</b> $' + spaTotalFormatted + ' USD (Less booking: Net $' + spaNetFormatted + ' USD)\n' +
-              '③ <b>Monthly Instalments (45 mos):</b> $' + moAmtFormatted + ' USD / mo (Total: $' + moTotalFormatted + ' USD)\n' +
-              '④ <b>Handover Payment (35%):</b> $' + hoFormatted + ' USD (Upon key collection)\n' +
-              '▫️ <b>Full Acquisition:</b> 100% · $' + netPriceFormatted + ' USD\n\n' +
-              '🌐 <b>Interactive VIP Sales Desk:</b>\n' + deskUrl;
+            const captionText = '📄 <b>VIP BUYER QUOTATION</b>\n' +
+              '<b>' + (pr.name || pr.projectName || 'TIME SQUARE 9').toUpperCase() + '</b>\n\n' +
+              '▫️ <b>Unit:</b> ' + u.unitCode + ' (' + bedTxt + ' · Type ' + colTxt + ')\n' +
+              '▫️ <b>Floor:</b> ' + floorVal + 'F\n' +
+              '▫️ <b>Gross size:</b> ' + grossArea + ' sqm\n' +
+              '▫️ <b>Status:</b> Off-Plan (Handover ' + handoverSeason + ')\n' +
+              '▫️ <b>Foreign Strata Title (Freehold)</b>\n\n' +
+              '▫️ <b>List Price:</b> $' + listPriceFormatted + '\n' +
+              '▫️ <b>You Save:</b> $' + discountFormatted + ' (' + discPct + '% Discount)\n' +
+              '▫️ <b>Final Price:</b> $' + netPriceFormatted + ' ($' + psmFormatted + ' / sqm)\n\n' +
+              '<b>PAYMENT SCHEDULE</b>\n\n' +
+              '① <b>Booking :</b> $' + bookingFormatted + '\n' +
+              '② <b>SPA (' + spaPct + '%):</b> $' + spaTotalFormatted + '\n' +
+              '③ <b>Installments (' + monthlyPct + '%):</b> ' + durationMos + ' months × $' + moAmtFormatted + '\n' +
+              '④ <b>Handover (' + hoPct + '%):</b> $' + hoFormatted + '\n\n' +
+              '🌐 <b>Link to VIP-Desk:</b>\n' +
+              deskUrl;
 
             formData.append('caption', captionText);
             formData.append('parse_mode', 'HTML');
