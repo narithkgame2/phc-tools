@@ -9115,6 +9115,7 @@
     </div>
     <!-- /desktop-shell -->
 
+    <script src="templates/buyer-quotation.js"></script>
     <script>
       // ═══════════════════════════════════════
       // PROJECT DATA
@@ -16395,6 +16396,10 @@ tr:nth-child(even) td{background:#faf8f4}
               const match = rows.find((r) => (r.uid || "").toUpperCase() === qUnit);
               if (match) {
                 selectInventoryUnit(match.proj, match.type, match.floor);
+                const qDoc = (params.get("doc") || "").toLowerCase();
+                if (qDoc && typeof openDoc === "function") {
+                  setTimeout(() => { openDoc(qDoc); }, 50);
+                }
               } else {
                 goTab("inventory", 0);
               }
