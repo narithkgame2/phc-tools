@@ -1120,7 +1120,7 @@ function getPurchaseGuide(lang = 'EN') {
       `▫️ <b>Maintenance Sinking Fund:</b> ~$10 – $20/sqm (one-time upon handover)\n` +
       `▫️ <b>Buyer Commission:</b> <b>$0 (Zero Fee)</b> — 100% developer/seller paid\n` +
       `▫️ <b>Capital Gains Tax:</b> 20% of the taxable gain, scheduled from January 2027 (may change)</blockquote>\n\n` +
-      `💡 <i>Realestate.com.kh coordinates complete contract verification, escrow transfers, and Cadastral title registration.</i>`,
+      `💡 <i>Realestate.com.kh coordinates complete contract verification and Cadastral title registration.</i>`,
     reply_markup: {
       inline_keyboard: [
         [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
@@ -1920,6 +1920,9 @@ async function checkSlaEscalations() {
   const SLA_LIMIT_MS = 15 * 60 * 1000; // 15-minute SLA benchmark
 
   for (const [id, lead] of Object.entries(leadSlaTracker)) {
+    if (lead && String(lead.userId) === '353195979') {
+      continue;
+    }
     if (lead && lead.status === 'pending' && !lead.escalated && (now - lead.createdAt >= SLA_LIMIT_MS)) {
       lead.escalated = true;
       saveState();
@@ -1932,7 +1935,7 @@ async function checkSlaEscalations() {
         `▫️ <b>Inquiry Type:</b> ${lead.type || 'Buyer Inquiry'}\n` +
         `▫️ <b>Pending Since:</b> ${elapsedMins} minutes ago\n` +
         `▫️ <b>Current Status:</b> Response Required\n\n` +
-        `<blockquote>Speed-to-lead benchmark: Contacts initiated within 5 minutes convert at 78%. After 15 minutes, conversion drops below 12%.</blockquote>\n\n` +
+        `<blockquote>Direct buyer inquiries require prompt follow-up to maintain engagement.</blockquote>\n\n` +
         `Tap below to message the client:`;
 
       const keyboard = {
@@ -2515,7 +2518,7 @@ async function pollUpdates() {
             `▫️ <b>Target Budget:</b> $99,000 USD\n` +
             `▫️ <b>Elapsed:</b> 17 minutes (Benchmark: &lt; 15 mins)\n` +
             `▫️ <b>Status:</b> Response Required\n\n` +
-            `<blockquote>Speed-to-lead benchmark: contacts initiated within 5 minutes convert at 78%. After 15 minutes, conversion drops below 12%.</blockquote>`;
+            `<blockquote>Direct buyer inquiries require prompt follow-up to maintain engagement.</blockquote>`;
 
           const urgentKeyboard = {
             inline_keyboard: [
@@ -5740,7 +5743,7 @@ async function pollUpdates() {
             `<blockquote>💰 <b>公定税務スケジュール：</b>\n` +
             `▫️ <b>所有権移転税（印紙税）：</b> 4%（ハードタイトル名義書換時に1回のみ納付）\n` +
             `▫️ <b>固定資産税：</b> 年0.1%（物件評価額の80%に対して課税。2LDKコンドミニアムで年間約$50〜$100程度）\n` +
-            `▫️ <b>キャピタルゲイン税：</b> 外国人個人名義は現在 <b>0%（非課税）</b>\n` +
+            `▫️ <b>キャピタルゲイン税：</b> 譲渡益の20%（2027年1月導入予定、変更の可能性あり）\n` +
             `▫️ <b>賃料源泉税：</b> 非居住者は14%（通常テナント負担または管理経費控除で相殺）</blockquote>\n\n` +
             `💡 <i>Realestate.com.khが納税申告および名義書換手続きをワンストップで代行します。</i>` :
             `🏷️ <b>TAXES & GOVERNMENT CLOSING FEES</b>\n\n` +
@@ -5799,14 +5802,14 @@ async function pollUpdates() {
             `💸 <b>国際銀行送金および米ドル決済（為替リスクゼロ）</b>\n\n` +
             `<blockquote>🌐 <b>送金および通貨決済フレームワーク：</b>\n` +
             `▫️ <b>米ドル流通経済：</b> カンボジアは国内全域で米ドル（USD）が実質基軸通貨として流通。為替損失や現地通貨下落のリスクがありません。\n` +
-            `▫️ <b>SWIFT国際電信送金：</b> 売買契約書に基づき、大手商業銀行（ABA Bank、カナディア銀行等）の開発業者エスクロー口座へ直接海外送金可能。\n` +
-            `▫️ <b>暗号資産（USDT）決済：</b> 法令を遵守したステーブルコイン（USDT）によるエスクロー決済もサポート。\n` +
+            `▫️ <b>SWIFT国際電信送金：</b> 売買契約書に基づき、大手商業銀行（ABA Bank、カナディア銀行等）の開発業者指定口座へ直接海外送金可能。\n` +
+            `▫️ <b>暗号資産（USDT）決済：</b> 法令を遵守したステーブルコイン（USDT）による決済も参加デベロッパーにてサポート。\n` +
             `▫️ <b>資金の海外回収：</b> 外国為替法に基づき、家賃収入や売却益は商業銀行を通じて自由かつ無制限に日本や海外口座へ送金・回収可能です。</blockquote>` :
             `💸 <b>INTERNATIONAL BANK WIRE & DIGITAL ASSETS</b>\n\n` +
             `<blockquote>🌐 <b>Remittance & Currency Framework:</b>\n` +
             `▫️ <b>USD-Based Economy:</b> Cambodia operates in United States Dollars (USD) with zero currency depreciation risk.\n` +
-            `▫️ <b>Telegraphic Transfers (SWIFT):</b> Overseas investors can wire purchase funds directly to developer escrow accounts or Realestate.com.kh partner commercial banks (ABA Bank, Canadia Bank) with your sales contract.\n` +
-            `▫️ <b>Digital Currency / USDT:</b> Compliant escrow settlements via USDT (Tether) supported.\n` +
+            `▫️ <b>Telegraphic Transfers (SWIFT):</b> Overseas investors can wire purchase funds directly to developer designated bank accounts or commercial banks (ABA Bank, Canadia Bank) with your sales contract.\n` +
+            `▫️ <b>Digital Currency / USDT:</b> Compliant settlements via USDT (Tether) supported with participating developers.\n` +
             `▫️ <b>Fund Repatriation:</b> Under the Law on Foreign Exchange, capital, rental income, and profits can be freely remitted abroad.</blockquote>`;
 
           const keyboard = isJP ? {
