@@ -1742,154 +1742,193 @@ function generateUnitProposalPDF(project, unit, calculation) {
     const safeUnit = (unit.unitCode || 'Unit').replace(/[^a-zA-Z0-9]/g, '_');
     const safeProj = (project.projectId || 'Project').replace(/[^a-zA-Z0-9]/g, '_');
     const outputPath = `/tmp/VIP_Quotation_${safeProj}_${safeUnit}.pdf`;
-    const doc = new PDFDocument({ size: 'A4', margin: 35 });
+    const doc = new PDFDocument({ size: 'A4', margin: 40 });
     const stream = fs.createWriteStream(outputPath);
     doc.pipe(stream);
 
-    const cjkFontPath = '/System/Library/Fonts/Supplemental/Arial Unicode.ttf';
-    const hasCJK = fs.existsSync(cjkFontPath);
-    if (hasCJK) {
-      doc.registerFont('CJK', cjkFontPath);
-    }
     const fontRegular = 'Helvetica';
     const fontBold = 'Helvetica-Bold';
-    const fontCJK = hasCJK ? 'CJK' : fontRegular;
 
-    // Header Background (Deep Brand Navy)
-    doc.rect(0, 0, 595.28, 110).fill('#073642');
+    // Letterhead
+    doc.fillColor('#073642').fontSize(14).font(fontBold)
+       .text('NICK | Cambodia Property Investment', 40, 40);
+    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
+       .text('Compare with real numbers before you buy', 40, 58);
 
-    // Brand Tagline
-    doc.fillColor('#d4af37').fontSize(9).font(fontBold)
-       .text('NICK CAMBODIA · VIP CLIENT ADVISORY DESK', 40, 25, { characterSpacing: 1 });
-
-    // Project & Unit Title
-    const projName = (project.name || project.projectName || 'CAMBODIA PROPERTY').toUpperCase();
-    doc.fillColor('#ffffff').fontSize(18).font(fontBold)
-       .text(`${projName} · UNIT ${unit.unitCode}`, 40, 42);
-
-    // Location & Title Type
-    const locText = `${project.location?.district || 'Central District'}, Phnom Penh, Cambodia · 100% Foreign Freehold Strata Title`;
-    doc.fillColor('#94a3b8').fontSize(9).font(fontRegular)
-       .text(locText, 40, 68);
-
-    // Date & Ref
+    // Right: Date & Ref
     const today = new Date().toISOString().split('T')[0];
-    doc.fillColor('#cbd5e1').fontSize(8).font(fontRegular)
-       .text(`Ref: NC-VIP-${unit.unitCode} · Issued: ${today}`, 40, 85);
+    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
+       .text(`Issue Date: ${today}`, 380, 40, { align: 'right', width: 175 });
+    doc.fillColor('#94a3b8').fontSize(8).font(fontRegular)
+       .text(`Ref: NC-Q-${unit.unitCode}`, 380, 54, { align: 'right', width: 175 });
 
-    // 4 Key Metrics Cards in a Row
-    doc.rect(35, 125, 525.28, 62).fill('#f8fafc').strokeColor('#cbd5e1').stroke();
+    // Top border line
+    doc.rect(40, 75, 515.28, 1).fill('#e2ddd2');
 
-    const netPrice = calculation.netPrice || unit.price || unit.listPrice || 0;
-    const grossArea = calculation.grossAreaSqm || unit.grossAreaSqm || 45;
-    const pricePerSqm = calculation.pricePerSqmNet || Math.round(netPrice / grossArea);
-    const downPaymentTotal = (calculation.schedule && calculation.schedule.downPaymentTotal) 
-      ? calculation.schedule.downPaymentTotal 
-      : Math.round(netPrice * 0.2);
-    const handoverDate = project.projectDetails?.handover || 'Q4 2027';
+    // Project Name & Location
+    const projName = project.name || project.projectName || 'Cambodia Property';
+    const location = project.location?.street 
+      ? `${project.location.street}, ${project.location.district || ''}, Phnom Penh`
+      : (project.location?.district ? `${project.location.district}, Phnom Penh` : 'Phnom Penh, Cambodia');
 
-    // Col 1: Net Price
-    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('NET PURCHASE PRICE', 50, 137);
-    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`$${netPrice.toLocaleString()} USD`, 50, 153);
+    doc.fillColor('#073642').fontSize(18).font(fontBold)
+       .text(projName, 40, 92);
+    doc.fillColor('#64748b').fontSize(9).font(fontRegular)
+       .text(location, 40, 114);
 
-    // Col 2: Gross Area
-    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('GROSS AREA / SQM', 185, 137);
-    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`${grossArea} sqm ($${pricePerSqm}/m²)`, 185, 153);
+    // Unit Badge Bar (Card at y = 132)
+    doc.rect(40, 132, 515.28, 52).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
 
-    // Col 3: Down Payment (20%)
-    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('20% SPA DOWN PAYMENT', 320, 137);
-    doc.fillColor('#0891b2').fontSize(14).font(fontBold).text(`$${downPaymentTotal.toLocaleString()} USD`, 320, 153);
+    // Unit Code (Large Navy)
+    doc.fillColor('#073642').fontSize(18).font(fontBold)
+       .text(unit.unitCode, 52, 142);
 
-    // Col 4: Handover
-    doc.fillColor('#64748b').fontSize(8).font(fontBold).text('TARGET HANDOVER', 455, 137);
-    doc.fillColor('#073642').fontSize(14).font(fontBold).text(`${handoverDate}`, 455, 153);
+    // Pill badge next to Unit Code
+    const bedLabel = unit.bedrooms || (unit.grossAreaSqm >= 60 ? '2-Bed' : '1-Bed');
+    const typeLabel = unit.unitType ? `Type ${unit.unitType}` : (unit.column ? `Type ${unit.column}` : 'Standard');
+    doc.rect(110, 144, 95, 18).fill('#073642');
+    doc.fillColor('#faf8f5').fontSize(8.5).font(fontBold)
+       .text(`${bedLabel} · ${typeLabel}`, 110, 148, { width: 95, align: 'center' });
 
-    // Section 1: Property Specifications
-    let y = 205;
-    doc.fillColor('#073642').fontSize(11).font(fontBold).text('PROPERTY & UNIT SPECIFICATIONS', 40, y);
-    doc.rect(40, y + 16, 515.28, 1).fill('#e2e8f0');
+    // Unit Meta Specs
+    const floorText = unit.floor ? `Floor ${unit.floor}F` : 'High Floor';
+    const grossVal = unit.grossAreaSqm || calculation.grossAreaSqm || 45;
+    const netVal = unit.netAreaSqm || Math.round(grossVal * 0.74);
+    const oriText = unit.orientation ? `${unit.orientation} View` : 'City Skyline View';
+    const metaLine = `${floorText} · ${oriText} · Gross Size: ${grossVal} sqm · Net Size: ${netVal} sqm`;
+    doc.fillColor('#64748b').fontSize(8).font(fontRegular)
+       .text(metaLine, 52, 166);
 
-    y += 24;
-    const specs = [
-      ['Unit Number & Floor:', `Unit #${unit.unitCode} · Floor ${unit.floor || 'High'} (${unit.orientation || 'City Skyline'} Facing)`],
-      ['Bedroom & Layout:', `${unit.bedrooms || (grossArea >= 60 ? '2 Bedrooms' : '1 Bedroom')} · Living Suite · Kitchen · Balcony`],
-      ['Gross / Floor Area:', `${grossArea} sqm Gross ${unit.netAreaSqm ? '(' + unit.netAreaSqm + ' sqm Net)' : '(Standard Cadastral Area)'}`],
-      ['Ownership Legal Title:', '100% Foreign Freehold Strata Title (Indefinite Cadastral Ownership)'],
-      ['Developer Entity:', `${project.developer || 'Megakim World Corp'}`],
-      ['Building Amenities:', `${project.projectDetails?.facilities ? project.projectDetails.facilities.slice(0, 3).join(', ') : 'Sky Infinity Pool, Fitness Center, 24/7 Security'}`]
-    ];
+    // Prepared for (Right side of badge bar)
+    doc.fillColor('#94a3b8').fontSize(7.5).font(fontRegular)
+       .text('PREPARED FOR', 360, 142, { align: 'right', width: 180 });
+    doc.fillColor('#073642').fontSize(13).font(fontBold)
+       .text('Valued Client', 360, 153, { align: 'right', width: 180 });
 
-    for (const [label, val] of specs) {
-      doc.fillColor('#475569').fontSize(9).font(fontBold).text(label, 40, y, { width: 155 });
-      doc.fillColor('#1e293b').fontSize(9).font(fontRegular).text(val, 200, y, { width: 355 });
-      y += 18;
-    }
+    // ── 3-BOX PRICE SUMMARY ──
+    const listPrice = unit.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 100000);
+    const netPrice = calculation.netPrice || unit.price || listPrice;
+    const discountAmt = calculation.discountAmount || (listPrice - netPrice);
 
-    // Section 2: Off-Plan Payment Schedule
-    y += 10;
-    doc.fillColor('#073642').fontSize(11).font(fontBold).text('PAYMENT STRUCTURE & INSTALLMENT SCHEDULE', 40, y);
-    doc.rect(40, y + 16, 515.28, 1).fill('#e2e8f0');
+    // Box 1: List Price
+    doc.rect(40, 196, 162, 54).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
+    doc.fillColor('#8c8577').fontSize(7.5).font(fontBold)
+       .text('LIST PRICE', 40, 206, { width: 162, align: 'center' });
+    doc.fillColor('#64748b').fontSize(14).font(fontBold)
+       .text(`$${listPrice.toLocaleString()} USD`, 40, 222, { width: 162, align: 'center' });
 
-    y += 24;
+    // Box 2: You Save (Discount)
+    doc.rect(216, 196, 162, 54).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
+    doc.fillColor('#8c8577').fontSize(7.5).font(fontBold)
+       .text('YOU SAVE (DISCOUNT)', 216, 206, { width: 162, align: 'center' });
+    doc.fillColor('#15803d').fontSize(14).font(fontBold)
+       .text(`-$${discountAmt.toLocaleString()} USD`, 216, 222, { width: 162, align: 'center' });
+
+    // Box 3: Final Purchase Price (Navy Background)
+    doc.rect(393, 196, 162, 54).fill('#073642');
+    doc.fillColor('#d4af37').fontSize(7.5).font(fontBold)
+       .text('FINAL PURCHASE PRICE', 393, 206, { width: 162, align: 'center' });
+    doc.fillColor('#ffffff').fontSize(15).font(fontBold)
+       .text(`$${netPrice.toLocaleString()} USD`, 393, 221, { width: 162, align: 'center' });
+
+    // ── PAYMENT SCHEDULE TABLE ──
+    doc.fillColor('#c5a059').fontSize(9).font(fontBold)
+       .text('PAYMENT SCHEDULE', 40, 268);
+    doc.rect(145, 273, 410.28, 1).fill('#e2ddd2');
+
+    // Table Header
+    let ty = 286;
+    doc.rect(40, ty, 515.28, 22).fill('#faf8f5').strokeColor('#e2ddd2').stroke();
+    doc.fillColor('#073642').fontSize(8).font(fontBold).text('#', 52, ty + 6, { width: 25, align: 'center' });
+    doc.fillColor('#073642').fontSize(8).font(fontBold).text('STAGE', 85, ty + 6, { width: 260 });
+    doc.fillColor('#073642').fontSize(8).font(fontBold).text('%', 355, ty + 6, { width: 50, align: 'center' });
+    doc.fillColor('#073642').fontSize(8).font(fontBold).text('AMOUNT (USD)', 415, ty + 6, { width: 125, align: 'right' });
+
     const sched = calculation.schedule || {};
     const bookingDeposit = sched.bookingDeposit || 1000;
+    const downPaymentTotal = sched.downPaymentTotal || Math.round(netPrice * 0.2);
     const downPaymentDue = sched.downPaymentDue || (downPaymentTotal - bookingDeposit);
+    const downPaymentPct = calculation.downPaymentPercent || 20;
+
     const durationMonths = sched.durationMonths || 40;
     const monthlyInstallment = sched.monthlyInstallment || Math.round((netPrice * 0.4) / durationMonths);
     const totalInstallments = sched.totalInstallments || (monthlyInstallment * durationMonths);
+    const monthlyPct = Math.round((totalInstallments / netPrice) * 100);
+
     const handoverBalance = sched.handoverBalance || (netPrice - bookingDeposit - downPaymentDue - totalInstallments);
-    const handoverPercent = sched.handoverPercent || Math.round((handoverBalance / netPrice) * 100);
+    const handoverPct = 100 - downPaymentPct - monthlyPct;
 
-    const paymentRows = [
-      ['Step 1: Reservation Deposit', `$${bookingDeposit.toLocaleString()} USD (Secures unit lock-in upon reservation)`],
-      [`Step 2: SPA Signing (${calculation.downPaymentPercent || 20}%)`, `$${downPaymentDue.toLocaleString()} USD (Due upon Sales & Purchase Agreement signing)`],
-      [`Step 3: Monthly Installments`, `${durationMonths} Monthly Installments @ $${monthlyInstallment.toLocaleString()}/month ($${totalInstallments.toLocaleString()} USD total)`],
-      [`Step 4: Completion Balance (${handoverPercent}%)`, `$${handoverBalance.toLocaleString()} USD upon building completion (Cash or Bank Loan)`]
+    const rows = [
+      {
+        num: '1',
+        title: 'Booking Fee',
+        sub: 'Payable upon reservation to lock unit',
+        pct: '—',
+        amt: `$${bookingDeposit.toLocaleString()}`
+      },
+      {
+        num: '2',
+        title: 'SPA (Down Payment)',
+        sub: `Less booking deposit · Net balance due: $${downPaymentDue.toLocaleString()}`,
+        pct: `${downPaymentPct}%`,
+        amt: `$${downPaymentTotal.toLocaleString()}`
+      },
+      {
+        num: '3',
+        title: 'Monthly Instalments',
+        sub: `${durationMonths} months × $${monthlyInstallment.toLocaleString()} / month`,
+        pct: `${monthlyPct}%`,
+        amt: `$${totalInstallments.toLocaleString()}`
+      },
+      {
+        num: '4',
+        title: 'Handover Payment',
+        sub: 'Upon building completion and key collection',
+        pct: `${handoverPct}%`,
+        amt: `$${handoverBalance.toLocaleString()}`
+      }
     ];
 
-    for (const [label, val] of paymentRows) {
-      doc.fillColor('#475569').fontSize(9).font(fontBold).text(label, 40, y, { width: 175 });
-      doc.fillColor('#1e293b').fontSize(9).font(fontRegular).text(val, 220, y, { width: 335 });
-      y += 18;
+    ty += 22;
+    for (const r of rows) {
+      doc.rect(40, ty, 515.28, 38).fill('#ffffff').strokeColor('#e2ddd2').stroke();
+      doc.fillColor('#073642').fontSize(9).font(fontBold).text(r.num, 52, ty + 12, { width: 25, align: 'center' });
+      
+      doc.fillColor('#073642').fontSize(9).font(fontBold).text(r.title, 85, ty + 8, { width: 260 });
+      doc.fillColor('#64748b').fontSize(7.5).font(fontRegular).text(r.sub, 85, ty + 20, { width: 260 });
+
+      doc.fillColor('#073642').fontSize(8.5).font(fontBold).text(r.pct, 355, ty + 12, { width: 50, align: 'center' });
+      doc.fillColor('#073642').fontSize(9.5).font(fontBold).text(r.amt, 415, ty + 12, { width: 125, align: 'right' });
+
+      ty += 38;
     }
 
-    // Section 3: Legal & International Advisory Box
-    y += 12;
-    doc.rect(35, y, 525.28, 85).fill('#f1f5f9').strokeColor('#cbd5e1').stroke();
-
+    // Total Row
+    doc.rect(40, ty, 515.28, 28).fill('#faf8f5').strokeColor('#073642').stroke();
+    doc.fillColor('#073642').fontSize(9.5).font(fontBold)
+       .text('TOTAL PURCHASE PRICE', 85, ty + 8, { width: 260 });
     doc.fillColor('#073642').fontSize(9).font(fontBold)
-       .text('INTERNATIONAL TRANSACTION & SIGNING GUIDELINES', 45, y + 10);
+       .text('100%', 355, ty + 8, { width: 50, align: 'center' });
+    doc.fillColor('#073642').fontSize(11).font(fontBold)
+       .text(`$${netPrice.toLocaleString()} USD`, 415, ty + 7, { width: 125, align: 'right' });
 
-    const guidelines = [
-      'Original contracts are signed by hand on physical documents sent via international courier (DHL/FedEx).',
-      'The developer countersigns the original documents and returns the executed legal deed.',
-      'Power of Attorney (POA) signing is also available upon request through licensed legal counsel.',
-      '※利回り・価格は参考値であり、将来の収益を保証するものではありません。'
-    ];
+    // ── FOOTER SIGN-OFF ──
+    ty += 55;
+    doc.fillColor('#c5a059').fontSize(10).font(fontRegular)
+       .text('◆', 40, ty, { width: 515.28, align: 'center' });
+    
+    ty += 14;
+    doc.fillColor('#073642').fontSize(12).font(fontBold)
+       .text('Nick', 40, ty, { width: 515.28, align: 'center' });
 
-    let gy = y + 26;
-    for (const g of guidelines) {
-      doc.fillColor('#475569').fontSize(7.5).font(g.includes('※') ? fontCJK : fontRegular)
-         .text(`▫️ ${g}`, 45, gy, { width: 505 });
-      gy += 13;
-    }
+    ty += 15;
+    doc.fillColor('#64748b').fontSize(8.5).font(fontRegular)
+       .text('Cambodia Property Advisor', 40, ty, { width: 515.28, align: 'center' });
 
-    // Branded Footer Box
-    y += 98;
-    doc.rect(35, y, 525.28, 82).fill('#073642');
-
-    doc.fillColor('#d4af37').fontSize(9).font(fontCJK)
-       .text('NICK | カンボジア不動産投資 · VIP ADVISORY DESK', 45, y + 12);
-
-    doc.fillColor('#ffffff').fontSize(8.5).font(fontRegular)
-       .text('Direct Advisory Desk: Nick · Telegram: @Nick_REAKH · Official LINE: https://line.me/ti/p/@615ueovq', 45, y + 28);
-
+    ty += 14;
     const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${project.projectId}&unit=${unit.unitCode}`;
-    doc.fillColor('#38bdf8').fontSize(8).font(fontRegular)
-       .text(`Interactive VIP Sales Desk: ${deskUrl}`, 45, y + 44);
-
-    doc.fillColor('#94a3b8').fontSize(7).font(fontRegular)
-       .text('Confidential Client Memorandum · Phnom Penh, Kingdom of Cambodia · Realestate.com.kh Network', 45, y + 60);
+    doc.fillColor('#0891b2').fontSize(8).font(fontRegular)
+       .text(`Interactive Sales Desk: ${deskUrl}`, 40, ty, { width: 515.28, align: 'center' });
 
     doc.end();
     stream.on('finish', () => resolve(outputPath));
@@ -3519,12 +3558,25 @@ async function pollUpdates() {
             formData.append('chat_id', msg.chat.id);
             formData.append('document', new Blob([fileData], { type: 'application/pdf' }), `VIP_Quotation_${pr.projectId}_${u.unitCode}.pdf`);
 
+            const listPriceFormatted = (u.listPrice || calculation.listPrice || (calculation.netPrice ? Math.round(calculation.netPrice / 0.9) : 0)).toLocaleString();
+            const discountFormatted = (calculation.discountAmount || ((u.listPrice || calculation.listPrice || 0) - (calculation.netPrice || 0))).toLocaleString();
             const netPriceFormatted = (calculation.netPrice || u.price || u.listPrice || 0).toLocaleString();
             const downPaymentFormatted = ((calculation.schedule && calculation.schedule.downPaymentTotal) ? calculation.schedule.downPaymentTotal : Math.round(calculation.netPrice * 0.2)).toLocaleString();
             const sizeVal = u.grossAreaSqm || u.grossSize || calculation.grossAreaSqm || 45;
+            const handoverVal = pr.projectDetails?.handover || 'Q4 2027';
             const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${pr.projectId}&unit=${encodeURIComponent(u.unitCode)}`;
 
-            formData.append('caption', `📄 <b>OFFICIAL VIP INVESTMENT QUOTATION</b>\n\n🏢 <b>${pr.name || pr.projectName} · Unit ${u.unitCode}</b>\n▫️ <b>Net Price:</b> $${netPriceFormatted} USD\n▫️ <b>Area:</b> ${sizeVal} sqm\n▫️ <b>Down Payment (20%):</b> $${downPaymentFormatted} USD\n\n<blockquote>※利回り・価格は参考値であり、将来の収益を保証するものではありません。\nOriginal contracts are signed by hand on physical documents sent via courier.</blockquote>\n\n🌐 <a href="${deskUrl}">Open in Interactive VIP Sales Desk</a>`);
+            let captionText = `📄 <b>VIP BUYER QUOTATION</b>\n\n` +
+              `🏢 <b>${pr.name || pr.projectName} · Unit ${u.unitCode}</b>\n` +
+              `▫️ <b>List Price:</b> $${listPriceFormatted} USD\n` +
+              (calculation.discountAmount ? `▫️ <b>Discount:</b> -$${discountFormatted} USD (${calculation.discountPercent || 10}%)\n` : '') +
+              `▫️ <b>Final Purchase Price:</b> $${netPriceFormatted} USD\n` +
+              `▫️ <b>Area:</b> ${sizeVal} sqm Gross\n` +
+              `▫️ <b>Down Payment (20%):</b> $${downPaymentFormatted} USD\n` +
+              `▫️ <b>Completion:</b> ${handoverVal}\n\n` +
+              `🌐 <a href="${deskUrl}">Open in Interactive VIP Sales Desk</a>`;
+
+            formData.append('caption', captionText);
             formData.append('parse_mode', 'HTML');
 
             await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
