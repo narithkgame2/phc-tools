@@ -3605,6 +3605,7 @@ async function pollUpdates() {
             const floorVal = parseInt(u.floor, 10) || 39;
             const projectName = pr.name || pr.projectName || 'Time Square 9';
             const handoverSeason = pr.projectDetails?.handover || pr.handover || pr.completionDate || 'Q4 2027';
+            const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
 
             const pdfCaption = '📄 <b>VIP BUYER QUOTATION</b>\n\n' +
               '<b>' + projectName + ' · Unit ' + u.unitCode + '</b>\n' +
