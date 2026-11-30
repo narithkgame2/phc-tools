@@ -803,21 +803,16 @@ saveState();
 
 function getLanguageMenu() {
   return {
-    text: `🌐 <b>PREFER LANGUAGE / 言語選択</b>\n\n` +
-      `Please choose your preferred communication language:\n` +
-      `ご希望の言語を選択してください：`,
+    text: `Choose your language / 言語を選択してください / ជ្រើសរើសភាសា`,
     reply_markup: {
       inline_keyboard: [
         [
-          { text: '🇯🇵 日本語', callback_data: 'set_lang_JP' },
-          { text: '🇬🇧 English', callback_data: 'set_lang_EN' }
+          { text: 'English', callback_data: 'set_lang_EN' },
+          { text: '日本語', callback_data: 'set_lang_JP' },
+          { text: 'ខ្មែរ', callback_data: 'set_lang_KH' }
         ],
         [
-          { text: '🇨🇳 简体中文', callback_data: 'set_lang_ZH' },
-          { text: '🇷🇺 Русский', callback_data: 'set_lang_RU' }
-        ],
-        [
-          { text: '🔙 Main Menu', callback_data: 'menu_main' }
+          { text: 'Back', callback_data: 'menu_main' }
         ]
       ]
     }
@@ -837,7 +832,8 @@ function getResLCard(lang = 'EN') {
       `▫️ <b>間取り：</b> 1LDK（1寝室 · 1浴室）\n` +
       `▫️ <b>実質利回り：</b> <b>9.2% Net</b>（月額 $350 USDで稼働中）\n` +
       `▫️ <b>権利形態：</b> 外国人100%自己名義ハードタイトル\n\n` +
-      `<blockquote>5万ドル未満で即座に米ドルインカムゲインを得られる小口優良物件です。</blockquote>` :
+      `<blockquote>5万ドル未満で即座に米ドルインカムゲインを得られる小口優良物件です。</blockquote>\n\n` +
+      `<i>※利回り・価格は参考値であり、将来の収益を保証するものではありません。</i>` :
       `<b>RESIDENCE L · 1-BEDROOM HIGH CASH FLOW</b>\n` +
       `<b>$45,000 USD</b> (Immediate Handover · Low Entry Barrier)\n\n` +
       `📍 Toul Tompoung (Near Russian Market), Chamkarmon\n` +
@@ -845,15 +841,16 @@ function getResLCard(lang = 'EN') {
       `▫️ <b>Layout:</b> 1 Bedroom · 1 Bathroom · Fully Furnished\n` +
       `▫️ <b>Net Yield:</b> <b>9.2% Net</b> ($350/mo active rental tenancy)\n` +
       `▫️ <b>Title:</b> 100% Foreign Freehold Strata Hard Title\n\n` +
-      `<blockquote>Highest rental yield per dollar in Phnom Penh. Ideal for immediate cash flow under $50,000 USD.</blockquote>`,
+      `<blockquote>Highest rental yield per dollar in Phnom Penh. Ideal for immediate cash flow under $50,000 USD.</blockquote>\n\n` +
+      `<i>Yields and prices are for reference only and do not guarantee future income.</i>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: isJP ? '💬 Nickへ直接相談 (Telegram)' : '💬 Consult with Nick', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: isJP ? 'Nickに相談' : 'Talk to Nick', url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH' }],
         [
-          { text: isJP ? '📅 内覧予約 / ビデオ案内' : '📅 Book Tour / Video', callback_data: 'btn_book_ResL' },
-          { text: isJP ? '🧮 収支試算' : '🧮 Payment Calculator', callback_data: 'btn_calc_45000_ResL' }
+          { text: isJP ? '内覧予約 / ビデオ案内' : 'Book Tour / Video', callback_data: 'btn_book_ResL' },
+          { text: isJP ? '収支試算' : 'Payment Calculator', callback_data: 'btn_calc_45000_ResL' }
         ],
-        [{ text: isJP ? '🔙 メインメニュー' : '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -871,7 +868,8 @@ function getOdomCard(lang = 'EN') {
       `▫️ <b>間取り：</b> 2LDK（2寝室 · 2浴室 · スカイバルコニー）\n` +
       `▫️ <b>実質利回り：</b> <b>6.8% Net</b>（想定月額家賃 $1,400 USD）\n` +
       `▫️ <b>権利形態：</b> 外国人100%自己名義ハードタイトル\n\n` +
-      `<blockquote>外交官・多国籍企業エグゼクティブ向けプレステージ資産。信託・永代承継に最適。</blockquote>` :
+      `<blockquote>外交官・多国籍企業エグゼクティブ向けプレステージ資産。信託・永代承継に最適。</blockquote>\n\n` +
+      `<i>※利回り・価格は参考値であり、将来の収益を保証するものではありません。</i>` :
       `<b>ODOM LIVING · FLAGSHIP RESIDENTIAL TOWER</b>\n` +
       `<b>$240,000 USD</b> (Pre-Handover Q1 2027 · LEED-Gold Certified)\n\n` +
       `📍 Norodom Boulevard, Tonle Bassac\n` +
@@ -879,15 +877,127 @@ function getOdomCard(lang = 'EN') {
       `▫️ <b>Layout:</b> 2 Bedrooms · 2 Bathrooms · Sky Balcony\n` +
       `▫️ <b>Net Yield:</b> <b>6.8% Net</b> ($1,400/mo projected diplomatic rent)\n` +
       `▫️ <b>Title:</b> 100% Foreign Freehold Strata Hard Title\n\n` +
-      `<blockquote>Phnom Penh's premier architectural landmark. Tailored for corporate executives and generational wealth.</blockquote>`,
+      `<blockquote>Phnom Penh's premier architectural landmark. Tailored for corporate executives and generational wealth.</blockquote>\n\n` +
+      `<i>Yields and prices are for reference only and do not guarantee future income.</i>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: isJP ? '💬 Nickへ直接相談 (Telegram)' : '💬 Consult with Nick', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: isJP ? 'Nickに相談' : 'Talk to Nick', url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH' }],
         [
-          { text: isJP ? '📅 内覧予約 / ビデオ案内' : '📅 Book Tour / Video', callback_data: 'btn_book_Odom' },
-          { text: isJP ? '🧮 収支試算' : '🧮 Payment Calculator', callback_data: 'btn_calc_240000_Odom' }
+          { text: isJP ? '内覧予約 / ビデオ案内' : 'Book Tour / Video', callback_data: 'btn_book_Odom' },
+          { text: isJP ? '収支試算' : 'Payment Calculator', callback_data: 'btn_calc_240000_Odom' }
         ],
-        [{ text: isJP ? '🔙 メインメニュー' : '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
+      ]
+    }
+  };
+}
+
+function getMoreMenu(lang = 'EN') {
+  if (lang === 'JP') {
+    return {
+      text: `<b>その他</b>\n\nそのほかのメニューです。`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '物件のチェックを依頼', callback_data: 'btn_check_listing' }],
+          [{ text: 'ご自身の数値で試算', callback_data: 'btn_estimate_yield' }],
+          [{ text: '物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }],
+          [{ text: '戻る', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  if (lang === 'KH') {
+    return {
+      text: `<b>ផ្សេងៗ</b>\n\nអ្វីៗផ្សេងទៀតដែលប្រព័ន្ធអាចធ្វើបាន។`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'ពិនិត្យបញ្ជីអចលនទ្រព្យឱ្យខ្ញុំ', callback_data: 'btn_check_listing' }],
+          [{ text: 'ប៉ាន់ស្មានតាមលេខខ្ញុំ', callback_data: 'btn_estimate_yield' }],
+          [{ text: 'ដាក់លក់ ឬដាក់ជួល (ម្ចាស់ផ្ទះ)', callback_data: 'owner_start_wizard' }],
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  // Default: EN
+  return {
+    text: `<b>More</b>\n\nEverything else the bot can do.`,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Check a listing for me', callback_data: 'btn_check_listing' }],
+        [{ text: 'Estimate with my numbers', callback_data: 'btn_estimate_yield' }],
+        [{ text: 'List Your Property (Owners & Landlords)', callback_data: 'owner_start_wizard' }],
+        [{ text: 'Back', callback_data: 'menu_main' }]
+      ]
+    }
+  };
+}
+
+function getCheckListingCard(lang = 'EN') {
+  if (lang === 'JP') {
+    return {
+      text: `<b>物件のチェックを依頼</b>\n\n他のサイトで気になる物件を見つけましたか？リンク、スクリーンショット、またはご自身の計算をお送りください。購入を進める前に確認すべき点をNickがお伝えします。`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '戻る', callback_data: 'btn_more_menu' }]
+        ]
+      }
+    };
+  }
+
+  if (lang === 'KH') {
+    return {
+      text: `<b>ពិនិត្យបញ្ជីអចលនទ្រព្យឱ្យខ្ញុំ</b>\n\nរកឃើញអ្វីមួយនៅលើអ៊ីនធឺណិតឬ? សូមផ្ញើតំណ ឬរូបថតអេក្រង់។\nNick នឹងប្រាប់អ្នកថាគួរពិនិត្យអ្វីមុនពេលបន្ត។`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'btn_more_menu' }]
+        ]
+      }
+    };
+  }
+
+  // Default: EN
+  return {
+    text: `<b>Check a listing for me</b>\n\nFound something online? Send the link, a screenshot or your own calculation. Nick will tell you what to check before you go further.`,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Back', callback_data: 'btn_more_menu' }]
+      ]
+    }
+  };
+}
+
+function getEstimateYieldCard(lang = 'EN') {
+  if (lang === 'JP') {
+    return {
+      text: `<b>ご自身の数値で試算</b>\n\n3つの質問のあと、年間の手取りが分かります。\n\n<b>① 物件の価格は？</b>（ドル）\n例：<code>68000</code>\n\n<i>価格、家賃、広さの3つをまとめて <code>68000 650 35</code> と送ることもできます。</i>`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '戻る', callback_data: 'btn_more_menu' }]
+        ]
+      }
+    };
+  }
+
+  if (lang === 'KH') {
+    return {
+      text: `<b>Estimate with my numbers</b>\n\nThree short questions, then you see what you keep each year.\n\n<b>① What is the price?</b> (USD)\nExample: <code>68000</code>\n\n<i>You can also send all three at once: price, rent, size, like <code>68000 650 35</code></i>`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'btn_more_menu' }]
+        ]
+      }
+    };
+  }
+
+  // Default: EN
+  return {
+    text: `<b>Estimate with my numbers</b>\n\nThree short questions, then you see what you keep each year.\n\n<b>① What is the price?</b> (USD)\nExample: <code>68000</code>\n\n<i>You can also send all three at once: price, rent, size, like <code>68000 650 35</code></i>`,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Back', callback_data: 'btn_more_menu' }]
       ]
     }
   };
@@ -896,24 +1006,42 @@ function getOdomCard(lang = 'EN') {
 function getMainMenu(lang = 'EN', senderName = 'Valued Client') {
   if (lang === 'JP') {
     return {
-      text: `<b>Realestate.com.kh</b>\n` +
-        `プノンペン不動産 · 公式プライベートデスク\n\n` +
-        `<b>${senderName}様</b>、ようこそ。\n` +
-        `カンボジア最大の不動産プラットフォーム「Realestate.com.kh」公式個別相談デスクです。\n` +
-        `外国人100%自己名義ハードタイトル対象、プノンペンの優良コンドミニアムをご案内いたします。\n\n` +
-        `• <b>賃貸・居住：</b> BKK1・桑園・リバーサイドの家具付き厳選コンドミニアム\n` +
-        `• <b>購入・投資：</b> 割安緊急転売・高利回り8%〜9%の厳選フリーホールド資産\n` +
-        `• <b>オーナー様：</b> 4言語・1.2万人超の海外投資家・優良駐在員ネットワークへの無料掲載・客付け\n\n` +
-        `ご希望のメニューをお選びください：`,
+      text: `<b>NICK | カンボジア不動産投資</b>\n` +
+        `<i>プノンペン在住・日本語対応</i>\n\n` +
+        `買う前に、正しく比較しましょう。\n` +
+        `ご用件をお選びください：`,
       reply_markup: {
         inline_keyboard: [
-          [{ text: '🏢 物件を探す (Buy / Rent)', callback_data: 'btn_explore_prop' }],
-          [{ text: '📅 プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_PORTFOLIO' }],
-          [{ text: '🤝 物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }],
-          [{ text: '📖 外国人購入・法務税制ガイド', callback_data: 'btn_purchase_guide' }],
+          [{ text: '物件を購入する', callback_data: 'lead_flow_buy' }],
+          [{ text: '賃貸物件を探す', callback_data: 'lead_flow_rent' }],
+          [{ text: '内覧を予約する', callback_data: 'btn_book_PORTFOLIO' }],
+          [{ text: '購入ガイド (PDF)', callback_data: 'btn_purchase_guide' }],
+          [{ text: 'その他', callback_data: 'btn_more_menu' }],
           [
-            { text: '🌐 言語設定 (Language)', callback_data: 'btn_change_lang' },
-            { text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }
+            { text: '言語', callback_data: 'btn_change_lang' },
+            { text: 'Nickに相談', url: 'https://line.me/ti/p/@615ueovq' }
+          ]
+        ]
+      }
+    };
+  }
+
+  if (lang === 'KH') {
+    return {
+      text: `<b>NICK | カンボジア不動産投資</b>\n` +
+        `<i>ទិញអចលនទ្រព្យនៅកម្ពុជា ជាមួយភាពច្បាស់លាស់</i>\n\n` +
+        `ប្រៀបធៀបឱ្យបានត្រឹមត្រូវ មុនពេលទិញ។\n` +
+        `តើអ្នកចង់ធ្វើអ្វី?`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'ទិញអចលនទ្រព្យ', callback_data: 'lead_flow_buy' }],
+          [{ text: 'រកផ្ទះជួល', callback_data: 'lead_flow_rent' }],
+          [{ text: 'ណាត់ការមើលអចលនទ្រព្យ', callback_data: 'btn_book_PORTFOLIO' }],
+          [{ text: 'ឯកសារឥតគិតថ្លៃ (PDF)', callback_data: 'btn_purchase_guide' }],
+          [{ text: 'ផ្សេងៗ', callback_data: 'btn_more_menu' }],
+          [
+            { text: 'ភាសា', callback_data: 'btn_change_lang' },
+            { text: 'ទាក់ទង Nick', url: 'https://t.me/Nick_REAKH' }
           ]
         ]
       }
@@ -922,24 +1050,20 @@ function getMainMenu(lang = 'EN', senderName = 'Valued Client') {
 
   // Default: EN
   return {
-    text: `<b>REALESTATE.COM.KH</b>\n` +
-      `Private Client Real Estate Advisory · Phnom Penh\n\n` +
-      `Welcome <b>${senderName}</b>.\n` +
-      `Cambodia's #1 Real Estate Platform official Telegram advisory desk.\n` +
-      `How can we assist your Phnom Penh real estate journey today?\n\n` +
-      `• <b>Acquisition & Rental:</b> Verified 100% Foreign Freehold condos & luxury residences\n` +
-      `• <b>Private Inspection:</b> In-person on-site walkthroughs & live overseas video tours\n` +
-      `• <b>Condo Owners:</b> Syndicate your unit across 4 international channels to vetted buyers & tenants\n\n` +
-      `Select your priority below:`,
+    text: `<b>NICK | カンボジア不動産投資</b>\n` +
+      `<i>Phnom Penh property, by the numbers</i>\n\n` +
+      `Compare properly before you buy.\n` +
+      `What would you like to do?`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '🏢 Explore Properties (Buy / Rent)', callback_data: 'btn_explore_prop' }],
-        [{ text: '📅 Book a Private Tour / Video Walkthrough', callback_data: 'btn_book_PORTFOLIO' }],
-        [{ text: '🤝 List Your Property (Owners & Landlords)', callback_data: 'owner_start_wizard' }],
-        [{ text: '📖 Condo Purchase Guide (Legal & Taxes)', callback_data: 'btn_purchase_guide' }],
+        [{ text: 'Find a property to buy', callback_data: 'lead_flow_buy' }],
+        [{ text: 'Find a place to rent', callback_data: 'lead_flow_rent' }],
+        [{ text: 'Book a tour', callback_data: 'btn_book_PORTFOLIO' }],
+        [{ text: 'Free Guide (PDF)', callback_data: 'btn_purchase_guide' }],
+        [{ text: 'More', callback_data: 'btn_more_menu' }],
         [
-          { text: '🌐 Language / 言語', callback_data: 'btn_change_lang' },
-          { text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }
+          { text: 'Language', callback_data: 'btn_change_lang' },
+          { text: 'Talk to Nick', url: 'https://t.me/Nick_REAKH' }
         ]
       ]
     }
@@ -970,15 +1094,16 @@ function getTS8Card(lang = 'EN') {
         `▫️ <b>実質純利回り：</b> <b>8.5% Net</b>（想定家賃 $750 USD/月）\n` +
         `▫️ <b>竣工予定：</b> 2026年Q4\n` +
         `▫️ <b>権利形態：</b> 外国人100%自己名義ハードタイトル（分層所有権）\n\n` +
-        `<blockquote>現地・オンライン案内や優先購入のお手続きは代表Nickが承ります。</blockquote>`,
+        `<blockquote>現地・オンライン案内や優先購入のお手続きは代表Nickが承ります。</blockquote>\n\n` +
+        `<i>※利回り・価格は参考値であり、将来の収益を保証するものではありません。</i>`,
       reply_markup: {
         inline_keyboard: [
-          [{ text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: 'Nickに相談', url: 'https://line.me/ti/p/@615ueovq' }],
           [
-            { text: '📅 内覧予約 / ビデオ案内', callback_data: 'btn_book_TS8' },
-            { text: '🧮 収支・ローン試算', callback_data: 'btn_calc_99000_TS8' }
+            { text: '内覧予約 / ビデオ案内', callback_data: 'btn_book_TS8' },
+            { text: '収支・ローン試算', callback_data: 'btn_calc_99000_TS8' }
           ],
-          [{ text: '🔙 メインメニュー', callback_data: 'menu_main' }]
+          [{ text: 'メインメニュー', callback_data: 'menu_main' }]
         ]
       }
     };
@@ -997,15 +1122,16 @@ function getTS8Card(lang = 'EN') {
       `▫️ <b>Net Yield:</b> <b>8.5% – 9.1% Net</b> ($750/mo rent)\n` +
       `▫️ <b>Status:</b> Under Construction (Handover Q4 2026)\n` +
       `▫️ <b>Ownership:</b> 100% Foreign Freehold Strata Hard Title\n\n` +
-      `<blockquote>Direct private advisory and off-market developer allocations managed directly via Realestate.com.kh.</blockquote>`,
+      `<blockquote>Direct private advisory and off-market developer allocations managed directly via Realestate.com.kh.</blockquote>\n\n` +
+      `<i>Yields and prices are for reference only and do not guarantee future income.</i>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Talk to Nick', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '📅 Book Tour / Video', callback_data: 'btn_book_TS8' },
-          { text: '🧮 Payment Calculator', callback_data: 'btn_calc_99000_TS8' }
+          { text: 'Book Tour / Video', callback_data: 'btn_book_TS8' },
+          { text: 'Payment Calculator', callback_data: 'btn_calc_99000_TS8' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -1088,16 +1214,16 @@ function getPurchaseGuide(lang = 'EN') {
         `▫️ <b>登記行政諸手数料：</b> 約 $500〜$1,000 USD\n` +
         `▫️ <b>管理準備金・修繕積立金：</b> 約 $10〜$20/㎡（引渡し時一括）\n` +
         `▫️ <b>仲介手数料（買主側）：</b> <b>0円・完全無料</b>（売主/開発元負担）\n` +
-        `▫️ <b>キャピタルゲイン税：</b> 外国人個人名義は現在 <b>0%（非課税）</b></blockquote>\n\n` +
+        `▫️ <b>キャピタルゲイン税：</b> 売却益の20%（2027年1月から開始予定、変更の可能性あり）</blockquote>\n\n` +
         `💡 <i>Realestate.com.khの専任チームが契約書の確認から現地登記までワンストップで伴走いたします。</i>`,
       reply_markup: {
         inline_keyboard: [
-          [{ text: '💬 Nickへ購入相談 (Telegram)', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: 'Nickに相談', url: 'https://line.me/ti/p/@615ueovq' }],
           [
-            { text: '🧮 利回り・ローン試算', callback_data: 'btn_calc_99000_TS8' },
-            { text: '🏢 厳選物件一覧を見る', callback_data: 'btn_view_TS8' }
+            { text: '利回り試算', callback_data: 'btn_calc_99000_TS8' },
+            { text: 'おすすめ物件', callback_data: 'btn_view_TS8' }
           ],
-          [{ text: '🔙 メインメニュー', callback_data: 'menu_main' }]
+          [{ text: 'メインメニュー', callback_data: 'menu_main' }]
         ]
       }
     };
@@ -1123,12 +1249,12 @@ function getPurchaseGuide(lang = 'EN') {
       `💡 <i>Realestate.com.kh coordinates complete contract verification and Cadastral title registration.</i>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Talk to Nick', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '🧮 Payment Calculator', callback_data: 'btn_calc_99000_TS8' },
-          { text: '🏢 Explore Properties', callback_data: 'btn_view_TS8' }
+          { text: 'Payment Calculator', callback_data: 'btn_calc_99000_TS8' },
+          { text: 'Explore Properties', callback_data: 'btn_view_TS8' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -3042,22 +3168,15 @@ async function pollUpdates() {
             return;
           }
 
-          // Brand New User: Show Calm, Clean Language Selection Gate First!
-          const langGateText = 
-            `<b>REALESTATE.COM.KH</b>\n` +
-            `プノンペン不動産投資 · プレミアム コンドミニアム仲介\n\n` +
-            `Welcome ${senderName} · ようこそ\n\n` +
-            `Please select your language / 言語をお選びください / 请选择语言：`;
+          // Language Selection Gate (3 Clean Options)
+          const langGateText = `Choose your language / 言語を選択してください / ជ្រើសរើសភាសា`;
 
           const langGateKeyboard = {
             inline_keyboard: [
               [
-                { text: '🇯🇵 日本語 (Japanese)', callback_data: 'set_lang_JP' },
-                { text: '🇬🇧 English (USD)', callback_data: 'set_lang_EN' }
-              ],
-              [
-                { text: '🇨🇳 简体中文 (Chinese)', callback_data: 'set_lang_ZH' },
-                { text: '🇷🇺 Русский (Russian)', callback_data: 'set_lang_RU' }
+                { text: 'English', callback_data: 'set_lang_EN' },
+                { text: '日本語', callback_data: 'set_lang_JP' },
+                { text: 'ខ្មែរ', callback_data: 'set_lang_KH' }
               ]
             ]
           };
@@ -6128,7 +6247,8 @@ async function pollUpdates() {
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
-          const menu = getMainMenu(user.first_name);
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const menu = getMainMenu(userLang, user.first_name);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -6136,6 +6256,101 @@ async function pollUpdates() {
               text: menu.text,
               parse_mode: 'HTML',
               reply_markup: menu.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'btn_more_menu') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const more = getMoreMenu(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id,
+              text: more.text,
+              parse_mode: 'HTML',
+              reply_markup: more.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'btn_check_listing') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const card = getCheckListingCard(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id,
+              text: card.text,
+              parse_mode: 'HTML',
+              reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'btn_estimate_yield') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const card = getEstimateYieldCard(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id,
+              text: card.text,
+              parse_mode: 'HTML',
+              reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'lead_flow_buy') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const comp = getComparisonCard(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id,
+              text: comp.text,
+              parse_mode: 'HTML',
+              reply_markup: comp.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'lead_flow_rent') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          const rentComp = getRentComparisonCard(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id,
+              text: rentComp.text,
+              parse_mode: 'HTML',
+              reply_markup: rentComp.reply_markup
             })
           });
         }
@@ -6569,15 +6784,14 @@ async function pollUpdates() {
           saveState();
 
           const langNames = {
-            'EN': '🇬🇧 English',
-            'JP': '🇯🇵 日本語',
-            'ZH': '🇨🇳 简体中文',
-            'RU': '🇷🇺 Русский'
+            'EN': 'English',
+            'JP': '日本語',
+            'KH': 'ខ្មែរ'
           };
 
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ callback_query_id: cbId, text: `✅ ${langNames[chosenLang] || chosenLang}` })
+            body: JSON.stringify({ callback_query_id: cbId, text: langNames[chosenLang] || chosenLang })
           });
 
           // Send clean Main Menu in the chosen language!
