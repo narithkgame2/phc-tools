@@ -273,7 +273,8 @@ async function sendTS8OverviewMenu(chatId) {
       [{ text: '2-Bedroom from $143K (Unit 43G)', callback_data: 'ts8_cat_2bed' }],
       [{ text: '3 & 4-Bedroom from $177K', callback_data: 'ts8_cat_34bed' }],
       [{ text: 'View Standard Price Sheet', callback_data: 'ts8_img_std' }],
-      [{ text: 'View Premium Price Matrix', callback_data: 'ts8_img_prem' }]
+      [{ text: 'View Premium Price Matrix', callback_data: 'ts8_img_prem' }],
+      [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
 
@@ -330,7 +331,8 @@ async function sendTS9OverviewMenu(chatId) {
       [{ text: 'Unit 5M1 · 50 sqm · $77,279 ($773/mo)', callback_data: 'prop_unit_5M1' }],
       [{ text: 'Unit 20X2 · 43 sqm · $68,680 (Appliances)', callback_data: 'prop_unit_20X2' }],
       [{ text: 'View Type M Developer Price Sheet', callback_data: 'ts9_img_m_flyer' }],
-      [{ text: 'View Type X Promotion Flyer', callback_data: 'ts9_img_x_flyer' }]
+      [{ text: 'View Type X Promotion Flyer', callback_data: 'ts9_img_x_flyer' }],
+      [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
 
@@ -382,7 +384,8 @@ async function sendTS11OverviewMenu(chatId) {
       [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (3 ACs)', callback_data: 'prop_unit_10A3' }],
       [{ text: 'Unit 11A5 · 75 sqm 2-Bed · $84,990 (3 ACs)', callback_data: 'prop_unit_11A5' }],
       [{ text: 'View S1 / S3 30 sqm Floor Plan', callback_data: 'ts11_img_s1' }],
-      [{ text: 'View S2 / S5 40 sqm Floor Plan', callback_data: 'ts11_img_s2' }]
+      [{ text: 'View S2 / S5 40 sqm Floor Plan', callback_data: 'ts11_img_s2' }],
+      [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
 
@@ -409,20 +412,78 @@ async function sendTS11OverviewMenu(chatId) {
   });
 }
 
+async function sendTS7OverviewMenu(chatId) {
+  const ts7Dir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
+    ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'Time Square 7')
+    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 7');
+  const heroPath = path.join(ts7Dir, 'TS7_Main.jpg');
+  const fallbackHero = path.join(ts7Dir, '..', 'TS7 Main.jpg');
+  const imgToSend = fs.existsSync(heroPath) ? heroPath : (fs.existsSync(fallbackHero) ? fallbackHero : null);
+
+  const text = `<b>TIME SQUARE 7 · TK DUPLEX LOFTS</b>\n\n` +
+    `▫️ <b>Location:</b> Toul Kork (TK), Phnom Penh\n` +
+    `▫️ <b>Developer:</b> Megakim World Corp\n` +
+    `▫️ <b>Status:</b> Under Construction (Foreign Freehold Strata Title)\n\n` +
+    `<blockquote><b>Verified Duplex Collections</b>\n\n` +
+    `① <b>1-Bedroom Duplex (65 sqm):</b>\n` +
+    `• Double-Height Ceiling Loft (4.5m Ceiling)\n` +
+    `• From $81,315 Net (12% Discount + $3,000 Rebate)\n` +
+    `• Units: 38C1, 38C2, 38D1, 40B1, 42B1\n\n` +
+    `② <b>Developer Payment Plan:</b>\n` +
+    `• Booking: $1,000\n` +
+    `• SPA (10%) · 36 Months @ 1%/mo · 54% Handover</blockquote>\n\n` +
+    `Select a unit below or type any unit code:`;
+
+  const keyboard = {
+    inline_keyboard: [
+      [{ text: 'Unit 38C1 · 65 sqm Duplex · $81,315', callback_data: 'prop_unit_38C1' }],
+      [{ text: 'Unit 38C2 · 65 sqm Duplex · $81,315', callback_data: 'prop_unit_38C2' }],
+      [{ text: 'Unit 38D1 · 65 sqm Duplex · $81,315', callback_data: 'prop_unit_38D1' }],
+      [{ text: 'Unit 42B1 · 65 sqm Duplex · $85,935', callback_data: 'prop_unit_42B1' }],
+      [{ text: 'View TS7 Duplex Price Sheet', callback_data: 'ts7_img_pricelist' }],
+      [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
+    ]
+  };
+
+  if (imgToSend && fs.existsSync(imgToSend)) {
+    try {
+      const fileData = fs.readFileSync(imgToSend);
+      const formData = new FormData();
+      formData.append('chat_id', chatId);
+      formData.append('photo', new Blob([fileData], { type: 'image/jpeg' }), path.basename(imgToSend));
+      formData.append('caption', text);
+      formData.append('parse_mode', 'HTML');
+      formData.append('reply_markup', JSON.stringify(keyboard));
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
+      const resData = await res.json();
+      if (resData.ok) return;
+    } catch (e) {
+      // fallback
+    }
+  }
+
+  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', reply_markup: keyboard })
+  });
+}
+
 async function sendProjectsMenu(chatId) {
-  const text = `<b>🏛️ VERIFIED DEVELOPER PROJECTS</b>\n\n` +
+  const text = `<b>VERIFIED DEVELOPER PROJECTS</b>\n\n` +
     `▫️ <i>Official developer inventory and verified payment plans in Phnom Penh & Sihanoukville.</i>\n\n` +
     `Select a development below to view overview, pricing, and available units:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Time Square 7 (TK Duplex Lofts)', callback_data: 'menu_ts7' }],
-      [{ text: 'Time Square 8 (TTP Duplexes)', callback_data: 'ts8_menu_main' }],
-      [{ text: 'Time Square 9 (The Gatsby BKK1)', callback_data: 'menu_ts9' }],
-      [{ text: 'Time Square 10 (Oceanfront SHV)', callback_data: 'menu_ts10' }],
-      [{ text: 'Time Square 11 (Time Castle XI BKK3)', callback_data: 'menu_ts11' }],
-      [{ text: 'Mekong View Tower 2 (Chroy Changvar)', callback_data: 'menu_mvt2' }],
-      [{ text: 'Mekong View Tower 6 (Riverfront CCV)', callback_data: 'menu_mvt6' }]
+      [{ text: 'Time Square 7 (TK)', callback_data: 'menu_ts7' }],
+      [{ text: 'Time Square 8 (TTP)', callback_data: 'ts8_menu_main' }],
+      [{ text: 'Time Square 9 (BKK1)', callback_data: 'menu_ts9' }],
+      [{ text: 'Time Square 10 (Ocean view)', callback_data: 'menu_ts10' }],
+      [{ text: 'Time Square 11 (BKK3)', callback_data: 'menu_ts11' }],
+      [{ text: 'Mekong View 2 (Chrouy Chongvar)', callback_data: 'menu_mvt2' }],
+      [{ text: 'Mekong View 6 (Chrouy Chongvar)', callback_data: 'menu_mvt6' }],
+      [{ text: 'Other Projects (Custom Sourcing)', callback_data: 'btn_custom_search' }],
+      [{ text: '« Back to Main Menu', callback_data: 'menu_main' }]
     ]
   };
 
@@ -3765,6 +3826,37 @@ async function pollUpdates() {
           });
           await sendProjectsMenu(msg.chat.id);
           return;
+        }
+        if (dataStr === 'menu_ts7') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          await sendTS7OverviewMenu(msg.chat.id);
+          return;
+        }
+        if (dataStr === 'ts7_img_pricelist') {
+          const ts7Dir = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
+            ? path.join(__dirname, '..', 'phc-website', 'Property Listing', 'Time Square 7')
+            : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 7');
+          const pSheet = path.join(ts7Dir, 'Price List', '2026-10-21_TS7_Duplex_Developer_PriceList.jpg');
+          if (fs.existsSync(pSheet)) {
+            await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ callback_query_id: cbId })
+            });
+            const fileData = fs.readFileSync(pSheet);
+            const formData = new FormData();
+            formData.append('chat_id', msg.chat.id);
+            formData.append('photo', new Blob([fileData], { type: 'image/jpeg' }), path.basename(pSheet));
+            formData.append('caption', `<b>TIME SQUARE 7 · DEVELOPER PRICE SHEET</b>\n▫️ <b>Source Document:</b> 2026-10-21`);
+            formData.append('parse_mode', 'HTML');
+            formData.append('reply_markup', JSON.stringify({
+              inline_keyboard: [[{ text: '« Back to TS7 Overview', callback_data: 'menu_ts7' }]]
+            }));
+            await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
+            return;
+          }
         }
         if (dataStr === 'menu_ts9') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {

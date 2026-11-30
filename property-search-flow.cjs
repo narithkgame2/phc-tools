@@ -108,8 +108,8 @@ function renderStep1(state = {}) {
     prompt: 'Are you looking to acquire or rent a property in Phnom Penh?',
     reply_markup: {
       inline_keyboard: [
-        [{ text: '🏢 Buy Property', callback_data: 'srch_step1_sale' }],
-        [{ text: '🔑 Rent a Home', callback_data: 'srch_step1_rent' }]
+        [{ text: 'Buy Property', callback_data: 'srch_step1_sale' }],
+        [{ text: 'Rent a Home', callback_data: 'srch_step1_rent' }]
       ]
     }
   };
@@ -131,10 +131,10 @@ function renderStep2(state) {
       prompt: 'Select your preferred development status:',
       reply_markup: {
         inline_keyboard: [
-          [{ text: '🏗️ Off-Plan (New Developments)', callback_data: 'srch_status_offplan' }],
-          [{ text: '🔑 Resale (Ready to Move-In)', callback_data: 'srch_status_resale' }],
-          [{ text: '🌐 Any Status (Show All)', callback_data: 'srch_status_any' }],
-          [{ text: '⬅️ Back to Objective', callback_data: 'srch_step0_start' }]
+          [{ text: 'Off-Plan (New Developments)', callback_data: 'srch_status_offplan' }],
+          [{ text: 'Resale (Ready to Move-In)', callback_data: 'srch_status_resale' }],
+          [{ text: 'Any Status (Show All)', callback_data: 'srch_status_any' }],
+          [{ text: '⬅ Back to Objective', callback_data: 'srch_step0_start' }]
         ]
       }
     };
@@ -147,11 +147,11 @@ function renderStep2(state) {
     prompt: 'Which property type best fits your lifestyle?',
     reply_markup: {
       inline_keyboard: [
-        [{ text: '🏢 Modern Condo', callback_data: 'srch_type_condo' }],
-        [{ text: '🛋️ Serviced Apt', callback_data: 'srch_type_apt' }],
-        [{ text: '🏡 Villa / House', callback_data: 'srch_type_villa' }],
-        [{ text: '🌐 Any Property Type', callback_data: 'srch_type_any' }],
-        [{ text: '⬅️ Back to Objective', callback_data: 'srch_step0_start' }]
+        [{ text: 'Modern Condo', callback_data: 'srch_type_condo' }],
+        [{ text: 'Serviced Apt', callback_data: 'srch_type_apt' }],
+        [{ text: 'Villa / House', callback_data: 'srch_type_villa' }],
+        [{ text: 'Any Property Type', callback_data: 'srch_type_any' }],
+        [{ text: '⬅ Back to Objective', callback_data: 'srch_step0_start' }]
       ]
     }
   };
@@ -169,11 +169,11 @@ function renderStep3(state) {
       prompt: 'Which category do you want to invest in?',
       reply_markup: {
         inline_keyboard: [
-          [{ text: '🏢 Modern Condo', callback_data: 'srch_type_condo' }],
-          [{ text: '🛋️ Serviced Apt', callback_data: 'srch_type_apt' }],
-          [{ text: '🏡 Villa / Borey', callback_data: 'srch_type_villa' }],
-          [{ text: '🌐 Any Property Type', callback_data: 'srch_type_any' }],
-          [{ text: '⬅️ Back to Status', callback_data: 'srch_back_to_step2' }]
+          [{ text: 'Modern Condo', callback_data: 'srch_type_condo' }],
+          [{ text: 'Serviced Apt', callback_data: 'srch_type_apt' }],
+          [{ text: 'Villa / Borey', callback_data: 'srch_type_villa' }],
+          [{ text: 'Any Property Type', callback_data: 'srch_type_any' }],
+          [{ text: '⬅ Back to Status', callback_data: 'srch_back_to_step2' }]
         ]
       }
     };
@@ -213,15 +213,15 @@ function renderLocationStep(state = {}) {
     prompt: 'Select your preferred location in Phnom Penh:',
     reply_markup: {
       inline_keyboard: [
-        [{ text: '📍 BKK1', callback_data: 'srch_loc_bkk1' }],
-        [{ text: '📍 Tonle Bassac', callback_data: 'srch_loc_tb' }],
-        [{ text: '📍 Toul Kork', callback_data: 'srch_loc_tk' }],
-        [{ text: '📍 Chamkarmon', callback_data: 'srch_loc_ttp' }],
-        [{ text: '📍 Chroy Changvar', callback_data: 'srch_loc_cc' }],
-        [{ text: '📍 Peng Huoth', callback_data: 'srch_loc_ph' }],
-        [{ text: '📍 Sen Sok', callback_data: 'srch_loc_sensok' }],
-        [{ text: '🌐 Any Prime District', callback_data: 'srch_loc_any' }],
-        [{ text: '⬅️ Back', callback_data: backCallback }]
+        [{ text: 'BKK1', callback_data: 'srch_loc_bkk1' }],
+        [{ text: 'Tonle Bassac', callback_data: 'srch_loc_tb' }],
+        [{ text: 'Toul Kork', callback_data: 'srch_loc_tk' }],
+        [{ text: 'Chamkarmon', callback_data: 'srch_loc_ttp' }],
+        [{ text: 'Chroy Changvar', callback_data: 'srch_loc_cc' }],
+        [{ text: 'Peng Huoth', callback_data: 'srch_loc_ph' }],
+        [{ text: 'Sen Sok', callback_data: 'srch_loc_sensok' }],
+        [{ text: 'Any Prime District', callback_data: 'srch_loc_any' }],
+        [{ text: '⬅ Back', callback_data: backCallback }]
       ]
     }
   };
@@ -235,7 +235,7 @@ function renderLocationStep(state = {}) {
     if (lastRow && lastRow[0]?.text?.includes('Back')) {
       lastRow[0].callback_data = backCallback;
     } else {
-      res.reply_markup.inline_keyboard.push([{ text: '⬅️ Back', callback_data: backCallback }]);
+      res.reply_markup.inline_keyboard.push([{ text: '⬅ Back', callback_data: backCallback }]);
     }
   }
   return res;
@@ -252,12 +252,12 @@ function renderBudgetStep(state) {
     prompt: 'Select your target monthly budget:',
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💵 Under $600 / month', callback_data: 'srch_bg_rent_1' }],
-        [{ text: '💵 $600 – $1,200 / month', callback_data: 'srch_bg_rent_2' }],
-        [{ text: '💵 $1,200 – $2,500 / month', callback_data: 'srch_bg_rent_3' }],
-        [{ text: '💵 $2,500+ / month (Luxury)', callback_data: 'srch_bg_rent_4' }],
-        [{ text: '🌐 Any Budget', callback_data: 'srch_bg_rent_any' }],
-        [{ text: '⬅️ Back to District', callback_data: 'srch_back_to_loc' }]
+        [{ text: 'Under $600 / month', callback_data: 'srch_bg_rent_1' }],
+        [{ text: '$600 – $1,200 / month', callback_data: 'srch_bg_rent_2' }],
+        [{ text: '$1,200 – $2,500 / month', callback_data: 'srch_bg_rent_3' }],
+        [{ text: '$2,500+ / month (Luxury)', callback_data: 'srch_bg_rent_4' }],
+        [{ text: 'Any Budget', callback_data: 'srch_bg_rent_any' }],
+        [{ text: '⬅ Back to District', callback_data: 'srch_back_to_loc' }]
       ]
     }
   };
@@ -267,12 +267,12 @@ function renderBudgetStep(state) {
     prompt: 'Select your acquisition budget bracket:',
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💰 Under $100,000 USD', callback_data: 'srch_bg_sale_1' }],
-        [{ text: '💰 $100,000 – $200,000 USD', callback_data: 'srch_bg_sale_2' }],
-        [{ text: '💰 $200,000 – $500,000 USD', callback_data: 'srch_bg_sale_3' }],
-        [{ text: '💰 $500,000+ USD (Prime Luxury)', callback_data: 'srch_bg_sale_4' }],
-        [{ text: '🌐 Any Budget', callback_data: 'srch_bg_sale_any' }],
-        [{ text: '⬅️ Back to District', callback_data: 'srch_back_to_loc' }]
+        [{ text: 'Under $100,000 USD', callback_data: 'srch_bg_sale_1' }],
+        [{ text: '$100,000 – $200,000 USD', callback_data: 'srch_bg_sale_2' }],
+        [{ text: '$200,000 – $500,000 USD', callback_data: 'srch_bg_sale_3' }],
+        [{ text: '$500,000+ USD (Prime Luxury)', callback_data: 'srch_bg_sale_4' }],
+        [{ text: 'Any Budget', callback_data: 'srch_bg_sale_any' }],
+        [{ text: '⬅ Back to District', callback_data: 'srch_back_to_loc' }]
       ]
     }
   };
@@ -280,7 +280,7 @@ function renderBudgetStep(state) {
   const res = getStepDef(stepKey, isRent ? defaultRentDef : defaultBuyDef);
   const hasBack = res.reply_markup?.inline_keyboard?.some(row => row.some(b => b.text?.includes('Back')));
   if (!hasBack && res.reply_markup?.inline_keyboard) {
-    res.reply_markup.inline_keyboard.push([{ text: '⬅️ Back to District', callback_data: 'srch_back_to_loc' }]);
+    res.reply_markup.inline_keyboard.push([{ text: '⬅ Back to District', callback_data: 'srch_back_to_loc' }]);
   }
   return res;
 }
@@ -372,9 +372,9 @@ function renderResultsCard(state, page = 1) {
       `We maintain strict advisory integrity and do not substitute different categories without telling you. Contact Nick directly for unlisted private sales and off-market developer units.</blockquote>`;
 
     const keyboard = [
-      [{ text: '💬 Inquire with Nick for Off-Market Units', url: 'https://t.me/Nick_REAKH' }],
-      [{ text: '🔄 Refine Filters', callback_data: 'srch_step0_start' }],
-      [{ text: '🌐 Website Catalog ↗', url: 'https://propertyhubcambodia.com/properties' }]
+      [{ text: 'Inquire with Nick for Off-Market Units', url: 'https://t.me/Nick_REAKH' }],
+      [{ text: 'Refine Filters', callback_data: 'srch_step0_start' }],
+      [{ text: 'Website Catalog ↗', url: 'https://propertyhubcambodia.com/properties' }]
     ];
     return { text, reply_markup: { inline_keyboard: keyboard } };
   }
@@ -508,16 +508,16 @@ function renderResultsCard(state, page = 1) {
   const hasPrev = page > 1;
 
   if (hasNext) {
-    keyboard.push([{ text: '📂 Next 3 Listings ❯', callback_data: `srch_pg_${page + 1}` }]);
+    keyboard.push([{ text: 'Next 3 Listings', callback_data: `srch_pg_${page + 1}` }]);
   }
   if (hasPrev) {
-    keyboard.push([{ text: '⬅️ Previous 3 Listings', callback_data: `srch_pg_${page - 1}` }]);
+    keyboard.push([{ text: '⬅ Previous 3 Listings', callback_data: `srch_pg_${page - 1}` }]);
   }
 
   // Action Buttons: 1 per row for zero truncation
-  keyboard.push([{ text: '💬 Inquire with Nick Directly', url: 'https://t.me/Nick_REAKH' }]);
-  keyboard.push([{ text: '🔄 Refine Filters', callback_data: 'srch_step0_start' }]);
-  keyboard.push([{ text: '🌐 Website Catalog ↗', url: 'https://propertyhubcambodia.com/properties' }]);
+  keyboard.push([{ text: 'Inquire with Nick Directly', url: 'https://t.me/Nick_REAKH' }]);
+  keyboard.push([{ text: 'Refine Filters', callback_data: 'srch_step0_start' }]);
+  keyboard.push([{ text: 'Website Catalog ↗', url: 'https://propertyhubcambodia.com/properties' }]);
 
   return { text, reply_markup: { inline_keyboard: keyboard } };
 }
