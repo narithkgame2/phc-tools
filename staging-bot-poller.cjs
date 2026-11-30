@@ -1464,32 +1464,73 @@ function getLegalGuideMenu(lang = 'EN') {
   return getFaqMenu(lang);
 }
 
+const guideFileIdCache = {};
+
 async function sendGuidePdf(chatId, lang = 'EN') {
   const isJP = lang === 'JP';
   const isKH = lang === 'KH';
-  const pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
-  const pdfPath = path.join(__dirname, 'telegram-bot-public/assets/faq', pdfFilename);
+
+  const title = isJP
+    ? 'カンボジア・コンドミニアム投資ガイド2026｜Realestate.com.kh 市場分析レポート（日本語版）'
+    : 'Cambodia Condo Investment Guide 2026 | Realestate.com.kh';
 
   const caption = isJP
-    ? `<b>購入前に知っておきたい5つのこと（2026年版）</b>\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。`
-    : (isKH
-        ? `<b>រឿង 5 ដែលគួរដឹងមុនពេលទិញ (2026)</b>\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។`
-        : `<b>5 things to know before you buy (2026)</b>\nQuestions? Message Nick on Telegram. He replies within 1 business day.`);
+    ? `<b>${title}</b>\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。`
+    : `<b>${title}</b>\nQuestions? Message Nick on Telegram. He replies within 1 business day.`;
 
   const contactBtn = isJP
-    ? { text: 'LINEでNickに相談', url: 'https://line.me/ti/p/@615ueovq' }
-    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram' : 'Message Nick on Telegram', url: 'https://t.me/Nick_REAKH' };
+    ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
+    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
 
-  const faqBtnText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
   const menuBtnText = isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu');
 
   const replyMarkup = {
     inline_keyboard: [
       [contactBtn],
-      [{ text: faqBtnText, callback_data: 'faq_menu' }],
       [{ text: menuBtnText, callback_data: 'menu_main' }]
     ]
   };
+
+  const cacheKey = isJP ? 'jp' : 'en';
+
+  // 1. Try sending via cached file_id if available
+  if (guideFileIdCache[cacheKey]) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          document: guideFileIdCache[cacheKey],
+          caption: caption,
+          parse_mode: 'HTML',
+          reply_markup: replyMarkup
+        })
+      });
+      const resJson = await res.json();
+      if (resJson.ok) {
+        console.log(`📄 Dispatched guide PDF via cached file_id (${cacheKey}) to ${chatId}`);
+        return;
+      }
+      console.warn('⚠️ Cached guide file_id expired/invalid, uploading from disk...', resJson);
+      delete guideFileIdCache[cacheKey];
+    } catch (e) {
+      console.warn('⚠️ Failed fast file_id dispatch:', e.message);
+    }
+  }
+
+  // 2. Identify local PDF path
+  let pdfFilename = isJP ? 'Condo_Investment_Guide_2026_JP.pdf' : 'Cambodia_Condo_Investment_Guide_2026.pdf';
+  let pdfPath = isJP
+    ? path.join(__dirname, '../NICK_Knowledge_Base/sources/Condo_Investment_Guide_2026_JP.pdf')
+    : path.join(__dirname, '../Cambodia_Condo_Investment_Guide_2026.pdf');
+
+  if (!fs.existsSync(pdfPath)) {
+    pdfPath = isJP
+      ? path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-jp.pdf')
+      : path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-en.pdf');
+    pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
+  }
 
   try {
     if (fs.existsSync(pdfPath)) {
@@ -1507,7 +1548,10 @@ async function sendGuidePdf(chatId, lang = 'EN') {
       });
       const resJson = await res.json();
       if (resJson.ok) {
-        console.log(`📄 Sent guide PDF (${pdfFilename}) to ${chatId}`);
+        console.log(`📄 Dispatched guide PDF (${pdfFilename}) to ${chatId}`);
+        if (resJson.result && resJson.result.document && resJson.result.document.file_id) {
+          guideFileIdCache[cacheKey] = resJson.result.document.file_id;
+        }
         return;
       }
       console.warn('⚠️ sendDocument failed, falling back to text:', resJson);
@@ -1578,19 +1622,15 @@ async function sendFaqTopic(chatId, topicId, lang = 'EN') {
 
   const item = topics[topicId] || topics.faq_1;
   const contactBtn = isJP
-    ? { text: 'LINEでNickに相談', url: 'https://line.me/ti/p/@615ueovq' }
-    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram' : 'Message Nick on Telegram', url: 'https://t.me/Nick_REAKH' };
+    ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
+    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
 
-  const backFaqText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
-  const mainMenuText = isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu');
+  const backFaqText = isJP ? '戻る' : (isKH ? 'ត្រឡប់ក្រោយ' : 'Back');
 
   const replyMarkup = {
     inline_keyboard: [
       [contactBtn],
-      [
-        { text: backFaqText, callback_data: 'faq_menu' },
-        { text: mainMenuText, callback_data: 'menu_main' }
-      ]
+      [{ text: backFaqText, callback_data: 'faq_menu' }]
     ]
   };
 
