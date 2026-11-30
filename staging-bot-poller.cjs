@@ -1636,7 +1636,10 @@ async function sendFaqTopic(chatId, topicId, lang = 'EN') {
     ]
   };
 
-  const photoPath = path.join(__dirname, 'telegram-bot-public/assets/faq', item.photo);
+  let photoPath = path.join(__dirname, 'assets/faq', item.photo);
+  if (!fs.existsSync(photoPath)) {
+    photoPath = path.join(__dirname, 'telegram-bot-public/assets/faq', item.photo);
+  }
   try {
     if (fs.existsSync(photoPath)) {
       const fileData = fs.readFileSync(photoPath);
