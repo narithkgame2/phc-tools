@@ -900,15 +900,15 @@ async function sendTS8UnitProposal(chatId, unit, project) {
 // Setup Clean Luxury Telegram Menu (setMyCommands)
 async function setupBotCommands() {
   try {
-    // 1. Default (English - Private Client Architecture)
+    // 1. Default (English - Clean & Concise matching Nick_Cambodia_Bot)
     const defaultCommands = [
-      { command: 'start', description: 'Main Menu & Welcome' },
-      { command: 'projects', description: 'Developer Projects (TS7 to TS11, MVT)' },
-      { command: 'explore', description: 'Explore Condos (Buy or Rent)' },
-      { command: 'tour', description: 'Book Private Tour or Video' },
-      { command: 'list', description: 'List Your Property (Owners)' },
-      { command: 'guide', description: 'Buyer Legal & Tax Guide' },
-      { command: 'nick', description: 'Direct Advisory with Nick' }
+      { command: 'start', description: 'Main menu' },
+      { command: 'projects', description: 'Developer projects' },
+      { command: 'explore', description: 'Explore properties' },
+      { command: 'tour', description: 'Book a tour' },
+      { command: 'list', description: 'List a property' },
+      { command: 'guide', description: 'Free guide (PDF)' },
+      { command: 'nick', description: 'Talk to Nick' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
       method: 'POST',
@@ -919,11 +919,12 @@ async function setupBotCommands() {
     // 2. Japanese Localized Commands (for Japanese phone locales)
     const jpCommands = [
       { command: 'start', description: 'メインメニュー' },
-      { command: 'explore', description: '厳選物件（売買・賃貸）' },
-      { command: 'tour', description: 'プライベート内覧予約' },
-      { command: 'list', description: '物件掲載・売却 (オーナー)' },
-      { command: 'guide', description: '外国人購入・法務税制ガイド' },
-      { command: 'nick', description: '代表Nickへ直接相談' }
+      { command: 'projects', description: '開発プロジェクト' },
+      { command: 'explore', description: '物件を探す' },
+      { command: 'tour', description: '内覧を予約する' },
+      { command: 'list', description: '物件を掲載する' },
+      { command: 'guide', description: '無料ガイド（PDF）' },
+      { command: 'nick', description: 'Nickに相談する' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
       method: 'POST',
