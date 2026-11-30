@@ -4,6 +4,11 @@
 // Features: Lead Capture, Telegram Mini App, GPS Pins, Trust Engine
 // ═══════════════════════════════════════════════════════════════
 
+const dns = require('dns');
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
+
 // Bot token: read from a private file outside the project (see load-secrets.js). Never written in code.
 require('./telegram-bot-staging/load-secrets.js');
 const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -1447,7 +1452,10 @@ function getLegalGuideMenu(lang = 'EN') {
   return getFaqMenu(lang);
 }
 
-const guideFileIdCache = {};
+const guideFileIdCache = {
+  en: 'BQACAgUAAxkDAAIC_GsNlbGnAR_055ziN2vlLpPUq05ZAAIUJQAChmRwVFYpBTViBXDPPQQ',
+  jp: 'BQACAgUAAxkDAAIC_WsNlcaM_sGKaMWwGVAGX1Kmm9ERAAIVJQAChmRwVLC7zCTC4fNaPQQ'
+};
 
 async function sendGuidePdf(chatId, lang = 'EN') {
   const isJP = lang === 'JP';
@@ -1502,18 +1510,11 @@ async function sendGuidePdf(chatId, lang = 'EN') {
     }
   }
 
-  // 2. Identify local PDF path
-  let pdfFilename = isJP ? 'Condo_Investment_Guide_2026_JP.pdf' : 'Cambodia_Condo_Investment_Guide_2026.pdf';
+  // 2. Identify local PDF path (lightweight 642KB / 1MB guides)
+  let pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
   let pdfPath = isJP
-    ? path.join(__dirname, '../NICK_Knowledge_Base/sources/Condo_Investment_Guide_2026_JP.pdf')
-    : path.join(__dirname, '../Cambodia_Condo_Investment_Guide_2026.pdf');
-
-  if (!fs.existsSync(pdfPath)) {
-    pdfPath = isJP
-      ? path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-jp.pdf')
-      : path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-en.pdf');
-    pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
-  }
+    ? path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-jp.pdf')
+    : path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-en.pdf');
 
   try {
     if (fs.existsSync(pdfPath)) {
@@ -2670,12 +2671,13 @@ setInterval(checkWeeklyDigestScheduler, 60000);
 
 async function pollUpdates() {
   try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates?offset=${offset}&timeout=20`);
+    const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates?offset=${offset}&timeout=10`);
     const data = await res.json();
     if (!data.ok || !data.result) return;
 
     for (const update of data.result) {
       offset = update.update_id + 1;
+      try {
 
       // ───────────────────────────────────────────────────────────
       // 0. HANDLE DEVELOPER PRICE LIST PHOTO UPLOAD
@@ -7600,9 +7602,13 @@ async function pollUpdates() {
           }
         }
       }
+      } catch (updateErr) {
+        console.error('Error processing update:', update.update_id, updateErr.message, updateErr.cause || '');
+      }
     }
   } catch (err) {
-    console.error('Polling error:', err.message);
+    console.error('Polling error:', err.message, err.cause || '');
+    if (err.stack) console.error(err.stack);
   }
 }
 
