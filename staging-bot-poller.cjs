@@ -416,13 +416,13 @@ async function sendProjectsMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: '🏢 Time Square 7 (TK Duplex Lofts)', callback_data: 'menu_ts7' }],
-      [{ text: '🏢 Time Square 8 (TTP Duplexes)', callback_data: 'ts8_menu_main' }],
-      [{ text: '🏢 Time Square 9 (The Gatsby BKK1)', callback_data: 'menu_ts9' }],
-      [{ text: '🏢 Time Square 10 (Oceanfront SHV)', callback_data: 'menu_ts10' }],
-      [{ text: '🏢 Time Square 11 (Time Castle XI BKK3)', callback_data: 'menu_ts11' }],
-      [{ text: '🌊 Mekong View Tower 2 (Chroy Changvar)', callback_data: 'menu_mvt2' }],
-      [{ text: '🌊 Mekong View Tower 6 (Riverfront CCV)', callback_data: 'menu_mvt6' }]
+      [{ text: 'Time Square 7 (TK Duplex Lofts)', callback_data: 'menu_ts7' }],
+      [{ text: 'Time Square 8 (TTP Duplexes)', callback_data: 'ts8_menu_main' }],
+      [{ text: 'Time Square 9 (The Gatsby BKK1)', callback_data: 'menu_ts9' }],
+      [{ text: 'Time Square 10 (Oceanfront SHV)', callback_data: 'menu_ts10' }],
+      [{ text: 'Time Square 11 (Time Castle XI BKK3)', callback_data: 'menu_ts11' }],
+      [{ text: 'Mekong View Tower 2 (Chroy Changvar)', callback_data: 'menu_mvt2' }],
+      [{ text: 'Mekong View Tower 6 (Riverfront CCV)', callback_data: 'menu_mvt6' }]
     ]
   };
 
@@ -594,8 +594,8 @@ async function sendMVTChoiceMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: '🌊 Mekong View Tower 2 (2-Bedrooms from $87K)', callback_data: 'menu_mvt2' }],
-      [{ text: '🌊 Mekong View Tower 6 (Riverfront 2-Bed from $94K)', callback_data: 'menu_mvt6' }],
+      [{ text: 'Mekong View Tower 2 (2-Bedrooms from $87K)', callback_data: 'menu_mvt2' }],
+      [{ text: 'Mekong View Tower 6 (Riverfront 2-Bed from $94K)', callback_data: 'menu_mvt6' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -650,8 +650,8 @@ async function sendTS8UnitProposal(chatId, unit, project) {
   const replyMarkup = {
     inline_keyboard: [
       [
-        { text: '📄 Download Formal PDF', callback_data: pdfCallback },
-        { text: '🌐 Open in VIP Desk', url: deskUrl }
+        { text: 'Download Formal PDF', callback_data: pdfCallback },
+        { text: 'Open in VIP Desk', url: deskUrl }
       ],
       soldButton,
       [
@@ -659,7 +659,7 @@ async function sendTS8UnitProposal(chatId, unit, project) {
         { text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }
       ],
       [{ text: backLabel, callback_data: backCallback }],
-      [{ text: '🏛️ All Projects Directory', callback_data: 'menu_projects' }]
+      [{ text: 'All Projects Directory', callback_data: 'menu_projects' }]
     ]
   };
 
@@ -1072,9 +1072,9 @@ function getMainMenu(lang = 'EN', senderName = 'Valued Client') {
 
 const persistentKeyboard = {
   keyboard: [
-    [{ text: '🏢 Explore Properties' }, { text: '📅 Book Private Tour' }],
-    [{ text: '🤝 List Property (Owners)' }, { text: '📖 Buyer Guide' }],
-    [{ text: '💬 Chat with Nick' }]
+    [{ text: 'Explore Properties' }, { text: 'Book Private Tour' }],
+    [{ text: 'List Property (Owners)' }, { text: 'Buyer Guide' }],
+    [{ text: 'Chat with Nick' }]
   ],
   resize_keyboard: true,
   is_persistent: true
@@ -1162,7 +1162,7 @@ function getCalculatorMenu(price, unit, lang = 'EN') {
             { text: '純利回り・ROI詳細', callback_data: `calc_yield_${price}_${unit}` }
           ],
           [
-            { text: '🔙 物件情報へ戻る', callback_data: `btn_view_${unit}` },
+            { text: '物件情報へ戻る', callback_data: `btn_view_${unit}` },
             { text: 'メインメニュー', callback_data: 'menu_main' }
           ]
         ]
@@ -1270,16 +1270,16 @@ function getLegalGuideMenu(lang = 'EN') {
         `確認したい項目をお選びください：`,
       reply_markup: {
         inline_keyboard: [
-          [{ text: '💬 Nickへ法務・登記相談 (Telegram)', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: 'Nickへ法務・登記相談 (Telegram)', url: 'https://t.me/Nick_REAKH' }],
           [
-            { text: '📜 外国人所有法・ハードタイトル', callback_data: 'legal_strata' },
-            { text: '🏷️ 税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' }
+            { text: '外国人所有法・ハードタイトル', callback_data: 'legal_strata' },
+            { text: '税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' }
           ],
           [
-            { text: '💸 国際送金・米ドル決済', callback_data: 'legal_transfers' },
-            { text: '🔑 現地賃貸管理・家賃送金', callback_data: 'legal_management' }
+            { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' },
+            { text: '現地賃貸管理・家賃送金', callback_data: 'legal_management' }
           ],
-          [{ text: '🔙 メインメニュー', callback_data: 'menu_main' }]
+          [{ text: 'メインメニュー', callback_data: 'menu_main' }]
         ]
       }
     };
@@ -1292,16 +1292,16 @@ function getLegalGuideMenu(lang = 'EN') {
       `Select a topic below for verified statutes:`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '📜 Strata Title Law', callback_data: 'legal_strata' },
-          { text: '🏷️ Taxes & Fees', callback_data: 'legal_taxes' }
+          { text: 'Strata Title Law', callback_data: 'legal_strata' },
+          { text: 'Taxes & Fees', callback_data: 'legal_taxes' }
         ],
         [
-          { text: '💸 Bank Wires & USDT', callback_data: 'legal_transfers' },
-          { text: '🔑 Turnkey Management', callback_data: 'legal_management' }
+          { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' },
+          { text: 'Turnkey Management', callback_data: 'legal_management' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -1319,10 +1319,10 @@ function getExploreGate(lang = 'EN') {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '💰 物件を購入する (For Sale)', callback_data: 'lead_flow_buy' },
-            { text: '🔑 賃貸物件を探す (For Rent)', callback_data: 'lead_flow_rent' }
+            { text: '物件を購入する (For Sale)', callback_data: 'lead_flow_buy' },
+            { text: '賃貸物件を探す (For Rent)', callback_data: 'lead_flow_rent' }
           ],
-          [{ text: '🤝 物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }]
+          [{ text: '物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }]
         ]
       }
     };
@@ -1339,10 +1339,10 @@ function getExploreGate(lang = 'EN') {
     reply_markup: {
       inline_keyboard: [
         [
-          { text: '💰 Buy a Condo (For Sale)', callback_data: 'lead_flow_buy' },
-          { text: '🔑 Rent a Condo (For Rent)', callback_data: 'lead_flow_rent' }
+          { text: 'Buy a Condo (For Sale)', callback_data: 'lead_flow_buy' },
+          { text: 'Rent a Condo (For Rent)', callback_data: 'lead_flow_rent' }
         ],
-        [{ text: '🤝 List Your Property (Owners)', callback_data: 'owner_start_wizard' }]
+        [{ text: 'List Your Property (Owners)', callback_data: 'owner_start_wizard' }]
       ]
     }
   };
@@ -1374,13 +1374,13 @@ function getRentComparisonCard(lang = 'EN') {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '🏢 候補 1 ↗', url: 'https://t.me/malaynoprental/32766' },
-            { text: '🌟 候補 2 ↗', url: 'https://t.me/malaynoprental/32800' },
-            { text: '✨ 候補 3 ↗', url: 'https://t.me/malaynoprental/32743' }
+            { text: '候補 1 ↗', url: 'https://t.me/malaynoprental/32766' },
+            { text: '候補 2 ↗', url: 'https://t.me/malaynoprental/32800' },
+            { text: '候補 3 ↗', url: 'https://t.me/malaynoprental/32743' }
           ],
-          [{ text: '📅 プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_RENT' }],
-          [{ text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
-          [{ text: '🔄 物件探索・条件指定', callback_data: 'btn_explore_prop' }]
+          [{ text: 'プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_RENT' }],
+          [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: '物件探索・条件指定', callback_data: 'btn_explore_prop' }]
         ]
       }
     };
@@ -1410,13 +1410,13 @@ function getRentComparisonCard(lang = 'EN') {
     reply_markup: {
       inline_keyboard: [
         [
-          { text: '🏢 Option 1 ↗', url: 'https://t.me/malaynoprental/32766' },
-          { text: '🌟 Option 2 ↗', url: 'https://t.me/malaynoprental/32800' },
-          { text: '✨ Option 3 ↗', url: 'https://t.me/malaynoprental/32743' }
+          { text: 'Option 1 ↗', url: 'https://t.me/malaynoprental/32766' },
+          { text: 'Option 2 ↗', url: 'https://t.me/malaynoprental/32800' },
+          { text: 'Option 3 ↗', url: 'https://t.me/malaynoprental/32743' }
         ],
-        [{ text: '📅 Book Private Tour / Video Inspection', callback_data: 'btn_book_RENT' }],
-        [{ text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
-        [{ text: '🔄 Search by Specific Criteria', callback_data: 'btn_explore_prop' }]
+        [{ text: 'Book Private Tour / Video Inspection', callback_data: 'btn_book_RENT' }],
+        [{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Search by Specific Criteria', callback_data: 'btn_explore_prop' }]
       ]
     }
   };
@@ -1435,12 +1435,12 @@ function getTS306RentCard(lang = 'EN') {
       `<blockquote>Managed directly by Realestate.com.kh Tenancy Services.</blockquote>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '📅 Book Tour / Video', callback_data: 'btn_book_TS8' },
-          { text: '🔙 Back to Rentals', callback_data: 'explore_rent' }
+          { text: 'Book Tour / Video', callback_data: 'btn_book_TS8' },
+          { text: 'Back to Rentals', callback_data: 'explore_rent' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -1459,12 +1459,12 @@ function getTS8RentCard(lang = 'EN') {
       `<blockquote>Managed directly by Realestate.com.kh Tenancy Services.</blockquote>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '📅 Book Tour / Video', callback_data: 'btn_book_TS8' },
-          { text: '🔙 Back to Rentals', callback_data: 'explore_rent' }
+          { text: 'Book Tour / Video', callback_data: 'btn_book_TS8' },
+          { text: 'Back to Rentals', callback_data: 'explore_rent' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -1483,12 +1483,12 @@ function getOdomRentCard(lang = 'EN') {
       `<blockquote>Managed directly by Realestate.com.kh Tenancy Services.</blockquote>`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
         [
-          { text: '📅 Book Tour / Video', callback_data: 'btn_book_TS8' },
-          { text: '🔙 Back to Rentals', callback_data: 'explore_rent' }
+          { text: 'Book Tour / Video', callback_data: 'btn_book_TS8' },
+          { text: 'Back to Rentals', callback_data: 'explore_rent' }
         ],
-        [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Main Menu', callback_data: 'menu_main' }]
       ]
     }
   };
@@ -1517,13 +1517,13 @@ function getComparisonCard(lang = 'EN') {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '🏢 候補 1 ↗', url: 'https://t.me/NickREAKH/2866' },
-            { text: '🌟 候補 2 ↗', url: 'https://t.me/NickREAKH/2834' },
-            { text: '✨ 候補 3 ↗', url: 'https://t.me/malaynopsale/20615' }
+            { text: '候補 1 ↗', url: 'https://t.me/NickREAKH/2866' },
+            { text: '候補 2 ↗', url: 'https://t.me/NickREAKH/2834' },
+            { text: '候補 3 ↗', url: 'https://t.me/malaynopsale/20615' }
           ],
-          [{ text: '📅 プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_SALE' }],
-          [{ text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
-          [{ text: '🔄 物件探索・条件指定', callback_data: 'btn_explore_prop' }]
+          [{ text: 'プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_SALE' }],
+          [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: '物件探索・条件指定', callback_data: 'btn_explore_prop' }]
         ]
       }
     };
@@ -1551,13 +1551,13 @@ function getComparisonCard(lang = 'EN') {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '🏢 方案 1 ↗', url: 'https://t.me/NickREAKH/2866' },
-            { text: '🌟 方案 2 ↗', url: 'https://t.me/NickREAKH/2834' },
-            { text: '✨ 方案 3 ↗', url: 'https://t.me/malaynopsale/20615' }
+            { text: '方案 1 ↗', url: 'https://t.me/NickREAKH/2866' },
+            { text: '方案 2 ↗', url: 'https://t.me/NickREAKH/2834' },
+            { text: '方案 3 ↗', url: 'https://t.me/malaynopsale/20615' }
           ],
-          [{ text: '📅 预约实地看房 / 远程视频看房', callback_data: 'btn_book_SALE' }],
-          [{ text: '💬 咨询 Nick (Telegram) ↗', url: 'https://t.me/Nick_REAKH' }],
-          [{ text: '🔄 按特定条件筛选', callback_data: 'btn_explore_prop' }]
+          [{ text: '预约实地看房 / 远程视频看房', callback_data: 'btn_book_SALE' }],
+          [{ text: '咨询 Nick (Telegram) ↗', url: 'https://t.me/Nick_REAKH' }],
+          [{ text: '按特定条件筛选', callback_data: 'btn_explore_prop' }]
         ]
       }
     };
@@ -1585,13 +1585,13 @@ function getComparisonCard(lang = 'EN') {
     reply_markup: {
       inline_keyboard: [
         [
-          { text: '🏢 Option 1 ↗', url: 'https://t.me/NickREAKH/2866' },
-          { text: '🌟 Option 2 ↗', url: 'https://t.me/NickREAKH/2834' },
-          { text: '✨ Option 3 ↗', url: 'https://t.me/malaynopsale/20615' }
+          { text: 'Option 1 ↗', url: 'https://t.me/NickREAKH/2866' },
+          { text: 'Option 2 ↗', url: 'https://t.me/NickREAKH/2834' },
+          { text: 'Option 3 ↗', url: 'https://t.me/malaynopsale/20615' }
         ],
-        [{ text: '📅 Book Private Tour / Video Inspection', callback_data: 'btn_book_SALE' }],
-        [{ text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
-        [{ text: '🔄 Search by Specific Criteria', callback_data: 'btn_explore_prop' }]
+        [{ text: 'Book Private Tour / Video Inspection', callback_data: 'btn_book_SALE' }],
+        [{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
+        [{ text: 'Search by Specific Criteria', callback_data: 'btn_explore_prop' }]
       ]
     }
   };
@@ -1606,12 +1606,12 @@ function getOwnerIntakeStart(lang = 'EN') {
       reply_markup: {
         inline_keyboard: [
           [
-            { text: '🏢 コンドミニアム売却 (転売)', callback_data: 'owner_goal_sell' },
-            { text: '🔑 賃貸募集 (テナント付)', callback_data: 'owner_goal_rent' }
+            { text: 'コンドミニアム売却 (転売)', callback_data: 'owner_goal_sell' },
+            { text: '賃貸募集 (テナント付)', callback_data: 'owner_goal_rent' }
           ],
           [
-            { text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' },
-            { text: '🔙 メインメニュー', callback_data: 'menu_main' }
+            { text: '直接相談', url: 'https://t.me/Nick_REAKH' },
+            { text: 'メインメニュー', callback_data: 'menu_main' }
           ]
         ]
       }
@@ -1630,7 +1630,7 @@ function getOwnerIntakeStart(lang = 'EN') {
         ],
         [
           { text: 'Consult with Nick', url: 'https://t.me/Nick_REAKH' },
-          { text: '🔙 Main Menu', callback_data: 'menu_main' }
+          { text: 'Main Menu', callback_data: 'menu_main' }
         ]
       ]
     }
@@ -1666,7 +1666,7 @@ function getLandlordDashboard(unitCode) {
         ],
         [
           { text: 'Adjust Asking Price', callback_data: `owner_price_adj_${code}` },
-          { text: '💬 Strategy Call with Nick', url: 'https://t.me/Nick_REAKH' }
+          { text: 'Strategy Call with Nick', url: 'https://t.me/Nick_REAKH' }
         ]
       ]
     }
@@ -1690,8 +1690,8 @@ function getTourFeedback(unitCode) {
     reply_markup: {
       inline_keyboard: [
         [
-          { text: '📊 Back to Performance Dashboard', callback_data: `owner_refresh_${code}` },
-          { text: '💬 Call Nick Directly', url: 'https://t.me/Nick_REAKH' }
+          { text: 'Back to Performance Dashboard', callback_data: `owner_refresh_${code}` },
+          { text: 'Call Nick Directly', url: 'https://t.me/Nick_REAKH' }
         ]
       ]
     }
@@ -2071,7 +2071,7 @@ async function checkSlaEscalations() {
             { text: 'Advance to Tour', callback_data: `sla_booked_${id}` }
           ],
           [
-            { text: '💬 Message Client', url: lead.userId ? `tg://user?id=${lead.userId}` : 'https://t.me/Nick_REAKH' }
+            { text: 'Message Client', url: lead.userId ? `tg://user?id=${lead.userId}` : 'https://t.me/Nick_REAKH' }
           ]
         ]
       };
@@ -2135,8 +2135,8 @@ async function checkWeeklyDigestScheduler() {
           reply_markup: {
             inline_keyboard: [
               [
-                { text: '📱 View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
-                { text: '💬 Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
+                { text: 'View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
+                { text: 'Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
               ]
             ]
           }
@@ -2157,8 +2157,8 @@ async function checkWeeklyDigestScheduler() {
           parse_mode: 'HTML',
           reply_markup: {
             inline_keyboard: [
-              [{ text: '📱 Open Nick Test Lab', url: 'https://t.me/+olPZyfkgtcQxOTA9' }],
-              [{ text: '⚙️ Scheduler Settings', callback_data: 'sched_status' }]
+              [{ text: 'Open Nick Test Lab', url: 'https://t.me/+olPZyfkgtcQxOTA9' }],
+              [{ text: 'Scheduler Settings', callback_data: 'sched_status' }]
             ]
           }
         })
@@ -2230,10 +2230,10 @@ async function pollUpdates() {
                 reply_markup: {
                   inline_keyboard: [
                     [
-                      { text: '✅ Approve & Promote to Library', callback_data: `admin_approve_ts8_${filename}` },
-                      { text: '❌ Reject & Delete', callback_data: `admin_reject_ts8_${filename}` }
+                      { text: 'Approve & Promote to Library', callback_data: `admin_approve_ts8_${filename}` },
+                      { text: 'Reject & Delete', callback_data: `admin_reject_ts8_${filename}` }
                     ],
-                    [{ text: '📋 « Back to TS8 Price List', callback_data: 'ts8_menu_main' }]
+                    [{ text: '« Back to TS8 Price List', callback_data: 'ts8_menu_main' }]
                   ]
                 }
               })
@@ -2323,8 +2323,8 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '🚀 Open Interactive Mini App', web_app: { url: 'https://propertyhubcambodia.com/telegram-catalog.html' } }],
-                  [{ text: '💬 Connect with Nick Directly', url: 'https://t.me/Nick_REAKH' }]
+                  [{ text: 'Open Interactive Mini App', web_app: { url: 'https://propertyhubcambodia.com/telegram-catalog.html' } }],
+                  [{ text: 'Connect with Nick Directly', url: 'https://t.me/Nick_REAKH' }]
                 ]
               }
             })
@@ -2353,8 +2353,8 @@ async function pollUpdates() {
                 reply_markup: {
                   inline_keyboard: [
                     [
-                      { text: '📱 View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
-                      { text: '💬 Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
+                      { text: 'View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
+                      { text: 'Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
                     ]
                   ]
                 }
@@ -2369,7 +2369,7 @@ async function pollUpdates() {
                 parse_mode: 'HTML',
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '📱 View in Nick Test Lab', url: 'https://t.me/+olPZyfkgtcQxOTA9' }]
+                    [{ text: 'View in Nick Test Lab', url: 'https://t.me/+olPZyfkgtcQxOTA9' }]
                   ]
                 }
               })
@@ -2401,8 +2401,8 @@ async function pollUpdates() {
                 parse_mode: 'HTML',
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '🚀 Approve & Broadcast to Channel', callback_data: 'digest_broadcast_now' }],
-                    [{ text: '💬 Discuss with Team', url: 'https://t.me/Nick_REAKH' }]
+                    [{ text: 'Approve & Broadcast to Channel', callback_data: 'digest_broadcast_now' }],
+                    [{ text: 'Discuss with Team', url: 'https://t.me/Nick_REAKH' }]
                   ]
                 }
               })
@@ -2431,7 +2431,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '📰 Preview Draft', callback_data: 'sched_preview' }, { text: '🚀 Broadcast Now', callback_data: 'digest_broadcast_now' }],
+                  [{ text: 'Preview Draft', callback_data: 'sched_preview' }, { text: 'Broadcast Now', callback_data: 'digest_broadcast_now' }],
                   [{ text: digestSchedule.autoBroadcast ? '⏸️ Pause Autopilot' : '▶️ Enable Autopilot', callback_data: 'sched_toggle' }]
                 ]
               }
@@ -2801,8 +2801,8 @@ async function pollUpdates() {
               reply_markup: {
                 inline_keyboard: [
                   [
-                    { text: '📱 View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
-                    { text: '💬 Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
+                    { text: 'View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
+                    { text: 'Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
                   ]
                 ]
               }
@@ -3091,7 +3091,7 @@ async function pollUpdates() {
                     reply_markup: {
                       inline_keyboard: [
                         [{ text: `« Back to ${proj.name} Inventory`, callback_data: `menu_${shortPid}` }],
-                        [{ text: '🏛️ All Projects Directory', callback_data: 'menu_projects' }]
+                        [{ text: 'All Projects Directory', callback_data: 'menu_projects' }]
                       ]
                     }
                   })
@@ -3118,11 +3118,11 @@ async function pollUpdates() {
                 console.log(`🏢 Disambiguation needed for unit ${parsed.unitCode} (${matches.length} matches) for ${senderName} (${chatId})`);
                 const buttons = matches.map(m => [
                   {
-                    text: `🏢 ${m.project.name} · Unit ${m.unit.unitCode}`,
+                    text: `${m.project.name} · Unit ${m.unit.unitCode}`,
                     callback_data: `prop_unit_${m.project.projectId}__${m.unit.unitCode}`
                   }
                 ]);
-                buttons.push([{ text: '🏛️ All Projects Directory', callback_data: 'menu_projects' }]);
+                buttons.push([{ text: 'All Projects Directory', callback_data: 'menu_projects' }]);
 
                 await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
                   method: 'POST',
@@ -3223,9 +3223,9 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '🚀 Approve & Broadcast to Channel', callback_data: 'publish_article_now' }],
-                  [{ text: '📱 Preview Property Color Card', callback_data: 'btn_view_TS8' }],
-                  [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+                  [{ text: 'Approve & Broadcast to Channel', callback_data: 'publish_article_now' }],
+                  [{ text: 'Preview Property Color Card', callback_data: 'btn_view_TS8' }],
+                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
                 ]
               }
             })
@@ -3268,15 +3268,15 @@ async function pollUpdates() {
 
           const bookKeyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '🏢 現地対面内覧（プノンペン）', callback_data: 'tour_inperson_PORTFOLIO' }],
-              [{ text: '🎥 オンライン・ビデオ生中継（日本・海外から）', callback_data: 'tour_video_PORTFOLIO' }],
-              [{ text: '🔙 メインメニュー', callback_data: 'menu_main' }]
+              [{ text: '現地対面内覧（プノンペン）', callback_data: 'tour_inperson_PORTFOLIO' }],
+              [{ text: 'オンライン・ビデオ生中継（日本・海外から）', callback_data: 'tour_video_PORTFOLIO' }],
+              [{ text: 'メインメニュー', callback_data: 'menu_main' }]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '🏢 In-Person Walking Tour (Phnom Penh)', callback_data: 'tour_inperson_PORTFOLIO' }],
-              [{ text: '🎥 Overseas Live Video Walkthrough', callback_data: 'tour_video_PORTFOLIO' }],
-              [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+              [{ text: 'In-Person Walking Tour (Phnom Penh)', callback_data: 'tour_inperson_PORTFOLIO' }],
+              [{ text: 'Overseas Live Video Walkthrough', callback_data: 'tour_video_PORTFOLIO' }],
+              [{ text: 'Main Menu', callback_data: 'menu_main' }]
             ]
           };
 
@@ -3351,9 +3351,9 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '💬 Chat Directly with Nick ↗', url: 'https://t.me/Nick_REAKH' }],
-                  [{ text: '🏢 Explore Property Questionnaire', callback_data: 'btn_explore_prop' }],
-                  [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+                  [{ text: 'Chat Directly with Nick ↗', url: 'https://t.me/Nick_REAKH' }],
+                  [{ text: 'Explore Property Questionnaire', callback_data: 'btn_explore_prop' }],
+                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
                 ]
               }
             })
@@ -3419,7 +3419,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '💬 Message Client', url: `tg://user?id=${chatId}` }]
+                  [{ text: 'Message Client', url: `tg://user?id=${chatId}` }]
                 ]
               }
             })
@@ -3483,7 +3483,7 @@ async function pollUpdates() {
                 `▫️ <b>Location:</b> ${m.location}\n` +
                 `▫️ <b>Listing Photos:</b> <a href="${m.link}">View Details ↗</a></blockquote>\n\n`;
 
-              buttonsRow.push({ text: `${icon} Option ${num} ↗`, url: m.link });
+              buttonsRow.push({ text: `Option ${num} ↗`, url: m.link });
             });
 
             cardText += `<blockquote>All units verified under Realestate.com.kh advisory standards. Tap below to view details, request custom sourcing, or consult with Nick:</blockquote>`;
@@ -3491,10 +3491,10 @@ async function pollUpdates() {
             const searchKeyboard = {
               inline_keyboard: [
                 buttonsRow,
-                [{ text: '🎯 Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
-                [{ text: '📅 Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }],
-                [{ text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
-                [{ text: '🔄 Explore Properties (Full Menu)', callback_data: 'btn_explore_prop' }]
+                [{ text: 'Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
+                [{ text: 'Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }],
+                [{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
+                [{ text: 'Explore Properties (Full Menu)', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -3523,7 +3523,7 @@ async function pollUpdates() {
                 parse_mode: 'HTML',
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '💬 Message Client', url: `tg://user?id=${chatId}` }]
+                    [{ text: 'Message Client', url: `tg://user?id=${chatId}` }]
                   ]
                 }
               })
@@ -3553,7 +3553,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '💬 Message Client', url: `tg://user?id=${chatId}` }]
+                  [{ text: 'Message Client', url: `tg://user?id=${chatId}` }]
                 ]
               }
             })
@@ -3900,8 +3900,8 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: `❌ Mark ${nextUnit.unitCode} as Sold`, callback_data: `admin_sold_ts7_${nextUnit.unitCode}` }],
-                  [{ text: '🔄 Reset All TS7 Units to Available', callback_data: 'admin_reset_ts7' }]
+                  [{ text: `Mark ${nextUnit.unitCode} as Sold`, callback_data: `admin_sold_ts7_${nextUnit.unitCode}` }],
+                  [{ text: 'Reset All TS7 Units to Available', callback_data: 'admin_reset_ts7' }]
                 ]
               }
             })
@@ -3931,8 +3931,8 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: `❌ Mark ${resetUnit.unitCode} as Sold`, callback_data: `admin_sold_ts7_${resetUnit.unitCode}` }],
-                  [{ text: '🔄 Reset All TS7 Units to Available', callback_data: 'admin_reset_ts7' }]
+                  [{ text: `Mark ${resetUnit.unitCode} as Sold`, callback_data: `admin_sold_ts7_${resetUnit.unitCode}` }],
+                  [{ text: 'Reset All TS7 Units to Available', callback_data: 'admin_reset_ts7' }]
                 ]
               }
             })
@@ -4041,7 +4041,7 @@ async function pollUpdates() {
                 text: `✅ <b>APPROVED & PROMOTED TO VERIFIED LIBRARY</b>\n\nFile <code>${filename}</code> has been moved from quarantine into active TS8 Price List repository.`,
                 parse_mode: 'HTML',
                 reply_markup: {
-                  inline_keyboard: [[{ text: '📋 « Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
+                  inline_keyboard: [[{ text: '« Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
                 }
               })
             });
@@ -4086,7 +4086,7 @@ async function pollUpdates() {
                 text: `❌ <b>FILE REJECTED & REMOVED</b>\n\nQuarantined file <code>${filename}</code> was deleted. No changes were made to active library.`,
                 parse_mode: 'HTML',
                 reply_markup: {
-                  inline_keyboard: [[{ text: '📋 « Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
+                  inline_keyboard: [[{ text: '« Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
                 }
               })
             });
@@ -4129,16 +4129,16 @@ async function pollUpdates() {
                     { text: '④ 3 & 4-Bed ($177K+)', callback_data: 'ts8_cat_34bed' }
                   ],
                   [
-                    { text: '⚡ Lowest Project Entry ($101,990)', callback_data: 'ts8_calc_45AO' },
-                    { text: '🏙️ Top Penthouse ($245,157)', callback_data: 'ts8_calc_45AA' }
+                    { text: 'Lowest Project Entry ($101,990)', callback_data: 'ts8_calc_45AO' },
+                    { text: 'Top Penthouse ($245,157)', callback_data: 'ts8_calc_45AA' }
                   ],
                   [
-                    { text: '🖼️ Standard Price Sheet', callback_data: 'ts8_img_std' },
-                    { text: '🖼️ Premium Price Matrix', callback_data: 'ts8_img_prem' }
+                    { text: 'Standard Price Sheet', callback_data: 'ts8_img_std' },
+                    { text: 'Premium Price Matrix', callback_data: 'ts8_img_prem' }
                   ],
                   [
-                    { text: '📤 Upload New Developer Sheet', callback_data: 'ts8_upload_prompt' },
-                    { text: '🔄 Reset All Units', callback_data: 'admin_reset_ts8' }
+                    { text: 'Upload New Developer Sheet', callback_data: 'ts8_upload_prompt' },
+                    { text: 'Reset All Units', callback_data: 'admin_reset_ts8' }
                   ]
                 ]
               }
@@ -4175,7 +4175,7 @@ async function pollUpdates() {
             formData.append('caption', `📋 <b>TIME SQUARE 8 · STANDARD DUPLEX PRICE SHEET</b>\n▫️ <i>Verified Source: 2026-11-20</i>\n▫️ 1-Bed ($101K+), 2-Bed ($143K+), 3-Bed ($177K+), 4-Bed ($245K)`);
             formData.append('parse_mode', 'HTML');
             formData.append('reply_markup', JSON.stringify({
-              inline_keyboard: [[{ text: '📋 « Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
+              inline_keyboard: [[{ text: '« Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
             }));
             await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
           }
@@ -4199,7 +4199,7 @@ async function pollUpdates() {
             formData.append('caption', `🌟 <b>TIME SQUARE 8 · PREMIUM DUPLEX 1-BED (85 sqm) MATRIX</b>\n▫️ Floors 41F to 47F · Columns B1, B2, C1, C2\n▫️ Net Prices from $108,991 USD ($1,090 / mo)`);
             formData.append('parse_mode', 'HTML');
             formData.append('reply_markup', JSON.stringify({
-              inline_keyboard: [[{ text: '📋 « Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
+              inline_keyboard: [[{ text: '« Back to TS8 Price List', callback_data: 'ts8_menu_main' }]]
             }));
             await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
           }
@@ -4230,7 +4230,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '❌ Cancel Upload', callback_data: 'ts8_menu_main' }]
+                  [{ text: 'Cancel Upload', callback_data: 'ts8_menu_main' }]
                 ]
               }
             })
@@ -4276,7 +4276,7 @@ async function pollUpdates() {
             }
             keyboard.push(row);
           }
-          keyboard.push([{ text: '📋 « Back to TS8 Overview', callback_data: 'ts8_menu_main' }]);
+          keyboard.push([{ text: '« Back to TS8 Overview', callback_data: 'ts8_menu_main' }]);
 
           const text = `🏢 <b>TIME SQUARE 8 · ${catTitle}</b>\n` +
             `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
@@ -4337,19 +4337,19 @@ async function pollUpdates() {
 
             const buyKeyboard = isJP ? {
               inline_keyboard: [
-                [{ text: '💰 5万ドル未満（約760万円以下 / 利回り重視）', callback_data: 'lead_budget_under50' }],
-                [{ text: '💰 5万〜10万ドル（約760万〜1,520万円 / 1〜2LDK）', callback_data: 'lead_budget_50to100' }],
-                [{ text: '💰 10万〜20万ドル（約1,520万〜3,040万円 / 高級高層）', callback_data: 'lead_budget_100to200' }],
-                [{ text: '💰 20万ドル以上（約3,040万円以上 / 旗艦・ペントハウス）', callback_data: 'lead_budget_200plus' }],
-                [{ text: '🔙 戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
+                [{ text: '5万ドル未満（約760万円以下 / 利回り重視）', callback_data: 'lead_budget_under50' }],
+                [{ text: '5万〜10万ドル（約760万〜1,520万円 / 1〜2LDK）', callback_data: 'lead_budget_50to100' }],
+                [{ text: '10万〜20万ドル（約1,520万〜3,040万円 / 高級高層）', callback_data: 'lead_budget_100to200' }],
+                [{ text: '20万ドル以上（約3,040万円以上 / 旗艦・ペントハウス）', callback_data: 'lead_budget_200plus' }],
+                [{ text: '戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
               ]
             } : {
               inline_keyboard: [
-                [{ text: '💰 Under $50,000 USD (Urgent Cash Flow)', callback_data: 'lead_budget_under50' }],
-                [{ text: '💰 $50,000 – $100,000 USD (Prime 1-2BR)', callback_data: 'lead_budget_50to100' }],
-                [{ text: '💰 $100,000 – $200,000 USD (Luxury High-Rise)', callback_data: 'lead_budget_100to200' }],
-                [{ text: '💰 $200,000+ USD (Flagship & Penthouses)', callback_data: 'lead_budget_200plus' }],
-                [{ text: '🔙 Back to Goal', callback_data: 'btn_explore_prop' }]
+                [{ text: 'Under $50,000 USD (Urgent Cash Flow)', callback_data: 'lead_budget_under50' }],
+                [{ text: '$50,000 – $100,000 USD (Prime 1-2BR)', callback_data: 'lead_budget_50to100' }],
+                [{ text: '$100,000 – $200,000 USD (Luxury High-Rise)', callback_data: 'lead_budget_100to200' }],
+                [{ text: '$200,000+ USD (Flagship & Penthouses)', callback_data: 'lead_budget_200plus' }],
+                [{ text: 'Back to Goal', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -4378,17 +4378,17 @@ async function pollUpdates() {
 
             const rentKeyboard = isJP ? {
               inline_keyboard: [
-                [{ text: '💵 月額 $400 – $650 USD（スタジオ / 1LDK）', callback_data: 'lead_budget_rent_low' }],
-                [{ text: '💵 月額 $700 – $1,200 USD（高級 1〜2LDK）', callback_data: 'lead_budget_rent_mid' }],
-                [{ text: '💵 月額 $1,500+ USD（エグゼクティブ / 3LDK+）', callback_data: 'lead_budget_rent_high' }],
-                [{ text: '🔙 戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
+                [{ text: '月額 $400 – $650 USD（スタジオ / 1LDK）', callback_data: 'lead_budget_rent_low' }],
+                [{ text: '月額 $700 – $1,200 USD（高級 1〜2LDK）', callback_data: 'lead_budget_rent_mid' }],
+                [{ text: '月額 $1,500+ USD（エグゼクティブ / 3LDK+）', callback_data: 'lead_budget_rent_high' }],
+                [{ text: '戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
               ]
             } : {
               inline_keyboard: [
-                [{ text: '💵 $400 – $650 / month (Studio / 1BR)', callback_data: 'lead_budget_rent_low' }],
-                [{ text: '💵 $700 – $1,200 / month (Luxury 1-2BR)', callback_data: 'lead_budget_rent_mid' }],
-                [{ text: '💵 $1,500+ / month (Executive / 3BR)', callback_data: 'lead_budget_rent_high' }],
-                [{ text: '🔙 Back to Goal', callback_data: 'btn_explore_prop' }]
+                [{ text: '$400 – $650 / month (Studio / 1BR)', callback_data: 'lead_budget_rent_low' }],
+                [{ text: '$700 – $1,200 / month (Luxury 1-2BR)', callback_data: 'lead_budget_rent_mid' }],
+                [{ text: '$1,500+ / month (Executive / 3BR)', callback_data: 'lead_budget_rent_high' }],
+                [{ text: 'Back to Goal', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -4421,8 +4421,8 @@ async function pollUpdates() {
                   inline_keyboard: [
                     [{ text: 'Sell My Condo', callback_data: 'owner_goal_sell' }],
                     [{ text: 'Rent My Condo', callback_data: 'owner_goal_rent' }],
-                    [{ text: '💬 Connect Directly with Nick', url: 'https://t.me/Nick_REAKH' }],
-                    [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+                    [{ text: 'Connect Directly with Nick', url: 'https://t.me/Nick_REAKH' }],
+                    [{ text: 'Main Menu', callback_data: 'menu_main' }]
                   ]
                 }
               })
@@ -4446,17 +4446,17 @@ async function pollUpdates() {
 
             const rentKeyboard = isJP ? {
               inline_keyboard: [
-                [{ text: '💵 月額 $400 – $650 USD（スタジオ / 1LDK）', callback_data: 'lead_budget_rent_low' }],
-                [{ text: '💵 月額 $700 – $1,200 USD（高級 1〜2LDK）', callback_data: 'lead_budget_rent_mid' }],
-                [{ text: '💵 月額 $1,500+ USD（エグゼクティブ / 3LDK+）', callback_data: 'lead_budget_rent_high' }],
-                [{ text: '🔙 戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
+                [{ text: '月額 $400 – $650 USD（スタジオ / 1LDK）', callback_data: 'lead_budget_rent_low' }],
+                [{ text: '月額 $700 – $1,200 USD（高級 1〜2LDK）', callback_data: 'lead_budget_rent_mid' }],
+                [{ text: '月額 $1,500+ USD（エグゼクティブ / 3LDK+）', callback_data: 'lead_budget_rent_high' }],
+                [{ text: '戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
               ]
             } : {
               inline_keyboard: [
-                [{ text: '💵 $400 – $650 / month (Studio / 1BR)', callback_data: 'lead_budget_rent_low' }],
-                [{ text: '💵 $700 – $1,200 / month (Luxury 1-2BR)', callback_data: 'lead_budget_rent_mid' }],
-                [{ text: '💵 $1,500+ / month (Executive / 3BR)', callback_data: 'lead_budget_rent_high' }],
-                [{ text: '🔙 Back to Goal', callback_data: 'btn_explore_prop' }]
+                [{ text: '$400 – $650 / month (Studio / 1BR)', callback_data: 'lead_budget_rent_low' }],
+                [{ text: '$700 – $1,200 / month (Luxury 1-2BR)', callback_data: 'lead_budget_rent_mid' }],
+                [{ text: '$1,500+ / month (Executive / 3BR)', callback_data: 'lead_budget_rent_high' }],
+                [{ text: 'Back to Goal', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -4478,19 +4478,19 @@ async function pollUpdates() {
 
             const buyKeyboard = isJP ? {
               inline_keyboard: [
-                [{ text: '💰 5万ドル未満（約760万円以下 / 利回り重視）', callback_data: 'lead_budget_under50' }],
-                [{ text: '💰 5万〜10万ドル（約760万〜1,520万円 / 1〜2LDK）', callback_data: 'lead_budget_50to100' }],
-                [{ text: '💰 10万〜20万ドル（約1,520万〜3,040万円 / 高級高層）', callback_data: 'lead_budget_100to200' }],
-                [{ text: '💰 20万ドル以上（約3,040万円以上 / 旗艦・ペントハウス）', callback_data: 'lead_budget_200plus' }],
-                [{ text: '🔙 戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
+                [{ text: '5万ドル未満（約760万円以下 / 利回り重視）', callback_data: 'lead_budget_under50' }],
+                [{ text: '5万〜10万ドル（約760万〜1,520万円 / 1〜2LDK）', callback_data: 'lead_budget_50to100' }],
+                [{ text: '10万〜20万ドル（約1,520万〜3,040万円 / 高級高層）', callback_data: 'lead_budget_100to200' }],
+                [{ text: '20万ドル以上（約3,040万円以上 / 旗艦・ペントハウス）', callback_data: 'lead_budget_200plus' }],
+                [{ text: '戻る (売買 / 賃貸 選択)', callback_data: 'btn_explore_prop' }]
               ]
             } : {
               inline_keyboard: [
-                [{ text: '💰 Under $50,000 USD (Urgent Cash Flow)', callback_data: 'lead_budget_under50' }],
-                [{ text: '💰 $50,000 – $100,000 USD (Prime 1-2BR)', callback_data: 'lead_budget_50to100' }],
-                [{ text: '💰 $100,000 – $200,000 USD (Luxury High-Rise)', callback_data: 'lead_budget_100to200' }],
-                [{ text: '💰 $200,000+ USD (Flagship & Penthouses)', callback_data: 'lead_budget_200plus' }],
-                [{ text: '🔙 Back to Goal', callback_data: 'btn_explore_prop' }]
+                [{ text: 'Under $50,000 USD (Urgent Cash Flow)', callback_data: 'lead_budget_under50' }],
+                [{ text: '$50,000 – $100,000 USD (Prime 1-2BR)', callback_data: 'lead_budget_50to100' }],
+                [{ text: '$100,000 – $200,000 USD (Luxury High-Rise)', callback_data: 'lead_budget_100to200' }],
+                [{ text: '$200,000+ USD (Flagship & Penthouses)', callback_data: 'lead_budget_200plus' }],
+                [{ text: 'Back to Goal', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -4574,29 +4574,29 @@ async function pollUpdates() {
           const locKeyboard = isJP ? {
             inline_keyboard: [
               [
-                { text: '📍 BKK1', callback_data: 'lead_loc_bkk1' },
-                { text: '📍 トンレバサック', callback_data: 'lead_loc_tb' }
+                { text: 'BKK1', callback_data: 'lead_loc_bkk1' },
+                { text: 'トンレバサック', callback_data: 'lead_loc_tb' }
               ],
               [
-                { text: '📍 桑園（TTP）', callback_data: 'lead_loc_ttp' },
-                { text: '🌐 エリア不問', callback_data: 'lead_loc_any' }
+                { text: '桑園（TTP）', callback_data: 'lead_loc_ttp' },
+                { text: 'エリア不問', callback_data: 'lead_loc_any' }
               ],
               [
-                { text: '🔙 戻る (ご予算選択)', callback_data: 'lead_back_budget' }
+                { text: '戻る (ご予算選択)', callback_data: 'lead_back_budget' }
               ]
             ]
           } : {
             inline_keyboard: [
               [
-                { text: '📍 BKK1', callback_data: 'lead_loc_bkk1' },
-                { text: '📍 Tonle Bassac', callback_data: 'lead_loc_tb' }
+                { text: 'BKK1', callback_data: 'lead_loc_bkk1' },
+                { text: 'Tonle Bassac', callback_data: 'lead_loc_tb' }
               ],
               [
-                { text: '📍 Chamkarmon (TTP)', callback_data: 'lead_loc_ttp' },
-                { text: '🌐 Any Prime District', callback_data: 'lead_loc_any' }
+                { text: 'Chamkarmon (TTP)', callback_data: 'lead_loc_ttp' },
+                { text: 'Any Prime District', callback_data: 'lead_loc_any' }
               ],
               [
-                { text: '🔙 Back to Budget', callback_data: 'lead_back_budget' }
+                { text: 'Back to Budget', callback_data: 'lead_back_budget' }
               ]
             ]
           };
@@ -4921,41 +4921,41 @@ async function pollUpdates() {
           const resultKeyboard = isJP ? {
             inline_keyboard: [
               [
-                { text: '🏢 候補 1 ↗', url: anchorUnit.link },
-                { text: '🌟 候補 2 ↗', url: sweetUnit.link },
-                { text: '✨ 候補 3 ↗', url: altUnit.link }
+                { text: '候補 1 ↗', url: anchorUnit.link },
+                { text: '候補 2 ↗', url: sweetUnit.link },
+                { text: '候補 3 ↗', url: altUnit.link }
               ],
               [
-                { text: '📂 他の候補3件を見る ❯', callback_data: 'portfolio_more_matches' }
+                { text: '他の候補3件を見る', callback_data: 'portfolio_more_matches' }
               ],
               [
-                { text: '🎯 Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }
+                { text: 'Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }
               ],
               [
-                { text: '📅 プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_PORTFOLIO' }
+                { text: 'プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_PORTFOLIO' }
               ],
               [
-                { text: '🔄 条件を変更する', callback_data: 'btn_explore_prop' }
+                { text: '条件を変更する', callback_data: 'btn_explore_prop' }
               ]
             ]
           } : {
             inline_keyboard: [
               [
-                { text: '🏢 Option 1 ↗', url: anchorUnit.link },
-                { text: '🌟 Option 2 ↗', url: sweetUnit.link },
-                { text: '✨ Option 3 ↗', url: altUnit.link }
+                { text: 'Option 1 ↗', url: anchorUnit.link },
+                { text: 'Option 2 ↗', url: sweetUnit.link },
+                { text: 'Option 3 ↗', url: altUnit.link }
               ],
               [
-                { text: '📂 View Next 3 Matches ❯', callback_data: 'portfolio_more_matches' }
+                { text: 'View Next 3 Matches', callback_data: 'portfolio_more_matches' }
               ],
               [
-                { text: '🎯 Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }
+                { text: 'Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }
               ],
               [
-                { text: '📅 Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }
+                { text: 'Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }
               ],
               [
-                { text: '🔄 Adjust Search Criteria', callback_data: 'btn_explore_prop' }
+                { text: 'Adjust Search Criteria', callback_data: 'btn_explore_prop' }
               ]
             ]
           };
@@ -5004,7 +5004,7 @@ async function pollUpdates() {
                     { text: 'Advance to Tour', callback_data: `sla_booked_${inquiryLeadId}` }
                   ],
                   [
-                    { text: '💬 Message Client', url: `tg://user?id=${user.id}` }
+                    { text: 'Message Client', url: `tg://user?id=${user.id}` }
                   ]
                 ]
               }
@@ -5093,17 +5093,17 @@ async function pollUpdates() {
 
             const emptyKeyboard = isJP ? {
               inline_keyboard: [
-                [{ text: '🎯 Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }],
-                [{ text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
-                [{ text: '🔙 おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
-                [{ text: '🔄 条件を変更する', callback_data: 'btn_explore_prop' }]
+                [{ text: 'Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }],
+                [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
+                [{ text: 'おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
+                [{ text: '条件を変更する', callback_data: 'btn_explore_prop' }]
               ]
             } : {
               inline_keyboard: [
-                [{ text: '🎯 Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
-                [{ text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
-                [{ text: '🔙 Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
-                [{ text: '🔄 Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
+                [{ text: 'Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
+                [{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
+                [{ text: 'Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
+                [{ text: 'Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
               ]
             };
 
@@ -5174,26 +5174,26 @@ async function pollUpdates() {
               `▫️ <b>${isJP ? 'エリア：' : 'Location:'}</b> ${item.location}\n` +
               `▫️ <b>${isJP ? '写真・詳細：' : 'Listing Photos:'}</b> <a href="${item.link}">${detailsLabel}</a></blockquote>\n\n`;
 
-            buttonsRow.push({ text: `${icon} ${isJP ? '候補 ' + num : 'Option ' + num} ↗`, url: item.link });
+            buttonsRow.push({ text: `${isJP ? "候補 " + num : "Option " + num} ↗`, url: item.link });
           });
 
           moreText += `<blockquote>Tap Option 4, 5, or 6 below to view original photos and floor plans on Telegram.\n\n⚡ <i>Still haven't found the right match? Tap "Request Custom Sourcing" to have Nick check off-market inventory.</i></blockquote>`;
 
           const moreKeyboard = isJP ? {
             inline_keyboard: [
-              buttonsRow.map((b, i) => ({ text: `${icons[i]} 候補 ${labels[i]} ↗`, url: b.url })),
-              [{ text: '🎯 Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }],
-              [{ text: '📅 プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_PORTFOLIO' }],
-              [{ text: '🔙 おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
-              [{ text: '🔄 条件を変更する', callback_data: 'btn_explore_prop' }]
+              buttonsRow.map((b, i) => ({ text: `候補 ${labels[i]} ↗`, url: b.url })),
+              [{ text: 'Nickに特別オーダー・未公開物件を依頼', callback_data: 'btn_custom_search' }],
+              [{ text: 'プライベート内覧・ビデオ案内を予約', callback_data: 'btn_book_PORTFOLIO' }],
+              [{ text: 'おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
+              [{ text: '条件を変更する', callback_data: 'btn_explore_prop' }]
             ]
           } : {
             inline_keyboard: [
               buttonsRow,
-              [{ text: '🎯 Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
-              [{ text: '📅 Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }],
-              [{ text: '🔙 Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
-              [{ text: '🔄 Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
+              [{ text: 'Request Custom Sourcing from Nick', callback_data: 'btn_custom_search' }],
+              [{ text: 'Book Private Tour / Video Inspection', callback_data: 'btn_book_PORTFOLIO' }],
+              [{ text: 'Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
+              [{ text: 'Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
             ]
           };
 
@@ -5270,15 +5270,15 @@ async function pollUpdates() {
 
           const customKeyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
-              [{ text: '🔙 おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
-              [{ text: '🔄 条件を変更する', callback_data: 'btn_explore_prop' }]
+              [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'おすすめ3候補に戻る', callback_data: 'portfolio_back_top3' }],
+              [{ text: '条件を変更する', callback_data: 'btn_explore_prop' }]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
-              [{ text: '🔙 Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
-              [{ text: '🔄 Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
+              [{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Back to Top 3 Matches', callback_data: 'portfolio_back_top3' }],
+              [{ text: 'Adjust Search Criteria', callback_data: 'btn_explore_prop' }]
             ]
           };
 
@@ -5368,15 +5368,15 @@ async function pollUpdates() {
 
           const bookKeyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '🏢 現地対面内覧（プノンペン）', callback_data: `tour_inperson_${unit}` }],
-              [{ text: '🎥 オンライン・ビデオ生中継（日本・海外から）', callback_data: `tour_video_${unit}` }],
-              [backBtn, { text: '🔙 メインメニュー', callback_data: 'menu_main' }]
+              [{ text: '現地対面内覧（プノンペン）', callback_data: `tour_inperson_${unit}` }],
+              [{ text: 'オンライン・ビデオ生中継（日本・海外から）', callback_data: `tour_video_${unit}` }],
+              [backBtn, { text: 'メインメニュー', callback_data: 'menu_main' }]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '🏢 In-Person Walking Tour (Phnom Penh)', callback_data: `tour_inperson_${unit}` }],
-              [{ text: '🎥 Overseas Live Video Walkthrough', callback_data: `tour_video_${unit}` }],
-              [backBtn, { text: '🔙 Main Menu', callback_data: 'menu_main' }]
+              [{ text: 'In-Person Walking Tour (Phnom Penh)', callback_data: `tour_inperson_${unit}` }],
+              [{ text: 'Overseas Live Video Walkthrough', callback_data: `tour_video_${unit}` }],
+              [backBtn, { text: 'Main Menu', callback_data: 'menu_main' }]
             ]
           };
 
@@ -5440,18 +5440,18 @@ async function pollUpdates() {
 
           const confirmKeyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
               [
                 backBtn,
-                { text: '🔙 メインメニュー', callback_data: 'menu_main' }
+                { text: 'メインメニュー', callback_data: 'menu_main' }
               ]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Connect with Nick (@Nick_REAKH) ↗', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Connect with Nick (@Nick_REAKH) ↗', url: 'https://t.me/Nick_REAKH' }],
               [
                 backBtn,
-                { text: '🔙 Main Menu', callback_data: 'menu_main' }
+                { text: 'Main Menu', callback_data: 'menu_main' }
               ]
             ]
           };
@@ -5480,7 +5480,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '💬 Message Client', url: `tg://user?id=${user.id}` }],
+                  [{ text: 'Message Client', url: `tg://user?id=${user.id}` }],
                   [{ text: 'Mark Scheduled', callback_data: `sla_booked_${tourLeadId}` }]
                 ]
               }
@@ -5505,7 +5505,7 @@ async function pollUpdates() {
                     { text: 'Advance to Tour', callback_data: `sla_booked_${tourLeadId}` }
                   ],
                   [
-                    { text: '💬 Message Client', url: `tg://user?id=${user.id}` }
+                    { text: 'Message Client', url: `tg://user?id=${user.id}` }
                   ]
                 ]
               }
@@ -5816,25 +5816,25 @@ async function pollUpdates() {
 
           const keyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '🏷️ 税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' },
-                { text: '💸 国際送金・米ドル決済', callback_data: 'legal_transfers' }
+                { text: '税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' },
+                { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' }
               ],
               [
-                { text: '🔙 法務ガイド目次', callback_data: 'legal_back' },
+                { text: '法務ガイド目次', callback_data: 'legal_back' },
                 { text: 'メインメニュー', callback_data: 'menu_main' }
               ]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '🏷️ Taxes & Fees', callback_data: 'legal_taxes' },
-                { text: '💸 Bank Wires & USDT', callback_data: 'legal_transfers' }
+                { text: 'Taxes & Fees', callback_data: 'legal_taxes' },
+                { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' }
               ],
               [
-                { text: '🔙 Legal Guide Menu', callback_data: 'legal_back' },
+                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
                 { text: 'Main Menu', callback_data: 'menu_main' }
               ]
             ]
@@ -5877,25 +5877,25 @@ async function pollUpdates() {
 
           const keyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 外国人所有法', callback_data: 'legal_strata' },
-                { text: '💸 国際送金・米ドル決済', callback_data: 'legal_transfers' }
+                { text: '外国人所有法', callback_data: 'legal_strata' },
+                { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' }
               ],
               [
-                { text: '🔙 法務ガイド目次', callback_data: 'legal_back' },
+                { text: '法務ガイド目次', callback_data: 'legal_back' },
                 { text: 'メインメニュー', callback_data: 'menu_main' }
               ]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 Strata Title Law', callback_data: 'legal_strata' },
-                { text: '💸 Bank Wires & USDT', callback_data: 'legal_transfers' }
+                { text: 'Strata Title Law', callback_data: 'legal_strata' },
+                { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' }
               ],
               [
-                { text: '🔙 Legal Guide Menu', callback_data: 'legal_back' },
+                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
                 { text: 'Main Menu', callback_data: 'menu_main' }
               ]
             ]
@@ -5934,25 +5934,25 @@ async function pollUpdates() {
 
           const keyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 外国人所有法', callback_data: 'legal_strata' },
-                { text: '🔑 現地賃貸管理', callback_data: 'legal_management' }
+                { text: '外国人所有法', callback_data: 'legal_strata' },
+                { text: '現地賃貸管理', callback_data: 'legal_management' }
               ],
               [
-                { text: '🔙 法務ガイド目次', callback_data: 'legal_back' },
+                { text: '法務ガイド目次', callback_data: 'legal_back' },
                 { text: 'メインメニュー', callback_data: 'menu_main' }
               ]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 Strata Title Law', callback_data: 'legal_strata' },
-                { text: '🔑 Property Management', callback_data: 'legal_management' }
+                { text: 'Strata Title Law', callback_data: 'legal_strata' },
+                { text: 'Property Management', callback_data: 'legal_management' }
               ],
               [
-                { text: '🔙 Legal Guide Menu', callback_data: 'legal_back' },
+                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
                 { text: 'Main Menu', callback_data: 'menu_main' }
               ]
             ]
@@ -5993,25 +5993,25 @@ async function pollUpdates() {
 
           const keyboard = isJP ? {
             inline_keyboard: [
-              [{ text: '💬 直接相談', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 外国人所有法', callback_data: 'legal_strata' },
-                { text: '🏷️ 税制・登記費用', callback_data: 'legal_taxes' }
+                { text: '外国人所有法', callback_data: 'legal_strata' },
+                { text: '税制・登記費用', callback_data: 'legal_taxes' }
               ],
               [
-                { text: '🔙 法務ガイド目次', callback_data: 'legal_back' },
+                { text: '法務ガイド目次', callback_data: 'legal_back' },
                 { text: 'メインメニュー', callback_data: 'menu_main' }
               ]
             ]
           } : {
             inline_keyboard: [
-              [{ text: '💬 Consult with us', url: 'https://t.me/Nick_REAKH' }],
+              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
               [
-                { text: '📜 Strata Title Law', callback_data: 'legal_strata' },
-                { text: '🏷️ Taxes & Fees', callback_data: 'legal_taxes' }
+                { text: 'Strata Title Law', callback_data: 'legal_strata' },
+                { text: 'Taxes & Fees', callback_data: 'legal_taxes' }
               ],
               [
-                { text: '🔙 Legal Guide Menu', callback_data: 'legal_back' },
+                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
                 { text: 'Main Menu', callback_data: 'menu_main' }
               ]
             ]
@@ -6376,11 +6376,11 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '🏢 Time Square Series (TS8 / TS306 / TS9)', callback_data: 'owner_proj_TS' }],
-                  [{ text: '📍 BKK1 / Chamkarmon Center', callback_data: 'owner_proj_BKK' }],
-                  [{ text: '📍 Toul Tompoung (Russian Market)', callback_data: 'owner_proj_TTP' }],
-                  [{ text: '🏙️ Other District (Daun Penh / Chroy Changvar)', callback_data: 'owner_proj_OTHER' }],
-                  [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+                  [{ text: 'Time Square Series (TS8 / TS306 / TS9)', callback_data: 'owner_proj_TS' }],
+                  [{ text: 'BKK1 / Chamkarmon Center', callback_data: 'owner_proj_BKK' }],
+                  [{ text: 'Toul Tompoung (Russian Market)', callback_data: 'owner_proj_TTP' }],
+                  [{ text: 'Other District (Daun Penh / Chroy Changvar)', callback_data: 'owner_proj_OTHER' }],
+                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
                 ]
               }
             })
@@ -6414,10 +6414,10 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '🛋️ Studio / 1-Bedroom (35 – 50 sqm)', callback_data: 'owner_bed_1BR' }],
-                  [{ text: '🛏️ 2-Bedroom (55 – 75 sqm)', callback_data: 'owner_bed_2BR' }],
-                  [{ text: '🏰 3+ Bedrooms / Penthouse (90+ sqm)', callback_data: 'owner_bed_3BR' }],
-                  [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+                  [{ text: 'Studio / 1-Bedroom (35 – 50 sqm)', callback_data: 'owner_bed_1BR' }],
+                  [{ text: '2-Bedroom (55 – 75 sqm)', callback_data: 'owner_bed_2BR' }],
+                  [{ text: '3+ Bedrooms / Penthouse (90+ sqm)', callback_data: 'owner_bed_3BR' }],
+                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
                 ]
               }
             })
@@ -6441,17 +6441,17 @@ async function pollUpdates() {
           });
 
           const priceKeyboard = isSell ? [
-            [{ text: '💵 Under $60,000 USD', callback_data: 'owner_val_under60k' }],
-            [{ text: '💵 $60,000 – $100,000 USD', callback_data: 'owner_val_60to100k' }],
-            [{ text: '💵 $100,000 – $180,000 USD', callback_data: 'owner_val_100to180k' }],
-            [{ text: '💵 $200,000+ USD (Luxury)', callback_data: 'owner_val_over200k' }],
-            [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+            [{ text: 'Under $60,000 USD', callback_data: 'owner_val_under60k' }],
+            [{ text: '$60,000 – $100,000 USD', callback_data: 'owner_val_60to100k' }],
+            [{ text: '$100,000 – $180,000 USD', callback_data: 'owner_val_100to180k' }],
+            [{ text: '$200,000+ USD (Luxury)', callback_data: 'owner_val_over200k' }],
+            [{ text: 'Main Menu', callback_data: 'menu_main' }]
           ] : [
-            [{ text: '💵 Under $500 / month', callback_data: 'owner_val_under500' }],
-            [{ text: '💵 $500 – $850 / month', callback_data: 'owner_val_500to850' }],
-            [{ text: '💵 $900 – $1,500 / month', callback_data: 'owner_val_900to1500' }],
-            [{ text: '💵 $1,600+ / month (Luxury)', callback_data: 'owner_val_over1600' }],
-            [{ text: '🔙 Main Menu', callback_data: 'menu_main' }]
+            [{ text: 'Under $500 / month', callback_data: 'owner_val_under500' }],
+            [{ text: '$500 – $850 / month', callback_data: 'owner_val_500to850' }],
+            [{ text: '$900 – $1,500 / month', callback_data: 'owner_val_900to1500' }],
+            [{ text: '$1,600+ / month (Luxury)', callback_data: 'owner_val_over1600' }],
+            [{ text: 'Main Menu', callback_data: 'menu_main' }]
           ];
 
           await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
@@ -6520,10 +6520,10 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '💬 Connect Directly with Nick', url: 'https://t.me/Nick_REAKH' }],
+                  [{ text: 'Connect Directly with Nick', url: 'https://t.me/Nick_REAKH' }],
                   [
-                    { text: '🔑 View Performance Dashboard', callback_data: `owner_refresh_${unitRef}` },
-                    { text: '🔙 Main Menu', callback_data: 'menu_main' }
+                    { text: 'View Performance Dashboard', callback_data: `owner_refresh_${unitRef}` },
+                    { text: 'Main Menu', callback_data: 'menu_main' }
                   ]
                 ]
               }
@@ -6549,11 +6549,11 @@ async function pollUpdates() {
               reply_markup: {
                 inline_keyboard: [
                   [
-                    { text: '✅ Mark Contacted', callback_data: `sla_done_${leadId}` },
-                    { text: '📅 Schedule Valuation', callback_data: `sla_booked_${leadId}` }
+                    { text: 'Mark Contacted', callback_data: `sla_done_${leadId}` },
+                    { text: 'Schedule Valuation', callback_data: `sla_booked_${leadId}` }
                   ],
                   [
-                    { text: '💬 Message Owner Directly', url: `tg://user?id=${user.id}` }
+                    { text: 'Message Owner Directly', url: `tg://user?id=${user.id}` }
                   ]
                 ]
               }
@@ -6848,7 +6848,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '📰 Preview Draft', callback_data: 'sched_preview' }, { text: '🚀 Broadcast Now', callback_data: 'digest_broadcast_now' }],
+                  [{ text: 'Preview Draft', callback_data: 'sched_preview' }, { text: 'Broadcast Now', callback_data: 'digest_broadcast_now' }],
                   [{ text: digestSchedule.autoBroadcast ? '⏸️ Pause Autopilot' : '▶️ Enable Autopilot', callback_data: 'sched_toggle' }]
                 ]
               }
@@ -6873,7 +6873,7 @@ async function pollUpdates() {
               chat_id: msg.chat.id, message_id: msg.message_id,
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '📰 Preview Draft', callback_data: 'sched_preview' }, { text: '🚀 Broadcast Now', callback_data: 'digest_broadcast_now' }],
+                  [{ text: 'Preview Draft', callback_data: 'sched_preview' }, { text: 'Broadcast Now', callback_data: 'digest_broadcast_now' }],
                   [{ text: digestSchedule.autoBroadcast ? '⏸️ Pause Autopilot' : '▶️ Enable Autopilot', callback_data: 'sched_toggle' }]
                 ]
               }
@@ -6896,7 +6896,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '🚀 Approve & Broadcast to Channel', callback_data: 'digest_broadcast_now' }]
+                  [{ text: 'Approve & Broadcast to Channel', callback_data: 'digest_broadcast_now' }]
                 ]
               }
             })
@@ -6919,8 +6919,8 @@ async function pollUpdates() {
               reply_markup: {
                 inline_keyboard: [
                   [
-                    { text: '📱 View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
-                    { text: '💬 Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
+                    { text: 'View in Realestate.com.kh Bot', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' },
+                    { text: 'Inquire with Nick', url: 'https://t.me/Nick_REAKH' }
                   ]
                 ]
               }
@@ -6935,7 +6935,7 @@ async function pollUpdates() {
               parse_mode: 'HTML',
               reply_markup: {
                 inline_keyboard: [
-                  [{ text: '📱 View Channel Post', url: 'https://t.me/+olPZyfkgtcQxOTA9' }]
+                  [{ text: 'View Channel Post', url: 'https://t.me/+olPZyfkgtcQxOTA9' }]
                 ]
               }
             })
@@ -6988,8 +6988,8 @@ async function pollUpdates() {
                 caption: auditCaption,
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '📞 Inquire with Nick', url: 'https://t.me/Nick_REAKH' }],
-                    [{ text: '📱 Open Realestate.com.kh Catalog / Bot', url: 'https://t.me/Nick_REAKH_Bot?start=audit_ts8' }]
+                    [{ text: 'Inquire with Nick', url: 'https://t.me/Nick_REAKH' }],
+                    [{ text: 'Open Realestate.com.kh Catalog / Bot', url: 'https://t.me/Nick_REAKH_Bot?start=audit_ts8' }]
                   ]
                 }
               })
@@ -7017,8 +7017,8 @@ async function pollUpdates() {
                 caption: leasedCaption,
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '📞 List Your Unit', url: 'https://t.me/Nick_REAKH' }],
-                    [{ text: '📱 Open Realestate.com.kh Catalog / Bot', url: 'https://t.me/Nick_REAKH_Bot?start=leased_ts306' }]
+                    [{ text: 'List Your Unit', url: 'https://t.me/Nick_REAKH' }],
+                    [{ text: 'Open Realestate.com.kh Catalog / Bot', url: 'https://t.me/Nick_REAKH_Bot?start=leased_ts306' }]
                   ]
                 }
               })
@@ -7043,8 +7043,8 @@ async function pollUpdates() {
                 caption: publicCaption,
                 reply_markup: {
                   inline_keyboard: [
-                    [{ text: '📞 Inquire with Nick (@Nick_REAKH)', url: 'https://t.me/Nick_REAKH' }],
-                    [{ text: '📱 Browse in Bot / Catalog', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' }]
+                    [{ text: 'Inquire with Nick (@Nick_REAKH)', url: 'https://t.me/Nick_REAKH' }],
+                    [{ text: 'Browse in Bot / Catalog', url: 'https://t.me/Nick_REAKH_Bot?start=catalog' }]
                   ]
                 }
               })
