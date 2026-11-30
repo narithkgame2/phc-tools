@@ -908,6 +908,7 @@ async function setupBotCommands() {
       { command: 'tour', description: 'Book a tour' },
       { command: 'list', description: 'List a property' },
       { command: 'guide', description: 'Free guide (PDF)' },
+      { command: 'faq', description: 'Common questions' },
       { command: 'nick', description: 'Talk to Nick' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
@@ -924,6 +925,7 @@ async function setupBotCommands() {
       { command: 'tour', description: '内覧を予約する' },
       { command: 'list', description: '物件を掲載する' },
       { command: 'guide', description: '無料ガイド（PDF）' },
+      { command: 'faq', description: 'よくある質問' },
       { command: 'nick', description: 'Nickに相談する' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
@@ -1101,6 +1103,7 @@ function getMoreMenu(lang = 'EN') {
       text: `<b>その他</b>\n\nそのほかのメニューです。`,
       reply_markup: {
         inline_keyboard: [
+          [{ text: 'よくある質問', callback_data: 'faq_menu' }],
           [{ text: '物件のチェックを依頼', callback_data: 'btn_check_listing' }],
           [{ text: 'ご自身の数値で試算', callback_data: 'btn_estimate_yield' }],
           [{ text: '物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }],
@@ -1115,6 +1118,7 @@ function getMoreMenu(lang = 'EN') {
       text: `<b>ផ្សេងៗ</b>\n\nអ្វីៗផ្សេងទៀតដែលប្រព័ន្ធអាចធ្វើបាន។`,
       reply_markup: {
         inline_keyboard: [
+          [{ text: 'សំណួរញឹកញាប់', callback_data: 'faq_menu' }],
           [{ text: 'ពិនិត្យបញ្ជីអចលនទ្រព្យឱ្យខ្ញុំ', callback_data: 'btn_check_listing' }],
           [{ text: 'ប៉ាន់ស្មានតាមលេខខ្ញុំ', callback_data: 'btn_estimate_yield' }],
           [{ text: 'ដាក់លក់ ឬដាក់ជួល (ម្ចាស់ផ្ទះ)', callback_data: 'owner_start_wizard' }],
@@ -1129,6 +1133,7 @@ function getMoreMenu(lang = 'EN') {
     text: `<b>More</b>\n\nEverything else the bot can do.`,
     reply_markup: {
       inline_keyboard: [
+        [{ text: 'Common questions', callback_data: 'faq_menu' }],
         [{ text: 'Check a listing for me', callback_data: 'btn_check_listing' }],
         [{ text: 'Estimate with my numbers', callback_data: 'btn_estimate_yield' }],
         [{ text: 'List Your Property (Owners & Landlords)', callback_data: 'owner_start_wizard' }],
@@ -1399,34 +1404,37 @@ function getCalculatorMenu(price, unit, lang = 'EN') {
   };
 }
 
-function getPurchaseGuide(lang = 'EN') {
+function getFaqMenu(lang = 'EN') {
   const isJP = lang === 'JP';
+  const isKH = lang === 'KH';
+
   if (isJP) {
     return {
-      text: 
-        `📖 <b>プノンペン コンドミニアム購入手順・諸費用ガイド</b>\n` +
-        `カンボジア最大の不動産ポータル「Realestate.com.kh」公式ガイド\n\n` +
-        `外国人個人名義でのコンドミニアム（分層所有権ハードタイトル）購入は、明快な4ステップで完了します：\n\n` +
-        `<blockquote><b>【購入の4ステップ】</b>\n` +
-        `1️⃣ <b>予約（Booking）：</b> $1,000〜$2,000 USD（手付金）\n` +
-        `2️⃣ <b>契約（Contract Signing）：</b> 10%〜20%（頭金）\n` +
-        `3️⃣ <b>分割払い（Installments）：</b> 工事進捗または月額分割\n` +
-        `4️⃣ <b>所有権移転（Ownership transfer）：</b> パスポート名義で本登記</blockquote>\n\n` +
-        `<blockquote><b>【購入時の諸費用一覧（Associated Costs）】</b>\n` +
-        `▫️ <b>所有権移転税（印紙税）：</b> 4%（名義書換登記時に1回のみ）\n` +
-        `▫️ <b>登記行政諸手数料：</b> 約 $500〜$1,000 USD\n` +
-        `▫️ <b>管理準備金・修繕積立金：</b> 約 $10〜$20/㎡（引渡し時一括）\n` +
-        `▫️ <b>仲介手数料（買主側）：</b> <b>0円・完全無料</b>（売主/開発元負担）\n` +
-        `▫️ <b>キャピタルゲイン税：</b> 売却益の20%（2027年1月から開始予定、変更の可能性あり）</blockquote>\n\n` +
-        `💡 <i>Realestate.com.khの専任チームが契約書の確認から現地登記までワンストップで伴走いたします。</i>`,
+      text: `<b>よくある質問</b>\n\n知りたい項目をお選びください。`,
       reply_markup: {
         inline_keyboard: [
-          [{ text: 'Nickに相談', url: 'https://line.me/ti/p/@615ueovq' }],
-          [
-            { text: '利回り試算', callback_data: 'btn_calc_99000_TS8' },
-            { text: 'おすすめ物件', callback_data: 'btn_view_TS8' }
-          ],
-          [{ text: 'メインメニュー', callback_data: 'menu_main' }]
+          [{ text: '外国人の所有', callback_data: 'faq_1' }],
+          [{ text: '購入にかかる費用', callback_data: 'faq_2' }],
+          [{ text: '賃貸収入の税金', callback_data: 'faq_3' }],
+          [{ text: '購入の流れ', callback_data: 'faq_4' }],
+          [{ text: '海外から購入', callback_data: 'faq_5' }],
+          [{ text: '戻る', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  if (isKH) {
+    return {
+      text: `<b>សំណួរញឹកញាប់</b>\n\nសូមជ្រើសរើសប្រធានបទ។`,
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'កម្មសិទ្ធិជនបរទេស', callback_data: 'faq_1' }],
+          [{ text: 'ចំណាយផ្សេងៗ', callback_data: 'faq_2' }],
+          [{ text: 'ពន្ធ និងថ្លៃលើការជួល', callback_data: 'faq_3' }],
+          [{ text: 'ដំណើរការទិញ', callback_data: 'faq_4' }],
+          [{ text: 'ទិញពីក្រៅប្រទេស', callback_data: 'faq_5' }],
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'menu_main' }]
         ]
       }
     };
@@ -1434,80 +1442,192 @@ function getPurchaseGuide(lang = 'EN') {
 
   // Default: EN
   return {
-    text: 
-      `📖 <b>PHNOM PENH CONDO PURCHASE GUIDE & CLOSING COSTS</b>\n` +
-      `Official Step-by-Step Purchasing Guide from Realestate.com.kh\n\n` +
-      `Buying foreign freehold strata property in Cambodia is straightforward across 4 defined stages:\n\n` +
-      `<blockquote><b>【4-STEP PURCHASE PROCESS】</b>\n` +
-      `1️⃣ <b>Booking:</b> $1,000 – $2,000 USD deposit\n` +
-      `2️⃣ <b>Contract Signing:</b> 10% – 20% down payment\n` +
-      `3️⃣ <b>Installments:</b> Construction stage or cash flow\n` +
-      `4️⃣ <b>Ownership transfer:</b> Issued under your personal passport</blockquote>\n\n` +
-      `<blockquote><b>【ASSOCIATED CLOSING COSTS】</b>\n` +
-      `▫️ <b>Property Transfer Tax (Stamp Duty):</b> 4% (paid once upon title transfer)\n` +
-      `▫️ <b>Cadastral Legal & Registration Fee:</b> ~$500 – $1,000 USD\n` +
-      `▫️ <b>Maintenance Sinking Fund:</b> ~$10 – $20/sqm (one-time upon handover)\n` +
-      `▫️ <b>Buyer Commission:</b> <b>$0 (Zero Fee)</b> — 100% developer/seller paid\n` +
-      `▫️ <b>Capital Gains Tax:</b> 20% of the taxable gain, scheduled from January 2027 (may change)</blockquote>\n\n` +
-      `💡 <i>Realestate.com.kh coordinates complete contract verification and Cadastral title registration.</i>`,
+    text: `<b>Common questions</b>\n\nPick a topic.`,
     reply_markup: {
       inline_keyboard: [
-        [{ text: 'Talk to Nick', url: 'https://t.me/Nick_REAKH' }],
-        [
-          { text: 'Payment Calculator', callback_data: 'btn_calc_99000_TS8' },
-          { text: 'Explore Properties', callback_data: 'btn_view_TS8' }
-        ],
-        [{ text: 'Main Menu', callback_data: 'menu_main' }]
+        [{ text: 'Foreign ownership', callback_data: 'faq_1' }],
+        [{ text: 'Extra costs', callback_data: 'faq_2' }],
+        [{ text: 'Rental tax and fees', callback_data: 'faq_3' }],
+        [{ text: 'How buying works', callback_data: 'faq_4' }],
+        [{ text: 'Buying from abroad', callback_data: 'faq_5' }],
+        [{ text: 'Back', callback_data: 'menu_main' }]
       ]
     }
   };
 }
 
+function getPurchaseGuide(lang = 'EN') {
+  return getFaqMenu(lang);
+}
+
 function getLegalGuideMenu(lang = 'EN') {
+  return getFaqMenu(lang);
+}
+
+async function sendGuidePdf(chatId, lang = 'EN') {
   const isJP = lang === 'JP';
-  if (isJP) {
-    return {
-      text: `<b>外国人所有権・法務税制ガイド（プノンペン）</b>\n\n` +
-        `カンボジアにおける外国人個人名義での不動産所有および税務基準：\n\n` +
-        `<blockquote>⚖️ <b>国家法による完全保障：</b> 2010年外国人所有法第6条に基づき、外国人個人パスポート名義での100%完全所有権（分層所有権・ハードタイトル）が認められています。国内市民と同等の永代相続権・売却権を有します。</blockquote>\n\n` +
-        `確認したい項目をお選びください：`,
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: 'Nickへ法務・登記相談 (Telegram)', url: 'https://t.me/Nick_REAKH' }],
-          [
-            { text: '外国人所有法・ハードタイトル', callback_data: 'legal_strata' },
-            { text: '税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' }
-          ],
-          [
-            { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' },
-            { text: '現地賃貸管理・家賃送金', callback_data: 'legal_management' }
-          ],
-          [{ text: 'メインメニュー', callback_data: 'menu_main' }]
-        ]
+  const isKH = lang === 'KH';
+  const pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
+  const pdfPath = path.join(__dirname, 'telegram-bot-public/assets/faq', pdfFilename);
+
+  const caption = isJP
+    ? `<b>購入前に知っておきたい5つのこと（2026年版）</b>\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。`
+    : (isKH
+        ? `<b>រឿង 5 ដែលគួរដឹងមុនពេលទិញ (2026)</b>\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។`
+        : `<b>5 things to know before you buy (2026)</b>\nQuestions? Message Nick on Telegram. He replies within 1 business day.`);
+
+  const contactBtn = isJP
+    ? { text: 'LINEでNickに相談', url: 'https://line.me/ti/p/@615ueovq' }
+    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram' : 'Message Nick on Telegram', url: 'https://t.me/Nick_REAKH' };
+
+  const faqBtnText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
+  const menuBtnText = isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu');
+
+  const replyMarkup = {
+    inline_keyboard: [
+      [contactBtn],
+      [{ text: faqBtnText, callback_data: 'faq_menu' }],
+      [{ text: menuBtnText, callback_data: 'menu_main' }]
+    ]
+  };
+
+  try {
+    if (fs.existsSync(pdfPath)) {
+      const fileData = fs.readFileSync(pdfPath);
+      const formData = new FormData();
+      formData.append('chat_id', chatId);
+      formData.append('document', new Blob([fileData], { type: 'application/pdf' }), pdfFilename);
+      formData.append('caption', caption);
+      formData.append('parse_mode', 'HTML');
+      formData.append('reply_markup', JSON.stringify(replyMarkup));
+
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
+        method: 'POST',
+        body: formData
+      });
+      const resJson = await res.json();
+      if (resJson.ok) {
+        console.log(`📄 Sent guide PDF (${pdfFilename}) to ${chatId}`);
+        return;
       }
-    };
+      console.warn('⚠️ sendDocument failed, falling back to text:', resJson);
+    }
+  } catch (err) {
+    console.error('⚠️ Error dispatching guide PDF:', err.message);
   }
 
-  return {
-    text: `<b>FOREIGN BUYER LEGAL & TAX FRAMEWORK</b>\n\n` +
-      `Official Legal Framework for International Real Estate Buyers in the Kingdom of Cambodia.\n\n` +
-      `<blockquote>⚖️ <b>Constitutional Protection:</b> Foreign freehold ownership is codified under the 2010 Strata Title Law. Units are registered under the buyer's individual passport with identical freehold rights to domestic citizens.</blockquote>\n\n` +
-      `Select a topic below for verified statutes:`,
-    reply_markup: {
-      inline_keyboard: [
-        [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
-        [
-          { text: 'Strata Title Law', callback_data: 'legal_strata' },
-          { text: 'Taxes & Fees', callback_data: 'legal_taxes' }
-        ],
-        [
-          { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' },
-          { text: 'Turnkey Management', callback_data: 'legal_management' }
-        ],
-        [{ text: 'Main Menu', callback_data: 'menu_main' }]
-      ]
+  // Fallback to text message
+  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: caption,
+      parse_mode: 'HTML',
+      reply_markup: replyMarkup
+    })
+  });
+}
+
+async function sendFaqTopic(chatId, topicId, lang = 'EN') {
+  const isJP = lang === 'JP';
+  const isKH = lang === 'KH';
+
+  const topics = {
+    faq_1: {
+      photo: isJP ? 'faq-01-ownership.png' : (isKH ? 'faq-01-ownership-kh.png' : 'faq-01-ownership-en.png'),
+      text: isJP
+        ? `<b>外国人も所有できます</b>\n\n▫️ <b>階数：</b>地上階より上の部屋\n▫️ <b>外国人枠：</b>1棟の70%まで\n▫️ <b>権利証：</b>ストラタタイトルが必要\n\n<blockquote>土地は、外国人の名義では所有できません。</blockquote>\n詳しくはLINEでご相談ください。`
+        : (isKH
+            ? `<b>ជនបរទេសអាចកាន់កាប់អចលនទ្រព្យបាន</b>\n\n▫️ <b>ជាន់៖</b> ចាប់ពីជាន់ទី ១ ឡើងទៅ (ក្រៅពីជាន់ផ្ទាល់ដី)\n▫️ <b>កូតាជនបរទេស៖</b> មិនលើស 70% ក្នុងមួយអគារ\n▫️ <b>ប្លង់៖</b> ត្រូវមាន Strata Title\n\n<blockquote>ជនបរទេសមិនអាចកាន់កាប់ដីក្រោមឈ្មោះខ្លួនបានទេ។</blockquote>\nសូមសាកសួរ Nick តាម Telegram សម្រាប់ព័ត៌មានលម្អិត។`
+            : `<b>Foreigners can own property</b>\n\n▫️ <b>Floor:</b> a unit above the ground floor\n▫️ <b>Foreign quota:</b> up to 70% of a building\n▫️ <b>Title:</b> a strata title is required\n\n<blockquote>Foreigners cannot own land in their own name.</blockquote>\nAsk Nick on Telegram for the details.`)
+    },
+    faq_2: {
+      photo: isJP ? 'faq-03-costs.png' : (isKH ? 'faq-03-costs-kh.png' : 'faq-03-costs-en.png'),
+      text: isJP
+        ? `<b>物件価格以外の費用</b>\n\n<b>購入時</b>\n▫️ <b>移転税：</b>4%\n▫️ <b>弁護士：</b>500ドル※\n▫️ <b>所有権移転の手続き費用：</b>物件による\n\n<b>保有中</b>\n▫️ <b>固定資産税：</b>年0.1%（評価額のうち約2万5,000ドルを超える部分）\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>賃貸収入の税金：</b>海外在住14%、居住者10%\n\n<b>売却時</b>\n▫️ <b>キャピタルゲイン税：</b>売却益の20%（2027年1月から開始予定、変更の可能性あり）\n\n<b>物件による</b>\n▫️ <b>家具：</b>家具付きの物件もあります\n\n<i>※カンボジアでの一般的な費用です。弁護士によって異なり、日本人弁護士の場合は高くなります。</i>\n\n<blockquote>予約金と頭金は、物件価格に含まれます。追加の費用ではありません。</blockquote>\n移転税をデベロッパーが負担するキャンペーンもあります。金額は物件ごとに確認してお伝えします。`
+        : (isKH
+            ? `<b>ចំណាយផ្សេងៗ</b>\n\n<b>ពេលទិញ</b>\n▫️ <b>ពន្ធផ្ទេរកម្មសិទ្ធិ៖</b> 4%\n▫️ <b>មេធាវី៖</b> 500 ដុល្លារ*\n▫️ <b>ថ្លៃផ្ទេរកម្មសិទ្ធិ៖</b> អាស្រ័យលើគម្រោង\n\n<b>ពេលកាន់កាប់</b>\n▫️ <b>ពន្ធលើអចលនទ្រព្យ៖</b> 0.1% ក្នុងមួយឆ្នាំ លើតម្លៃលើសពីប្រហែល 25,000 ដុល្លារ\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ពន្ធលើចំណូលជួល៖</b> 14% បើរស់នៅក្រៅប្រទេស (អនិវាសនជន) និង 10% បើរស់នៅក្នុងប្រទេស (និវាសនជន)\n\n<b>ពេលលក់</b>\n▫️ <b>ពន្ធលើចំណេញមូលធន៖</b> 20% នៃចំណេញ គ្រោងចាប់ផ្តើមខែមករា ឆ្នាំ 2027 (អាចផ្លាស់ប្តូរ)\n\n<b>អាស្រ័យលើគម្រោង</b>\n▫️ <b>គ្រឿងសង្ហារិម៖</b> បន្ទប់ខ្លះមានគ្រឿងសង្ហារិមស្រាប់\n\n<i>*តម្លៃទូទៅនៅកម្ពុជា។ ប្រែប្រួលទៅតាមមេធាវី ហើយមេធាវីបរទេសអាចថ្លៃជាង。</i>\n\n<blockquote>ប្រាក់កក់ និងប្រាក់បង់ដំបូង ជាផ្នែកនៃតម្លៃ មិនមែនជាចំណាយបន្ថែមទេ។</blockquote>\nអ្នកអភិវឌ្ឍខ្លះបង់ពន្ធផ្ទេរកម្មសិទ្ធិជំនួស ជាប្រូម៉ូសិន។ Nick នឹងបញ្ជាក់តួលេខសម្រាប់គម្រោងនីមួយៗ។`
+            : `<b>Costs beyond the price</b>\n\n<b>When you buy</b>\n▫️ <b>Transfer tax:</b> 4%\n▫️ <b>Lawyer:</b> $500*\n▫️ <b>Title transfer fee:</b> depends on the project\n\n<b>While you own it</b>\n▫️ <b>Property tax:</b> 0.1% a year on the value above about $25,000\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Rental income tax:</b> 14% if you live abroad, 10% if resident\n\n<b>When you sell</b>\n▫️ <b>Capital gains tax:</b> 20% of the gain, scheduled from January 2027, may change\n\n<b>Depends on the project</b>\n▫️ <b>Furniture:</b> some units come furnished\n\n<i>*The usual fee in Cambodia. It depends on the lawyer, and a foreign lawyer may cost more.</i>\n\n<blockquote>The booking fee and down payment are part of the price, not extra costs.</blockquote>\nSome developers pay the transfer tax as a promotion. Nick confirms the figures for each project.`)
+    },
+    faq_3: {
+      photo: isJP ? 'faq-04-rental.png' : (isKH ? 'faq-04-rental-kh.png' : 'faq-04-rental-en.png'),
+      text: isJP
+        ? `<b>家賃から引かれるもの</b>\n\n▫️ <b>税金：</b>海外在住14%、居住者10%\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>空室：</b>年に約10%を見込みます\n\n<blockquote>手取り ＝ 家賃 － 税金 － 賃貸管理費 － 建物の管理費 － 空室</blockquote>\n実際の物件での試算はLINEでどうぞ。`
+        : (isKH
+            ? `<b>អ្វីដែលកាត់ពីថ្លៃជួល</b>\n\n▫️ <b>ពន្ធ៖</b> 14% បើរស់នៅក្រៅប្រទេស និង 10% បើជានិវាសនជន\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ខែទំនេរ៖</b> ប្រហែល 10% ក្នុងមួយឆ្នាំ\n\n<blockquote>ចំណូលសុទ្ធ = ថ្លៃជួល − ពន្ធ − ថ្លៃគ្រប់គ្រងការជួល − ថ្លៃគ្រប់គ្រងអគារ − ខែទំនេរ</blockquote>\nសូមសួរ Nick ដើម្បីគណនាលើបន្ទប់ជាក់ស្តែង។`
+            : `<b>What comes off the rent</b>\n\n▫️ <b>Tax:</b> 14% if you live abroad, 10% if resident\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Empty months:</b> plan for about 10% a year\n\n<blockquote>What you keep = rent minus tax, rental management, building management and empty months</blockquote>\nAsk Nick for an estimate on a real unit.`)
+    },
+    faq_4: {
+      photo: isJP ? 'faq-02-process.png' : (isKH ? 'faq-02-process-kh.png' : 'faq-02-process-en.png'),
+      text: isJP
+        ? `<b>購入の流れ（6ステップ）</b>\n\n① <b>予約：</b>予約金 500ドルから2,000ドル\n② <b>頭金と契約：</b>価格の20%から30%\n③ <b>分割払い：</b>建設中に支払い\n④ <b>残金：</b>引き渡し時に支払い（割合は物件によります）\n⑤ <b>引き渡し：</b>部屋を点検して鍵を受け取り\n⑥ <b>登記：</b>ご本人の名義に\n\n<blockquote>手順はほぼ共通です。違うのは、各段階の金額と期間です。</blockquote>\n物件ごとの支払い計画はLINEでお伝えします。`
+        : (isKH
+            ? `<b>ដំណើរការទិញ (៦ ជំហាន)</b>\n\n① <b>ប្រាក់កក់៖</b> 500 ~ 2,000 ដុល្លារ\n② <b>ប្រាក់បង់ដំបូង និងកិច្ចសន្យា៖</b> 20% ~ 30% នៃតម្លៃ\n③ <b>បង់រំលោះ៖</b> ក្នុងអំឡុងពេលសាងសង់\n④ <b>ប្រាក់នៅសល់៖</b> ចំនួនប្រាក់នៅសល់ បង់ពេលប្រគល់\n⑤ <b>ការប្រគល់៖</b> ពិនិត្យបន្ទប់ ហើយទទួលកូនសោ\n⑥ <b>ប្លង់៖</b> ចុះបញ្ជីផ្ទេរកម្មសិទ្ធិក្នុងនាមរបស់អ្នក\n\n<blockquote>ដំណាក់កាលជាទូទៅដូចគ្នា។ អ្វីដែលខុសគ្នា គឺចំនួនទឹកប្រាក់ និងពេលវេលានៃការបង់។</blockquote>\nសូមសួរ Nick អំពីផែនការបង់ប្រាក់របស់គម្រោងនីមួយៗ។`
+            : `<b>The buying process: 6 steps</b>\n\n① <b>Booking:</b> fee of $500 to $2,000\n② <b>Down payment and contract:</b> 20% to 30%\n③ <b>Instalments:</b> during construction\n④ <b>Balance:</b> paid at handover (the share depends on the project)\n⑤ <b>Handover:</b> inspect the unit, collect the keys\n⑥ <b>Title:</b> registered in your name\n\n<blockquote>The steps are almost always the same. What changes is the amount and timing of each payment.</blockquote>\nAsk Nick for the plan of a specific project.`)
+    },
+    faq_5: {
+      photo: isJP ? 'faq-05-abroad.png' : (isKH ? 'faq-05-abroad-kh.png' : 'faq-05-abroad-en.png'),
+      text: isJP
+        ? `<b>海外からでも購入できます</b>\n\n① <b>オンライン：</b>物件選び、ご相談、送金まで\n② <b>契約書：</b>原本に手書きで署名（電子署名は不可）\n③ <b>国際宅配便：</b>DHLなどで原本を送り、デベロッパーや売主も署名します\n\n<blockquote>委任状による購入も可能ですが、手続きが複雑になります。</blockquote>\n価格と家賃は、通常、米ドルで取引されます。`
+        : (isKH
+            ? `<b>អាចទិញពីក្រៅប្រទេសបាន</b>\n\n① <b>តាមអនឡាញ៖</b> ជ្រើសបន្ទប់ សួរព័ត៌មាន និងផ្ទេរប្រាក់\n② <b>កិច្ចសន្យា៖</b> ចុះហត្ថលេខាដៃលើច្បាប់ដើម (មិនអាចចុះហត្ថលេខាអេឡិចត្រូនិកបានទេ)\n③ <b>ផ្ញើតាម DHL៖</b> ផ្ញើច្បាប់ដើម ហើយអ្នកលក់ ឬអ្នកអភិវឌ្ឍនឹងចុះហត្ថលេខាដែរ\n\n<blockquote>អាចប្រើលិខិតប្រគល់សិទ្ធិបាន ប៉ុន្តែដំណើរការអាចនឹងស្មុគស្មាញជាង。</blockquote>\nតម្លៃ និងថ្លៃជួល ជាធម្មតាគិតជាដុល្លារអាមេរិក。`
+            : `<b>You can buy from abroad</b>\n\n① <b>Online:</b> choosing the unit, questions and transfers\n② <b>Contract:</b> signed by hand on the originals (no e-signature)\n③ <b>Courier:</b> originals go by DHL or similar, and the developer or seller signs them too\n\n<blockquote>A power of attorney is also possible, but the process is more involved.</blockquote>\nPrices and rents are usually in US dollars.`)
     }
   };
+
+  const item = topics[topicId] || topics.faq_1;
+  const contactBtn = isJP
+    ? { text: 'LINEでNickに相談', url: 'https://line.me/ti/p/@615ueovq' }
+    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram' : 'Message Nick on Telegram', url: 'https://t.me/Nick_REAKH' };
+
+  const backFaqText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
+  const mainMenuText = isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu');
+
+  const replyMarkup = {
+    inline_keyboard: [
+      [contactBtn],
+      [
+        { text: backFaqText, callback_data: 'faq_menu' },
+        { text: mainMenuText, callback_data: 'menu_main' }
+      ]
+    ]
+  };
+
+  const photoPath = path.join(__dirname, 'telegram-bot-public/assets/faq', item.photo);
+  try {
+    if (fs.existsSync(photoPath)) {
+      const fileData = fs.readFileSync(photoPath);
+      const formData = new FormData();
+      formData.append('chat_id', chatId);
+      formData.append('photo', new Blob([fileData], { type: 'image/png' }), item.photo);
+      formData.append('caption', item.text);
+      formData.append('parse_mode', 'HTML');
+      formData.append('reply_markup', JSON.stringify(replyMarkup));
+
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+        method: 'POST',
+        body: formData
+      });
+      const resJson = await res.json();
+      if (resJson.ok) return;
+      console.warn('⚠️ sendPhoto for FAQ failed, falling back to text:', resJson);
+    }
+  } catch (err) {
+    console.error('⚠️ Error sending FAQ photo:', err.message);
+  }
+
+  // Fallback to text message
+  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: item.text,
+      parse_mode: 'HTML',
+      reply_markup: replyMarkup
+    })
+  });
 }
 
 function getExploreGate(lang = 'EN') {
@@ -2645,20 +2765,16 @@ async function pollUpdates() {
 
         if (text === '/guide' || text === '/purchaseguide' || text === '/steps') {
           const userLang = userLanguages[chatId] || 'EN';
-          const guide = getPurchaseGuide(userLang);
-          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: guide.text, parse_mode: 'HTML', reply_markup: guide.reply_markup })
-          });
+          await sendGuidePdf(chatId, userLang);
           return;
         }
 
-        if (text === '/legal') {
+        if (text === '/faq' || text === '/legal' || text === '/tax') {
           const userLang = userLanguages[chatId] || 'EN';
-          const guide = getLegalGuideMenu(userLang);
+          const faqMenu = getFaqMenu(userLang);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: guide.text, parse_mode: 'HTML', reply_markup: guide.reply_markup })
+            body: JSON.stringify({ chat_id: chatId, text: faqMenu.text, parse_mode: 'HTML', reply_markup: faqMenu.reply_markup })
           });
           return;
         }
@@ -3510,16 +3626,22 @@ async function pollUpdates() {
           return;
         }
 
-        if (text === '/guide' || text === '/legal' || text === '/tax' || text === '📖 Buyer Guide' || text === '📚 Legal & Tax Guide' || text === '📖 購入手順・諸費用ガイド') {
+        if (text === '/guide' || text === 'Free guide (PDF)' || text === '無料ガイド（PDF）' || text === '📖 Buyer Guide' || text === '📖 購入手順・諸費用ガイド') {
           const userLang = userLanguages[chatId] || 'EN';
-          const guide = getLegalGuideMenu(userLang);
+          await sendGuidePdf(chatId, userLang);
+          return;
+        }
+
+        if (text === '/faq' || text === '/legal' || text === '/tax' || text === 'Common questions' || text === 'よくある質問' || text === '📚 Legal & Tax Guide') {
+          const userLang = userLanguages[chatId] || 'EN';
+          const faqMenu = getFaqMenu(userLang);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: chatId,
-              text: guide.text,
+              text: faqMenu.text,
               parse_mode: 'HTML',
-              reply_markup: guide.reply_markup
+              reply_markup: faqMenu.reply_markup
             })
           });
           return;
@@ -6039,267 +6161,81 @@ async function pollUpdates() {
             })
           });
         }
-        else if (dataStr === 'btn_purchase_guide' || dataStr === 'btn_legal_guide' || dataStr === 'guide_back') {
+        else if (dataStr === 'btn_purchase_guide') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
           const userLang = userLanguages[msg.chat.id] || 'EN';
-          const guide = getPurchaseGuide(userLang);
-          if (dataStr === 'legal_back') {
-            await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                chat_id: msg.chat.id, message_id: msg.message_id,
-                text: guide.text, parse_mode: 'HTML', reply_markup: guide.reply_markup
-              })
-            });
-          } else {
-            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                chat_id: msg.chat.id,
-                text: guide.text, parse_mode: 'HTML', reply_markup: guide.reply_markup
-              })
-            });
-          }
+          await sendGuidePdf(msg.chat.id, userLang);
         }
 
-        else if (dataStr === 'legal_strata') {
+        else if (dataStr === 'faq_menu' || dataStr === 'btn_legal_guide' || dataStr === 'legal_back' || dataStr === 'guide_back') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
           const userLang = userLanguages[msg.chat.id] || 'EN';
-          const isJP = userLang === 'JP';
-          const text = isJP ?
-            `📜 <b>2010年外国人不動産所有権法（分層所有権・Strata Title）</b>\n\n` +
-            `<blockquote>✅ <b>第6条の規定（100%自己名義ハードタイトル）：</b>\n` +
-            `▫️ 外国人個人名義で、共同住宅の1階（日本基準の2階以上）の専有部分を100%完全所有（フリーホールド）可能。\n` +
-            `▫️ カンボジア国土整備・都市計画・建設省（Cadastral Office）にて個人パスポート番号で直接登記。\n` +
-            `▫️ カンボジア国民と同等の永代相続、賃貸運用、将来の転売権利が国家レベルで法的に保障されています。</blockquote>\n\n` +
-            `<blockquote>🛡️ <b>外国人保有比率の規定：</b>\n` +
-            `▫️ 共同住宅全体の私有専有面積の最大70%まで外国人名義での登記が認められています（Realestate.com.khの掲載物件は全棟適格確認済み）。</blockquote>\n\n` +
-            `💡 <i>Realestate.com.khは全物件について、登記官庁によるハードタイトル適格性を事前審査の上で仲介しています。</i>` :
-            `📜 <b>100% FOREIGN FREEHOLD STRATA TITLE LAW</b>\n\n` +
-            `<blockquote>✅ <b>Article 6 of 2010 Foreign Ownership Law:</b>\n` +
-            `▫️ Foreign nationals can legally own 100% freehold title in private units from 1st floor upwards.\n` +
-            `▫️ Registered directly under your personal passport at the Ministry of Land Management (Cadastral Hard Title).\n` +
-            `▫️ Perpetual inheritance, transfer, and leasing rights identical to domestic citizens.</blockquote>\n\n` +
-            `<blockquote>🛡️ <b>Foreign Quota Safeguards:</b> Up to 70% of private floor area in a co-owned building can be foreign-owned.</blockquote>`;
-
-          const keyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: '税制・登記費用（印紙税4%）', callback_data: 'legal_taxes' },
-                { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' }
-              ],
-              [
-                { text: '法務ガイド目次', callback_data: 'legal_back' },
-                { text: 'メインメニュー', callback_data: 'menu_main' }
-              ]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: 'Taxes & Fees', callback_data: 'legal_taxes' },
-                { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' }
-              ],
-              [
-                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
-                { text: 'Main Menu', callback_data: 'menu_main' }
-              ]
-            ]
-          };
-
-          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+          const faqMenu = getFaqMenu(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              chat_id: msg.chat.id, message_id: msg.message_id, text, parse_mode: 'HTML',
-              reply_markup: keyboard
+              chat_id: msg.chat.id,
+              text: faqMenu.text, parse_mode: 'HTML', reply_markup: faqMenu.reply_markup
             })
           });
         }
 
-        else if (dataStr === 'legal_taxes') {
+        else if (dataStr === 'faq_1' || dataStr === 'legal_strata') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
           const userLang = userLanguages[msg.chat.id] || 'EN';
-          const isJP = userLang === 'JP';
-          const text = isJP ?
-            `🏷️ <b>税制および登記諸費用（カンボジア不動産）</b>\n\n` +
-            `カンボジアは世界で最も投資家優遇の税制を採用している国の一つです：\n\n` +
-            `<blockquote>💰 <b>公定税務スケジュール：</b>\n` +
-            `▫️ <b>所有権移転税（印紙税）：</b> 4%（ハードタイトル名義書換時に1回のみ納付）\n` +
-            `▫️ <b>固定資産税：</b> 年0.1%（物件評価額の80%に対して課税。2LDKコンドミニアムで年間約$50〜$100程度）\n` +
-            `▫️ <b>キャピタルゲイン税：</b> 譲渡益の20%（2027年1月導入予定、変更の可能性あり）\n` +
-            `▫️ <b>賃料源泉税：</b> 非居住者は14%（通常テナント負担または管理経費控除で相殺）</blockquote>\n\n` +
-            `💡 <i>Realestate.com.khが納税申告および名義書換手続きをワンストップで代行します。</i>` :
-            `🏷️ <b>TAXES & GOVERNMENT CLOSING FEES</b>\n\n` +
-            `Cambodia offers one of the most investor-friendly tax regimes globally:\n\n` +
-            `<blockquote>💰 <b>Official Tax Schedule:</b>\n` +
-            `▫️ <b>Property Transfer Tax (Stamp Duty):</b> 4% of Cadastral assessed value (paid once upon hard title transfer).\n` +
-            `▫️ <b>Annual Property Tax:</b> 0.1% on properties valued above ~$25,000 USD (typically only $50–$100/yr for a 2BR condo).\n` +
-            `▫️ <b>Capital Gains Tax:</b> 20% of the taxable gain, scheduled from January 2027 (may change).\n` +
-            `▫️ <b>Rental Withholding Tax:</b> Non-residents pay 14% withholding.</blockquote>\n\n` +
-            `💡 <i>Realestate.com.kh prepares complete tax clearance paperwork on your behalf.</i>`;
-
-          const keyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: '外国人所有法', callback_data: 'legal_strata' },
-                { text: '国際送金・米ドル決済', callback_data: 'legal_transfers' }
-              ],
-              [
-                { text: '法務ガイド目次', callback_data: 'legal_back' },
-                { text: 'メインメニュー', callback_data: 'menu_main' }
-              ]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: 'Strata Title Law', callback_data: 'legal_strata' },
-                { text: 'Bank Wires & USDT', callback_data: 'legal_transfers' }
-              ],
-              [
-                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
-                { text: 'Main Menu', callback_data: 'menu_main' }
-              ]
-            ]
-          };
-
-          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: msg.chat.id, message_id: msg.message_id, text, parse_mode: 'HTML',
-              reply_markup: keyboard
-            })
-          });
+          await sendFaqTopic(msg.chat.id, 'faq_1', userLang);
         }
 
-        else if (dataStr === 'legal_transfers') {
+        else if (dataStr === 'faq_2' || dataStr === 'legal_taxes') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
           const userLang = userLanguages[msg.chat.id] || 'EN';
-          const isJP = userLang === 'JP';
-          const text = isJP ?
-            `💸 <b>国際銀行送金および米ドル決済（為替リスクゼロ）</b>\n\n` +
-            `<blockquote>🌐 <b>送金および通貨決済フレームワーク：</b>\n` +
-            `▫️ <b>米ドル流通経済：</b> カンボジアは国内全域で米ドル（USD）が実質基軸通貨として流通。為替損失や現地通貨下落のリスクがありません。\n` +
-            `▫️ <b>SWIFT国際電信送金：</b> 売買契約書に基づき、大手商業銀行（ABA Bank、カナディア銀行等）の開発業者指定口座へ直接海外送金可能。\n` +
-            `▫️ <b>暗号資産（USDT）決済：</b> 法令を遵守したステーブルコイン（USDT）による決済も参加デベロッパーにてサポート。\n` +
-            `▫️ <b>資金の海外回収：</b> 外国為替法に基づき、家賃収入や売却益は商業銀行を通じて自由かつ無制限に日本や海外口座へ送金・回収可能です。</blockquote>` :
-            `💸 <b>INTERNATIONAL BANK WIRE & DIGITAL ASSETS</b>\n\n` +
-            `<blockquote>🌐 <b>Remittance & Currency Framework:</b>\n` +
-            `▫️ <b>USD-Based Economy:</b> Cambodia operates in United States Dollars (USD) with zero currency depreciation risk.\n` +
-            `▫️ <b>Telegraphic Transfers (SWIFT):</b> Overseas investors can wire purchase funds directly to developer designated bank accounts or commercial banks (ABA Bank, Canadia Bank) with your sales contract.\n` +
-            `▫️ <b>Digital Currency / USDT:</b> Compliant settlements via USDT (Tether) supported with participating developers.\n` +
-            `▫️ <b>Fund Repatriation:</b> Under the Law on Foreign Exchange, capital, rental income, and profits can be freely remitted abroad.</blockquote>`;
-
-          const keyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: '外国人所有法', callback_data: 'legal_strata' },
-                { text: '現地賃貸管理', callback_data: 'legal_management' }
-              ],
-              [
-                { text: '法務ガイド目次', callback_data: 'legal_back' },
-                { text: 'メインメニュー', callback_data: 'menu_main' }
-              ]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: 'Strata Title Law', callback_data: 'legal_strata' },
-                { text: 'Property Management', callback_data: 'legal_management' }
-              ],
-              [
-                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
-                { text: 'Main Menu', callback_data: 'menu_main' }
-              ]
-            ]
-          };
-
-          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: msg.chat.id, message_id: msg.message_id, text, parse_mode: 'HTML',
-              reply_markup: keyboard
-            })
-          });
+          await sendFaqTopic(msg.chat.id, 'faq_2', userLang);
         }
 
-        else if (dataStr === 'legal_management') {
+        else if (dataStr === 'faq_3' || dataStr === 'legal_transfers') {
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
 
           const userLang = userLanguages[msg.chat.id] || 'EN';
-          const isJP = userLang === 'JP';
-          const text = isJP ?
-            `🔑 <b>完全代行・プノンペン現地賃貸管理サービス</b>\n\n` +
-            `海外にお住まいの投資家様も、現地渡航不要で完全な不労所得運用を実現できます：\n\n` +
-            `<blockquote>🤝 <b>フルライフサイクル賃貸管理（日系対応）：</b>\n` +
-            `▫️ <b>優良入居者募集：</b> 多言語ネットワーク（日・英・中・露）を通じて外国人駐在員・大手法人テナントを獲得。\n` +
-            `▫️ <b>家賃回収・送金：</b> 毎月の米ドル賃料を回収し、明細書と共に日本またはご指定の海外口座へ送金。\n` +
-            `▫️ <b>室内保全・修繕：</b> 現地日本人スタッフ・常駐チームが退去時立会い、修繕、清掃を一括対応。\n` +
-            `▫️ <b>四半期写真報告：</b> Telegramにて定期的な室内写真と現況レポートをお届けします。</blockquote>` :
-            `🔑 <b>TURNKEY OVERSEAS PROPERTY MANAGEMENT</b>\n\n` +
-            `Overseas investors never need to fly to Cambodia to manage their unit:\n\n` +
-            `<blockquote>🤝 <b>Full-Lifecycle Passive Landlord Service:</b>\n` +
-            `▫️ <b>Tenant Sourcing & Screening:</b> We syndicate listings across 12,000+ subscriber network in English, Japanese, Russian, and German.\n` +
-            `▫️ <b>Rent Collection & Banking:</b> Monthly rent is collected and transferred directly to your bank account with complete digital statements.\n` +
-            `▫️ <b>Maintenance & Repairs:</b> Dedicated on-site team handles repairs, cleaning, and inspections.\n` +
-            `▫️ <b>Full Digital Reporting:</b> Quarterly unit condition photos delivered straight to your Telegram.</blockquote>`;
+          await sendFaqTopic(msg.chat.id, 'faq_3', userLang);
+        }
 
-          const keyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '直接相談', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: '外国人所有法', callback_data: 'legal_strata' },
-                { text: '税制・登記費用', callback_data: 'legal_taxes' }
-              ],
-              [
-                { text: '法務ガイド目次', callback_data: 'legal_back' },
-                { text: 'メインメニュー', callback_data: 'menu_main' }
-              ]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'Consult with us', url: 'https://t.me/Nick_REAKH' }],
-              [
-                { text: 'Strata Title Law', callback_data: 'legal_strata' },
-                { text: 'Taxes & Fees', callback_data: 'legal_taxes' }
-              ],
-              [
-                { text: 'Legal Guide Menu', callback_data: 'legal_back' },
-                { text: 'Main Menu', callback_data: 'menu_main' }
-              ]
-            ]
-          };
-
-          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+        else if (dataStr === 'faq_4') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: msg.chat.id, message_id: msg.message_id, text, parse_mode: 'HTML',
-              reply_markup: keyboard
-            })
+            body: JSON.stringify({ callback_query_id: cbId })
           });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          await sendFaqTopic(msg.chat.id, 'faq_4', userLang);
+        }
+
+        else if (dataStr === 'faq_5' || dataStr === 'legal_management') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+
+          const userLang = userLanguages[msg.chat.id] || 'EN';
+          await sendFaqTopic(msg.chat.id, 'faq_5', userLang);
         }
 
         // ── EXPLORE PROPERTY INTENT ROUTING (BUY VS RENT) ──
