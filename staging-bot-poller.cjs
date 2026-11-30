@@ -265,13 +265,25 @@ function getProjectUnitLayoutImage(project, unit) {
 }
 
 async function sendTS8OverviewMenu(chatId) {
-  const menuText = projectEngine.formatInventoryMenu('time-square-8');
+  const text = `<b>TIME SQUARE 8 (TTP)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
+    `▫️ <b>Location:</b> Toul Tompoung, Chamkarmon\n` +
+    `▫️ <b>Handover:</b> Q4 2028\n` +
+    `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
+    `▫️ <b>Starting Price:</b> From $101,990 Net ($1,397 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $1,000\n` +
+    `▫️ SPA (10%): Within 14 days\n` +
+    `▫️ Installments: 40 Months @ 1%/mo\n` +
+    `▫️ Handover: 50% on completion</blockquote>\n\n` +
+    `Select a unit below or type a unit code:`;
+
   const menuKeyboard = {
     inline_keyboard: [
-      [{ text: '1-Bedroom from $101K (Unit 45AO)', callback_data: 'ts8_cat_1bed' }],
-      [{ text: 'Premium 2-Bedroom from $108K (Unit 41C2)', callback_data: 'ts8_cat_premium' }],
-      [{ text: '2-Bedroom from $143K (Unit 43G)', callback_data: 'ts8_cat_2bed' }],
-      [{ text: '3 & 4-Bedroom from $177K', callback_data: 'ts8_cat_34bed' }],
+      [{ text: 'Unit 45AO · 73 sqm · $101,990', callback_data: 'prop_unit_45AO' }],
+      [{ text: 'Unit 41C2 · 85 sqm · $108,991', callback_data: 'prop_unit_41C2' }],
+      [{ text: 'Unit 43G · 104 sqm · $143,683', callback_data: 'prop_unit_43G' }],
+      [{ text: 'Unit 45Q · 124 sqm · $177,165', callback_data: 'prop_unit_45Q' }],
       [{ text: 'View Standard Price Sheet', callback_data: 'ts8_img_std' }],
       [{ text: 'View Premium Price Matrix', callback_data: 'ts8_img_prem' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -285,9 +297,12 @@ async function sendTS8OverviewMenu(chatId) {
       const formData = new FormData();
       formData.append('chat_id', chatId);
       formData.append('photo', new Blob([fileData], { type: 'image/jpeg' }), path.basename(flyerPath));
-      formData.append('caption', `<b>TIME SQUARE 8 (TTP)</b>\n▫️ <b>Campaign:</b> 40 Months @ 1% / mo · 50% Handover\n▫️ <b>Handover:</b> Q4 2028 (Freehold Strata Title)`);
+      formData.append('caption', text);
       formData.append('parse_mode', 'HTML');
-      await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
+      formData.append('reply_markup', JSON.stringify(menuKeyboard));
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
+      const resData = await res.json();
+      if (resData.ok) return;
     } catch (err) {
       console.error('Failed to send TS8 flyer photo:', err.message);
     }
@@ -298,7 +313,7 @@ async function sendTS8OverviewMenu(chatId) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       chat_id: chatId,
-      text: menuText,
+      text,
       parse_mode: 'HTML',
       reply_markup: menuKeyboard
     })
@@ -312,13 +327,16 @@ async function sendTS9OverviewMenu(chatId) {
   const flyerPath = path.join(ts9Dir, 'Price List', '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg');
 
   const text = `<b>TIME SQUARE 9 (BKK1)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> BKK1, Street 306, Phnom Penh\n` +
-    `▫️ <b>Handover:</b> Q4 2027 (Freehold Strata Title)\n` +
-    `▫️ <b>Starting Price:</b> From $50,058 Net ($501 / mo)\n\n` +
-    `<blockquote><b>Key Collections (15% Discount Promo):</b>\n` +
-    `▫️ Type M2 (29 sqm): From $50,058 Net ($501 / mo)\n` +
-    `▫️ Type M1 (50 sqm): From $77,279 Net ($773 / mo)\n` +
-    `▫️ Type X (43 sqm): From $68,680 Net (Appliance package)</blockquote>\n\n` +
+    `▫️ <b>Handover:</b> Q4 2027\n` +
+    `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
+    `▫️ <b>Starting Price:</b> From $50,058 Net ($1,726 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $1,000\n` +
+    `▫️ SPA (10%): Within 14 days\n` +
+    `▫️ Installments: 38 Months @ 1%/mo\n` +
+    `▫️ Handover: 52% on completion</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
   const keyboard = {
@@ -363,13 +381,16 @@ async function sendTS11OverviewMenu(chatId) {
   const planPath = path.join(ts11Dir, 'TS11_Overall_Floor_Plate_Master_Plan.jpg');
 
   const text = `<b>TIME SQUARE 11 (BKK3)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> BKK3 / Toul Tompoung, Phnom Penh\n` +
-    `▫️ <b>Handover:</b> Q4 2027 (Freehold Strata Title)\n` +
-    `▫️ <b>Starting Price:</b> From $38,245 Net\n\n` +
-    `<blockquote><b>Key Collections (10% Discount Promo):</b>\n` +
-    `▫️ 1-Bed S1/S3 (30 sqm): From $38,245 Net\n` +
-    `▫️ 1-Bed S2/S5 (40 sqm): From $48,676 Net\n` +
-    `▫️ 2-Bed A3/A5 (75 sqm · Full Appliance Pack): From $84,714 Net</blockquote>\n\n` +
+    `▫️ <b>Handover:</b> Q4 2027\n` +
+    `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
+    `▫️ <b>Starting Price:</b> From $38,245 Net ($1,274 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $1,000\n` +
+    `▫️ SPA (10%): Within 14 days\n` +
+    `▫️ Installments: 38 Months @ 1%/mo\n` +
+    `▫️ Handover: 52% on completion</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
   const keyboard = {
@@ -416,12 +437,16 @@ async function sendTS7OverviewMenu(chatId) {
   const imgToSend = fs.existsSync(heroPath) ? heroPath : (fs.existsSync(fallbackHero) ? fallbackHero : null);
 
   const text = `<b>TIME SQUARE 7 (TK)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> Toul Kork, Phnom Penh\n` +
-    `▫️ <b>Handover:</b> Q4 2027 (Freehold Strata Title)\n` +
+    `▫️ <b>Handover:</b> Q4 2027\n` +
+    `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $81,315 Net ($1,251 / sqm)\n\n` +
-    `<blockquote><b>1-Bed Duplex (65 sqm · 4.5m Ceiling):</b>\n` +
-    `▫️ Units: 38C1, 38C2, 38D1, 42B1\n` +
-    `▫️ Plan: $1,000 Booking · 10% SPA · 36 mo @ 1%/mo · 54% Handover</blockquote>\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $1,000\n` +
+    `▫️ SPA (10%): Within 14 days\n` +
+    `▫️ Installments: 36 Months @ 1%/mo\n` +
+    `▫️ Handover: 54% on completion</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
   const keyboard = {
@@ -489,13 +514,16 @@ async function sendTS10OverviewMenu(chatId) {
     : path.join(__dirname, '..', 'phc-website', 'Property Listing', 'TS10 Main.png');
 
   const text = `<b>TIME SQUARE 10 (Ocean view)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> Otres Beachfront, Sihanoukville\n` +
-    `▫️ <b>Handover:</b> Q4 2027 (Freehold Strata Title)\n` +
-    `▫️ <b>Starting Price:</b> From $67,738 Net\n\n` +
-    `<blockquote><b>Key Collections (14% Promo):</b>\n` +
-    `▫️ 2-Bed Gold (65 to 85 sqm): From $67,738 Net\n` +
-    `▫️ 3-Bed Gold (98 sqm): From $100,535 Net\n` +
-    `▫️ 3-Bed Diamond (140 sqm · Direct Ocean View): From $143,265 Net</blockquote>\n\n` +
+    `▫️ <b>Handover:</b> Q4 2027\n` +
+    `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
+    `▫️ <b>Starting Price:</b> From $67,738 Net ($1,042 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $1,000\n` +
+    `▫️ SPA (10%): Within 14 days\n` +
+    `▫️ Installments: 36 Months @ 1%/mo\n` +
+    `▫️ Handover: 54% on completion</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
   const keyboard = {
@@ -536,11 +564,13 @@ async function sendMVT2OverviewMenu(chatId) {
   const mvt2Table = path.join(__dirname, '..', 'Price List', 'MVT2', 'All Mekong View Towers Sales Table.jpg');
 
   const text = `<b>MEKONG VIEW 2 (Chrouy Chongvar)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> Chroy Changvar Peninsula, Phnom Penh\n` +
-    `▫️ <b>Status:</b> Completed and ready to move in (Hard Title)\n` +
-    `▫️ <b>Starting Price:</b> From $87,495 Net\n\n` +
-    `<blockquote><b>Payment Options:</b>\n` +
-    `▫️ Option 1: 10% Down · 24 mo @ 1%/mo · 66% Balance\n` +
+    `▫️ <b>Handover:</b> Completed (Ready to move in)\n` +
+    `▫️ <b>Title:</b> Hard Title (Foreign Freehold)\n` +
+    `▫️ <b>Starting Price:</b> From $87,495 Net ($940 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n` +
     `▫️ Option 2: 100% Cash with 15% Instant Discount</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
@@ -581,12 +611,14 @@ async function sendMVT6OverviewMenu(chatId) {
   const mvt6Table = path.join(__dirname, '..', 'Price List', 'MVT6', 'All Mekong View Towers Sales Table.jpg');
 
   const text = `<b>MEKONG VIEW 6 (Chrouy Chongvar)</b>\n\n` +
+    `<b>Project Overview:</b>\n` +
     `▫️ <b>Location:</b> Riverfront Chroy Changvar, Phnom Penh\n` +
-    `▫️ <b>Status:</b> Completed and ready to move in (Hard Title)\n` +
-    `▫️ <b>Starting Price:</b> From $94,810 Net\n\n` +
-    `<blockquote><b>2-Bedroom Riverfront Residences (76 to 95 sqm):</b>\n` +
-    `▫️ Units: 1603 ($94,810), 707 ($100,652), 601 ($104,262)\n` +
-    `▫️ River views of Mekong and Tonle Sap rivers</blockquote>\n\n` +
+    `▫️ <b>Handover:</b> Completed (Ready to move in)\n` +
+    `▫️ <b>Title:</b> Hard Title (Foreign Freehold)\n` +
+    `▫️ <b>Starting Price:</b> From $94,810 Net ($1,243 / sqm)\n\n` +
+    `<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n` +
+    `▫️ Option 2: 100% Cash with 15% Instant Discount</blockquote>\n\n` +
     `Select a unit below or type a unit code:`;
 
   const keyboard = {
