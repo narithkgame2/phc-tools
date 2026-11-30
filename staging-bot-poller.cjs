@@ -1625,12 +1625,14 @@ async function sendFaqTopic(chatId, topicId, lang = 'EN') {
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
     : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
 
-  const backFaqText = isJP ? '戻る' : (isKH ? 'ត្រឡប់ក្រោយ' : 'Back');
+  const faqListText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
+  const backText = isJP ? '戻る' : (isKH ? 'ត្រឡប់ក្រោយ' : 'Back');
 
   const replyMarkup = {
     inline_keyboard: [
       [contactBtn],
-      [{ text: backFaqText, callback_data: 'faq_menu' }]
+      [{ text: faqListText, callback_data: 'faq_menu' }],
+      [{ text: backText, callback_data: 'menu_main' }]
     ]
   };
 
