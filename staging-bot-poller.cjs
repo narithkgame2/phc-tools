@@ -279,9 +279,9 @@ async function sendTS8OverviewMenu(chatId) {
 
   const menuKeyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 45AO · 73 sqm · $101,990 (Entry)', callback_data: 'prop_unit_45AO' }],
-      [{ text: 'Unit 41C2 · 85 sqm · $108,991 (Best Value)', callback_data: 'prop_unit_41C2' }],
-      [{ text: 'Unit 43G · 104 sqm · $143,683 (Spacious)', callback_data: 'prop_unit_43G' }],
+      [{ text: 'Unit 45AO · 73 sqm · $101,990 (Entry)', callback_data: 'prop_unit_ts8__45AO' }],
+      [{ text: 'Unit 41C2 · 85 sqm · $108,991 (Best Value)', callback_data: 'prop_unit_ts8__41C2' }],
+      [{ text: 'Unit 43G · 104 sqm · $143,683 (Spacious)', callback_data: 'prop_unit_ts8__43G' }],
       [{ text: 'View All Price Sheets 🖼', callback_data: 'sheets_ts8' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -338,10 +338,10 @@ async function sendTS9OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 10M2 · 29 sqm · $50,058 ($501/mo)', callback_data: 'prop_unit_10M2' }],
-      [{ text: 'Unit 14M2 · 29 sqm · $51,899 ($519/mo)', callback_data: 'prop_unit_14M2' }],
-      [{ text: 'Unit 5M1 · 50 sqm · $77,279 ($773/mo)', callback_data: 'prop_unit_5M1' }],
-      [{ text: 'Unit 20X2 · 43 sqm · $68,680 (Furnished Promo)', callback_data: 'prop_unit_20X2' }],
+      [{ text: 'Unit 10M2 · 29 sqm · $50,058 ($501/mo)', callback_data: 'prop_unit_ts9__10M2' }],
+      [{ text: 'Unit 14M2 · 29 sqm · $51,899 ($519/mo)', callback_data: 'prop_unit_ts9__14M2' }],
+      [{ text: 'Unit 5M1 · 50 sqm · $77,279 ($773/mo)', callback_data: 'prop_unit_ts9__5M1' }],
+      [{ text: 'Unit 20X2 · 43 sqm · $68,680 (Furnished Promo)', callback_data: 'prop_unit_ts9__20X2' }],
       [{ text: 'View Type M Price Sheet 🖼', callback_data: 'ts9_img_m_flyer' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -391,9 +391,9 @@ async function sendTS11OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 17S1 · 30 sqm · $39,443 (1-Bed Entry)', callback_data: 'prop_unit_17S1' }],
-      [{ text: 'Unit 24S5 · 40 sqm · $52,668 (Corner Suite)', callback_data: 'prop_unit_24S5' }],
-      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (Promo)', callback_data: 'prop_unit_10A3' }],
+      [{ text: 'Unit 17S1 · 30 sqm · $39,443 (1-Bed Entry)', callback_data: 'prop_unit_ts11__17S1' }],
+      [{ text: 'Unit 24S5 · 40 sqm · $52,668 (Corner Suite)', callback_data: 'prop_unit_ts11__24S5' }],
+      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (Promo)', callback_data: 'prop_unit_ts11__10A3' }],
       [{ text: 'View S1 / S2 Floor Plans 🖼', callback_data: 'ts11_img_s1' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -445,9 +445,9 @@ async function sendTS7OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 38C1 · 65 sqm · $81,315 (Entry)', callback_data: 'prop_unit_38C1' }],
-      [{ text: 'Unit 38C2 · 65 sqm · $81,315 (City View)', callback_data: 'prop_unit_38C2' }],
-      [{ text: 'Unit 42B1 · 65 sqm · $85,935 (High Floor)', callback_data: 'prop_unit_42B1' }],
+      [{ text: 'Unit 38C1 · 65 sqm · $81,315 (Entry)', callback_data: 'prop_unit_ts7__38C1' }],
+      [{ text: 'Unit 38C2 · 65 sqm · $81,315 (City View)', callback_data: 'prop_unit_ts7__38C2' }],
+      [{ text: 'Unit 42B1 · 65 sqm · $85,935 (High Floor)', callback_data: 'prop_unit_ts7__42B1' }],
       [{ text: 'View Official Price Sheet 🖼', callback_data: 'ts7_img_pricelist' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -523,9 +523,9 @@ async function sendTS10OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 7C2 · 65 sqm · $67,738 (Ocean Entry)', callback_data: 'prop_unit_7C2' }],
-      [{ text: 'Unit 8K1 · 85 sqm · $87,420 (Sea View)', callback_data: 'prop_unit_8K1' }],
-      [{ text: 'Unit 9J1 · 98 sqm · $100,535 (Premium Front)', callback_data: 'prop_unit_9J1' }],
+      [{ text: 'Unit 7C2 · 65 sqm · $67,738 (Ocean Entry)', callback_data: 'prop_unit_ts10__7C2' }],
+      [{ text: 'Unit 8K1 · 85 sqm · $87,420 (Sea View)', callback_data: 'prop_unit_ts10__8K1' }],
+      [{ text: 'Unit 9J1 · 98 sqm · $100,535 (Premium Front)', callback_data: 'prop_unit_ts10__9J1' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
@@ -569,9 +569,9 @@ async function sendMVT2OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit A608 · 93 sqm · $87,495 (River View)', callback_data: 'prop_unit_A608' }],
-      [{ text: 'Unit B302 · 101.5 sqm · $89,300 (Corner Unit)', callback_data: 'prop_unit_B302' }],
-      [{ text: 'Unit B503 · 101.5 sqm · $93,100 (High Floor)', callback_data: 'prop_unit_B503' }],
+      [{ text: 'Unit A608 · 93 sqm · $87,495 (River View)', callback_data: 'prop_unit_mvt2__A608' }],
+      [{ text: 'Unit B302 · 101.5 sqm · $89,300 (Corner Unit)', callback_data: 'prop_unit_mvt2__B302' }],
+      [{ text: 'Unit B503 · 101.5 sqm · $93,100 (High Floor)', callback_data: 'prop_unit_mvt2__B503' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
@@ -615,9 +615,9 @@ async function sendMVT6OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 1603 · 76.25 sqm · $94,810 (Riverfront)', callback_data: 'prop_unit_1603' }],
-      [{ text: 'Unit 707 · 81.25 sqm · $100,652 (2-Bed Value)', callback_data: 'prop_unit_707' }],
-      [{ text: 'Unit 601 · 92.5 sqm · $104,262 (Corner Suite)', callback_data: 'prop_unit_601' }],
+      [{ text: 'Unit 1603 · 76.25 sqm · $94,810 (Riverfront)', callback_data: 'prop_unit_mvt6__1603' }],
+      [{ text: 'Unit 707 · 81.25 sqm · $100,652 (2-Bed Value)', callback_data: 'prop_unit_mvt6__707' }],
+      [{ text: 'Unit 601 · 92.5 sqm · $104,262 (Corner Suite)', callback_data: 'prop_unit_mvt6__601' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
@@ -3968,6 +3968,20 @@ async function pollUpdates() {
         if (dataStr.startsWith('prop_unit_')) {
           const raw = dataStr.replace('prop_unit_', '');
           let [projId, unitCode] = raw.includes('__') ? raw.split('__') : ['', raw];
+
+          const NORM_PID = {
+            ts7: 'time-square-7',
+            ts8: 'time-square-8',
+            ts9: 'time-square-9',
+            ts10: 'time-square-10',
+            ts11: 'time-square-11',
+            mvt2: 'mekong-view-2',
+            mvt6: 'mekong-view-6'
+          };
+          if (projId && NORM_PID[projId.toLowerCase()]) {
+            projId = NORM_PID[projId.toLowerCase()];
+          }
+
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId, text: `Loading proposal for ${unitCode}...` })
@@ -3980,7 +3994,7 @@ async function pollUpdates() {
               return;
             }
           }
-          for (const pid of ['time-square-8', 'time-square-9', 'time-square-11', 'time-square-7', 'time-square-10', 'mekong-view-2', 'mekong-view-6']) {
+          for (const pid of ['time-square-7', 'time-square-8', 'time-square-9', 'time-square-10', 'time-square-11', 'mekong-view-2', 'mekong-view-6']) {
             const pr = projectEngine.loadProject(pid);
             const u = projectEngine.findUnit(pr, unitCode);
             if (u) {
