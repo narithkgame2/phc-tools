@@ -265,26 +265,25 @@ function getProjectUnitLayoutImage(project, unit) {
 }
 
 async function sendTS8OverviewMenu(chatId) {
-  const text = `<b>TIME SQUARE 8 (TTP)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
-    `▫️ <b>Location:</b> Toul Tompoung, Chamkarmon\n` +
+  const text = `<b>TIME SQUARE 8 · TOUL TOMPOUNG</b>\n\n` +
+    `▫️ <b>Location:</b> Toul Tompoung (Russian Market), Phnom Penh\n` +
     `▫️ <b>Handover:</b> Q4 2028\n` +
     `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $101,990 Net ($1,397 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Developer Payment Plan:</b>\n` +
     `▫️ Booking: $1,000\n` +
     `▫️ SPA (10%): Within 14 days\n` +
     `▫️ Installments: 40 Months @ 1%/mo\n` +
-    `▫️ Handover: 50% on completion</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `▫️ Handover: 50% on completion (0% interest)</blockquote>\n\n` +
+    `Pick a unit below to view payment schedule:`;
 
   const menuKeyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 45AO · 73 sqm · $101,990', callback_data: 'prop_unit_45AO' }],
-      [{ text: 'Unit 41C2 · 85 sqm · $108,991', callback_data: 'prop_unit_41C2' }],
-      [{ text: 'Unit 43G · 104 sqm · $143,683', callback_data: 'prop_unit_43G' }],
-      [{ text: 'Unit 45Q · 124 sqm · $177,165', callback_data: 'prop_unit_45Q' }],
-      [{ text: 'View All Price Sheets', callback_data: 'sheets_ts8' }],
+      [{ text: 'Unit 45AO · 73 sqm · $101,990 (Entry)', callback_data: 'prop_unit_45AO' }],
+      [{ text: 'Unit 41C2 · 85 sqm · $108,991 (Best Value)', callback_data: 'prop_unit_41C2' }],
+      [{ text: 'Unit 43G · 104 sqm · $143,683 (Spacious)', callback_data: 'prop_unit_43G' }],
+      [{ text: 'View All Price Sheets 🖼', callback_data: 'sheets_ts8' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -325,27 +324,26 @@ async function sendTS9OverviewMenu(chatId) {
     : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 9');
   const flyerPath = path.join(ts9Dir, 'Price List', '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg');
 
-  const text = `<b>TIME SQUARE 9 (BKK1)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
-    `▫️ <b>Location:</b> BKK1, Street 306, Phnom Penh\n` +
+  const text = `<b>TIME SQUARE 9 · BKK1</b>\n\n` +
+    `▫️ <b>Location:</b> Street 306, BKK1, Phnom Penh\n` +
     `▫️ <b>Handover:</b> Q4 2027\n` +
     `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $50,058 Net ($1,726 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Developer Payment Plan:</b>\n` +
     `▫️ Booking: $1,000\n` +
     `▫️ SPA (10%): Within 14 days\n` +
     `▫️ Installments: 38 Months @ 1%/mo\n` +
-    `▫️ Handover: 52% on completion</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `▫️ Handover: 52% on completion (0% interest)</blockquote>\n\n` +
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
       [{ text: 'Unit 10M2 · 29 sqm · $50,058 ($501/mo)', callback_data: 'prop_unit_10M2' }],
       [{ text: 'Unit 14M2 · 29 sqm · $51,899 ($519/mo)', callback_data: 'prop_unit_14M2' }],
       [{ text: 'Unit 5M1 · 50 sqm · $77,279 ($773/mo)', callback_data: 'prop_unit_5M1' }],
-      [{ text: 'Unit 20X2 · 43 sqm · $68,680 (Appliances)', callback_data: 'prop_unit_20X2' }],
-      [{ text: 'View Type M Developer Price Sheet', callback_data: 'ts9_img_m_flyer' }],
-      [{ text: 'View Type X Promotion Flyer', callback_data: 'ts9_img_x_flyer' }],
+      [{ text: 'Unit 20X2 · 43 sqm · $68,680 (Furnished Promo)', callback_data: 'prop_unit_20X2' }],
+      [{ text: 'View Type M Price Sheet 🖼', callback_data: 'ts9_img_m_flyer' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -379,27 +377,25 @@ async function sendTS11OverviewMenu(chatId) {
     : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'Time Square 11', 'Floor Plan');
   const planPath = path.join(ts11Dir, 'TS11_Overall_Floor_Plate_Master_Plan.jpg');
 
-  const text = `<b>TIME SQUARE 11 (BKK3)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
+  const text = `<b>TIME SQUARE 11 · BKK3</b>\n\n` +
     `▫️ <b>Location:</b> BKK3 / Toul Tompoung, Phnom Penh\n` +
     `▫️ <b>Handover:</b> Q4 2027\n` +
     `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $38,245 Net ($1,274 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Developer Payment Plan:</b>\n` +
     `▫️ Booking: $1,000\n` +
     `▫️ SPA (10%): Within 14 days\n` +
     `▫️ Installments: 38 Months @ 1%/mo\n` +
-    `▫️ Handover: 52% on completion</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `▫️ Handover: 52% on completion (0% interest)</blockquote>\n\n` +
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 17S1 · 30 sqm · $39,443 Net', callback_data: 'prop_unit_17S1' }],
-      [{ text: 'Unit 24S5 · 40 sqm · $52,668 Net', callback_data: 'prop_unit_24S5' }],
-      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (3 ACs)', callback_data: 'prop_unit_10A3' }],
-      [{ text: 'Unit 11A5 · 75 sqm 2-Bed · $84,990 (3 ACs)', callback_data: 'prop_unit_11A5' }],
-      [{ text: 'View S1 / S3 30 sqm Floor Plan', callback_data: 'ts11_img_s1' }],
-      [{ text: 'View S2 / S5 40 sqm Floor Plan', callback_data: 'ts11_img_s2' }],
+      [{ text: 'Unit 17S1 · 30 sqm · $39,443 (1-Bed Entry)', callback_data: 'prop_unit_17S1' }],
+      [{ text: 'Unit 24S5 · 40 sqm · $52,668 (Corner Suite)', callback_data: 'prop_unit_24S5' }],
+      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (Promo)', callback_data: 'prop_unit_10A3' }],
+      [{ text: 'View S1 / S2 Floor Plans 🖼', callback_data: 'ts11_img_s1' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -435,26 +431,25 @@ async function sendTS7OverviewMenu(chatId) {
   const fallbackHero = path.join(ts7Dir, '..', 'TS7 Main.jpg');
   const imgToSend = fs.existsSync(heroPath) ? heroPath : (fs.existsSync(fallbackHero) ? fallbackHero : null);
 
-  const text = `<b>TIME SQUARE 7 (TK)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
+  const text = `<b>TIME SQUARE 7 · TOUL KORK</b>\n\n` +
     `▫️ <b>Location:</b> Toul Kork, Phnom Penh\n` +
     `▫️ <b>Handover:</b> Q4 2027\n` +
     `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $81,315 Net ($1,251 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Developer Payment Plan:</b>\n` +
     `▫️ Booking: $1,000\n` +
     `▫️ SPA (10%): Within 14 days\n` +
     `▫️ Installments: 36 Months @ 1%/mo\n` +
-    `▫️ Handover: 54% on completion</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `▫️ Handover: 54% on completion (0% interest)</blockquote>\n\n` +
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 38C1 · 65 sqm · $81,315', callback_data: 'prop_unit_38C1' }],
-      [{ text: 'Unit 38C2 · 65 sqm · $81,315', callback_data: 'prop_unit_38C2' }],
-      [{ text: 'Unit 38D1 · 65 sqm · $81,315', callback_data: 'prop_unit_38D1' }],
-      [{ text: 'Unit 42B1 · 65 sqm · $85,935', callback_data: 'prop_unit_42B1' }],
-      [{ text: 'View TS7 Duplex Price Sheet', callback_data: 'ts7_img_pricelist' }],
+      [{ text: 'Unit 38C1 · 65 sqm · $81,315 (Entry)', callback_data: 'prop_unit_38C1' }],
+      [{ text: 'Unit 38C2 · 65 sqm · $81,315 (City View)', callback_data: 'prop_unit_38C2' }],
+      [{ text: 'Unit 42B1 · 65 sqm · $85,935 (High Floor)', callback_data: 'prop_unit_42B1' }],
+      [{ text: 'View Official Price Sheet 🖼', callback_data: 'ts7_img_pricelist' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -483,21 +478,23 @@ async function sendTS7OverviewMenu(chatId) {
 }
 
 async function sendProjectsMenu(chatId) {
-  const text = `<b>VERIFIED DEVELOPER PROJECTS</b>\n\n` +
-    `▫️ <i>Official developer inventory and verified payment plans in Phnom Penh & Sihanoukville.</i>\n\n` +
-    `Select a development below to view overview, pricing, and available units:`;
+  const text = `<b>DEVELOPER PROJECTS</b>\n\n` +
+    `▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh & Sihanoukville.</i>\n\n` +
+    `Select a development below to view pricing, floor plans, and units:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Time Square 7 (TK)', callback_data: 'menu_ts7' }],
-      [{ text: 'Time Square 8 (TTP)', callback_data: 'ts8_menu_main' }],
-      [{ text: 'Time Square 9 (BKK1)', callback_data: 'menu_ts9' }],
-      [{ text: 'Time Square 10 (Ocean view)', callback_data: 'menu_ts10' }],
-      [{ text: 'Time Square 11 (BKK3)', callback_data: 'menu_ts11' }],
-      [{ text: 'Mekong View 2 (Chrouy Chongvar)', callback_data: 'menu_mvt2' }],
-      [{ text: 'Mekong View 6 (Chrouy Chongvar)', callback_data: 'menu_mvt6' }],
+      [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'menu_ts7' }],
+      [{ text: 'Time Square 8 (TTP) · From $101k', callback_data: 'ts8_menu_main' }],
+      [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
+      [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
+      [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'menu_ts11' }],
+      [
+        { text: 'Mekong View 2 · From $87k', callback_data: 'menu_mvt2' },
+        { text: 'Mekong View 6 · From $94k', callback_data: 'menu_mvt6' }
+      ],
       [{ text: 'Other Projects (Custom Sourcing)', callback_data: 'btn_custom_search' }],
-      [{ text: '« Back to Main Menu', callback_data: 'menu_main' }]
+      [{ text: 'Main menu', callback_data: 'menu_main' }]
     ]
   };
 
@@ -512,26 +509,24 @@ async function sendTS10OverviewMenu(chatId) {
     ? path.join(__dirname, '..', '..', 'phc-website', 'Property Listing', 'TS10 Main.png')
     : path.join(__dirname, '..', 'phc-website', 'Property Listing', 'TS10 Main.png');
 
-  const text = `<b>TIME SQUARE 10 (Ocean view)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
+  const text = `<b>TIME SQUARE 10 · BEACHFRONT</b>\n\n` +
     `▫️ <b>Location:</b> Otres Beachfront, Sihanoukville\n` +
     `▫️ <b>Handover:</b> Q4 2027\n` +
     `▫️ <b>Title:</b> Foreign Freehold Strata Title\n` +
     `▫️ <b>Starting Price:</b> From $67,738 Net ($1,042 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Developer Payment Plan:</b>\n` +
     `▫️ Booking: $1,000\n` +
     `▫️ SPA (10%): Within 14 days\n` +
     `▫️ Installments: 36 Months @ 1%/mo\n` +
-    `▫️ Handover: 54% on completion</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `▫️ Handover: 54% on completion (0% interest)</blockquote>\n\n` +
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 7C2 · 65 sqm · $67,738', callback_data: 'prop_unit_7C2' }],
-      [{ text: 'Unit 8K1 · 85 sqm · $87,420', callback_data: 'prop_unit_8K1' }],
-      [{ text: 'Unit 9J1 · 98 sqm · $100,535', callback_data: 'prop_unit_9J1' }],
-      [{ text: 'Unit 7B1 · 140 sqm · $143,265', callback_data: 'prop_unit_7B1' }],
-      [{ text: 'Unit 10B2 · 140 sqm · $145,957', callback_data: 'prop_unit_10B2' }],
+      [{ text: 'Unit 7C2 · 65 sqm · $67,738 (Ocean Entry)', callback_data: 'prop_unit_7C2' }],
+      [{ text: 'Unit 8K1 · 85 sqm · $87,420 (Sea View)', callback_data: 'prop_unit_8K1' }],
+      [{ text: 'Unit 9J1 · 98 sqm · $100,535 (Premium Front)', callback_data: 'prop_unit_9J1' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -562,23 +557,22 @@ async function sendTS10OverviewMenu(chatId) {
 async function sendMVT2OverviewMenu(chatId) {
   const mvt2Table = path.join(__dirname, '..', 'Price List', 'MVT2', 'All Mekong View Towers Sales Table.jpg');
 
-  const text = `<b>MEKONG VIEW 2 (Chrouy Chongvar)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
+  const text = `<b>MEKONG VIEW 2 · CHROY CHANGVAR</b>\n\n` +
     `▫️ <b>Location:</b> Chroy Changvar Peninsula, Phnom Penh\n` +
-    `▫️ <b>Handover:</b> Completed (Ready to move in)\n` +
+    `▫️ <b>Handover:</b> Completed (Ready to Move In)\n` +
     `▫️ <b>Title:</b> Hard Title (Foreign Freehold)\n` +
     `▫️ <b>Starting Price:</b> From $87,495 Net ($940 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Payment Options:</b>\n` +
     `▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n` +
     `▫️ Option 2: 100% Cash with 15% Instant Discount</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit A608 · 93 sqm · $87,495', callback_data: 'prop_unit_A608' }],
-      [{ text: 'Unit B302 · 101.5 sqm · $89,300', callback_data: 'prop_unit_B302' }],
-      [{ text: 'Unit B503 · 101.5 sqm · $93,100', callback_data: 'prop_unit_B503' }],
-      [{ text: 'Unit A1206 · 96.5 sqm · $93,480', callback_data: 'prop_unit_A1206' }],
+      [{ text: 'Unit A608 · 93 sqm · $87,495 (River View)', callback_data: 'prop_unit_A608' }],
+      [{ text: 'Unit B302 · 101.5 sqm · $89,300 (Corner Unit)', callback_data: 'prop_unit_B302' }],
+      [{ text: 'Unit B503 · 101.5 sqm · $93,100 (High Floor)', callback_data: 'prop_unit_B503' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -609,24 +603,22 @@ async function sendMVT2OverviewMenu(chatId) {
 async function sendMVT6OverviewMenu(chatId) {
   const mvt6Table = path.join(__dirname, '..', 'Price List', 'MVT6', 'All Mekong View Towers Sales Table.jpg');
 
-  const text = `<b>MEKONG VIEW 6 (Chrouy Chongvar)</b>\n\n` +
-    `<b>Project Overview:</b>\n` +
+  const text = `<b>MEKONG VIEW 6 · CHROY CHANGVAR</b>\n\n` +
     `▫️ <b>Location:</b> Riverfront Chroy Changvar, Phnom Penh\n` +
-    `▫️ <b>Handover:</b> Completed (Ready to move in)\n` +
+    `▫️ <b>Handover:</b> Completed (Ready to Move In)\n` +
     `▫️ <b>Title:</b> Hard Title (Foreign Freehold)\n` +
     `▫️ <b>Starting Price:</b> From $94,810 Net ($1,243 / sqm)\n\n` +
-    `<blockquote><b>Payment Plan:</b>\n` +
+    `<blockquote><b>Payment Options:</b>\n` +
     `▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n` +
     `▫️ Option 2: 100% Cash with 15% Instant Discount</blockquote>\n\n` +
-    `Select a unit below or type a unit code:`;
+    `Pick a unit below to view payment schedule:`;
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 1603 · 76.25 sqm · $94,810', callback_data: 'prop_unit_1603' }],
-      [{ text: 'Unit 707 · 81.25 sqm · $100,652', callback_data: 'prop_unit_707' }],
-      [{ text: 'Unit 717 · 81.25 sqm · $103,740', callback_data: 'prop_unit_717' }],
-      [{ text: 'Unit 601 · 92.5 sqm · $104,262', callback_data: 'prop_unit_601' }],
-      [{ text: 'Unit 1108 · 95 sqm · $115,140', callback_data: 'prop_unit_1108' }],
+      [{ text: 'Unit 1603 · 76.25 sqm · $94,810 (Riverfront)', callback_data: 'prop_unit_1603' }],
+      [{ text: 'Unit 707 · 81.25 sqm · $100,652 (2-Bed Value)', callback_data: 'prop_unit_707' }],
+      [{ text: 'Unit 601 · 92.5 sqm · $104,262 (Corner Suite)', callback_data: 'prop_unit_601' }],
+      [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -812,37 +804,39 @@ async function sendTS8UnitProposal(chatId, unit, project) {
   const isAdmin = String(chatId) === '353195979';
 
   let backCallback = 'ts8_menu_main';
-  let backLabel = '« Back to TS8 Inventory';
+  let backLabel = '« Back to TS8';
   if (project.projectId === 'time-square-9') {
     backCallback = 'menu_ts9';
-    backLabel = '« Back to TS9 Inventory';
+    backLabel = '« Back to TS9';
   } else if (project.projectId === 'time-square-11') {
     backCallback = 'menu_ts11';
-    backLabel = '« Back to TS11 Inventory';
+    backLabel = '« Back to TS11';
   } else if (project.projectId === 'time-square-10') {
     backCallback = 'menu_ts10';
-    backLabel = '« Back to TS10 Inventory';
+    backLabel = '« Back to TS10';
   } else if (project.projectId === 'mekong-view-2') {
     backCallback = 'menu_mvt2';
-    backLabel = '« Back to MVT2 Inventory';
+    backLabel = '« Back to MVT2';
   } else if (project.projectId === 'mekong-view-6') {
     backCallback = 'menu_mvt6';
-    backLabel = '« Back to MVT6 Inventory';
+    backLabel = '« Back to MVT6';
   } else if (project.projectId === 'time-square-7') {
     backCallback = 'menu_ts7';
-    backLabel = '« Back to TS7 Inventory';
+    backLabel = '« Back to TS7';
   }
 
   const shortProjId = project.projectId ? project.projectId.replace('time-square-', 'ts').replace('mekong-view-', 'mvt') : 'ts9';
   const pdfCallback = `unit_pdf_${project.projectId}__${unit.unitCode}`;
-  const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${shortProjId}&unit=${encodeURIComponent(unit.unitCode)}`;
 
   const rows = [
     [
-      { text: 'Download PDF', callback_data: pdfCallback },
-      { text: 'Open VIP Desk ↗', url: deskUrl }
+      { text: '📄 Get VIP PDF Quotation', callback_data: pdfCallback },
+      { text: 'Message Nick ↗', url: 'https://t.me/Nick_REAKH' }
     ],
-    [{ text: 'View All Price Sheets', callback_data: `sheets_${shortProjId}` }]
+    [
+      { text: 'Book Private Tour', callback_data: 'tour' },
+      { text: backLabel, callback_data: backCallback }
+    ]
   ];
 
   if (isAdmin) {
@@ -850,18 +844,7 @@ async function sendTS8UnitProposal(chatId, unit, project) {
       ? { text: `Undo Sold for ${unit.unitCode}`, callback_data: `admin_undo_ts8_${unit.unitCode}` }
       : { text: `Mark ${unit.unitCode} as Sold`, callback_data: `admin_sold_ts8_${unit.unitCode}` };
     rows.push([adminSoldBtn, { text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }]);
-  } else {
-    // Client / Buyer facing
-    rows.push([
-      { text: 'Book Private Tour', callback_data: 'tour' },
-      { text: 'Inquire with Nick ↗', url: 'https://t.me/Nick_REAKH' }
-    ]);
   }
-
-  rows.push([
-    { text: backLabel, callback_data: backCallback },
-    { text: 'All Projects', callback_data: 'menu_projects' }
-  ]);
 
   const replyMarkup = { inline_keyboard: rows };
 
@@ -4149,6 +4132,15 @@ async function pollUpdates() {
 
             formData.append('caption', pdfCaption);
             formData.append('parse_mode', 'HTML');
+
+            const projectBackCallback = pr.projectId === 'time-square-8' ? 'ts8_menu_main' : `menu_${shortProjId}`;
+            const pdfReplyMarkup = {
+              inline_keyboard: [
+                [{ text: 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' }],
+                [{ text: `« Back to ${projectName}`, callback_data: projectBackCallback }]
+              ]
+            };
+            formData.append('reply_markup', JSON.stringify(pdfReplyMarkup));
 
             await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
               method: 'POST',
