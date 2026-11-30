@@ -674,6 +674,132 @@ async function sendMVTChoiceMenu(chatId) {
   });
 }
 
+async function sendProjectPriceSheets(chatId, shortProjId) {
+  const baseWeb = fs.existsSync(path.join(__dirname, '..', 'phc-website'))
+    ? path.join(__dirname, '..', 'phc-website', 'Property Listing')
+    : path.join(__dirname, '..', '..', 'phc-website', 'Property Listing');
+
+  let title = '';
+  let files = [];
+  let backCallback = 'menu_projects';
+  let backLabel = '« Back to All Projects';
+
+  if (shortProjId === 'ts8') {
+    title = 'TIME SQUARE 8 (TTP) · DEVELOPER PRICE SHEETS';
+    backCallback = 'ts8_menu_main';
+    backLabel = '« Back to TS8 Inventory';
+    const pDir = path.join(baseWeb, 'Time Square 8', 'Price List');
+    files = [
+      path.join(pDir, '2026-11-20_TS8_Standard_Duplex_PriceList.jpg'),
+      path.join(pDir, '2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg'),
+      path.join(pDir, '2026-11-20_TS8_Special_Discount_Flyer.jpg')
+    ].filter(f => fs.existsSync(f));
+  } else if (shortProjId === 'ts7') {
+    title = 'TIME SQUARE 7 (TK) · DEVELOPER PRICE SHEETS';
+    backCallback = 'menu_ts7';
+    backLabel = '« Back to TS7 Inventory';
+    const pDir = path.join(baseWeb, 'Time Square 7', 'Price List');
+    files = [
+      path.join(pDir, '2026-10-21_TS7_Duplex_Developer_PriceList.jpg'),
+      path.join(pDir, '2026-10-21_TS7_Duplex_Payment_Plan.jpg')
+    ].filter(f => fs.existsSync(f));
+  } else if (shortProjId === 'ts9') {
+    title = 'TIME SQUARE 9 (BKK1) · DEVELOPER PRICE SHEETS';
+    backCallback = 'menu_ts9';
+    backLabel = '« Back to TS9 Inventory';
+    const pDir = path.join(baseWeb, 'Time Square 9', 'Price List');
+    files = [
+      path.join(pDir, '2026-11-20_TS9_Type_M_PriceList.jpg'),
+      path.join(pDir, '2026-11-20_TS9_1Bed_Type_X_PriceList.jpg'),
+      path.join(pDir, '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg')
+    ].filter(f => fs.existsSync(f));
+  } else if (shortProjId === 'ts11') {
+    title = 'TIME SQUARE 11 (BKK3) · DEVELOPER PRICE SHEETS';
+    backCallback = 'menu_ts11';
+    backLabel = '« Back to TS11 Inventory';
+    const pDir = path.join(baseWeb, 'Time Square 11', 'Price List');
+    files = [
+      path.join(pDir, '2026-11-20_TS11_BKK3_Master_PriceList.jpg'),
+      path.join(pDir, '2026-11-20_TS11_Special_Layout_PriceList.jpg')
+    ].filter(f => fs.existsSync(f));
+  } else if (shortProjId === 'ts10') {
+    title = 'TIME SQUARE 10 (Ocean view) · DEVELOPER PRICE SHEETS';
+    backCallback = 'menu_ts10';
+    backLabel = '« Back to TS10 Inventory';
+    const pImg = fs.existsSync(path.join(baseWeb, '..', 'Price List', 'TS10 Main.png'))
+      ? path.join(baseWeb, '..', 'Price List', 'TS10 Main.png')
+      : path.join(baseWeb, 'TS10 Main.png');
+    if (fs.existsSync(pImg)) files.push(pImg);
+  } else if (shortProjId === 'mvt2' || shortProjId === 'mvt6') {
+    const isMvt2 = shortProjId === 'mvt2';
+    title = (isMvt2 ? 'MEKONG VIEW 2' : 'MEKONG VIEW 6') + ' · SALES TABLE';
+    backCallback = isMvt2 ? 'menu_mvt2' : 'menu_mvt6';
+    backLabel = isMvt2 ? '« Back to MVT2 Inventory' : '« Back to MVT6 Inventory';
+    const pTable = path.join(__dirname, '..', 'Price List', isMvt2 ? 'MVT2' : 'MVT6', 'All Mekong View Towers Sales Table.jpg');
+    if (fs.existsSync(pTable)) files.push(pTable);
+  }
+
+  if (files.length === 0) {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: `No price sheet image found for this project.` })
+    });
+    return;
+  }
+
+  const caption = `<b>${title}</b>\n▫️ <b>Source:</b> Verified Developer Release (Freehold Strata Title)`;
+
+  if (files.length === 1) {
+    const fileData = fs.readFileSync(files[0]);
+    const formData = new FormData();
+    formData.append('chat_id', chatId);
+    formData.append('photo', new Blob([fileData], { type: 'image/jpeg' }), path.basename(files[0]));
+    formData.append('caption', caption);
+    formData.append('parse_mode', 'HTML');
+    formData.append('reply_markup', JSON.stringify({
+      inline_keyboard: [
+        [{ text: backLabel, callback_data: backCallback }],
+        [{ text: 'All Projects Directory', callback_data: 'menu_projects' }]
+      ]
+    }));
+    await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: 'POST', body: formData });
+    return;
+  }
+
+  // Multi-sheet album via sendMediaGroup
+  const formData = new FormData();
+  formData.append('chat_id', chatId);
+  const mediaArr = files.map((f, idx) => {
+    const attachName = `photo${idx}`;
+    const fileData = fs.readFileSync(f);
+    formData.append(attachName, new Blob([fileData], { type: 'image/jpeg' }), path.basename(f));
+    const item = { type: 'photo', media: `attach://${attachName}` };
+    if (idx === 0) {
+      item.caption = caption;
+      item.parse_mode = 'HTML';
+    }
+    return item;
+  });
+  formData.append('media', JSON.stringify(mediaArr));
+
+  await fetch(`https://api.telegram.org/bot${token}/sendMediaGroup`, { method: 'POST', body: formData });
+
+  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text: `<i>Select an option below to continue:</i>`,
+      parse_mode: 'HTML',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: backLabel, callback_data: backCallback }],
+          [{ text: 'All Projects Directory', callback_data: 'menu_projects' }]
+        ]
+      }
+    })
+  });
+}
+
 async function sendTS8UnitProposal(chatId, unit, project) {
   const calculation = projectEngine.calculatePaymentPlan(project, unit);
   const cardText = projectEngine.formatProposalCard({
@@ -683,11 +809,8 @@ async function sendTS8UnitProposal(chatId, unit, project) {
     budgetMatched: true
   });
 
-  const isPrem = unit.grossAreaSqm === 85;
   const isSold = unit.status === 'sold';
-  const soldButton = isSold
-    ? [{ text: `Undo Sold for ${unit.unitCode}`, callback_data: `admin_undo_ts8_${unit.unitCode}` }]
-    : [{ text: `Mark ${unit.unitCode} as Sold`, callback_data: `admin_sold_ts8_${unit.unitCode}` }];
+  const isAdmin = String(chatId) === '353195979';
 
   let backCallback = 'ts8_menu_main';
   let backLabel = '« Back to TS8 Inventory';
@@ -715,21 +838,28 @@ async function sendTS8UnitProposal(chatId, unit, project) {
   const pdfCallback = `unit_pdf_${project.projectId}__${unit.unitCode}`;
   const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${shortProjId}&unit=${encodeURIComponent(unit.unitCode)}`;
 
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        { text: 'Download Formal PDF', callback_data: pdfCallback },
-        { text: 'Open in VIP Desk', url: deskUrl }
-      ],
-      soldButton,
-      [
-        { text: 'Developer Price Sheet', callback_data: isPrem ? 'ts8_img_prem' : 'ts8_img_std' },
-        { text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }
-      ],
-      [{ text: backLabel, callback_data: backCallback }],
-      [{ text: 'All Projects Directory', callback_data: 'menu_projects' }]
-    ]
-  };
+  const rows = [
+    [{ text: 'Download Formal PDF', callback_data: pdfCallback }],
+    [{ text: 'Open in VIP Desk ↗', url: deskUrl }],
+    [{ text: 'View All Price Sheets', callback_data: `sheets_${shortProjId}` }]
+  ];
+
+  if (isAdmin) {
+    const adminSoldBtn = isSold
+      ? { text: `Undo Sold for ${unit.unitCode}`, callback_data: `admin_undo_ts8_${unit.unitCode}` }
+      : { text: `Mark ${unit.unitCode} as Sold`, callback_data: `admin_sold_ts8_${unit.unitCode}` };
+    rows.push([adminSoldBtn]);
+    rows.push([{ text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }]);
+  } else {
+    // Client / Buyer facing
+    rows.push([{ text: 'Book Private Tour', callback_data: 'tour' }]);
+    rows.push([{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }]);
+  }
+
+  rows.push([{ text: backLabel, callback_data: backCallback }]);
+  rows.push([{ text: 'All Projects Directory', callback_data: 'menu_projects' }]);
+
+  const replyMarkup = { inline_keyboard: rows };
 
   const layoutPath = getProjectUnitLayoutImage(project, unit);
   if (layoutPath && fs.existsSync(layoutPath)) {
@@ -3703,6 +3833,49 @@ async function pollUpdates() {
               return;
             }
           }
+          return;
+        }
+
+        // ── DEVELOPER PRICE SHEETS (IMMEDIATE ALBUM DISPATCH) ──────
+        if (dataStr.startsWith('sheets_')) {
+          const sPid = dataStr.replace('sheets_', '');
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId, text: 'Loading verified price sheets...' })
+          });
+          await sendProjectPriceSheets(msg.chat.id, sPid);
+          return;
+        }
+        if (dataStr === 'ts8_img_std' || dataStr === 'ts8_img_prem') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          await sendProjectPriceSheets(msg.chat.id, 'ts8');
+          return;
+        }
+        if (dataStr === 'ts7_img_pricelist') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          await sendProjectPriceSheets(msg.chat.id, 'ts7');
+          return;
+        }
+        if (dataStr === 'ts9_img_m_flyer' || dataStr === 'ts9_img_x_flyer') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          await sendProjectPriceSheets(msg.chat.id, 'ts9');
+          return;
+        }
+        if (dataStr === 'ts11_img_s1' || dataStr === 'ts11_img_s2') {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          await sendProjectPriceSheets(msg.chat.id, 'ts11');
           return;
         }
 

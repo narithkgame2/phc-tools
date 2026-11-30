@@ -408,32 +408,20 @@ function formatProposalCard(analysis) {
   const pName = (project.name || '').replace(/\s*\(.*\)/, '').toUpperCase();
   const floorDisplay = bestUnit.floorLabel || (bestUnit.floor ? `${bestUnit.floor}F` : '');
   const bedsDisplay = bestUnit.bedrooms ? `${bestUnit.bedrooms} Bed` : (bestUnit.type || 'Unit');
-  const typeDisplay = bestUnit.column ? `Type ${bestUnit.column}` : '';
-  const unitBadge = [bedsDisplay, typeDisplay].filter(Boolean).join(' · ');
+  const typeDisplay = bestUnit.column ? `${bestUnit.column}` : '';
 
-  const orientationDisplay = bestUnit.orientation || '';
-  const grossDisplay = `Gross ${calculation.grossAreaSqm} sqm`;
-  const netDisplay = bestUnit.netAreaSqm ? `Net ${bestUnit.netAreaSqm} sqm` : '';
-  const sizeLine = [grossDisplay, netDisplay].filter(Boolean).join(' · ');
-
-  let statusLine = '';
-  if (bestUnit.status === 'sold') {
-    statusLine = 'Status: ⚠️ SOLD (Historical Reference Only)';
-  } else if (project.projectDetails?.handover?.toLowerCase().includes('completed')) {
-    statusLine = 'Status: Completed / Ready to Move In';
-  } else {
-    statusLine = `Status: Off-Plan (Handover ${project.projectDetails?.handover || 'Q4 2028'})`;
-  }
-  const titleType = project.projectDetails?.titleType || 'Strata Title';
+  let handoverStr = project.projectDetails?.handover || 'Q4 2028';
+  let titleStr = project.projectDetails?.titleType || 'Foreign Freehold Strata Title';
+  if (!titleStr.toLowerCase().includes('title')) titleStr += ' (Freehold)';
 
   const listPrice = (bestUnit.listPrice || calculation.listPrice).toLocaleString();
   const netPrice = calculation.netPrice.toLocaleString();
   const discAmt = (calculation.discountAmount || 0).toLocaleString();
   const pricePerSqm = calculation.pricePerSqmNet.toLocaleString();
 
-  let discountStr = `${calculation.discountPercent || 0}%`;
+  let discountLabel = `${calculation.discountPercent || 0}% Off`;
   if (calculation.cashRebateUsd && calculation.cashRebateUsd > 0) {
-    discountStr = `${calculation.discountPercent}% + $${calculation.cashRebateUsd.toLocaleString()} Rebate`;
+    discountLabel = `${calculation.discountPercent}% Off + $${calculation.cashRebateUsd.toLocaleString()} Rebate`;
   }
 
   const booking = s.bookingDeposit.toLocaleString();
@@ -441,52 +429,39 @@ function formatProposalCard(analysis) {
   const downPaymentTotal = s.downPaymentTotal.toLocaleString();
   const monthly = s.monthlyInstallment.toLocaleString();
   const duration = s.durationMonths;
-  const totalInstallments = s.totalInstallments.toLocaleString();
-  const monthlyTotalPercent = Math.round((s.totalInstallments / calculation.netPrice) * 100);
   const handoverPercent = s.handoverPercent;
   const handoverBalance = s.handoverBalance.toLocaleString();
 
-  const projMap = {
-    'time-square-7': 'ts7',
-    'time-square-8': 'ts8',
-    'time-square-9': 'ts9',
-    'time-square-10': 'ts10',
-    'time-square-11': 'ts11',
-    'mekong-view-2': 'mvt2',
-    'mekong-view-6': 'mvt6'
-  };
-  const pCode = projMap[project.projectId] || project.projectId;
-  const cleanUnit = (bestUnit.unitCode || '').replace(/^#/, '');
-  const vipUrl = `https://www.nickcambodia.com/vip-desk/?project=${pCode}&unit=${cleanUnit}`;
+  const isSold = bestUnit.status === 'sold';
+  const titleHeader = isSold
+    ? `<b>${escapeHtml(pName)} · UNIT ${escapeHtml(bestUnit.unitCode)} (⚠️ SOLD)</b>`
+    : `<b>${escapeHtml(pName)} · UNIT ${escapeHtml(bestUnit.unitCode)}</b>`;
 
   let feeSection = '';
   if (project.projectId.startsWith('mekong-view')) {
-    feeSection = `\n` +
-      `▫️ Management Fee: $0.70 / sqm\n` +
-      `▫️ Utilities: Electricity $0.25/kWh · Water $0.30/m³\n` +
-      `▫️ Parking: $25 / car / month (Motor: Free)\n` +
-      `▫️ Condition: All Condition Free Decor\n`;
+    feeSection = `\n<blockquote><b>Building Fees:</b>\n` +
+      `▫️ Management: $0.70 / sqm\n` +
+      `▫️ Parking: $25 / car / mo (Motor: Free)</blockquote>`;
   }
 
   return (
     budgetWarning +
-    `📄 <b>VIP BUYER QUOTATION</b>\n\n` +
-    `<b>${escapeHtml(pName)}</b>\n` +
-    `▫️ Unit: ${escapeHtml(bestUnit.unitCode)} (${escapeHtml(unitBadge)})\n` +
-    `▫️ Floor: ${escapeHtml(floorDisplay)}\n` +
-    `▫️ Gross size: ${calculation.grossAreaSqm} sqm\n` +
-    `▫️ ${escapeHtml(statusLine)}\n` +
-    `▫️ Foreign Strata Title (Freehold)\n\n` +
-    `▫️ List Price: $${listPrice}\n` +
-    `▫️ You Save: $${discAmt} (${escapeHtml(discountStr)} Discount)\n` +
-    `▫️ Final Price: $${netPrice} ($${pricePerSqm} / sqm)\n\n` +
-    `<b>PAYMENT SCHEDULE</b>\n` +
-    `① Booking : $${booking}\n` +
-    `② SPA (${downPaymentPercent}%): $${downPaymentTotal}\n` +
-    `③ Installments (${monthlyTotalPercent}%): $${monthly}  x ${duration} mo\n` +
-    `④ Handover (${handoverPercent}%): $${handoverBalance}\n` +
-    feeSection +
-    `\n🌐 Link to VIP-Desk:\n${vipUrl}`
+    `${titleHeader}\n\n` +
+    `<b>Unit Overview:</b>\n` +
+    `▫️ <b>Layout:</b> ${escapeHtml(bedsDisplay)}\n` +
+    (typeDisplay ? `▫️ <b>Type:</b> ${escapeHtml(typeDisplay)}\n` : '') +
+    (floorDisplay ? `▫️ <b>Floor:</b> ${escapeHtml(floorDisplay)}\n` : '') +
+    `▫️ <b>Size:</b> ${calculation.grossAreaSqm} sqm (Gross)\n` +
+    `▫️ <b>Handover:</b> ${escapeHtml(handoverStr)}\n` +
+    `▫️ <b>Title:</b> ${escapeHtml(titleStr)}\n` +
+    `▫️ <b>Final Price:</b> $${netPrice} Net ($${pricePerSqm} / sqm)\n` +
+    (discAmt !== '0' ? `▫️ <b>Discount:</b> $${discAmt} Saved (${discountLabel})\n` : '') +
+    `\n<blockquote><b>Payment Plan:</b>\n` +
+    `▫️ Booking: $${booking}\n` +
+    `▫️ SPA (${downPaymentPercent}%): $${downPaymentTotal}\n` +
+    `▫️ Installments: $${monthly} / mo (${duration} Months)\n` +
+    `▫️ Handover (${handoverPercent}%): $${handoverBalance}</blockquote>` +
+    feeSection
   );
 }
 
