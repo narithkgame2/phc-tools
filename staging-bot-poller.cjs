@@ -393,7 +393,7 @@ async function sendTS11OverviewMenu(chatId) {
     inline_keyboard: [
       [{ text: 'Unit 17S1 · 30 sqm · $39,443 (1-Bed Entry)', callback_data: 'prop_unit_ts11__17S1' }],
       [{ text: 'Unit 24S5 · 40 sqm · $52,668 (Corner Suite)', callback_data: 'prop_unit_ts11__24S5' }],
-      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $84,714 (Promo)', callback_data: 'prop_unit_ts11__10A3' }],
+      [{ text: 'Unit 10A3 · 75 sqm 2-Bed · $87,714 (Promo)', callback_data: 'prop_unit_ts11__10A3' }],
       [{ text: 'View S1 / S2 Floor Plans 🖼', callback_data: 'ts11_img_s1' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
@@ -523,9 +523,9 @@ async function sendTS10OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 7C2 · 65 sqm · $67,738 (Ocean Entry)', callback_data: 'prop_unit_ts10__7C2' }],
-      [{ text: 'Unit 8K1 · 85 sqm · $87,420 (Sea View)', callback_data: 'prop_unit_ts10__8K1' }],
-      [{ text: 'Unit 9J1 · 98 sqm · $100,535 (Premium Front)', callback_data: 'prop_unit_ts10__9J1' }],
+      [{ text: 'Unit 15J2 · 113 sqm · $125,341 (Park View)', callback_data: 'prop_unit_ts10__15J2' }],
+      [{ text: 'Unit 6B2 · 140 sqm · $143,265 (Ocean View)', callback_data: 'prop_unit_ts10__6B2' }],
+      [{ text: 'Unit 7B1 · 140 sqm · $145,351 (High Floor)', callback_data: 'prop_unit_ts10__7B1' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
@@ -569,9 +569,9 @@ async function sendMVT2OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit A608 · 93 sqm · $87,495 (River View)', callback_data: 'prop_unit_mvt2__A608' }],
-      [{ text: 'Unit B302 · 101.5 sqm · $89,300 (Corner Unit)', callback_data: 'prop_unit_mvt2__B302' }],
-      [{ text: 'Unit B503 · 101.5 sqm · $93,100 (High Floor)', callback_data: 'prop_unit_mvt2__B503' }],
+      [{ text: 'Unit A608 · 80 sqm · $86,962 (River View)', callback_data: 'prop_unit_mvt2__A608' }],
+      [{ text: 'Unit B302 · 85 sqm · $91,926 (Corner Unit)', callback_data: 'prop_unit_mvt2__B302' }],
+      [{ text: 'Unit B503 · 90 sqm · $96,993 (High Floor)', callback_data: 'prop_unit_mvt2__B503' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
@@ -615,9 +615,9 @@ async function sendMVT6OverviewMenu(chatId) {
 
   const keyboard = {
     inline_keyboard: [
-      [{ text: 'Unit 1603 · 76.25 sqm · $94,810 (Riverfront)', callback_data: 'prop_unit_mvt6__1603' }],
-      [{ text: 'Unit 707 · 81.25 sqm · $100,652 (2-Bed Value)', callback_data: 'prop_unit_mvt6__707' }],
-      [{ text: 'Unit 601 · 92.5 sqm · $104,262 (Corner Suite)', callback_data: 'prop_unit_mvt6__601' }],
+      [{ text: 'Unit 905 · 53 sqm · $65,436 (River Entry)', callback_data: 'prop_unit_mvt6__905' }],
+      [{ text: 'Unit 301 · 80 sqm · $97,280 (Corner Unit)', callback_data: 'prop_unit_mvt6__301' }],
+      [{ text: 'Unit 707 · 81 sqm · $100,653 (2-Bed Value)', callback_data: 'prop_unit_mvt6__707' }],
       [{ text: 'Book Private Tour', callback_data: 'tour' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
