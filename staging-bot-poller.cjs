@@ -284,8 +284,7 @@ async function sendTS8OverviewMenu(chatId) {
       [{ text: 'Unit 41C2 · 85 sqm · $108,991', callback_data: 'prop_unit_41C2' }],
       [{ text: 'Unit 43G · 104 sqm · $143,683', callback_data: 'prop_unit_43G' }],
       [{ text: 'Unit 45Q · 124 sqm · $177,165', callback_data: 'prop_unit_45Q' }],
-      [{ text: 'View Standard Price Sheet', callback_data: 'ts8_img_std' }],
-      [{ text: 'View Premium Price Matrix', callback_data: 'ts8_img_prem' }],
+      [{ text: 'View All Price Sheets', callback_data: 'sheets_ts8' }],
       [{ text: '« Back to All Projects', callback_data: 'menu_projects' }]
     ]
   };
@@ -839,8 +838,10 @@ async function sendTS8UnitProposal(chatId, unit, project) {
   const deskUrl = `https://www.nickcambodia.com/vip-desk/?project=${shortProjId}&unit=${encodeURIComponent(unit.unitCode)}`;
 
   const rows = [
-    [{ text: 'Download Formal PDF', callback_data: pdfCallback }],
-    [{ text: 'Open in VIP Desk ↗', url: deskUrl }],
+    [
+      { text: 'Download PDF', callback_data: pdfCallback },
+      { text: 'Open VIP Desk ↗', url: deskUrl }
+    ],
     [{ text: 'View All Price Sheets', callback_data: `sheets_${shortProjId}` }]
   ];
 
@@ -848,16 +849,19 @@ async function sendTS8UnitProposal(chatId, unit, project) {
     const adminSoldBtn = isSold
       ? { text: `Undo Sold for ${unit.unitCode}`, callback_data: `admin_undo_ts8_${unit.unitCode}` }
       : { text: `Mark ${unit.unitCode} as Sold`, callback_data: `admin_sold_ts8_${unit.unitCode}` };
-    rows.push([adminSoldBtn]);
-    rows.push([{ text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }]);
+    rows.push([adminSoldBtn, { text: 'Upload New Sheet', callback_data: 'ts8_upload_prompt' }]);
   } else {
     // Client / Buyer facing
-    rows.push([{ text: 'Book Private Tour', callback_data: 'tour' }]);
-    rows.push([{ text: 'Inquire with Nick Directly ↗', url: 'https://t.me/Nick_REAKH' }]);
+    rows.push([
+      { text: 'Book Private Tour', callback_data: 'tour' },
+      { text: 'Inquire with Nick ↗', url: 'https://t.me/Nick_REAKH' }
+    ]);
   }
 
-  rows.push([{ text: backLabel, callback_data: backCallback }]);
-  rows.push([{ text: 'All Projects Directory', callback_data: 'menu_projects' }]);
+  rows.push([
+    { text: backLabel, callback_data: backCallback },
+    { text: 'All Projects', callback_data: 'menu_projects' }
+  ]);
 
   const replyMarkup = { inline_keyboard: rows };
 
@@ -898,13 +902,13 @@ async function setupBotCommands() {
   try {
     // 1. Default (English - Private Client Architecture)
     const defaultCommands = [
-      { command: 'start', description: '🏛️ Main Menu & Welcome' },
-      { command: 'projects', description: '🏛️ Developer Projects (TS7-11, MVT)' },
-      { command: 'explore', description: '🏢 Explore Condos (Buy / Rent)' },
-      { command: 'tour', description: '📅 Book Private Tour / Video' },
-      { command: 'list', description: '🤝 List Your Property (Owners)' },
-      { command: 'guide', description: '📖 Buyer Legal & Tax Guide' },
-      { command: 'nick', description: '👤 Direct Advisory with Nick' }
+      { command: 'start', description: 'Main Menu & Welcome' },
+      { command: 'projects', description: 'Developer Projects (TS7 to TS11, MVT)' },
+      { command: 'explore', description: 'Explore Condos (Buy or Rent)' },
+      { command: 'tour', description: 'Book Private Tour or Video' },
+      { command: 'list', description: 'List Your Property (Owners)' },
+      { command: 'guide', description: 'Buyer Legal & Tax Guide' },
+      { command: 'nick', description: 'Direct Advisory with Nick' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
       method: 'POST',
@@ -914,12 +918,12 @@ async function setupBotCommands() {
 
     // 2. Japanese Localized Commands (for Japanese phone locales)
     const jpCommands = [
-      { command: 'start', description: '🏛️ メインメニュー' },
-      { command: 'explore', description: '🏢 厳選物件（売買・賃貸）' },
-      { command: 'tour', description: '📅 プライベート内覧予約' },
-      { command: 'list', description: '🤝 物件掲載・売却 (オーナー)' },
-      { command: 'guide', description: '📖 外国人購入・法務税制ガイド' },
-      { command: 'nick', description: '👤 代表Nickへ直接相談' }
+      { command: 'start', description: 'メインメニュー' },
+      { command: 'explore', description: '厳選物件（売買・賃貸）' },
+      { command: 'tour', description: 'プライベート内覧予約' },
+      { command: 'list', description: '物件掲載・売却 (オーナー)' },
+      { command: 'guide', description: '外国人購入・法務税制ガイド' },
+      { command: 'nick', description: '代表Nickへ直接相談' }
     ];
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
       method: 'POST',
@@ -3967,14 +3971,13 @@ async function pollUpdates() {
             const handoverSeason = pr.projectDetails?.handover || pr.handover || pr.completionDate || 'Q4 2027';
             const deskUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + shortProjId + '&unit=' + encodeURIComponent(u.unitCode);
 
-            const pdfCaption = '📄 <b>VIP BUYER QUOTATION</b>\n\n' +
-              '<b>' + projectName + ' · Unit ' + u.unitCode + '</b>\n' +
-              '▫️ <b>List Price:</b> $' + listPriceFormatted + ' USD\n' +
-              '▫️ <b>Discount:</b> -$' + discountFormatted + ' USD (' + discPct + '%)\n' +
-              '▫️ <b>Final Purchase Price:</b> $' + netPriceFormatted + ' USD\n' +
+            const pdfCaption = '<b>' + projectName.toUpperCase() + ' · UNIT ' + u.unitCode + '</b>\n\n' +
+              '<b>Official Quotation File:</b>\n' +
+              '▫️ <b>Layout:</b> ' + bedTxt + '\n' +
               '▫️ <b>Size:</b> ' + grossArea + ' sqm (Gross)\n' +
-              '▫️ <b>Completion:</b> ' + handoverSeason + '\n\n' +
-              '🌐 <a href="' + deskUrl + '"><b>Open in Interactive VIP Sales Desk</b></a>';
+              '▫️ <b>Handover:</b> ' + handoverSeason + '\n' +
+              '▫️ <b>Final Price:</b> $' + netPriceFormatted + ' USD\n' +
+              (discPct > 0 ? '▫️ <b>Discount:</b> $' + discountFormatted + ' Saved (' + discPct + '% Off)\n' : '');
 
             formData.append('caption', pdfCaption);
             formData.append('parse_mode', 'HTML');
