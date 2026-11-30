@@ -1948,44 +1948,188 @@ function getComparisonCard(lang = 'EN') {
   };
 }
 
-function getOwnerIntakeStart(lang = 'EN') {
-  if (lang === 'JP') {
-    return {
-      text: `<b>物件売却・賃貸掲載のお申し込み</b>\n\n` +
-        `プノンペンの優良コンドミニアムを、日系・欧米・中華圏の優良投資家および駐在員ネットワーク（4言語）に向けて無料掲載・売却仲介いたします。\n\n` +
-        `<b>ステップ 1/4： ご希望のご相談内容をお選びください</b>`,
-      reply_markup: {
-        inline_keyboard: [
-          [
-            { text: 'コンドミニアム売却 (転売)', callback_data: 'owner_goal_sell' },
-            { text: '賃貸募集 (テナント付)', callback_data: 'owner_goal_rent' }
-          ],
-          [
-            { text: '直接相談', url: 'https://t.me/Nick_REAKH' },
-            { text: 'メインメニュー', callback_data: 'menu_main' }
-          ]
-        ]
-      }
-    };
-  }
+// ── TOUR 3-STEP CONCIERGE HELPERS ───────────────────────────
+function getTourStep1(lang = 'EN', unitRef = 'PORTFOLIO') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `📅 <b>内覧を予約</b>\n<i>ステップ1/3</i>\n\nどのように物件をご覧になりますか？` :
+    `📅 <b>Book a Tour</b>\n<i>Step 1 of 3</i>\n\nHow would you like to see the property?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '🏢 プノンペンで現地内覧', callback_data: `tour_fmt_inperson_${unitRef}` }],
+    [{ text: '🎥 ビデオ通話で内覧', callback_data: `tour_fmt_video_${unitRef}` }],
+    [{ text: 'メインメニュー', callback_data: 'menu_main' }]
+  ] : [
+    [{ text: '🏢 In person in Phnom Penh', callback_data: `tour_fmt_inperson_${unitRef}` }],
+    [{ text: '🎥 Video call', callback_data: `tour_fmt_video_${unitRef}` }],
+    [{ text: 'Main Menu', callback_data: 'menu_main' }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
 
-  return {
-    text: `<b>PROPERTY LISTING INTAKE WIZARD</b>\n\n` +
-      `Syndicate your property across 4 international channels (English, Japanese, Russian, German) reaching qualified overseas investors and vetted corporate tenants.\n\n` +
-      `<b>Step 1 of 4: Primary Listing Objective</b>`,
-    reply_markup: {
-      inline_keyboard: [
-        [
-          { text: 'Sell My Condo', callback_data: 'owner_goal_sell' },
-          { text: 'Rent My Condo', callback_data: 'owner_goal_rent' }
-        ],
-        [
-          { text: 'Consult with Nick', url: 'https://t.me/Nick_REAKH' },
-          { text: 'Main Menu', callback_data: 'menu_main' }
-        ]
-      ]
-    }
-  };
+function getTourStep2(lang = 'EN', fmt = 'inperson', unitRef = 'PORTFOLIO') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `📅 <b>日程を選択</b>\n<i>ステップ2/3</i>\n\nご希望の日程をお選びください：` :
+    `📅 <b>Pick a day</b>\n<i>Step 2 of 3</i>\n\nWhich day works best for your schedule?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '今日', callback_data: `tour_day_today_${fmt}_${unitRef}` }],
+    [{ text: '明日', callback_data: `tour_day_tomorrow_${fmt}_${unitRef}` }],
+    [{ text: '今週中', callback_data: `tour_day_thisweek_${fmt}_${unitRef}` }],
+    [{ text: '⬅ 戻る', callback_data: `tour_back_fmt_${unitRef}` }]
+  ] : [
+    [{ text: 'Today', callback_data: `tour_day_today_${fmt}_${unitRef}` }],
+    [{ text: 'Tomorrow', callback_data: `tour_day_tomorrow_${fmt}_${unitRef}` }],
+    [{ text: 'This week', callback_data: `tour_day_thisweek_${fmt}_${unitRef}` }],
+    [{ text: '⬅ Back', callback_data: `tour_back_fmt_${unitRef}` }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getTourStep3(lang = 'EN', day = 'today', fmt = 'inperson', unitRef = 'PORTFOLIO') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `📅 <b>時間を選択</b>\n<i>ステップ3/3 · プノンペン時間</i>\n\nご希望の時間帯をお選びください：` :
+    `📅 <b>Pick a time</b>\n<i>Step 3 of 3 · Phnom Penh time</i>\n\nSelect a time window:`;
+  const inline_keyboard = isJP ? [
+    [
+      { text: '09:00', callback_data: `tour_time_0900_${day}_${fmt}_${unitRef}` },
+      { text: '11:00', callback_data: `tour_time_1100_${day}_${fmt}_${unitRef}` }
+    ],
+    [
+      { text: '14:00', callback_data: `tour_time_1400_${day}_${fmt}_${unitRef}` },
+      { text: '16:00', callback_data: `tour_time_1600_${day}_${fmt}_${unitRef}` }
+    ],
+    [{ text: '⬅ 戻る', callback_data: `tour_back_day_${fmt}_${unitRef}` }]
+  ] : [
+    [
+      { text: '09:00', callback_data: `tour_time_0900_${day}_${fmt}_${unitRef}` },
+      { text: '11:00', callback_data: `tour_time_1100_${day}_${fmt}_${unitRef}` }
+    ],
+    [
+      { text: '14:00', callback_data: `tour_time_1400_${day}_${fmt}_${unitRef}` },
+      { text: '16:00', callback_data: `tour_time_1600_${day}_${fmt}_${unitRef}` }
+    ],
+    [{ text: '⬅ Back', callback_data: `tour_back_day_${fmt}_${unitRef}` }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+// ── ASK NICK 3-STEP ADVISORY HELPERS ─────────────────────────
+function getAskNickStep1(lang = 'EN') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `👤 <b>Nickに相談</b>\n<i>ステップ1/3</i>\n\nご利用の目的をお選びください。` :
+    `👤 <b>Ask Nick</b>\n<i>Step 1 of 3</i>\n\nWhat is this for?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '🏠 自分で住む', callback_data: 'ask_goal_live' }],
+    [{ text: '📈 投資する', callback_data: 'ask_goal_invest' }],
+    [{ text: '🔑 賃貸に出す', callback_data: 'ask_goal_rentout' }],
+    [{ text: 'メインメニュー', callback_data: 'menu_main' }]
+  ] : [
+    [{ text: '🏠 Live in it', callback_data: 'ask_goal_live' }],
+    [{ text: '📈 Invest', callback_data: 'ask_goal_invest' }],
+    [{ text: '🔑 Rent it out', callback_data: 'ask_goal_rentout' }],
+    [{ text: 'Main Menu', callback_data: 'menu_main' }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getAskNickStep2(lang = 'EN', goal = 'invest') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `👤 <b>Nickに相談</b>\n<i>ステップ2/3</i>\n\nいつ頃をご検討ですか？` :
+    `👤 <b>Ask Nick</b>\n<i>Step 2 of 3</i>\n\nWhen are you planning to buy or rent?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '⚡ すぐに', callback_data: `ask_time_now_${goal}` }],
+    [{ text: '⏳ 3か月から6か月後', callback_data: `ask_time_mid_${goal}` }],
+    [{ text: '🗓️ まだ先', callback_data: `ask_time_later_${goal}` }],
+    [{ text: '⬅ 戻る', callback_data: 'ask_back_goal' }]
+  ] : [
+    [{ text: '⚡ Now', callback_data: `ask_time_now_${goal}` }],
+    [{ text: '⏳ In 3 to 6 months', callback_data: `ask_time_mid_${goal}` }],
+    [{ text: '🗓️ Later', callback_data: `ask_time_later_${goal}` }],
+    [{ text: '⬅ Back', callback_data: 'ask_back_goal' }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getAskNickStep3(lang = 'EN', goal = 'invest', time = 'now') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `👤 <b>Nickに相談</b>\n<i>ステップ3/3</i>\n\nご希望の連絡方法をお選びください。` :
+    `👤 <b>Ask Nick</b>\n<i>Step 3 of 3</i>\n\nHow should Nick reply?`;
+  const inline_keyboard = isJP ? [
+    [{ text: 'LINEで直接相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }],
+    [{ text: 'TelegramでNickから連絡', callback_data: `ask_reply_first_${goal}_${time}` }],
+    [{ text: '⬅ 戻る', callback_data: `ask_back_time_${goal}` }]
+  ] : [
+    [{ text: '💬 Message Nick now on Telegram ↗', url: 'https://t.me/Nick_REAKH' }],
+    [{ text: '📩 Nick messages me first', callback_data: `ask_reply_first_${goal}_${time}` }],
+    [{ text: '⬅ Back', callback_data: `ask_back_time_${goal}` }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+// ── OWNER INTAKE 3-STEP HELPERS ──────────────────────────────
+function getOwnerIntakeStep1(lang = 'EN') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ1/3 · 目的</i>\n\n所有コンドミニアムの売却または賃貸募集をお選びください：` :
+    `🤝 <b>List Your Property</b>\n<i>Step 1 of 3 · Owner Intake</i>\n\nAre you looking to sell or rent out your condominium in Phnom Penh?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '🏷️ コンドミニアム売却', callback_data: 'owner_goal_sell' }],
+    [{ text: '🔑 賃貸募集（入居者募集）', callback_data: 'owner_goal_rent' }],
+    [{ text: 'メインメニュー', callback_data: 'menu_main' }]
+  ] : [
+    [{ text: '🏷️ Sell My Condo', callback_data: 'owner_goal_sell' }],
+    [{ text: '🔑 Rent My Condo', callback_data: 'owner_goal_rent' }],
+    [{ text: 'Main Menu', callback_data: 'menu_main' }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getOwnerIntakeStep2(lang = 'EN', goal = 'sell') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ2/3 · 物件名</i>\n\n所有物件のプロジェクトまたはエリアをお選びください：` :
+    `🤝 <b>List Your Property</b>\n<i>Step 2 of 3 · Development</i>\n\nWhich development or project is your property in?`;
+  const inline_keyboard = isJP ? [
+    [{ text: 'Time Square シリーズ', callback_data: `owner_proj_TS_${goal}` }],
+    [{ text: 'Mekong View シリーズ', callback_data: `owner_proj_MV_${goal}` }],
+    [{ text: 'BKK1 / 桑園エリア', callback_data: `owner_proj_BKK_${goal}` }],
+    [{ text: 'その他プノンペン市内', callback_data: `owner_proj_OTHER_${goal}` }],
+    [{ text: '⬅ 戻る', callback_data: 'owner_start_wizard' }]
+  ] : [
+    [{ text: '🏢 Time Square Series', callback_data: `owner_proj_TS_${goal}` }],
+    [{ text: '🌊 Mekong View Series', callback_data: `owner_proj_MV_${goal}` }],
+    [{ text: '📍 BKK1 / Chamkarmon', callback_data: `owner_proj_BKK_${goal}` }],
+    [{ text: '🌐 Other Phnom Penh District', callback_data: `owner_proj_OTHER_${goal}` }],
+    [{ text: '⬅ Back', callback_data: 'owner_start_wizard' }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getOwnerIntakeStep3(lang = 'EN', goal = 'sell', proj = 'TS') {
+  const isJP = lang === 'JP';
+  const text = isJP ?
+    `🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ3/3 · 間取り</i>\n\nお部屋の間取り・広さをお選びください：` :
+    `🤝 <b>List Your Property</b>\n<i>Step 3 of 3 · Unit Layout</i>\n\nWhat is the bedroom count or layout of your unit?`;
+  const inline_keyboard = isJP ? [
+    [{ text: '1LDK / スタジオ (30〜50㎡)', callback_data: `owner_bed_1BR_${proj}_${goal}` }],
+    [{ text: '2LDK (55〜80㎡)', callback_data: `owner_bed_2BR_${proj}_${goal}` }],
+    [{ text: '3LDK以上 / ペントハウス (90㎡〜)', callback_data: `owner_bed_3BR_${proj}_${goal}` }],
+    [{ text: '⬅ 戻る', callback_data: `owner_back_proj_${goal}` }]
+  ] : [
+    [{ text: 'Studio / 1-Bedroom (30 – 50 sqm)', callback_data: `owner_bed_1BR_${proj}_${goal}` }],
+    [{ text: '2-Bedroom (55 – 80 sqm)', callback_data: `owner_bed_2BR_${proj}_${goal}` }],
+    [{ text: '3+ Bedrooms / Penthouse (90+ sqm)', callback_data: `owner_bed_3BR_${proj}_${goal}` }],
+    [{ text: '⬅ Back', callback_data: `owner_back_proj_${goal}` }]
+  ];
+  return { text, reply_markup: { inline_keyboard } };
+}
+
+function getOwnerIntakeStart(lang = 'EN') {
+  return getOwnerIntakeStep1(lang);
 }
 
 function getLandlordDashboard(unitCode) {
@@ -3583,7 +3727,13 @@ async function pollUpdates() {
         // ── BOT MENU COMMANDS: DIRECT ROUTING ──────────────────────
         if (text === '/explore' || text === '/properties' || text === '/search' || text === '🏢 Explore Properties' || text === '🏢 Explore Property' || text === '🏢 注目物件一覧') {
           const userLang = userLanguages[chatId] || 'EN';
-          const card = getExploreGate(userLang);
+          await handleSearchCommand(chatId, token, userLang);
+          return;
+        }
+
+        if (text === '/tour' || text === '/book' || text === '/viewing' || text === '📅 Book Private Tour' || text === '📅 Book Tour' || text === '📅 内覧予約') {
+          const userLang = userLanguages[chatId] || 'EN';
+          const card = getTourStep1(userLang, 'PORTFOLIO');
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -3596,52 +3746,9 @@ async function pollUpdates() {
           return;
         }
 
-        if (text === '/tour' || text === '/book' || text === '/viewing' || text === '📅 Book Private Tour' || text === '📅 Book Tour' || text === '📅 内覧予約') {
-          const userLang = userLanguages[chatId] || 'EN';
-          const isJP = userLang === 'JP';
-          const bookText = isJP ?
-            `📅 <b>プライベート内覧・ビデオ案内のお申し込み</b>\n` +
-            `<i>Realestate.com.kh 現地公式デスク</i>\n\n` +
-            `プノンペン現地の全物件について、専任担当Nickによるプライベート内覧を受け付けております：\n\n` +
-            `▫️ <b>現地対面内覧（プノンペン）：</b> 現地のお部屋、共用設備（プール・ジム）、周辺環境をご案内いたします。\n` +
-            `▫️ <b>オンライン・生中継ビデオ通話：</b> 日本・海外にいながら、リアルタイムで室内の状態や眺望をご確認いただけます。\n\n` +
-            `ご希望のご案内形式をお選びください：` :
-            `📅 <b>SCHEDULE A PRIVATE TOUR / VIDEO INSPECTION</b>\n` +
-            `<i>Realestate.com.kh Private Advisory</i>\n\n` +
-            `We offer personalized property inspections across Phnom Penh managed directly by Lead Advisor Nick:\n\n` +
-            `▫️ <b>In-Person Walking Tour:</b> Meet Nick on-site in Phnom Penh for a full walkthrough of units & facilities.\n` +
-            `▫️ <b>Live Overseas Video Walkthrough:</b> Live interactive video tour via Telegram or WhatsApp (ideal for overseas clients).\n\n` +
-            `Select your preferred format:`;
-
-          const bookKeyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '現地対面内覧（プノンペン）', callback_data: 'tour_inperson_PORTFOLIO' }],
-              [{ text: 'オンライン・ビデオ生中継（日本・海外から）', callback_data: 'tour_video_PORTFOLIO' }],
-              [{ text: 'メインメニュー', callback_data: 'menu_main' }]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'In-Person Walking Tour (Phnom Penh)', callback_data: 'tour_inperson_PORTFOLIO' }],
-              [{ text: 'Overseas Live Video Walkthrough', callback_data: 'tour_video_PORTFOLIO' }],
-              [{ text: 'Main Menu', callback_data: 'menu_main' }]
-            ]
-          };
-
-          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: chatId,
-              text: bookText,
-              parse_mode: 'HTML',
-              reply_markup: bookKeyboard
-            })
-          });
-          return;
-        }
-
         if (text === '/list' || text === '/owner' || text === '/sell' || text === '/rentout' || text === '🤝 List Property (Owners)' || text === '🤝 List Property' || text === '💼 List My Property' || text === '🤝 物件掲載・売却') {
           const userLang = userLanguages[chatId] || 'EN';
-          const wizard = getOwnerIntakeStart(userLang);
+          const wizard = getOwnerIntakeStep1(userLang);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -3690,25 +3797,16 @@ async function pollUpdates() {
           return;
         }
 
-        if (text === '/nick' || text === '/contact' || text === '/consult' || text === '/agent' || text === '💬 Chat with Nick' || text === '💬 Consult with Nick' || text === '💬 直接相談') {
+        if (text === '/nick' || text === '/contact' || text === '/consult' || text === '/agent' || text === '💬 Chat with Nick' || text === '💬 Consult with Nick' || text === '💬 直接相談' || text === 'Nickに相談' || text === 'Talk to Nick') {
+          const userLang = userLanguages[chatId] || 'EN';
+          const card = getAskNickStep1(userLang);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: chatId,
-              text: `👤 <b>DIRECT ADVISORY WITH NICK · REALESTATE.COM.KH</b>\n\n` +
-                `▫️ <b>Lead Advisor:</b> Nick (Narith)\n` +
-                `▫️ <b>Specialization:</b> Phnom Penh Core Condominiums & Strategic Investments\n` +
-                `▫️ <b>Telegram:</b> @Nick_REAKH\n` +
-                `▫️ <b>Agency Channel:</b> @NickREAKH\n\n` +
-                `<blockquote>Tap below to open a direct confidential consultation with Nick:</blockquote>`,
+              text: card.text,
               parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: 'Chat Directly with Nick ↗', url: 'https://t.me/Nick_REAKH' }],
-                  [{ text: 'Explore Property Questionnaire', callback_data: 'btn_explore_prop' }],
-                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
-                ]
-              }
+              reply_markup: card.reply_markup
             })
           });
           return;
@@ -3958,9 +4056,10 @@ async function pollUpdates() {
 
         console.log(`\n👉 Tap received: ${dataStr} from user ${userName} (${user.id})`);
 
-        // ── 5-STEP INTERACTIVE SEARCH CONCIERGE ───────────────────
+        // ── 3-STEP INTERACTIVE SEARCH CONCIERGE ───────────────────
         if (isSearchCallback(dataStr)) {
-          await handleSearchCallback(cb, token);
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await handleSearchCallback(cb, token, userLang);
           return;
         }
 
@@ -5783,81 +5882,143 @@ async function pollUpdates() {
           console.log(`🔔 User ${userName} (${msg.chat.id}) subscribed to price drop alerts for ${unit}`);
         }
 
+        // ── 3-STEP TOUR BOOKING CONCIERGE ───────────────────────────
         else if (dataStr.startsWith('btn_book_')) {
           const unit = dataStr.replace('btn_book_', '').toUpperCase();
-          const isJP = (userLanguages[user.id] || userLanguages[msg.chat.id]) === 'JP';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
-
-          let displayName = unit;
-          const isGeneric = unit === 'PORTFOLIO' || unit === 'RENT' || unit === 'SALE';
-          if (unit === 'PORTFOLIO') displayName = isJP ? '厳選ポートフォリオ候補物件' : 'Curated Portfolio Units';
-          else if (unit === 'RENT') displayName = isJP ? 'プノンペン厳選賃貸物件' : 'Curated Rental Residences';
-          else if (unit === 'SALE') displayName = isJP ? 'プノンペン厳選購入物件' : 'Curated Acquisition Condos';
-
-          const bookText = isJP ?
-            `📅 <b>プライベート内覧・ビデオ案内のお申し込み</b>\n` +
-            `<i>Realestate.com.kh 現地公式デスク · ${displayName}</i>\n\n` +
-            `プノンペン現地の全物件について、専任担当Nickによるプライベート内覧を受け付けております：\n\n` +
-            `▫️ <b>現地対面内覧（プノンペン）：</b> 代表Nickまたは専任エージェントが現地で物件・共用部・周辺環境をご案内いたします。\n` +
-            `▫️ <b>オンライン・ビデオ生中継：</b> TelegramまたはZoom/WhatsAppのビデオ通話にて、お部屋や眺望をリアルタイム中継（日本・海外在住者向け）。\n\n` +
-            `ご希望のご案内形式をお選びください：` :
-            `📅 <b>SCHEDULE A PRIVATE TOUR / VIDEO INSPECTION</b>\n` +
-            `<i>Realestate.com.kh Private Advisory · ${displayName}</i>\n\n` +
-            `We offer personalized property inspections managed directly by Lead Advisor Nick:\n\n` +
-            `▫️ <b>In-Person Walking Tour:</b> Meet Nick on-site in Phnom Penh for a full walkthrough of units & facilities.\n` +
-            `▫️ <b>Live Overseas Video Walkthrough:</b> Live interactive video tour via Telegram or WhatsApp (ideal for overseas clients).\n\n` +
-            `Select your preferred format:`;
-
-          const backBtn = isGeneric ?
-            { text: isJP ? '🔙 物件一覧へ戻る' : '🔙 Back to Properties', callback_data: 'btn_explore_prop' } :
-            { text: isJP ? '🔙 物件詳細へ戻る' : '🔙 Back to Property', callback_data: `btn_view_${unit}` };
-
-          const bookKeyboard = isJP ? {
-            inline_keyboard: [
-              [{ text: '現地対面内覧（プノンペン）', callback_data: `tour_inperson_${unit}` }],
-              [{ text: 'オンライン・ビデオ生中継（日本・海外から）', callback_data: `tour_video_${unit}` }],
-              [backBtn, { text: 'メインメニュー', callback_data: 'menu_main' }]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'In-Person Walking Tour (Phnom Penh)', callback_data: `tour_inperson_${unit}` }],
-              [{ text: 'Overseas Live Video Walkthrough', callback_data: `tour_video_${unit}` }],
-              [backBtn, { text: 'Main Menu', callback_data: 'menu_main' }]
-            ]
-          };
-
+          const card = getTourStep1(userLang, unit);
           await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: msg.chat.id,
-              text: bookText,
+              text: card.text,
               parse_mode: 'HTML',
-              reply_markup: bookKeyboard
+              reply_markup: card.reply_markup
             })
           });
         }
 
-        else if (dataStr.startsWith('tour_inperson_') || dataStr.startsWith('tour_video_')) {
-          const isVideo = dataStr.startsWith('tour_video_');
-          const unit = dataStr.replace(isVideo ? 'tour_video_' : 'tour_inperson_', '');
+        else if (dataStr.startsWith('tour_fmt_') || dataStr.startsWith('tour_inperson_') || dataStr.startsWith('tour_video_')) {
+          let fmt = 'inperson';
+          let unit = 'PORTFOLIO';
+          if (dataStr.startsWith('tour_fmt_')) {
+            const parts = dataStr.replace('tour_fmt_', '').split('_');
+            fmt = parts[0] || 'inperson';
+            unit = parts.slice(1).join('_') || 'PORTFOLIO';
+          } else if (dataStr.startsWith('tour_video_')) {
+            fmt = 'video';
+            unit = dataStr.replace('tour_video_', '') || 'PORTFOLIO';
+          } else {
+            fmt = 'inperson';
+            unit = dataStr.replace('tour_inperson_', '') || 'PORTFOLIO';
+          }
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getTourStep2(userLang, fmt, unit);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('tour_day_')) {
+          // format: tour_day_{day}_{fmt}_{unit}
+          const parts = dataStr.replace('tour_day_', '').split('_');
+          const day = parts[0] || 'today';
+          const fmt = parts[1] || 'inperson';
+          const unit = parts.slice(2).join('_') || 'PORTFOLIO';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getTourStep3(userLang, day, fmt, unit);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('tour_back_fmt_')) {
+          const unit = dataStr.replace('tour_back_fmt_', '') || 'PORTFOLIO';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getTourStep1(userLang, unit);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('tour_back_day_')) {
+          const parts = dataStr.replace('tour_back_day_', '').split('_');
+          const fmt = parts[0] || 'inperson';
+          const unit = parts.slice(1).join('_') || 'PORTFOLIO';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getTourStep2(userLang, fmt, unit);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('tour_time_')) {
+          // format: tour_time_{time}_{day}_{fmt}_{unit}
+          const parts = dataStr.replace('tour_time_', '').split('_');
+          const timeCode = parts[0] || '0900';
+          const dayCode = parts[1] || 'today';
+          const fmt = parts[2] || 'inperson';
+          const unit = parts.slice(3).join('_') || 'PORTFOLIO';
           const isJP = (userLanguages[user.id] || userLanguages[msg.chat.id]) === 'JP';
-          const tourLeadId = 'tour_' + unit + '_' + user.id + '_' + Math.floor(Math.random() * 899 + 100);
+
+          const timeMap = { '0900': '09:00', '1100': '11:00', '1400': '14:00', '1600': '16:00' };
+          const dayMapEN = { today: 'Today', tomorrow: 'Tomorrow', thisweek: 'This week' };
+          const dayMapJP = { today: '今日', tomorrow: '明日', thisweek: '今週中' };
+          const timeLabel = timeMap[timeCode] || '09:00';
+          const dayLabel = (isJP ? dayMapJP[dayCode] : dayMapEN[dayCode]) || 'Today';
+          const fmtLabel = fmt === 'video' ? (isJP ? 'ビデオ通話' : 'Video call') : (isJP ? 'プノンペン現地対面内覧' : 'In person in Phnom Penh');
 
           let displayName = unit;
-          const isGeneric = unit === 'PORTFOLIO' || unit === 'RENT' || unit === 'SALE';
-          if (unit === 'PORTFOLIO') displayName = isJP ? '厳選ポートフォリオ候補物件' : 'Curated Portfolio Units';
+          if (unit === 'PORTFOLIO') displayName = isJP ? '厳選ポートフォリオ候補' : 'Curated Portfolio Units';
           else if (unit === 'RENT') displayName = isJP ? 'プノンペン厳選賃貸物件' : 'Curated Rental Residences';
           else if (unit === 'SALE') displayName = isJP ? 'プノンペン厳選購入物件' : 'Curated Acquisition Condos';
+
+          const tourLeadId = 'tour_' + unit + '_' + user.id + '_' + Math.floor(Math.random() * 899 + 100);
 
           leadSlaTracker[tourLeadId] = {
             id: tourLeadId,
             name: userName,
             userId: user.id,
-            type: isVideo ? 'Live Video Tour Request' : 'In-Person Tour Request',
+            type: 'Tour Request',
             unitRef: displayName,
+            slot: `${dayLabel} at ${timeLabel}`,
+            format: fmtLabel,
             createdAt: Date.now(),
             status: 'pending',
             escalated: false
@@ -5866,42 +6027,32 @@ async function pollUpdates() {
 
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ callback_query_id: cbId, text: isJP ? '✅ ご予約を受け付けました' : '✅ Request received! Connecting with Nick...' })
+            body: JSON.stringify({ callback_query_id: cbId, text: isJP ? '✅ 内覧リクエストを受け付けました' : '✅ Tour requested! Nick will confirm.' })
           });
 
           const confirmText = isJP ?
-            `✅ <b>内覧リクエストを受け付けました！</b>\n\n` +
+            `✅ <b>内覧のご希望を受け付けました</b>\n\n` +
+            `▫️ <b>形式：</b> ${fmtLabel}\n` +
+            `▫️ <b>希望枠：</b> ${dayLabel} ${timeLabel}（プノンペン時間）\n` +
             `▫️ <b>対象：</b> ${displayName}\n` +
-            `▫️ <b>形式：</b> ${isVideo ? '🎥 オンライン・ビデオ生中継（日本・海外から）' : '🏢 現地対面内覧（プノンペン）'}\n` +
-            `▫️ <b>担当：</b> Nick（Realestate.com.kh 代表窓口）\n\n` +
-            `ご希望の日時を調整するため、担当のNickよりTelegramにて直接ご連絡差し上げます。\n` +
-            `お急ぎの場合は、以下のボタンより直接Nickへメッセージをお送りいただけます：` :
-            `✅ <b>VIEWING REQUEST CONFIRMED!</b>\n\n` +
+            `▫️ <b>担当：</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\n` +
+            `お急ぎの場合は、以下のボタンより直接ご連絡いただけます：` :
+            `✅ <b>Tour requested</b>\n\n` +
+            `▫️ <b>Format:</b> ${fmtLabel}\n` +
+            `▫️ <b>Requested slot:</b> ${dayLabel} at ${timeLabel} (Phnom Penh time)\n` +
             `▫️ <b>Property:</b> ${displayName}\n` +
-            `▫️ <b>Format:</b> ${isVideo ? '🎥 Live Overseas Video Walkthrough' : '🏢 In-Person Walking Tour (Phnom Penh)'}\n` +
-            `▫️ <b>Advisor:</b> Nick (@Nick_REAKH · Lead Advisor)\n\n` +
-            `Nick has received your appointment request and will coordinate the exact date & time with you directly on Telegram.\n\n` +
-            `Need immediate confirmation? Tap below to chat with Nick directly:`;
+            `▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nick confirms the exact time and replies within 1 business day.</blockquote>\n` +
+            `Need immediate confirmation? Tap below:`;
 
-          const backBtn = isGeneric ?
-            { text: isJP ? '🏢 物件一覧' : '🏢 Explore Properties', callback_data: 'btn_explore_prop' } :
-            { text: isJP ? '🔙 物件詳細へ戻る' : '🔙 Back to Property', callback_data: `btn_view_${unit}` };
+          const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+          const contactText = isJP ? 'LINEでNickへ連絡 ↗' : 'Message Nick on Telegram ↗';
 
-          const confirmKeyboard = isJP ? {
+          const confirmKeyboard = {
             inline_keyboard: [
-              [{ text: 'Nickへ直接相談 ↗', url: 'https://t.me/Nick_REAKH' }],
-              [
-                backBtn,
-                { text: 'メインメニュー', callback_data: 'menu_main' }
-              ]
-            ]
-          } : {
-            inline_keyboard: [
-              [{ text: 'Connect with Nick (@Nick_REAKH) ↗', url: 'https://t.me/Nick_REAKH' }],
-              [
-                backBtn,
-                { text: 'Main Menu', callback_data: 'menu_main' }
-              ]
+              [{ text: contactText, url: contactUrl }],
+              [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
             ]
           };
 
@@ -5909,58 +6060,196 @@ async function pollUpdates() {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: msg.chat.id, message_id: msg.message_id,
-              text: confirmText,
-              parse_mode: 'HTML',
-              reply_markup: confirmKeyboard
+              text: confirmText, parse_mode: 'HTML', reply_markup: confirmKeyboard
             })
           });
 
-          // Alert Nick desk immediately of high-intent tour booking!
-          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: nickChatId,
-              text: `🚨 <b>NEW PRIVATE TOUR APPOINTMENT REQUEST!</b>\n\n` +
-                `▫️ <b>Client:</b> @${user.username || 'client'} (${user.first_name || ''} ${user.last_name || ''})\n` +
-                `▫️ <b>Unit / Category:</b> ${displayName}\n` +
-                `▫️ <b>Format:</b> ${isVideo ? '🎥 Live Video Walkthrough' : '🏢 In-Person Walking Tour (Phnom Penh)'}\n` +
-                `▫️ <b>Response Benchmark:</b> 15-Minute SLA Active\n\n` +
-                `⚠️ <b>ACTION REQUIRED:</b> Message client to coordinate date & time!`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: 'Message Client', url: `tg://user?id=${user.id}` }],
-                  [{ text: 'Mark Scheduled', callback_data: `sla_booked_${tourLeadId}` }]
-                ]
-              }
-            })
-          });
-
-          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: nickChatId,
-              text: `<b>TOUR BOOKING DOSSIER · REALESTATE.COM.KH</b>\n\n` +
-                `▫️ <b>Client:</b> ${userName} (${user.first_name} ${user.last_name || ''})\n` +
-                `▫️ <b>Property:</b> ${unit}\n` +
-                `▫️ <b>Format:</b> ${isVideo ? 'Live Overseas Video Call' : 'In-Person Viewing Tour'}\n` +
-                `▫️ <b>Response SLA:</b> 15-minute benchmark active\n\n` +
-                `<blockquote>Client requested a viewing tour. Confirm calendar time slot with client.</blockquote>`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [
-                    { text: 'Mark Contacted', callback_data: `sla_done_${tourLeadId}` },
-                    { text: 'Advance to Tour', callback_data: `sla_booked_${tourLeadId}` }
-                  ],
-                  [
-                    { text: 'Message Client', url: `tg://user?id=${user.id}` }
+          // Alert Nick desk (skip if Nick test)
+          if (String(user.id) !== String(nickChatId)) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: nickChatId,
+                text: `🚨 <b>NEW TOUR REQUEST · REALESTATE.COM.KH</b>\n\n` +
+                  `▫️ <b>Client:</b> @${user.username || 'client'} (${user.first_name || ''} ${user.last_name || ''})\n` +
+                  `▫️ <b>Slot:</b> ${dayLabel} at ${timeLabel} (Phnom Penh time)\n` +
+                  `▫️ <b>Format:</b> ${fmtLabel}\n` +
+                  `▫️ <b>Property:</b> ${displayName}\n` +
+                  `▫️ <b>Status:</b> SLA Active (1 business day)\n\n` +
+                  `<blockquote>Action: Confirm calendar slot and reply to client.</blockquote>`,
+                parse_mode: 'HTML',
+                reply_markup: {
+                  inline_keyboard: [
+                    [{ text: 'Message Client', url: `tg://user?id=${user.id}` }],
+                    [{ text: 'Mark Scheduled', callback_data: `sla_booked_${tourLeadId}` }]
                   ]
-                ]
-              }
+                }
+              })
+            });
+          }
+          console.log(`📅 Tour requested by ${userName} for ${dayLabel} at ${timeLabel}!`);
+        }
+
+        // ── ASK NICK 3-STEP ADVISORY CALLBACKS ───────────────────────
+        else if (dataStr.startsWith('ask_goal_')) {
+          const goal = dataStr.replace('ask_goal_', '');
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getAskNickStep2(userLang, goal);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
             })
           });
-          console.log(`📅 Sent viewing booking alert with SLA tracking to Nick for user ${userName}!`);
+        }
+
+        else if (dataStr.startsWith('ask_time_')) {
+          // format: ask_time_{time}_{goal}
+          const parts = dataStr.replace('ask_time_', '').split('_');
+          const time = parts[0] || 'now';
+          const goal = parts.slice(1).join('_') || 'invest';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getAskNickStep3(userLang, goal, time);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr === 'ask_back_goal') {
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getAskNickStep1(userLang);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('ask_back_time_')) {
+          const goal = dataStr.replace('ask_back_time_', '') || 'invest';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getAskNickStep2(userLang, goal);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('ask_reply_first_')) {
+          // format: ask_reply_first_{goal}_{time}
+          const parts = dataStr.replace('ask_reply_first_', '').split('_');
+          const goalCode = parts[0] || 'invest';
+          const timeCode = parts[1] || 'now';
+          const isJP = (userLanguages[user.id] || userLanguages[msg.chat.id]) === 'JP';
+
+          const goalMapEN = { live: 'Live in it', invest: 'Invest', rentout: 'Rent it out' };
+          const goalMapJP = { live: '自分で住む', invest: '投資する', rentout: '賃貸に出す' };
+          const timeMapEN = { now: 'Now', mid: 'In 3 to 6 months', later: 'Later' };
+          const timeMapJP = { now: 'すぐに', mid: '3か月から6か月後', later: 'まだ先' };
+
+          const goalLabel = (isJP ? goalMapJP[goalCode] : goalMapEN[goalCode]) || 'Invest';
+          const timeLabel = (isJP ? timeMapJP[timeCode] : timeMapEN[timeCode]) || 'Now';
+
+          const askLeadId = 'ask_' + user.id + '_' + Math.floor(Math.random() * 899 + 100);
+
+          leadSlaTracker[askLeadId] = {
+            id: askLeadId,
+            name: userName,
+            userId: user.id,
+            type: 'Advisory Consultation',
+            goal: goalLabel,
+            timeline: timeLabel,
+            createdAt: Date.now(),
+            status: 'pending',
+            escalated: false
+          };
+          saveState();
+
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId, text: isJP ? '✅ ご相談内容を受け付けました' : '✅ Request received! Nick will reply.' })
+          });
+
+          const confirmText = isJP ?
+            `✅ <b>ありがとうございます</b>\n\n` +
+            `▫️ <b>目的：</b> ${goalLabel}\n` +
+            `▫️ <b>時期：</b> ${timeLabel}\n` +
+            `▫️ <b>担当：</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nickが内容を確認し、1営業日以内にご連絡いたします。</blockquote>` :
+            `✅ <b>Thank you</b>\n\n` +
+            `▫️ <b>Goal:</b> ${goalLabel}\n` +
+            `▫️ <b>Timeline:</b> ${timeLabel}\n` +
+            `▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nick will review your request and reply within 1 business day.</blockquote>`;
+
+          const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+          const contactText = isJP ? 'LINEでNickへ直接相談 ↗' : 'Message Nick on Telegram ↗';
+
+          const confirmKeyboard = {
+            inline_keyboard: [
+              [{ text: contactText, url: contactUrl }],
+              [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
+            ]
+          };
+
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: confirmText, parse_mode: 'HTML', reply_markup: confirmKeyboard
+            })
+          });
+
+          // Alert Nick desk (skip if Nick test)
+          if (String(user.id) !== String(nickChatId)) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: nickChatId,
+                text: `🚨 <b>NEW ADVISORY INQUIRY · ASK NICK</b>\n\n` +
+                  `▫️ <b>Client:</b> @${user.username || 'client'} (${user.first_name || ''} ${user.last_name || ''})\n` +
+                  `▫️ <b>Goal:</b> ${goalLabel}\n` +
+                  `▫️ <b>Timeline:</b> ${timeLabel}\n` +
+                  `▫️ <b>Preference:</b> Requested Nick message first\n` +
+                  `▫️ <b>Status:</b> SLA Active (1 business day)\n\n` +
+                  `<blockquote>Action: Contact client on Telegram.</blockquote>`,
+                parse_mode: 'HTML',
+                reply_markup: {
+                  inline_keyboard: [
+                    [{ text: 'Message Client', url: `tg://user?id=${user.id}` }],
+                    [{ text: 'Mark Contacted', callback_data: `sla_done_${askLeadId}` }]
+                  ]
+                }
+              })
+            });
+          }
+          console.log(`👤 Advisory request from ${userName}: Goal ${goalLabel}, Time ${timeLabel}`);
         }
 
         else if (dataStr.startsWith('btn_pdf_')) {
@@ -6618,143 +6907,105 @@ async function pollUpdates() {
           });
         }
 
-        // ── PHASE 2: 60-SECOND INTAKE WIZARD ──
-        else if (dataStr.startsWith('owner_goal_')) {
-          const goal = dataStr.replace('owner_goal_', '') === 'sell' ? 'Resale (For Sale)' : 'Rental (For Rent)';
-          if (!ownerListingState[user.id]) ownerListingState[user.id] = {};
-          ownerListingState[user.id].goal = goal;
-
+        // ── 3-STEP OWNER INTAKE CONCIERGE ───────────────────────────
+        else if (dataStr === 'owner_start_wizard') {
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
-
+          const card = getOwnerIntakeStep1(userLang);
           await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: msg.chat.id, message_id: msg.message_id,
-              text: `💼 <b>60-SECOND PROPERTY INTAKE WIZARD</b>\n\n` +
-                `🎯 <b>Objective:</b> ${goal}\n\n` +
-                `<b>Step 2 of 4:</b> Select the project or area of your property:`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: 'Time Square Series (TS8 / TS306 / TS9)', callback_data: 'owner_proj_TS' }],
-                  [{ text: 'BKK1 / Chamkarmon Center', callback_data: 'owner_proj_BKK' }],
-                  [{ text: 'Toul Tompoung (Russian Market)', callback_data: 'owner_proj_TTP' }],
-                  [{ text: 'Other District (Daun Penh / Chroy Changvar)', callback_data: 'owner_proj_OTHER' }],
-                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
-                ]
-              }
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('owner_goal_')) {
+          const goal = dataStr.replace('owner_goal_', '') === 'sell' ? 'sell' : 'rent';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getOwnerIntakeStep2(userLang, goal);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
             })
           });
         }
 
         else if (dataStr.startsWith('owner_proj_')) {
-          const projMap = {
-            'owner_proj_TS': 'Time Square Series (Chamkarmon)',
-            'owner_proj_BKK': 'BKK1 / BKK2 / BKK3',
-            'owner_proj_TTP': 'Toul Tompoung / Russian Market',
-            'owner_proj_OTHER': 'Other Phnom Penh District'
-          };
-          const projName = projMap[dataStr] || 'Phnom Penh';
-          if (!ownerListingState[user.id]) ownerListingState[user.id] = {};
-          ownerListingState[user.id].project = projName;
-
+          // format: owner_proj_{proj}_{goal} or old owner_proj_{proj}
+          const parts = dataStr.replace('owner_proj_', '').split('_');
+          const proj = parts[0] || 'TS';
+          const goal = parts[1] || 'sell';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ callback_query_id: cbId })
           });
-
+          const card = getOwnerIntakeStep3(userLang, goal, proj);
           await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: msg.chat.id, message_id: msg.message_id,
-              text: `💼 <b>60-SECOND PROPERTY INTAKE WIZARD</b>\n\n` +
-                `🎯 <b>Objective:</b> ${ownerListingState[user.id].goal}\n` +
-                `📍 <b>Location:</b> ${projName}\n\n` +
-                `<b>Step 3 of 4:</b> What is the bedroom configuration & size?`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: 'Studio / 1-Bedroom (35 – 50 sqm)', callback_data: 'owner_bed_1BR' }],
-                  [{ text: '2-Bedroom (55 – 75 sqm)', callback_data: 'owner_bed_2BR' }],
-                  [{ text: '3+ Bedrooms / Penthouse (90+ sqm)', callback_data: 'owner_bed_3BR' }],
-                  [{ text: 'Main Menu', callback_data: 'menu_main' }]
-                ]
-              }
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
+            })
+          });
+        }
+
+        else if (dataStr.startsWith('owner_back_proj_')) {
+          const goal = dataStr.replace('owner_back_proj_', '') || 'sell';
+          const userLang = userLanguages[user.id] || userLanguages[msg.chat.id] || 'EN';
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId })
+          });
+          const card = getOwnerIntakeStep2(userLang, goal);
+          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: msg.chat.id, message_id: msg.message_id,
+              text: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup
             })
           });
         }
 
         else if (dataStr.startsWith('owner_bed_')) {
-          const bedMap = {
-            'owner_bed_1BR': '1-Bedroom (35–50 sqm)',
-            'owner_bed_2BR': '2-Bedroom (55–75 sqm)',
-            'owner_bed_3BR': '3+ Bedrooms / Penthouse (90+ sqm)'
-          };
-          const bedName = bedMap[dataStr] || '2-Bedroom';
-          if (!ownerListingState[user.id]) ownerListingState[user.id] = {};
-          ownerListingState[user.id].bedrooms = bedName;
-          const isSell = ownerListingState[user.id].goal && ownerListingState[user.id].goal.includes('Resale');
+          // format: owner_bed_{bed}_{proj}_{goal} or old owner_bed_{bed}
+          const parts = dataStr.replace('owner_bed_', '').split('_');
+          const bedCode = parts[0] || '1BR';
+          const projCode = parts[1] || 'TS';
+          const goalCode = parts[2] || 'sell';
+          const isJP = (userLanguages[user.id] || userLanguages[msg.chat.id]) === 'JP';
 
-          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ callback_query_id: cbId })
-          });
+          const projMapEN = { TS: 'Time Square Series', MV: 'Mekong View Series', BKK: 'BKK1 / Chamkarmon', OTHER: 'Other Phnom Penh District' };
+          const projMapJP = { TS: 'Time Square シリーズ', MV: 'Mekong View シリーズ', BKK: 'BKK1 / 桑園エリア', OTHER: 'その他プノンペン市内' };
+          const goalMapEN = { sell: 'Sell My Condo', rent: 'Rent My Condo' };
+          const goalMapJP = { sell: 'コンドミニアム売却', rent: '賃貸募集（入居者募集）' };
+          const bedMapEN = { '1BR': 'Studio / 1-Bedroom (30–50 sqm)', '2BR': '2-Bedroom (55–80 sqm)', '3BR': '3+ Bedrooms / Penthouse (90+ sqm)' };
+          const bedMapJP = { '1BR': '1LDK / スタジオ (30〜50㎡)', '2BR': '2LDK (55〜80㎡)', '3BR': '3LDK以上 / ペントハウス (90㎡〜)' };
 
-          const priceKeyboard = isSell ? [
-            [{ text: 'Under $60,000 USD', callback_data: 'owner_val_under60k' }],
-            [{ text: '$60,000 – $100,000 USD', callback_data: 'owner_val_60to100k' }],
-            [{ text: '$100,000 – $180,000 USD', callback_data: 'owner_val_100to180k' }],
-            [{ text: '$200,000+ USD (Luxury)', callback_data: 'owner_val_over200k' }],
-            [{ text: 'Main Menu', callback_data: 'menu_main' }]
-          ] : [
-            [{ text: 'Under $500 / month', callback_data: 'owner_val_under500' }],
-            [{ text: '$500 – $850 / month', callback_data: 'owner_val_500to850' }],
-            [{ text: '$900 – $1,500 / month', callback_data: 'owner_val_900to1500' }],
-            [{ text: '$1,600+ / month (Luxury)', callback_data: 'owner_val_over1600' }],
-            [{ text: 'Main Menu', callback_data: 'menu_main' }]
-          ];
+          const projLabel = (isJP ? projMapJP[projCode] : projMapEN[projCode]) || 'Time Square Series';
+          const goalLabel = (isJP ? goalMapJP[goalCode] : goalMapEN[goalCode]) || 'Resale';
+          const bedLabel = (isJP ? bedMapJP[bedCode] : bedMapEN[bedCode]) || '1-Bedroom';
 
-          await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: msg.chat.id, message_id: msg.message_id,
-              text: `💼 <b>60-SECOND PROPERTY INTAKE WIZARD</b>\n\n` +
-                `🎯 <b>Objective:</b> ${ownerListingState[user.id].goal}\n` +
-                `📍 <b>Location:</b> ${ownerListingState[user.id].project}\n` +
-                `🛋️ <b>Layout:</b> ${bedName}\n\n` +
-                `<b>Step 4 of 4:</b> What is your target ${isSell ? 'asking price' : 'expected monthly rent'}?`,
-              parse_mode: 'HTML',
-              reply_markup: { inline_keyboard: priceKeyboard }
-            })
-          });
-        }
+          const ownerLeadId = 'owner_' + user.id + '_' + Math.floor(Math.random() * 899 + 100);
 
-        else if (dataStr.startsWith('owner_val_')) {
-          const valMap = {
-            'owner_val_under60k': 'Under $60,000 USD',
-            'owner_val_60to100k': '$60,000 – $100,000 USD',
-            'owner_val_100to180k': '$100,000 – $180,000 USD',
-            'owner_val_over200k': '$200,000+ USD',
-            'owner_val_under500': 'Under $500 / month',
-            'owner_val_500to850': '$500 – $850 / month',
-            'owner_val_900to1500': '$900 – $1,500 / month',
-            'owner_val_over1600': '$1,600+ / month'
-          };
-          const valName = valMap[dataStr] || '$99,000 USD';
-          const info = ownerListingState[user.id] || {};
-          info.price = valName;
-          const unitRef = 'REAKH-' + Math.floor(Math.random() * 899 + 100);
-          const leadId = 'owner_' + unitRef;
-
-          leadSlaTracker[leadId] = {
-            id: leadId,
+          leadSlaTracker[ownerLeadId] = {
+            id: ownerLeadId,
             name: userName,
             userId: user.id,
-            unitRef: unitRef,
-            type: `Owner Property Listing (${info.goal || 'Resale'})`,
+            type: `Owner Listing (${goalLabel})`,
+            project: projLabel,
+            layout: bedLabel,
             createdAt: Date.now(),
             status: 'pending',
             escalated: false
@@ -6763,64 +7014,73 @@ async function pollUpdates() {
 
           await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ callback_query_id: cbId, text: '🎉 Listing submitted to Realestate.com.kh!' })
+            body: JSON.stringify({ callback_query_id: cbId, text: isJP ? '✅ 物件情報を受け付けました' : '✅ Property details received!' })
           });
+
+          const confirmText = isJP ?
+            `✅ <b>物件掲載のお申し込みを受け付けました</b>\n\n` +
+            `▫️ <b>目的：</b> ${goalLabel}\n` +
+            `▫️ <b>プロジェクト：</b> ${projLabel}\n` +
+            `▫️ <b>間取り：</b> ${bedLabel}\n` +
+            `▫️ <b>担当窓口：</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nickが近隣相場と成約データを精査し、1営業日以内にご連絡いたします。</blockquote>\n` +
+            `お部屋の写真や希望価格を直接お送りいただく場合は、以下よりご連絡ください：` :
+            `✅ <b>Property intake received</b>\n\n` +
+            `▫️ <b>Goal:</b> ${goalLabel}\n` +
+            `▫️ <b>Project:</b> ${projLabel}\n` +
+            `▫️ <b>Layout:</b> ${bedLabel}\n` +
+            `▫️ <b>Desk:</b> Nick (@Nick_REAKH)\n\n` +
+            `<blockquote>Nick will review comparative pricing and market absorption, then contact you within 1 business day.</blockquote>\n` +
+            `You can also send photos and exact pricing directly to Nick:`;
+
+          const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+          const contactText = isJP ? 'LINEでNickへ写真・詳細を送る ↗' : 'Send Photos & Details to Nick ↗';
+
+          const confirmKeyboard = {
+            inline_keyboard: [
+              [{ text: contactText, url: contactUrl }],
+              [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
+            ]
+          };
 
           await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               chat_id: msg.chat.id, message_id: msg.message_id,
-              text: `🎉 <b>PROPERTY SUBMISSION RECEIVED!</b>\n\n` +
-                `📋 <b>YOUR SUBMISSION SUMMARY:</b>\n` +
-                `▫️ <b>Unit Reference:</b> <code>#${unitRef}</code>\n` +
-                `▫️ <b>Objective:</b> ${info.goal || 'Resale'}\n` +
-                `▫️ <b>Location:</b> ${info.project || 'Chamkarmon'}\n` +
-                `▫️ <b>Layout:</b> ${info.bedrooms || '2-Bedroom'}\n` +
-                `▫️ <b>Target Pricing:</b> ${valName}\n\n` +
-                `🛡️ <b>NEXT STEPS:</b>\n` +
-                `Nick and the Realestate.com.kh valuation team will verify building title records and reach out within 2 hours to confirm your representation agreement.\n\n` +
-                `👉 <i>You can track your marketing analytics anytime by typing:</i> <code>/myunit ${unitRef}</code>`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [{ text: 'Connect Directly with Nick', url: 'https://t.me/Nick_REAKH' }],
-                  [
-                    { text: 'View Performance Dashboard', callback_data: `owner_refresh_${unitRef}` },
-                    { text: 'Main Menu', callback_data: 'menu_main' }
-                  ]
-                ]
-              }
+              text: confirmText, parse_mode: 'HTML', reply_markup: confirmKeyboard
             })
           });
 
-          // Send Alert to Nick with SLA Action Buttons
-          await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chat_id: nickChatId,
-              text: `🚨 </b>NEW EXCLUSIVE PROPERTY SUBMISSION!<b> 🚨\n\n` +
-                `👤 </b>Owner:<b> ${userName} (${user.first_name} ${user.last_name || ''})\n` +
-                `🆔 </b>User ID:<b> \`${user.id}\`\n` +
-                `📋 </b>Unit Code:<b> \`#${unitRef}\`\n` +
-                `🎯 </b>Goal:<b> ${info.goal || 'Resale'}\n` +
-                `📍 </b>Project:<b> ${info.project || 'Chamkarmon'}\n` +
-                `🛋️ </b>Layout:<b> ${info.bedrooms || '2-Bedroom'}\n` +
-                `💰 </b>Price Target:<b> ${valName}\n` +
-                `⏰ </b>Submitted:<b> Just now\n\n` +
-                `⚡ </b>Response SLA:<b> Respond within 15 minutes!`,
-              parse_mode: 'HTML',
-              reply_markup: {
-                inline_keyboard: [
-                  [
-                    { text: 'Mark Contacted', callback_data: `sla_done_${leadId}` },
-                    { text: 'Schedule Valuation', callback_data: `sla_booked_${leadId}` }
-                  ],
-                  [
-                    { text: 'Message Owner Directly', url: `tg://user?id=${user.id}` }
+          // Alert Nick desk (skip if Nick test)
+          if (String(user.id) !== String(nickChatId)) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: nickChatId,
+                text: `🚨 <b>NEW OWNER LISTING INTAKE · REALESTATE.COM.KH</b>\n\n` +
+                  `▫️ <b>Owner:</b> @${user.username || 'owner'} (${user.first_name || ''} ${user.last_name || ''})\n` +
+                  `▫️ <b>Goal:</b> ${goalLabel}\n` +
+                  `▫️ <b>Project:</b> ${projLabel}\n` +
+                  `▫️ <b>Layout:</b> ${bedLabel}\n` +
+                  `▫️ <b>Status:</b> SLA Active (1 business day)\n\n` +
+                  `<blockquote>Action: Contact owner for unit number, asking price, and title verification.</blockquote>`,
+                parse_mode: 'HTML',
+                reply_markup: {
+                  inline_keyboard: [
+                    [{ text: 'Message Owner', url: `tg://user?id=${user.id}` }],
+                    [{ text: 'Mark Contacted', callback_data: `sla_done_${ownerLeadId}` }]
                   ]
-                ]
-              }
-            })
+                }
+              })
+            });
+          }
+          console.log(`🤝 Owner intake from ${userName}: ${goalLabel} - ${projLabel} (${bedLabel})`);
+        }
+
+        else if (dataStr.startsWith('owner_val_')) {
+          await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ callback_query_id: cbId, text: '✅ Property details received!' })
           });
         }
 
