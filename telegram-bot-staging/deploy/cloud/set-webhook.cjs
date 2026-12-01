@@ -6,7 +6,12 @@
 //   node set-webhook.cjs status           (Checks current webhook status)
 // ═══════════════════════════════════════════════════════════════
 
-require('../load-secrets.js');
+const dns = require('dns');
+if (typeof dns.setDefaultResultOrder === 'function') {
+  dns.setDefaultResultOrder('ipv4first');
+}
+
+require('../../load-secrets.js');
 const token = process.env.TELEGRAM_BOT_TOKEN;
 
 if (!token) {

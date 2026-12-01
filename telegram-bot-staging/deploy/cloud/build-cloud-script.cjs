@@ -204,8 +204,23 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   const userId = String(user.id || chatId);
   const userName = user.username ? '@' + user.username : (user.first_name || 'Client');
 
-  // Acknowledge tap
+  // Acknowledge tap (handle alert toast first so it is not swallowed by a blank ack)
+  if (dataStr === 'srch_alert_on') {
+    sendTelegram('answerCallbackQuery', token, {
+      callback_query_id: cbId,
+      text: isJP ? '🔔 登録しました。条件に合う新着物件が出次第ご連絡します。' : '🔔 Match alert enabled! Nick will notify you when new listings are added.',
+      show_alert: true
+    });
+    return;
+  }
+
   sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
+
+  // Main menu PDF Guide button
+  if (dataStr === 'btn_get_guide') {
+    sendGuidePdf(chatId, userLang, token);
+    return;
+  }
 
   // 1. Language Toggle
   if (dataStr.startsWith('lang_set_')) {
@@ -298,17 +313,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 9. /explore: Alert Subscription
-  if (dataStr === 'srch_alert_on') {
-    sendTelegram('answerCallbackQuery', token, {
-      callback_query_id: cbId,
-      text: isJP ? '🔔 登録しました。条件に合う新着物件が出次第ご連絡します。' : '🔔 Match alert enabled! Nick will notify you when new listings are added.',
-      show_alert: true
-    });
-    return;
-  }
-
-  // 10. /projects: Directory
+  // 9. /projects: Directory
   if (dataStr === 'proj_dir_menu') {
     const card = getProjectsMenu(userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
@@ -323,6 +328,12 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   }
 
   // 11. /tour: Flow
+  if (dataStr === 'tour_start_wizard') {
+    const card = getTourStep1(userLang, 'PORTFOLIO');
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
   if (dataStr.startsWith('tour_fmt_')) {
     const parts = dataStr.replace('tour_fmt_', '').split('_');
     const fmt = parts[0];
@@ -416,6 +427,19 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   }
 
   // 12. /nick: Flow
+  if (dataStr === 'ask_start_wizard' || dataStr === 'ask_back_goal') {
+    const card = getAskNickStep1(userLang);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
+  if (dataStr.startsWith('ask_back_time_')) {
+    const goal = dataStr.replace('ask_back_time_', '');
+    const card = getAskNickStep2(userLang, goal);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
   if (dataStr.startsWith('ask_goal_')) {
     const goal = dataStr.replace('ask_goal_', '');
     const card = getAskNickStep2(userLang, goal);
@@ -480,6 +504,13 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   // 13. /list: Flow
   if (dataStr === 'owner_start_wizard') {
     const card = getOwnerIntakeStep1(userLang);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
+  if (dataStr.startsWith('owner_back_proj_')) {
+    const goal = dataStr.replace('owner_back_proj_', '');
+    const card = getOwnerIntakeStep2(userLang, goal);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
@@ -584,7 +615,7 @@ function getMainMenu(lang, firstName) {
     [{ text: '🏙️ 開発プロジェクト一覧', callback_data: 'proj_dir_menu' }],
     [{ text: '🔍 条件で物件を探す (売買・賃貸)', callback_data: 'srch_step0_start' }],
     [
-      { text: '📅 内覧を予約する', callback_data: 'tour_fmt_inperson_PORTFOLIO' },
+      { text: '📅 内覧を予約する', callback_data: 'tour_start_wizard' },
       { text: '🤝 物件を掲載する', callback_data: 'owner_start_wizard' }
     ],
     [
@@ -599,7 +630,7 @@ function getMainMenu(lang, firstName) {
     [{ text: '🏙️ Developer Projects', callback_data: 'proj_dir_menu' }],
     [{ text: '🔍 Explore Condos (Buy / Rent)', callback_data: 'srch_step0_start' }],
     [
-      { text: '📅 Book a Tour', callback_data: 'tour_fmt_inperson_PORTFOLIO' },
+      { text: '📅 Book a Tour', callback_data: 'tour_start_wizard' },
       { text: '🤝 List Your Property', callback_data: 'owner_start_wizard' }
     ],
     [
