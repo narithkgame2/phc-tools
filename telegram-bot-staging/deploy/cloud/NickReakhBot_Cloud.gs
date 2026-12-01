@@ -91,6 +91,9 @@ function handleUpdate(update) {
     const userName = msg.from && msg.from.username ? '@' + msg.from.username : senderName;
     const userLang = getUserLang(chatId);
 
+    if (String(chatId) !== String(NICK_CHAT_ID)) {
+      trackVisitorToSheet(chatId, msg.from || {}, userLang, text ? text.slice(0, 60) : '[Media]');
+    }
     handleMessage(chatId, text, senderName, userName, userLang, token, msg);
     return;
   }
@@ -107,6 +110,9 @@ function handleUpdate(update) {
     const userLang = getUserLang(chatId || userId);
     CURRENT_MSG_IS_MEDIA = Boolean(msg && (msg.photo || msg.document));
 
+    if (String(userId) !== String(NICK_CHAT_ID) && String(chatId) !== String(NICK_CHAT_ID)) {
+      trackVisitorToSheet(chatId || userId, user, userLang, summarizeVisitorAction(dataStr));
+    }
     handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token);
     CURRENT_MSG_IS_MEDIA = false;
     return;
@@ -269,7 +275,7 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
       reply_markup: { inline_keyboard: [[{ text: isJP ? '戻る' : 'Back', callback_data: 'btn_more_menu' }]] }
     });
     if (String(chatId) !== String(NICK_CHAT_ID)) {
-      logLeadToSheet('Check Listing', userName, chatId, userLang, text || '[Photo/Media]', 'Pending Review');
+      logLeadToSheet('Check Listing', rawMsg && rawMsg.from ? rawMsg.from : userName, chatId, userLang, text || '[Photo/Media]', 'Pending Review');
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '📋 <b>LISTING CHECK REQUEST</b>\n\n▫️ <b>From:</b> ' + escapeHtml(userName) + '\n▫️ <b>Content:</b> ' + escapeHtml(text || '[Photo/Media attached]'),
@@ -279,8 +285,8 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
     return;
   }
 
-  // Admin-only Google Sheet Two-Way Inventory Commands (Nick ID: 353195979)
-  if (String(chatId) === String(NICK_CHAT_ID) && (cmd === '/sold' || cmd === '/reserve' || cmd === '/reserved' || cmd === '/available' || cmd === '/unitstatus' || cmd === '/sheetsync' || cmd === '/sheetstatus')) {
+  // Admin-only Google Sheet Two-Way Inventory & Stats Commands (Nick ID: 353195979)
+  if (String(chatId) === String(NICK_CHAT_ID) && (cmd === '/sold' || cmd === '/reserve' || cmd === '/reserved' || cmd === '/available' || cmd === '/unitstatus' || cmd === '/sheetsync' || cmd === '/sheetstatus' || cmd === '/stats')) {
     handleAdminSheetCommand(chatId, text, token);
     return;
   }
@@ -563,7 +569,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     editTelegram(chatId, messageId, token, confirmText, confirmKeyboard);
 
     if (String(userId) !== String(NICK_CHAT_ID)) {
-      logLeadToSheet('Tour', userName, userId, userLang, displayName, dayLabel + ' ' + timeLabel + ' (' + fmtLabel + ')');
+      logLeadToSheet('Tour', user, userId, userLang, displayName, dayLabel + ' ' + timeLabel + ' (' + fmtLabel + ')');
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW TOUR REQUEST</b>\n\n' +
@@ -645,7 +651,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     editTelegram(chatId, messageId, token, confirmText, confirmKeyboard);
 
     if (String(userId) !== String(NICK_CHAT_ID)) {
-      logLeadToSheet('Ask Nick', userName, userId, userLang, goalLabel, timeLabel);
+      logLeadToSheet('Ask Nick', user, userId, userLang, goalLabel, timeLabel);
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW ADVISORY INQUIRY · ASK NICK</b>\n\n' +
@@ -734,7 +740,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     editTelegram(chatId, messageId, token, confirmText, confirmKeyboard);
 
     if (String(userId) !== String(NICK_CHAT_ID)) {
-      logLeadToSheet('List Property', userName, userId, userLang, goalLabel + ' · ' + projLabel + ' · ' + bedLabel, 'Submitted');
+      logLeadToSheet('List Property', user, userId, userLang, goalLabel + ' · ' + projLabel + ' · ' + bedLabel, 'Submitted');
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW OWNER LISTING INTAKE</b>\n\n' +
@@ -1879,22 +1885,171 @@ function getTargetSpreadsheet() {
   }
 }
 
-function logLeadToSheet(flow, userName, chatId, lang, details, timeline) {
+function formatClientIdentity(userOrName) {
+  if (userOrName && typeof userOrName === 'object') {
+    const first = String(userOrName.first_name || '').trim();
+    const uname = String(userOrName.username || '').trim().replace(/^@/, '');
+    const label = uname ? (first ? first + ' (@' + uname + ')' : '@' + uname) : (first || 'Client');
+    const tgLink = uname ? ('https://t.me/' + uname) : 'Private ID';
+    return { label: label, tgLink: tgLink };
+  }
+  const s = String(userOrName || 'Client').trim();
+  const m = s.match(/@([a-zA-Z0-9_]+)/);
+  return { label: s, tgLink: m ? ('https://t.me/' + m[1]) : 'Private ID' };
+}
+
+function nowPhnomPenhStamp() {
+  if (typeof Utilities !== 'undefined' && Utilities.formatDate) {
+    return Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'yyyy-MM-dd HH:mm');
+  }
+  return new Date().toISOString().slice(0, 16).replace('T', ' ');
+}
+
+function ensureLeadsSheet(ss) {
+  let tab = ss.getSheetByName('Leads');
+  const headers = [['Timestamp (PP)', 'Flow', 'Client / Handle', 'Telegram Link', 'Chat ID', 'Language', 'Details / Property', 'Requested / Timeline', 'Stage', 'Assigned Agent', 'Notes']];
+  if (!tab) {
+    tab = ss.insertSheet('Leads');
+    tab.getRange(1, 1, 1, 11).setValues(headers)
+      .setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    tab.setFrozenRows(1);
+    if (typeof SpreadsheetApp !== 'undefined' && typeof SpreadsheetApp.newDataValidation === 'function') {
+      tab.getRange('I2:I1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['New', 'Assigned', 'Contacted', 'Viewing', 'Closed'], true).build());
+      tab.getRange('J2:J1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Unassigned', 'Nick', 'Team Agent'], true).build());
+    }
+    return tab;
+  }
+
+  // Safely upgrade legacy 8-column Leads header if still present
+  const col4Header = String(tab.getRange(1, 4, 1, 1).getValues()[0][0] || '').trim();
+  if (col4Header === 'Chat ID') {
+    const lastRow = tab.getLastRow();
+    if (lastRow >= 2) {
+      const oldRows = tab.getRange(2, 1, lastRow - 1, 8).getValues();
+      const upgraded = oldRows.map(function(r) {
+        const idObj = formatClientIdentity(r[2]);
+        const lang = String(r[4] || 'EN');
+        return [r[0], r[1], r[2], idObj.tgLink, r[3], lang, r[5], r[6], r[7] || 'New', lang === 'JP' ? 'Nick' : 'Unassigned', ''];
+      });
+      tab.clear();
+      tab.getRange(1, 1, 1, 11).setValues(headers).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+      tab.getRange(2, 1, upgraded.length, 11).setValues(upgraded);
+    } else {
+      tab.getRange(1, 1, 1, 11).setValues(headers).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    }
+    tab.setFrozenRows(1);
+    if (typeof SpreadsheetApp !== 'undefined' && typeof SpreadsheetApp.newDataValidation === 'function') {
+      tab.getRange('I2:I1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['New', 'Assigned', 'Contacted', 'Viewing', 'Closed'], true).build());
+      tab.getRange('J2:J1000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Unassigned', 'Nick', 'Team Agent'], true).build());
+    }
+  }
+  return tab;
+}
+
+function ensureVisitorsSheet(ss) {
+  let tab = ss.getSheetByName('Visitors');
+  if (!tab) {
+    tab = ss.insertSheet('Visitors');
+    tab.getRange(1, 1, 1, 8).setValues([[
+      'Chat ID', 'Client / Handle', 'Telegram Link', 'Language', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps'
+    ]]).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    tab.setFrozenRows(1);
+  }
+  return tab;
+}
+
+function summarizeVisitorAction(dataStr) {
+  const s = String(dataStr || '');
+  if (!s) return 'Tap';
+  if (s === 'menu_main') return 'Main menu';
+  if (s === 'btn_more_menu') return 'More menu';
+  if (s === 'btn_purchase_guide' || s === 'btn_get_guide') return 'Guide PDF';
+  if (s === 'lead_flow_buy' || s === 'srch_step1_sale') return 'Browse: Buy';
+  if (s === 'lead_flow_rent' || s === 'srch_step1_rent') return 'Browse: Rent';
+  if (s.indexOf('srch_bg_') === 0) return 'Budget: ' + s.replace('srch_bg_', '');
+  if (s.indexOf('srch_loc_') === 0) return 'District: ' + s.replace('srch_loc_', '').toUpperCase();
+  if (s === 'menu_projects') return 'Projects directory';
+  if (s === 'faq_menu' || s.indexOf('faq_') === 0) return 'FAQ: ' + s;
+  if (s.indexOf('set_lang_') === 0) return 'Language: ' + s.replace('set_lang_', '');
+  if (s.indexOf('adm_set_') === 0) return 'Admin status';
+  return s.slice(0, 50);
+}
+
+function trackVisitorToSheet(chatId, userObj, lang, actionLabel) {
+  try {
+    const cid = String(chatId || '').trim();
+    if (!cid || cid === String(NICK_CHAT_ID)) return false;
+    const ss = getTargetSpreadsheet();
+    if (!ss) return false;
+    const tab = ensureVisitorsSheet(ss);
+    const idObj = formatClientIdentity(userObj);
+    const stamp = nowPhnomPenhStamp();
+
+    const cache = CacheService.getScriptCache();
+    const cacheKey = 'vis_row_' + cid;
+    let cachedInfo = null;
+    const rawCache = cache.get(cacheKey);
+    if (rawCache) {
+      try { cachedInfo = JSON.parse(rawCache); } catch (e) {}
+    }
+
+    let rowNum = -1;
+    let firstSeen = stamp;
+    let prevTaps = 0;
+
+    if (cachedInfo && cachedInfo.row >= 2) {
+      const checkId = String(tab.getRange(cachedInfo.row, 1, 1, 1).getValues()[0][0] || '').trim();
+      if (checkId === cid) {
+        rowNum = cachedInfo.row;
+        firstSeen = cachedInfo.firstSeen || stamp;
+        prevTaps = Number(cachedInfo.taps || 0);
+      }
+    }
+
+    if (rowNum === -1) {
+      const lastRow = tab.getLastRow();
+      if (lastRow >= 2) {
+        const ids = tab.getRange(2, 1, lastRow - 1, 8).getValues();
+        for (let r = 0; r < ids.length; r++) {
+          if (String(ids[r][0] || '').trim() === cid) {
+            rowNum = r + 2;
+            firstSeen = ids[r][4] || stamp;
+            prevTaps = Number(ids[r][7] || 0);
+            break;
+          }
+        }
+      }
+    }
+
+    const nextTaps = prevTaps + 1;
+    if (rowNum !== -1) {
+      tab.getRange(rowNum, 2, 1, 7).setValues([[
+        idObj.label, idObj.tgLink, lang || 'EN', firstSeen, stamp, actionLabel || '', nextTaps
+      ]]);
+      cache.put(cacheKey, JSON.stringify({ row: rowNum, firstSeen: firstSeen, taps: nextTaps }), 21600);
+    } else {
+      tab.appendRow([cid, idObj.label, idObj.tgLink, lang || 'EN', stamp, stamp, actionLabel || '', 1]);
+      const newRow = tab.getLastRow();
+      cache.put(cacheKey, JSON.stringify({ row: newRow, firstSeen: stamp, taps: 1 }), 21600);
+    }
+    return true;
+  } catch (e) {
+    Logger.log('trackVisitorToSheet error: ' + e.toString());
+    return false;
+  }
+}
+
+function logLeadToSheet(flow, userOrName, chatId, lang, details, timeline) {
   try {
     const ss = getTargetSpreadsheet();
     if (!ss) return false;
-    let tab = ss.getSheetByName('Leads');
-    if (!tab) {
-      tab = ss.insertSheet('Leads');
-      tab.getRange(1, 1, 1, 8).setValues([[
-        'Timestamp (PP)', 'Flow', 'Client / Handle', 'Chat ID', 'Language', 'Details / Property', 'Requested / Timeline', 'Status'
-      ]]).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
-      tab.setFrozenRows(1);
-    }
-    const stamp = typeof Utilities !== 'undefined' && Utilities.formatDate
-      ? Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'yyyy-MM-dd HH:mm')
-      : new Date().toISOString().slice(0, 16).replace('T', ' ');
-    tab.appendRow([stamp, flow, userName || 'Client', String(chatId), lang || 'EN', details || '', timeline || '', 'New']);
+    const tab = ensureLeadsSheet(ss);
+    const idObj = formatClientIdentity(userOrName);
+    const stamp = nowPhnomPenhStamp();
+    const defaultAgent = lang === 'JP' ? 'Nick' : 'Unassigned';
+    tab.appendRow([
+      stamp, flow, idObj.label, idObj.tgLink, String(chatId), lang || 'EN', details || '', timeline || '', 'New', defaultAgent, ''
+    ]);
     return true;
   } catch (e) {
     Logger.log('logLeadToSheet error: ' + e.toString());
@@ -2027,6 +2182,74 @@ function handleAdminSheetCommand(chatId, rawText, token) {
       text: '✅ <b>Google Sheet cache refreshed.</b>\nLive bot project cards now pull fresh counts directly from each project tab.',
       parse_mode: 'HTML'
     });
+    return;
+  }
+
+  if (cmd === '/stats') {
+    const ss = getTargetSpreadsheet();
+    if (!ss) {
+      sendTelegram('sendMessage', token, {
+        chat_id: chatId,
+        text: '⚠️ <b>SPREADSHEET_ID is not set in Script Properties yet.</b>',
+        parse_mode: 'HTML'
+      });
+      return;
+    }
+    const visTab = ensureVisitorsSheet(ss);
+    const leadsTab = ensureLeadsSheet(ss);
+
+    let totalVis = 0, visEN = 0, visJP = 0, visKH = 0, active7d = 0;
+    const sevenDaysAgoMs = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const visLastRow = visTab.getLastRow();
+    if (visLastRow >= 2) {
+      const visRows = visTab.getRange(2, 1, visLastRow - 1, 8).getValues();
+      for (let i = 0; i < visRows.length; i++) {
+        if (!String(visRows[i][0] || '').trim()) continue;
+        totalVis++;
+        const l = String(visRows[i][3] || 'EN').toUpperCase();
+        if (l === 'JP') visJP++;
+        else if (l === 'KH') visKH++;
+        else visEN++;
+        const activeStr = String(visRows[i][5] || '').trim();
+        if (activeStr) {
+          const parsedMs = Date.parse(activeStr.replace(' ', 'T') + '+07:00');
+          if (!isNaN(parsedMs) && parsedMs >= sevenDaysAgoMs) active7d++;
+        }
+      }
+    }
+
+    let totalLeads = 0, waitingNew = 0, unassignedLeads = 0;
+    const latestList = [];
+    const leadLastRow = leadsTab.getLastRow();
+    if (leadLastRow >= 2) {
+      const leadRows = leadsTab.getRange(2, 1, leadLastRow - 1, 11).getValues();
+      for (let j = 0; j < leadRows.length; j++) {
+        if (!String(leadRows[j][0] || '').trim() && !String(leadRows[j][2] || '').trim()) continue;
+        totalLeads++;
+        const stg = String(leadRows[j][8] || 'New').trim();
+        const agt = String(leadRows[j][9] || 'Unassigned').trim();
+        if (stg.toLowerCase() === 'new') waitingNew++;
+        if (agt.toLowerCase() === 'unassigned') unassignedLeads++;
+      }
+      for (let k = Math.max(0, leadRows.length - 3); k < leadRows.length; k++) {
+        const r = leadRows[k];
+        if (!String(r[2] || '').trim()) continue;
+        latestList.unshift('▫️ ' + escapeHtml(String(r[1] || '')) + ' · ' + escapeHtml(String(r[2] || '')) + ' (' + escapeHtml(String(r[5] || 'EN')) + ') · <b>' + escapeHtml(String(r[8] || 'New')) + '</b> / ' + escapeHtml(String(r[9] || 'Unassigned')));
+      }
+    }
+
+    const msgLines = [
+      '📈 <b>BOT VISITORS &amp; LEADS</b>\n',
+      '▫️ <b>Unique Visitors:</b> ' + totalVis + ' (EN: ' + visEN + ' · JP: ' + visJP + ' · KH: ' + visKH + ')',
+      '▫️ <b>Active Last 7 Days:</b> ' + active7d,
+      '▫️ <b>Total Inquiries:</b> ' + totalLeads,
+      '▫️ <b>Waiting Reply (New):</b> ' + waitingNew + ' (' + unassignedLeads + ' unassigned)'
+    ];
+    if (latestList.length > 0) {
+      msgLines.push('\n<b>Latest Inquiries:</b>');
+      for (let m = 0; m < latestList.length; m++) msgLines.push(latestList[m]);
+    }
+    sendTelegram('sendMessage', token, { chat_id: chatId, text: msgLines.join('\n'), parse_mode: 'HTML' });
     return;
   }
 

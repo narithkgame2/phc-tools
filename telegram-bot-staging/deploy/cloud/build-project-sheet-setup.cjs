@@ -96,8 +96,8 @@ function onEdit(e) {
   if (!e || !e.range) return;
   const sheet = e.range.getSheet();
   const name = sheet.getName();
-  // Column K (11) is Status in every project tab (skip Overview and Leads)
-  if (name === 'Overview' || name === 'Leads') return;
+  // Column K (11) is Status in every project tab (skip Overview, Leads, and Visitors)
+  if (name === 'Overview' || name === 'Leads' || name === 'Visitors') return;
   if (e.range.getColumn() === 11 && e.range.getRow() >= 2) {
     const stamp = Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'yyyy-MM-dd HH:mm');
     const numRows = e.range.getNumRows();
@@ -117,26 +117,51 @@ function setupAllProjectTabs() {
     .setAllowInvalid(false)
     .build();
 
-  // 1. Setup Leads CRM tab if not yet created
+  // 1. Setup Leads CRM tab (11 columns with Stage & Assigned Agent delegation)
   let leadsTab = ss.getSheetByName('Leads');
   if (!leadsTab) {
     leadsTab = ss.insertSheet('Leads');
-    const leadHeaders = [['Timestamp (PP)', 'Flow', 'Client / Handle', 'Chat ID', 'Language', 'Details / Property', 'Requested / Timeline', 'Status']];
-    leadsTab.getRange(1, 1, 1, 8).setValues(leadHeaders)
+    const leadHeaders = [['Timestamp (PP)', 'Flow', 'Client / Handle', 'Telegram Link', 'Chat ID', 'Language', 'Details / Property', 'Requested / Timeline', 'Stage', 'Assigned Agent', 'Notes']];
+    leadsTab.getRange(1, 1, 1, 11).setValues(leadHeaders)
       .setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
     leadsTab.setFrozenRows(1);
-    const leadStatusRule = SpreadsheetApp.newDataValidation()
-      .requireValueInList(['New', 'Contacted', 'Viewing Scheduled', 'Closed'], true)
+    const leadStageRule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(['New', 'Assigned', 'Contacted', 'Viewing', 'Closed'], true)
       .build();
-    leadsTab.getRange('H2:H1000').setDataValidation(leadStatusRule);
-    leadsTab.setColumnWidth(1, 145);
-    leadsTab.setColumnWidth(2, 110);
-    leadsTab.setColumnWidth(3, 150);
-    leadsTab.setColumnWidth(4, 110);
-    leadsTab.setColumnWidth(5, 70);
-    leadsTab.setColumnWidth(6, 260);
-    leadsTab.setColumnWidth(7, 170);
-    leadsTab.setColumnWidth(8, 130);
+    const leadAgentRule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Unassigned', 'Nick', 'Team Agent'], true)
+      .build();
+    leadsTab.getRange('I2:I1000').setDataValidation(leadStageRule);
+    leadsTab.getRange('J2:J1000').setDataValidation(leadAgentRule);
+    leadsTab.setColumnWidth(1, 140);
+    leadsTab.setColumnWidth(2, 105);
+    leadsTab.setColumnWidth(3, 155);
+    leadsTab.setColumnWidth(4, 170);
+    leadsTab.setColumnWidth(5, 100);
+    leadsTab.setColumnWidth(6, 70);
+    leadsTab.setColumnWidth(7, 240);
+    leadsTab.setColumnWidth(8, 165);
+    leadsTab.setColumnWidth(9, 110);
+    leadsTab.setColumnWidth(10, 125);
+    leadsTab.setColumnWidth(11, 220);
+  }
+
+  // 1B. Setup Visitors Analytics tab (8 columns, unique non-Nick bot visitors)
+  let visitorsTab = ss.getSheetByName('Visitors');
+  if (!visitorsTab) {
+    visitorsTab = ss.insertSheet('Visitors');
+    const visHeaders = [['Chat ID', 'Client / Handle', 'Telegram Link', 'Language', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps']];
+    visitorsTab.getRange(1, 1, 1, 8).setValues(visHeaders)
+      .setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    visitorsTab.setFrozenRows(1);
+    visitorsTab.setColumnWidth(1, 105);
+    visitorsTab.setColumnWidth(2, 160);
+    visitorsTab.setColumnWidth(3, 175);
+    visitorsTab.setColumnWidth(4, 75);
+    visitorsTab.setColumnWidth(5, 140);
+    visitorsTab.setColumnWidth(6, 140);
+    visitorsTab.setColumnWidth(7, 220);
+    visitorsTab.setColumnWidth(8, 90);
   }
 
   // 2. Setup Overview tab
