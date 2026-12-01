@@ -285,6 +285,12 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
     return;
   }
 
+  // Direct Unit Code Lookup (e.g. 5X1, /5X1, #5X1, 38C1, A608)
+  if (text && /^[#/]?[a-z0-9]{2,10}$/i.test(text) && /\d/.test(text)) {
+    const handledUnit = findAndSendSheetUnitCard(chatId, text, userLang, token);
+    if (handledUnit) return;
+  }
+
   // Fallback to Main Menu
   const menu = getMainMenu(userLang, senderName);
   sendTelegram('sendMessage', token, {
@@ -747,6 +753,35 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       disable_web_page_preview: true,
       reply_markup: card.reply_markup
     });
+    return;
+  }
+
+  // 10. Direct Unit Picker & Admin 1-Tap Sheet Status Update
+  if (dataStr.startsWith('unit_pick_')) {
+    const rest = dataStr.replace('unit_pick_', '');
+    const idx = rest.indexOf('_');
+    if (idx !== -1) {
+      const slug = rest.slice(0, idx);
+      const unitCode = rest.slice(idx + 1);
+      const item = findSheetUnitInTab(slug, unitCode);
+      if (item) {
+        const card = buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID));
+        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+      }
+    }
+    return;
+  }
+
+  if (dataStr.startsWith('adm_set_') && String(userId) === String(NICK_CHAT_ID)) {
+    const parts = dataStr.replace('adm_set_', '').split('_');
+    const slug = parts[0];
+    const nextStatus = parts[parts.length - 1];
+    const unitCode = parts.slice(1, -1).join('_');
+    const updated = setSheetUnitStatusBySlug(slug, unitCode, nextStatus);
+    if (updated) {
+      const card = buildSheetUnitCard(updated, userLang, true);
+      editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    }
     return;
   }
 }
@@ -2084,6 +2119,7 @@ function handleAdminSheetCommand(chatId, rawText, token) {
   sheet.getRange(foundRow, 11).setValue(cleanStatus);
   sheet.getRange(foundRow, 12).setValue(stamp);
   CacheService.getScriptCache().remove('sh_stats_' + resolved.slug);
+  CacheService.getScriptCache().remove('sh_map_' + resolved.slug);
   const updatedStats = getSheetProjectStats(resolved.slug);
 
   sendTelegram('sendMessage', token, {
@@ -2094,6 +2130,183 @@ function handleAdminSheetCommand(chatId, rawText, token) {
       '▫️ <b>Live Counts:</b> ' + updatedStats.available + ' available · ' + updatedStats.reserved + ' reserved · ' + updatedStats.sold + ' sold',
     parse_mode: 'HTML'
   });
+}
+
+function rowToSheetUnit(slug, tabName, rowArr) {
+  return {
+    slug: slug,
+    tabName: tabName,
+    unitCode: String(rowArr[0] || '').trim(),
+    floor: String(rowArr[1] || '').trim(),
+    beds: rowArr[2] !== '' && rowArr[2] != null ? String(rowArr[2]) : '',
+    gross: Number(rowArr[3] || 0),
+    net: Number(rowArr[4] || 0),
+    listPrice: Number(rowArr[5] || 0),
+    discount: Number(rowArr[6] || 0),
+    rebate: Number(rowArr[7] || 0),
+    netPrice: Number(rowArr[8] || 0),
+    ppsqm: Number(rowArr[9] || 0),
+    status: String(rowArr[10] || 'Available').trim(),
+    updatedAt: String(rowArr[11] || '').trim(),
+    notes: String(rowArr[12] || '').trim()
+  };
+}
+
+function findSheetUnitInTab(slug, unitCode) {
+  const ss = getTargetSpreadsheet();
+  if (!ss) return null;
+  const resolved = resolveProjectTab(ss, slug);
+  if (!resolved) return null;
+  const sheet = resolved.sheet;
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+  const targetNorm = String(unitCode || '').trim().toUpperCase().replace(/^[/#]/, '');
+  const vals = sheet.getRange(2, 1, lastRow - 1, 13).getValues();
+  for (let r = 0; r < vals.length; r++) {
+    if (String(vals[r][0] || '').trim().toUpperCase() === targetNorm) {
+      return rowToSheetUnit(resolved.slug, sheet.getName(), vals[r]);
+    }
+  }
+  return null;
+}
+
+function setSheetUnitStatusBySlug(slug, unitCode, nextStatus) {
+  const ss = getTargetSpreadsheet();
+  if (!ss) return null;
+  const resolved = resolveProjectTab(ss, slug);
+  if (!resolved) return null;
+  const sheet = resolved.sheet;
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+  const targetNorm = String(unitCode || '').trim().toUpperCase().replace(/^[/#]/, '');
+  const vals = sheet.getRange(2, 1, lastRow - 1, 13).getValues();
+  for (let r = 0; r < vals.length; r++) {
+    if (String(vals[r][0] || '').trim().toUpperCase() === targetNorm) {
+      const rowNum = r + 2;
+      const stamp = typeof Utilities !== 'undefined' && Utilities.formatDate
+        ? Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'yyyy-MM-dd HH:mm')
+        : new Date().toISOString().slice(0, 16).replace('T', ' ');
+      sheet.getRange(rowNum, 11).setValue(nextStatus);
+      sheet.getRange(rowNum, 12).setValue(stamp);
+      CacheService.getScriptCache().remove('sh_stats_' + resolved.slug);
+      CacheService.getScriptCache().remove('sh_map_' + resolved.slug);
+      vals[r][10] = nextStatus;
+      vals[r][11] = stamp;
+      return rowToSheetUnit(resolved.slug, sheet.getName(), vals[r]);
+    }
+  }
+  return null;
+}
+
+function buildSheetUnitCard(u, lang, isAdmin) {
+  const isJP = lang === 'JP';
+  const projNames = {
+    ts7: 'Time Square 7',
+    ts8: 'Time Square 8',
+    ts9: 'Time Square 9',
+    ts10: 'Time Square 10',
+    ts11: 'Time Square 11',
+    mvt2: 'Mekong View 2',
+    mvt6: 'Mekong View 6'
+  };
+  const projName = projNames[u.slug] || u.tabName;
+  const stLower = String(u.status || 'Available').toLowerCase();
+  const statusBadge = stLower.indexOf('sold') !== -1
+    ? (isJP ? '成約済み (Sold)' : 'Sold')
+    : (stLower.indexOf('reserv') !== -1 ? (isJP ? '商談中 (Reserved)' : 'Reserved') : (isJP ? '販売中 (Available)' : 'Available'));
+
+  const areaParts = [];
+  if (u.gross > 0) areaParts.push(u.gross + ' sqm ' + (isJP ? '総面積' : 'gross'));
+  if (u.net > 0) areaParts.push(u.net + ' sqm ' + (isJP ? '専有面積' : 'net'));
+  const areaLine = areaParts.join(' · ') || 'See floor plan';
+  const bedPart = u.beds ? (' · ' + u.beds + (isJP ? 'LDK' : ' Bed')) : '';
+
+  const discPct = u.discount > 0 ? (u.discount <= 1 ? Math.round(u.discount * 100) : Math.round(u.discount)) : 0;
+  let savingsStr = '';
+  if (discPct > 0 || u.rebate > 0) {
+    const parts = [];
+    if (discPct > 0) parts.push(discPct + '% discount');
+    if (u.rebate > 0) parts.push(fmtUsd(u.rebate) + ' rebate');
+    savingsStr = '\n▫️ <b>' + (isJP ? '特典' : 'Incentive') + ':</b> ' + parts.join(' + ');
+  }
+
+  const ppsqmStr = u.ppsqm > 0 ? (' (' + fmtUsd(u.ppsqm) + ' / sqm)') : '';
+  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + u.slug + '&unit=' + encodeURIComponent(u.unitCode);
+  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+  const contactText = isJP ? 'LINEでNickへ相談 ↗' : 'Message Nick on Telegram ↗';
+
+  const noteLine = u.notes
+    ? escapeHtml(u.notes)
+    : (isJP ? '最新のお支払いプランはVIP DeskまたはNickへご確認ください。' : 'View the full payment schedule on VIP Desk or message Nick below.');
+
+  const text = '<b>' + escapeHtml(projName) + ' · Unit ' + escapeHtml(u.unitCode) + '</b>\n\n' +
+    '▫️ <b>' + (isJP ? '状況' : 'Status') + ':</b> ' + statusBadge + '\n' +
+    '▫️ <b>' + (isJP ? '間取り・階数' : 'Specs') + ':</b> ' + escapeHtml(u.floor || 'TBD') + bedPart + '\n' +
+    '▫️ <b>' + (isJP ? '面積' : 'Area') + ':</b> ' + areaLine + '\n' +
+    '▫️ <b>' + (isJP ? '定価' : 'List Price') + ':</b> ' + fmtUsd(u.listPrice) + savingsStr + '\n' +
+    '▫️ <b>' + (isJP ? '割引後価格' : 'Net Price') + ':</b> ' + fmtUsd(u.netPrice) + ppsqmStr + '\n\n' +
+    '<blockquote>' + noteLine + '</blockquote>\n\n' +
+    '<i>' + (isJP ? '※販売・空室状況と価格は参考値であり、お問い合わせ時点で確認します。' : 'Status and pricing are live from the sheet and confirmed when you ask.') + '</i>';
+
+  const keyboard = [
+    [{ text: isJP ? 'VIP Deskで支払い表を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+    [{ text: isJP ? 'この部屋の内覧を予約する' : 'Book Tour for ' + u.unitCode, callback_data: 'btn_book_' + u.slug.toUpperCase() + '_' + u.unitCode }],
+    [{ text: contactText, url: contactUrl }]
+  ];
+
+  if (isAdmin) {
+    keyboard.push([
+      { text: 'Set Available', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Available' },
+      { text: 'Set Reserved', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Reserved' },
+      { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
+    ]);
+  }
+
+  keyboard.push([{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
+  return { text: text, reply_markup: { inline_keyboard: keyboard } };
+}
+
+function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
+  const ss = getTargetSpreadsheet();
+  if (!ss) return false;
+  const cleanCode = String(rawText || '').trim().toUpperCase().replace(/^[/#]/, '');
+  const slugs = Object.keys(SHEET_PROJECT_TABS);
+  const matches = [];
+
+  for (let s = 0; s < slugs.length; s++) {
+    const item = findSheetUnitInTab(slugs[s], cleanCode);
+    if (item) matches.push(item);
+  }
+
+  if (matches.length === 0) return false;
+
+  const isAdmin = String(chatId) === String(NICK_CHAT_ID);
+  if (matches.length === 1) {
+    const card = buildSheetUnitCard(matches[0], lang, isAdmin);
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: card.text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      reply_markup: card.reply_markup
+    });
+    return true;
+  }
+
+  const pickerRows = matches.map(function(m) {
+    return [{
+      text: m.tabName + ' · ' + m.unitCode + ' (' + m.status + ')',
+      callback_data: 'unit_pick_' + m.slug + '_' + m.unitCode
+    }];
+  });
+  pickerRows.push([{ text: lang === 'JP' ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
+  sendTelegram('sendMessage', token, {
+    chat_id: chatId,
+    text: '<b>Unit ' + escapeHtml(cleanCode) + '</b> found in ' + matches.length + ' projects. Pick one:',
+    parse_mode: 'HTML',
+    reply_markup: { inline_keyboard: pickerRows }
+  });
+  return true;
 }
 
 function getUserLang(chatId) {
