@@ -313,6 +313,30 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  if (dataStr.startsWith('adm_set_') && String(userId) === String(NICK_CHAT_ID)) {
+    const parts = dataStr.replace('adm_set_', '').split('_');
+    const slug = parts[0];
+    const nextStatus = parts[parts.length - 1];
+    const unitCode = parts.slice(1, -1).join('_');
+    const updated = setSheetUnitStatusBySlug(slug, unitCode, nextStatus);
+    if (updated) {
+      sendTelegram('answerCallbackQuery', token, {
+        callback_query_id: cbId,
+        text: '✅ ' + slug.toUpperCase() + ' ' + unitCode + ' → ' + nextStatus,
+        show_alert: false
+      });
+      const card = buildSheetUnitCard(updated, userLang, true);
+      editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    } else {
+      sendTelegram('answerCallbackQuery', token, {
+        callback_query_id: cbId,
+        text: '⚠️ Could not update Google Sheet for ' + unitCode,
+        show_alert: true
+      });
+    }
+    return;
+  }
+
   sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
 
   // 1. Language Switcher (supports both staging set_lang_* and btn_change_lang)
@@ -763,19 +787,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
         const card = buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID));
         editTelegram(chatId, messageId, token, card.text, card.reply_markup);
       }
-    }
-    return;
-  }
-
-  if (dataStr.startsWith('adm_set_') && String(userId) === String(NICK_CHAT_ID)) {
-    const parts = dataStr.replace('adm_set_', '').split('_');
-    const slug = parts[0];
-    const nextStatus = parts[parts.length - 1];
-    const unitCode = parts.slice(1, -1).join('_');
-    const updated = setSheetUnitStatusBySlug(slug, unitCode, nextStatus);
-    if (updated) {
-      const card = buildSheetUnitCard(updated, userLang, true);
-      editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     }
     return;
   }
@@ -2207,8 +2218,8 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   const projName = projNames[u.slug] || u.tabName;
   const stLower = String(u.status || 'Available').toLowerCase();
   const statusBadge = stLower.indexOf('sold') !== -1
-    ? (isJP ? '成約済み (Sold)' : 'Sold')
-    : (stLower.indexOf('reserv') !== -1 ? (isJP ? '商談中 (Reserved)' : 'Reserved') : (isJP ? '販売中 (Available)' : 'Available'));
+    ? (isJP ? '❌ 成約済み (Sold)' : '❌ Sold')
+    : (stLower.indexOf('reserv') !== -1 ? (isJP ? '🟡 商談中 (Reserved)' : '🟡 Reserved') : (isJP ? '✅ 販売中 (Available)' : '✅ Available'));
 
   const areaParts = [];
   if (u.gross > 0) areaParts.push(u.gross + ' sqm ' + (isJP ? '総面積' : 'gross'));
