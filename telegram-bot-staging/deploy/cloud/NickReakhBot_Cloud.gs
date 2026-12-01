@@ -11,6 +11,32 @@ const GUIDE_FILE_IDS = {
   jp: 'BQACAgUAAxkDAAIDJGsOMXuTiC4SJnTQo_5V7epo1BJwAAK_IwACbk5xVBSYLpKGHqHtPQQ'
 };
 
+const FAQ_FILE_IDS = {
+  "EN": {
+    "faq_1": "AgACAgUAAxkDAAIDJWsOMmJ6Q4bK7heikHdmqoZtFM_UAALMF2sbbk5xVMoSmQl-rRpYAQADAgADdwADPQQ",
+    "faq_2": "AgACAgUAAxkDAAIDJmsOMmQZbCqYPvkGiyO97swDOSx7AALNF2sbbk5xVCxGXJj720OOAQADAgADdwADPQQ",
+    "faq_3": "AgACAgUAAxkDAAIDJ2sOMmXIQmk1S2LuxMsxT1UaWENSAALOF2sbbk5xVMXU6rYMBNQqAQADAgADdwADPQQ",
+    "faq_4": "AgACAgUAAxkDAAIDKGsOMmas93oS7pE_4bYzffU7twP3AALPF2sbbk5xVKnxGwP7BbSgAQADAgADdwADPQQ",
+    "faq_5": "AgACAgUAAxkDAAIDKWsOMmdNvqAweDPBnad_tOiJpdBqAALQF2sbbk5xVOVMiNhGtENCAQADAgADdwADPQQ"
+  },
+  "JP": {
+    "faq_1": "AgACAgUAAxkDAAIDKmsOMmgf8tG9AXzQJvANQY0dH4XuAALRF2sbbk5xVKqUQixT_PkdAQADAgADdwADPQQ",
+    "faq_2": "AgACAgUAAxkDAAIDK2sOMmmCyt0TbUqU86QucRTKQnC7AALSF2sbbk5xVJAUAliRMvSsAQADAgADdwADPQQ",
+    "faq_3": "AgACAgUAAxkDAAIDLGsOMmrt_r0jBYh6rZSLh1YuqeAYAALTF2sbbk5xVBrsyjQdzljnAQADAgADdwADPQQ",
+    "faq_4": "AgACAgUAAxkDAAIDLWsOMmzE8j33NhXhyHrp62lvFTj7AALUF2sbbk5xVKirdX_0cDCRAQADAgADdwADPQQ",
+    "faq_5": "AgACAgUAAxkDAAIDLmsOMm1kl3annpDrwo_KLCznZXr1AALVF2sbbk5xVKD_zIp6Y6AgAQADAgADdwADPQQ"
+  },
+  "KH": {
+    "faq_1": "AgACAgUAAxkDAAIDL2sOMm4pgn9yGEyOvOlI13jUQe2cAALWF2sbbk5xVFdEdzvCSmx3AQADAgADdwADPQQ",
+    "faq_2": "AgACAgUAAxkDAAIDMGsOMm-KAytKsF6Bw2XfXrqb7rl9AALXF2sbbk5xVJOFuYG6s8-JAQADAgADeQADPQQ",
+    "faq_3": "AgACAgUAAxkDAAIDMWsOMnCT-VdcyNxHvXSBhzwkBA6-AALYF2sbbk5xVMQavVMsPuHWAQADAgADeQADPQQ",
+    "faq_4": "AgACAgUAAxkDAAIDMmsOMnGkli595zmOEtHaxuTcq6mdAALZF2sbbk5xVIohHd_FL0SyAQADAgADeQADPQQ",
+    "faq_5": "AgACAgUAAxkDAAIDM2sOMnINYDKBujUVlLQUcI6TPmiVAALaF2sbbk5xVDyRLO2zRXI4AQADAgADdwADPQQ"
+  }
+};
+
+let CURRENT_MSG_IS_MEDIA = false;
+
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
 
 function doGet(e) {
@@ -73,8 +99,10 @@ function handleUpdate(update) {
     const user = cb.from || {};
     const userId = String(user.id || chatId);
     const userLang = getUserLang(chatId || userId);
+    CURRENT_MSG_IS_MEDIA = Boolean(msg && (msg.photo || msg.document));
 
     handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token);
+    CURRENT_MSG_IS_MEDIA = false;
     return;
   }
 }
@@ -684,7 +712,25 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('faq_')) {
     const card = getFaqTopicCard(dataStr, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    const langBucket = FAQ_FILE_IDS[userLang] || FAQ_FILE_IDS.EN || {};
+    const photoId = langBucket[dataStr] || (FAQ_FILE_IDS.EN && FAQ_FILE_IDS.EN[dataStr]);
+    if (photoId) {
+      const res = sendTelegram('sendPhoto', token, {
+        chat_id: chatId,
+        photo: photoId,
+        caption: card.text,
+        parse_mode: 'HTML',
+        reply_markup: card.reply_markup
+      });
+      if (res && res.ok) return;
+    }
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: card.text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      reply_markup: card.reply_markup
+    });
     return;
   }
 }
@@ -1782,6 +1828,15 @@ function sendTelegram(method, token, payload) {
 }
 
 function editTelegram(chatId, messageId, token, text, replyMarkup) {
+  if (CURRENT_MSG_IS_MEDIA || !messageId) {
+    return sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      reply_markup: replyMarkup
+    });
+  }
   return sendTelegram('editMessageText', token, {
     chat_id: chatId,
     message_id: messageId,

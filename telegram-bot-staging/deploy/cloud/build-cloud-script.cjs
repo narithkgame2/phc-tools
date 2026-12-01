@@ -9,9 +9,11 @@ const fs = require('fs');
 const path = require('path');
 
 const INVENTORY_PATH = path.join(__dirname, 'inventory.json');
+const FAQ_IDS_PATH = path.join(__dirname, 'faq-file-ids.json');
 const OUTPUT_PATH = path.join(__dirname, 'NickReakhBot_Cloud.gs');
 
 const inventory = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'));
+const faqFileIds = JSON.parse(fs.readFileSync(FAQ_IDS_PATH, 'utf8'));
 
 const code = `// ═══════════════════════════════════════════════════════════════
 //  @Nick_REAKH_Bot Cloud Engine (Google Apps Script Webhook)
@@ -25,6 +27,10 @@ const GUIDE_FILE_IDS = {
   en: 'BQACAgUAAxkDAAIDI2sOMXWbajspAhRr8hsEVesty6knAAK-IwACbk5xVLfe7FWISfjkPQQ',
   jp: 'BQACAgUAAxkDAAIDJGsOMXuTiC4SJnTQo_5V7epo1BJwAAK_IwACbk5xVBSYLpKGHqHtPQQ'
 };
+
+const FAQ_FILE_IDS = ${JSON.stringify(faqFileIds, null, 2)};
+
+let CURRENT_MSG_IS_MEDIA = false;
 
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
 
@@ -88,8 +94,10 @@ function handleUpdate(update) {
     const user = cb.from || {};
     const userId = String(user.id || chatId);
     const userLang = getUserLang(chatId || userId);
+    CURRENT_MSG_IS_MEDIA = Boolean(msg && (msg.photo || msg.document));
 
     handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token);
+    CURRENT_MSG_IS_MEDIA = false;
     return;
   }
 }
@@ -699,7 +707,25 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('faq_')) {
     const card = getFaqTopicCard(dataStr, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    const langBucket = FAQ_FILE_IDS[userLang] || FAQ_FILE_IDS.EN || {};
+    const photoId = langBucket[dataStr] || (FAQ_FILE_IDS.EN && FAQ_FILE_IDS.EN[dataStr]);
+    if (photoId) {
+      const res = sendTelegram('sendPhoto', token, {
+        chat_id: chatId,
+        photo: photoId,
+        caption: card.text,
+        parse_mode: 'HTML',
+        reply_markup: card.reply_markup
+      });
+      if (res && res.ok) return;
+    }
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: card.text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      reply_markup: card.reply_markup
+    });
     return;
   }
 }
@@ -1797,6 +1823,15 @@ function sendTelegram(method, token, payload) {
 }
 
 function editTelegram(chatId, messageId, token, text, replyMarkup) {
+  if (CURRENT_MSG_IS_MEDIA || !messageId) {
+    return sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: text,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      reply_markup: replyMarkup
+    });
+  }
   return sendTelegram('editMessageText', token, {
     chat_id: chatId,
     message_id: messageId,
