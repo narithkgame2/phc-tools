@@ -1634,18 +1634,27 @@ function sendGuidePdf(chatId, lang, token) {
 
   const caption = isJP
     ? '<b>カンボジア・コンドミニアム投資ガイド 2026</b>\n\n' +
-      '▫️ <b>内容：</b> エリア相場・利回り・所有ルール\n' +
-      '▫️ <b>次のステップ：</b> 下のよくある質問もご覧ください\n\n' +
-      'ご不明点は公式LINEからNick本人へ直接どうぞ。'
+      '▫️ <b>エリア別相場マップ：</b> BKK1、トンレバサック、TTP、トゥールコックの平米単価と家賃水準\n' +
+      '▫️ <b>5年間の実例試算：</b> 購入価格、手取り家賃、転売益の実データ（J Tower 2）\n' +
+      '▫️ <b>税金・維持費一覧：</b> 移転税4%、賃貸収入税14%、管理費、固定資産税\n' +
+      '▫️ <b>購入チェックリスト：</b> 購入7ステップ、ストラタタイトル確認、契約時の注意点\n\n' +
+      '<blockquote>物件を比較する前に、まずは主要エリアの実勢単価と諸費用の全体像をご確認いただけます。</blockquote>\n' +
+      '気になる点や個別物件の確認は、公式LINEまたは下のよくある質問をご利用ください。'
     : (isKH
-        ? '<b>2026 Cambodia Condo Investment Guide</b>\n\n' +
-          '▫️ <b>ខ្លឹមសារ៖</b> តម្លៃ ផលចំណេញ និងតំបន់សំខាន់ៗ\n' +
-          '▫️ <b>ជំហានបន្ទាប់៖</b> មើលសំណួរញឹកញាប់ខាងក្រោម\n\n' +
-          'ឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick ខាងក្រោម。'
-        : '<b>2026 Cambodia Condo Investment Guide</b>\n\n' +
-          '▫️ <b>Topics:</b> Areas, prices and rental yields\n' +
-          '▫️ <b>Next step:</b> Read common questions below\n\n' +
-          'Questions? Message Nick directly below.');
+        ? '<b>2026 Cambodia Condo Investment Guide (45 pages)</b>\n\n' +
+          '▫️ <b>តម្លៃតាមតំបន់៖</b> តម្លៃក្នុងមួយម៉ែត្រការ៉េ និងថ្លៃជួលនៅ BKK1 ទន្លេបាសាក់ TTP និងទួលគោក\n' +
+          '▫️ <b>ករណីសិក្សា ៥ ឆ្នាំ៖</b> តម្លៃទិញ ចំណូលជួលសុទ្ធ និងតម្លៃលក់បន្តជាក់ស្តែង (J Tower 2)\n' +
+          '▫️ <b>តារាងពន្ធ និងចំណាយ៖</b> ពន្ធផ្ទេរ 4% ពន្ធជួល 14% ថ្លៃគ្រប់គ្រង និងពន្ធប្រចាំឆ្នាំ\n' +
+          '▫️ <b>បញ្ជីត្រួតពិនិត្យ៖</b> ដំណើរការទិញ 7 ជំហាន ការផ្ទៀងផ្ទាត់ប្លង់ Strata និងកិច្ចសន្យា\n\n' +
+          '<blockquote>ឯកសារនេះជាភាសាអង់គ្លេស។ ប្រើតួលេខទាំងនេះដើម្បីប្រៀបធៀបមុនពេលសម្រេចចិត្តទិញ។</blockquote>\n' +
+          'មានសំណួរ? សូមផ្ញើសារទៅ Nick ឬមើលសំណួរញឹកញាប់ខាងក្រោម។'
+        : '<b>2026 Cambodia Condo Investment Guide (45 pages)</b>\n\n' +
+          '▫️ <b>District pricing map:</b> Average price per sqm and rent across BKK1, Tonle Bassac, TTP and Toul Kork\n' +
+          '▫️ <b>Real 5 year case study:</b> Actual purchase, net rental income and resale numbers (J Tower 2)\n' +
+          '▫️ <b>Tax and cost tables:</b> 4% transfer tax, 14% rental tax, management fees and annual property tax\n' +
+          '▫️ <b>Buyer checklist:</b> 7 step buying flow, strata title verification and SPA review points\n\n' +
+          '<blockquote>Use these benchmarks before choosing a unit so you can compare asking prices and yields against actual market data.</blockquote>\n' +
+          'Questions or want to check a specific project? Message Nick or read common questions below.');
 
   const contactBtn = isJP
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
