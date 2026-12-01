@@ -39,7 +39,7 @@ async function main() {
   }
 
   if (arg.startsWith('https://script.google.com/')) {
-    const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook?url=${encodeURIComponent(arg)}`);
+    const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook?url=${encodeURIComponent(arg)}&drop_pending_updates=true`);
     const data = await res.json();
     console.log('\n🚀 Webhook Successfully Set to Google Apps Script!');
     console.log(data);

@@ -1,9 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 //  @Nick_REAKH_Bot Cloud Engine (Google Apps Script Webhook)
-//  24/7 Autonomous Operation · Zero Local Mac Dependency · Sub-300ms
-//  Features: 3-Step Concierge (/explore, /tour, /nick, /list),
-//            Project Directory (/projects), Instant Guide PDF (/guide),
-//            5-Topic FAQ (/faq), Lead Dispatch to Nick (353195979)
+//  Aligned 1:1 with staging-bot-poller.cjs & property-search-flow.cjs
+//  Brand: NICK | カンボジア不動産投資 (No hyphens, no fluff, pure numbers)
 // ═══════════════════════════════════════════════════════════════
 
 const NICK_CHAT_ID = '353195979';
@@ -26,14 +24,22 @@ function doGet(e) {
 function doPost(e) {
   try {
     if (!e || !e.postData || !e.postData.contents) {
-      return ContentService.createTextOutput('OK');
+      return HtmlService.createHtmlOutput('');
     }
     const update = JSON.parse(e.postData.contents);
+    if (update && update.update_id) {
+      const cache = CacheService.getScriptCache();
+      const seenKey = 'seen_up_' + update.update_id;
+      if (cache.get(seenKey)) {
+        return HtmlService.createHtmlOutput('');
+      }
+      cache.put(seenKey, '1', 21600);
+    }
     handleUpdate(update);
   } catch (err) {
     Logger.log('Error handling doPost: ' + err.toString());
   }
-  return ContentService.createTextOutput('OK');
+  return HtmlService.createHtmlOutput('');
 }
 
 // ── 2. UPDATE ROUTER ──────────────────────────────────────────
@@ -45,19 +51,18 @@ function handleUpdate(update) {
     return;
   }
 
-  // 1. Text Message / Command
-  if (update.message && update.message.text) {
+  if (update.message) {
     const msg = update.message;
     const chatId = String(msg.chat.id);
-    const text = msg.text.trim();
+    const text = (msg.text || msg.caption || '').trim();
     const senderName = msg.from ? (msg.from.first_name || 'Client') : 'Client';
+    const userName = msg.from && msg.from.username ? '@' + msg.from.username : senderName;
     const userLang = getUserLang(chatId);
 
-    handleCommand(chatId, text, senderName, userLang, token);
+    handleMessage(chatId, text, senderName, userName, userLang, token, msg);
     return;
   }
 
-  // 2. Button Callback Query
   if (update.callback_query) {
     const cb = update.callback_query;
     const cbId = cb.id;
@@ -74,12 +79,14 @@ function handleUpdate(update) {
   }
 }
 
-// ── 3. COMMAND HANDLER ────────────────────────────────────────
+// ── 3. COMMAND & MESSAGE HANDLER ──────────────────────────────
 
-function handleCommand(chatId, text, senderName, userLang, token) {
+function handleMessage(chatId, text, senderName, userName, userLang, token, rawMsg) {
   const isJP = userLang === 'JP';
+  const cmd = text ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';
 
-  if (text.startsWith('/start') || text.toLowerCase() === 'hi' || text.toLowerCase() === 'hello') {
+  if (cmd === '/start' || cmd === '/inquire' || text.toLowerCase() === 'hi' || text.toLowerCase() === 'hello') {
+    clearUserMode(chatId);
     const menu = getMainMenu(userLang, senderName);
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -90,7 +97,8 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/explore' || text === '/search' || text === '/buy' || text === '/rent') {
+  if (cmd === '/explore' || cmd === '/search') {
+    clearUserMode(chatId);
     setUserSearchState(chatId, { type: 'Sale', page: 1 });
     const card = getSearchStep1(userLang);
     sendTelegram('sendMessage', token, {
@@ -102,7 +110,36 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/projects' || text === '/directory') {
+  if (cmd === '/buy' || cmd === '/sale') {
+    clearUserMode(chatId);
+    const state = { type: 'Sale', page: 1 };
+    setUserSearchState(chatId, state);
+    const card = getSearchStep2(state, userLang);
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: card.text,
+      parse_mode: 'HTML',
+      reply_markup: card.reply_markup
+    });
+    return;
+  }
+
+  if (cmd === '/rent') {
+    clearUserMode(chatId);
+    const state = { type: 'Rent', page: 1 };
+    setUserSearchState(chatId, state);
+    const card = getSearchStep2(state, userLang);
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: card.text,
+      parse_mode: 'HTML',
+      reply_markup: card.reply_markup
+    });
+    return;
+  }
+
+  if (cmd === '/projects' || cmd === '/directory') {
+    clearUserMode(chatId);
     const card = getProjectsMenu(userLang);
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -113,7 +150,8 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/tour' || text === '/book') {
+  if (cmd === '/tour' || cmd === '/book') {
+    clearUserMode(chatId);
     const card = getTourStep1(userLang, 'PORTFOLIO');
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -124,7 +162,8 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/nick' || text === '/ask') {
+  if (cmd === '/nick' || cmd === '/ask') {
+    clearUserMode(chatId);
     const card = getAskNickStep1(userLang);
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -135,7 +174,8 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/list' || text === '/owner') {
+  if (cmd === '/list' || cmd === '/owner') {
+    clearUserMode(chatId);
     const card = getOwnerIntakeStep1(userLang);
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -146,12 +186,14 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/guide') {
+  if (cmd === '/guide' || cmd === '/purchaseguide' || cmd === '/steps') {
+    clearUserMode(chatId);
     sendGuidePdf(chatId, userLang, token);
     return;
   }
 
-  if (text === '/faq') {
+  if (cmd === '/faq' || cmd === '/legal' || cmd === '/tax') {
+    clearUserMode(chatId);
     const card = getFaqMenu(userLang);
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -162,7 +204,8 @@ function handleCommand(chatId, text, senderName, userLang, token) {
     return;
   }
 
-  if (text === '/lang') {
+  if (cmd === '/lang') {
+    clearUserMode(chatId);
     const card = getLanguageMenu();
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
@@ -170,6 +213,34 @@ function handleCommand(chatId, text, senderName, userLang, token) {
       parse_mode: 'HTML',
       reply_markup: card.reply_markup
     });
+    return;
+  }
+
+  // Interactive Mode: Estimate with my numbers / Check a listing
+  const modeState = getUserMode(chatId);
+  if (modeState && modeState.mode === 'estimate') {
+    handleEstimateInput(chatId, text, modeState, userLang, token);
+    return;
+  }
+
+  if (modeState && modeState.mode === 'check') {
+    clearUserMode(chatId);
+    const ack = isJP
+      ? '受け取りました。Nickが内容を確認し、1営業日以内にご返信いたします。'
+      : 'Received. Nick will check it and reply within 1 business day.';
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: ack,
+      parse_mode: 'HTML',
+      reply_markup: { inline_keyboard: [[{ text: isJP ? '戻る' : 'Back', callback_data: 'btn_more_menu' }]] }
+    });
+    if (String(chatId) !== String(NICK_CHAT_ID)) {
+      sendTelegram('sendMessage', token, {
+        chat_id: NICK_CHAT_ID,
+        text: '📋 <b>LISTING CHECK REQUEST</b>\n\n▫️ <b>From:</b> ' + escapeHtml(userName) + '\n▫️ <b>Content:</b> ' + escapeHtml(text || '[Photo/Media attached]'),
+        parse_mode: 'HTML'
+      });
+    }
     return;
   }
 
@@ -190,7 +261,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   const userId = String(user.id || chatId);
   const userName = user.username ? '@' + user.username : (user.first_name || 'Client');
 
-  // Acknowledge tap (handle alert toast first so it is not swallowed by a blank ack)
+  // Toast alert callbacks must answer once with text/show_alert
   if (dataStr === 'srch_alert_on') {
     sendTelegram('answerCallbackQuery', token, {
       callback_query_id: cbId,
@@ -202,44 +273,65 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
 
-  // Main menu PDF Guide button
-  if (dataStr === 'btn_get_guide') {
-    sendGuidePdf(chatId, userLang, token);
-    return;
-  }
-
-  // 1. Language Toggle
-  if (dataStr.startsWith('lang_set_')) {
-    const chosenLang = dataStr.replace('lang_set_', '').toUpperCase();
-    setUserLang(chatId, chosenLang);
-    const menu = getMainMenu(chosenLang, user.first_name || 'Client');
-    editTelegram(chatId, messageId, token, menu.text, menu.reply_markup);
-    return;
-  }
-
-  // 2. Navigation: Main Menu
-  if (dataStr === 'menu_main') {
-    const menu = getMainMenu(userLang, user.first_name || 'Client');
-    editTelegram(chatId, messageId, token, menu.text, menu.reply_markup);
-    return;
-  }
-
-  // 3. Navigation: Language Switcher
-  if (dataStr === 'menu_lang') {
+  // 1. Language Switcher (supports both staging set_lang_* and btn_change_lang)
+  if (dataStr === 'btn_change_lang' || dataStr === 'menu_lang') {
     const card = getLanguageMenu();
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
 
-  // 4. /explore: Step 1 (Objective)
-  if (dataStr === 'srch_step0_start') {
+  if (dataStr.startsWith('set_lang_') || dataStr.startsWith('lang_set_')) {
+    const chosenLang = dataStr.replace('set_lang_', '').replace('lang_set_', '').toUpperCase();
+    setUserLang(chatId, chosenLang);
+    clearUserMode(chatId);
+    const menu = getMainMenu(chosenLang, user.first_name || 'Client');
+    editTelegram(chatId, messageId, token, menu.text, menu.reply_markup);
+    return;
+  }
+
+  // 2. Navigation: Main Menu & More Menu
+  if (dataStr === 'menu_main') {
+    clearUserMode(chatId);
+    const menu = getMainMenu(userLang, user.first_name || 'Client');
+    editTelegram(chatId, messageId, token, menu.text, menu.reply_markup);
+    return;
+  }
+
+  if (dataStr === 'btn_more_menu') {
+    clearUserMode(chatId);
+    const more = getMoreMenu(userLang);
+    editTelegram(chatId, messageId, token, more.text, more.reply_markup);
+    return;
+  }
+
+  if (dataStr === 'btn_check_listing') {
+    setUserMode(chatId, { mode: 'check' });
+    const card = getCheckListingCard(userLang);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
+  if (dataStr === 'btn_estimate_yield') {
+    setUserMode(chatId, { mode: 'estimate', step: 'price' });
+    const card = getEstimateYieldCard(userLang);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
+  // 3. Guide PDF (both button callback variants)
+  if (dataStr === 'btn_purchase_guide' || dataStr === 'btn_get_guide') {
+    sendGuidePdf(chatId, userLang, token);
+    return;
+  }
+
+  // 4. /explore: 3-Step Search Concierge
+  if (dataStr === 'srch_step0_start' || dataStr === 'btn_explore_prop' || dataStr === 'btn_custom_search') {
     setUserSearchState(chatId, { type: 'Sale', page: 1 });
     const card = getSearchStep1(userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
 
-  // 5. /explore: Step 2 (Budget)
   if (dataStr === 'srch_step1_sale' || dataStr === 'lead_flow_buy') {
     const state = getUserSearchState(chatId) || {};
     state.type = 'Sale';
@@ -265,7 +357,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 6. /explore: Step 3 (District)
   if (dataStr.startsWith('srch_bg_')) {
     const rawBudget = dataStr.replace('srch_bg_sale_', '').replace('srch_bg_rent_', '');
     const state = getUserSearchState(chatId) || { type: 'Sale' };
@@ -276,7 +367,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 7. /explore: Step 4 (Results)
   if (dataStr.startsWith('srch_loc_')) {
     const loc = dataStr.replace('srch_loc_', '');
     const state = getUserSearchState(chatId) || { type: 'Sale' };
@@ -288,7 +378,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 8. /explore: Pagination
   if (dataStr.startsWith('srch_pg_')) {
     const p = parseInt(dataStr.replace('srch_pg_', ''), 10) || 1;
     const state = getUserSearchState(chatId) || { type: 'Sale' };
@@ -299,30 +388,31 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 9. /projects: Directory
-  if (dataStr === 'proj_dir_menu') {
+  // 5. /projects: Directory & Overview Cards
+  if (dataStr === 'menu_projects' || dataStr === 'proj_dir_menu') {
     const card = getProjectsMenu(userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
 
-  if (dataStr.startsWith('proj_view_')) {
-    const projSlug = dataStr.replace('proj_view_', '');
-    const card = getProjectUnitsMenu(projSlug, userLang);
+  if (['menu_ts7', 'ts8_menu_main', 'menu_ts8', 'menu_ts9', 'menu_ts10', 'menu_ts11', 'menu_mvt2', 'menu_mvt6'].indexOf(dataStr) !== -1 || dataStr.startsWith('proj_view_')) {
+    const slug = dataStr.replace('menu_', '').replace('_menu_main', '').replace('proj_view_', '');
+    const card = getProjectOverviewCard(slug, userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
 
-  // 11. /tour: Flow
-  if (dataStr === 'tour_start_wizard') {
-    const card = getTourStep1(userLang, 'PORTFOLIO');
+  // 6. /tour: 3-Step Flow
+  if (dataStr === 'tour' || dataStr === 'tour_start_wizard' || dataStr.startsWith('btn_book_')) {
+    const unit = dataStr.startsWith('btn_book_') ? dataStr.replace('btn_book_', '') : 'PORTFOLIO';
+    const card = getTourStep1(userLang, unit);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
 
   if (dataStr.startsWith('tour_fmt_')) {
     const parts = dataStr.replace('tour_fmt_', '').split('_');
-    const fmt = parts[0];
+    const fmt = parts[0] || 'inperson';
     const unit = parts.slice(1).join('_') || 'PORTFOLIO';
     const card = getTourStep2(userLang, fmt, unit);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
@@ -338,8 +428,8 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('tour_day_')) {
     const parts = dataStr.replace('tour_day_', '').split('_');
-    const day = parts[0];
-    const fmt = parts[1];
+    const day = parts[0] || 'today';
+    const fmt = parts[1] || 'inperson';
     const unit = parts.slice(2).join('_') || 'PORTFOLIO';
     const card = getTourStep3(userLang, day, fmt, unit);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
@@ -357,9 +447,9 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('tour_time_')) {
     const parts = dataStr.replace('tour_time_', '').split('_');
-    const timeCode = parts[0];
-    const dayCode = parts[1];
-    const fmt = parts[2];
+    const timeCode = parts[0] || '0900';
+    const dayCode = parts[1] || 'today';
+    const fmt = parts[2] || 'inperson';
     const unit = parts.slice(3).join('_') || 'PORTFOLIO';
 
     const timeMap = { '0900': '09:00', '1100': '11:00', '1400': '14:00', '1600': '16:00' };
@@ -369,18 +459,23 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const dayLabel = (isJP ? dayMapJP[dayCode] : dayMapEN[dayCode]) || 'Today';
     const fmtLabel = fmt === 'video' ? (isJP ? 'ビデオ通話' : 'Video call') : (isJP ? 'プノンペン現地対面内覧' : 'In person in Phnom Penh');
 
+    let displayName = unit;
+    if (unit === 'PORTFOLIO') displayName = isJP ? '厳選ポートフォリオ候補' : 'Curated Portfolio Units';
+    else if (unit === 'RENT') displayName = isJP ? 'プノンペン厳選賃貸物件' : 'Curated Rental Residences';
+    else if (unit === 'SALE') displayName = isJP ? 'プノンペン厳選購入物件' : 'Curated Acquisition Condos';
+
     const confirmText = isJP ?
       '✅ <b>内覧のご希望を受け付けました</b>\n\n' +
       '▫️ <b>形式：</b> ' + fmtLabel + '\n' +
       '▫️ <b>希望枠：</b> ' + dayLabel + ' ' + timeLabel + '（プノンペン時間）\n' +
-      '▫️ <b>対象：</b> ' + unit + '\n' +
+      '▫️ <b>対象：</b> ' + escapeHtml(displayName) + '\n' +
       '▫️ <b>担当：</b> Nick (@Nick_REAKH)\n\n' +
       '<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\n' +
       'お急ぎの場合は、以下のボタンより直接ご連絡いただけます：' :
       '✅ <b>Tour requested</b>\n\n' +
       '▫️ <b>Format:</b> ' + fmtLabel + '\n' +
       '▫️ <b>Requested slot:</b> ' + dayLabel + ' at ' + timeLabel + ' (Phnom Penh time)\n' +
-      '▫️ <b>Property:</b> ' + unit + '\n' +
+      '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\n' +
       '▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\n\n' +
       '<blockquote>Nick confirms the exact time and replies within 1 business day.</blockquote>\n' +
       'Need immediate confirmation? Tap below:';
@@ -396,32 +491,24 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
     editTelegram(chatId, messageId, token, confirmText, confirmKeyboard);
 
-    // Alert Nick (skip if self-test)
     if (String(userId) !== String(NICK_CHAT_ID)) {
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
-        text: '🚨 <b>NEW TOUR REQUEST · REALESTATE.COM.KH</b>\n\n' +
-          '▫️ <b>Client:</b> ' + userName + '\n' +
-          '▫️ <b>Slot:</b> ' + dayLabel + ' at ' + timeLabel + '\n' +
+        text: '🚨 <b>NEW TOUR REQUEST</b>\n\n' +
+          '▫️ <b>Client:</b> ' + escapeHtml(userName) + '\n' +
+          '▫️ <b>Slot:</b> ' + dayLabel + ' at ' + timeLabel + ' (Phnom Penh time)\n' +
           '▫️ <b>Format:</b> ' + fmtLabel + '\n' +
-          '▫️ <b>Property:</b> ' + unit + '\n' +
-          '▫️ <b>Status:</b> SLA Active (1 business day)',
+          '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\n' +
+          '▫️ <b>Status:</b> Reply within 1 business day',
         parse_mode: 'HTML'
       });
     }
     return;
   }
 
-  // 12. /nick: Flow
+  // 7. /nick: 3-Step Flow
   if (dataStr === 'ask_start_wizard' || dataStr === 'ask_back_goal') {
     const card = getAskNickStep1(userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (dataStr.startsWith('ask_back_time_')) {
-    const goal = dataStr.replace('ask_back_time_', '');
-    const card = getAskNickStep2(userLang, goal);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
@@ -433,10 +520,17 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  if (dataStr.startsWith('ask_back_time_')) {
+    const goal = dataStr.replace('ask_back_time_', '') || 'invest';
+    const card = getAskNickStep2(userLang, goal);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
   if (dataStr.startsWith('ask_time_')) {
-    const parts = dataStr.replace('ask_time_', '').split('_');
-    const goal = parts[0];
-    const time = parts[1];
+    const rest = dataStr.replace('ask_time_', '').split('_');
+    const time = rest[0] || 'now';
+    const goal = rest[1] || 'invest';
     const card = getAskNickStep3(userLang, goal, time);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
@@ -444,26 +538,31 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('ask_reply_first_')) {
     const parts = dataStr.replace('ask_reply_first_', '').split('_');
-    const goal = parts[0];
-    const time = parts[1];
+    const goalCode = parts[0] || 'invest';
+    const timeCode = parts[1] || 'now';
 
-    const goalMap = { live: isJP ? '自分で住む' : 'Live in it', invest: isJP ? '投資する' : 'Invest', rentout: isJP ? '賃貸に出す' : 'Rent it out' };
-    const timeMap = { now: isJP ? '今すぐ' : 'Now', months3to6: isJP ? '3〜6ヶ月以内' : 'In 3 to 6 months', later: isJP ? '情報収集・未定' : 'Later / Exploring' };
+    const goalMapEN = { live: 'Live in it', invest: 'Invest', rentout: 'Rent it out' };
+    const goalMapJP = { live: '自分で住む', invest: '投資する', rentout: '賃貸に出す' };
+    const timeMapEN = { now: 'Now', mid: 'In 3 to 6 months', later: 'Later' };
+    const timeMapJP = { now: 'すぐに', mid: '3か月から6か月後', later: 'まだ先' };
+
+    const goalLabel = (isJP ? goalMapJP[goalCode] : goalMapEN[goalCode]) || 'Invest';
+    const timeLabel = (isJP ? timeMapJP[timeCode] : timeMapEN[timeCode]) || 'Now';
 
     const confirmText = isJP ?
-      '✅ <b>ご相談内容を承りました</b>\n\n' +
-      '▫️ <b>目的：</b> ' + (goalMap[goal] || goal) + '\n' +
-      '▫️ <b>検討時期：</b> ' + (timeMap[time] || time) + '\n' +
+      '✅ <b>ありがとうございます</b>\n\n' +
+      '▫️ <b>目的：</b> ' + goalLabel + '\n' +
+      '▫️ <b>時期：</b> ' + timeLabel + '\n' +
       '▫️ <b>担当：</b> Nick (@Nick_REAKH)\n\n' +
-      '<blockquote>Nick本人が内容を確認し、1営業日以内にご連絡いたします。</blockquote>' :
+      '<blockquote>Nickが内容を確認し、1営業日以内にご連絡いたします。</blockquote>' :
       '✅ <b>Thank you</b>\n\n' +
-      '▫️ <b>Goal:</b> ' + (goalMap[goal] || goal) + '\n' +
-      '▫️ <b>Timeline:</b> ' + (timeMap[time] || time) + '\n' +
+      '▫️ <b>Goal:</b> ' + goalLabel + '\n' +
+      '▫️ <b>Timeline:</b> ' + timeLabel + '\n' +
       '▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\n\n' +
       '<blockquote>Nick will review your request and reply within 1 business day.</blockquote>';
 
     const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-    const contactText = isJP ? 'LINEでNickへ連絡 ↗' : 'Message Nick on Telegram ↗';
+    const contactText = isJP ? 'LINEでNickへ直接相談 ↗' : 'Message Nick on Telegram ↗';
     const confirmKeyboard = {
       inline_keyboard: [
         [{ text: contactText, url: contactUrl }],
@@ -476,27 +575,20 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     if (String(userId) !== String(NICK_CHAT_ID)) {
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
-        text: '🚨 <b>NEW ASK NICK CONSULTATION REQUEST</b>\n\n' +
-          '▫️ <b>Client:</b> ' + userName + '\n' +
-          '▫️ <b>Goal:</b> ' + (goalMap[goal] || goal) + '\n' +
-          '▫️ <b>Timeline:</b> ' + (timeMap[time] || time) + '\n' +
-          '▫️ <b>Status:</b> SLA Active (1 business day)',
+        text: '🚨 <b>NEW ADVISORY INQUIRY · ASK NICK</b>\n\n' +
+          '▫️ <b>Client:</b> ' + escapeHtml(userName) + '\n' +
+          '▫️ <b>Goal:</b> ' + goalLabel + '\n' +
+          '▫️ <b>Timeline:</b> ' + timeLabel + '\n' +
+          '▫️ <b>Status:</b> Reply within 1 business day',
         parse_mode: 'HTML'
       });
     }
     return;
   }
 
-  // 13. /list: Flow
+  // 8. /list: Owner Intake 3-Step Flow
   if (dataStr === 'owner_start_wizard') {
     const card = getOwnerIntakeStep1(userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (dataStr.startsWith('owner_back_proj_')) {
-    const goal = dataStr.replace('owner_back_proj_', '');
-    const card = getOwnerIntakeStep2(userLang, goal);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
   }
@@ -508,10 +600,17 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  if (dataStr.startsWith('owner_back_proj_')) {
+    const goal = dataStr.replace('owner_back_proj_', '') || 'sell';
+    const card = getOwnerIntakeStep2(userLang, goal);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
   if (dataStr.startsWith('owner_proj_')) {
     const parts = dataStr.replace('owner_proj_', '').split('_');
-    const goal = parts[0];
-    const proj = parts[1];
+    const proj = parts[0] || 'TS';
+    const goal = parts[1] || 'sell';
     const card = getOwnerIntakeStep3(userLang, goal, proj);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
@@ -519,28 +618,39 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
   if (dataStr.startsWith('owner_bed_')) {
     const parts = dataStr.replace('owner_bed_', '').split('_');
-    const goal = parts[0];
-    const proj = parts[1];
-    const bed = parts[2];
+    const bedCode = parts[0] || '1BR';
+    const projCode = parts[1] || 'TS';
+    const goalCode = parts[2] || 'sell';
 
-    const projNames = { ts: 'Time Square Series', mvt: 'Mekong View Series', bkk: 'BKK1 / Chamkarmon', other: 'Other District' };
-    const goalNames = { sell: isJP ? '売却希望' : 'Sell condo', rent: isJP ? '賃貸希望' : 'Rent condo' };
-    const bedNames = { studio: 'Studio / 1BR', bed2: '2 Bedrooms', bed3plus: '3+ Bedrooms' };
+    const projMapEN = { TS: 'Time Square Series', MV: 'Mekong View Series', BKK: 'BKK1 / Chamkarmon', OTHER: 'Other Phnom Penh District' };
+    const projMapJP = { TS: 'Time Square シリーズ', MV: 'Mekong View シリーズ', BKK: 'BKK1 / 桑園エリア', OTHER: 'その他プノンペン市内' };
+    const goalMapEN = { sell: 'Sell My Condo', rent: 'Rent My Condo' };
+    const goalMapJP = { sell: 'コンドミニアム売却', rent: '賃貸募集（入居者募集）' };
+    const bedMapEN = { '1BR': 'Studio / 1 bedroom (30 to 50 sqm)', '2BR': '2 bedrooms (55 to 80 sqm)', '3BR': '3+ bedrooms / Penthouse (90+ sqm)' };
+    const bedMapJP = { '1BR': '1LDK / スタジオ (30から50㎡)', '2BR': '2LDK (55から80㎡)', '3BR': '3LDK以上 / ペントハウス (90㎡以上)' };
+
+    const projLabel = (isJP ? projMapJP[projCode] : projMapEN[projCode]) || 'Time Square Series';
+    const goalLabel = (isJP ? goalMapJP[goalCode] : goalMapEN[goalCode]) || 'Resale';
+    const bedLabel = (isJP ? bedMapJP[bedCode] : bedMapEN[bedCode]) || '1 bedroom';
 
     const confirmText = isJP ?
-      '🤝 <b>物件掲載のご相談を承りました</b>\n\n' +
-      '▫️ <b>ご希望：</b> ' + (goalNames[goal] || goal) + '\n' +
-      '▫️ <b>建物：</b> ' + (projNames[proj] || proj) + '\n' +
-      '▫️ <b>間取り：</b> ' + (bedNames[bed] || bed) + '\n\n' +
-      '<blockquote>お部屋の写真や賃料の査定は、以下のボタンよりNickへ直接お送りください。</blockquote>' :
-      '🤝 <b>Owner intake submitted</b>\n\n' +
-      '▫️ <b>Goal:</b> ' + (goalNames[goal] || goal) + '\n' +
-      '▫️ <b>Project:</b> ' + (projNames[proj] || proj) + '\n' +
-      '▫️ <b>Layout:</b> ' + (bedNames[bed] || bed) + '\n\n' +
-      '<blockquote>Please send room photos and details directly to Nick below.</blockquote>';
+      '✅ <b>物件掲載のお申し込みを受け付けました</b>\n\n' +
+      '▫️ <b>目的：</b> ' + goalLabel + '\n' +
+      '▫️ <b>プロジェクト：</b> ' + projLabel + '\n' +
+      '▫️ <b>間取り：</b> ' + bedLabel + '\n' +
+      '▫️ <b>担当窓口：</b> Nick (@Nick_REAKH)\n\n' +
+      '<blockquote>Nickが近隣相場と成約データを精査し、1営業日以内にご連絡いたします。</blockquote>\n' +
+      'お部屋の写真や希望価格を直接お送りいただく場合は、以下よりご連絡ください：' :
+      '✅ <b>Property intake received</b>\n\n' +
+      '▫️ <b>Goal:</b> ' + goalLabel + '\n' +
+      '▫️ <b>Project:</b> ' + projLabel + '\n' +
+      '▫️ <b>Layout:</b> ' + bedLabel + '\n' +
+      '▫️ <b>Desk:</b> Nick (@Nick_REAKH)\n\n' +
+      '<blockquote>Nick will review comparative pricing and market absorption, then contact you within 1 business day.</blockquote>\n' +
+      'You can also send photos and exact pricing directly to Nick:';
 
     const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-    const contactText = isJP ? 'LINEでNickへ連絡 ↗' : 'Message Nick on Telegram ↗';
+    const contactText = isJP ? 'LINEでNickへ写真・詳細を送る ↗' : 'Send Photos & Details to Nick ↗';
     const confirmKeyboard = {
       inline_keyboard: [
         [{ text: contactText, url: contactUrl }],
@@ -554,19 +664,19 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW OWNER LISTING INTAKE</b>\n\n' +
-          '▫️ <b>Owner:</b> ' + userName + '\n' +
-          '▫️ <b>Goal:</b> ' + (goalNames[goal] || goal) + '\n' +
-          '▫️ <b>Project:</b> ' + (projNames[proj] || proj) + '\n' +
-          '▫️ <b>Layout:</b> ' + (bedNames[bed] || bed) + '\n' +
-          '▫️ <b>Status:</b> SLA Active (1 business day)',
+          '▫️ <b>Owner:</b> ' + escapeHtml(userName) + '\n' +
+          '▫️ <b>Goal:</b> ' + goalLabel + '\n' +
+          '▫️ <b>Project:</b> ' + projLabel + '\n' +
+          '▫️ <b>Layout:</b> ' + bedLabel + '\n' +
+          '▫️ <b>Status:</b> Reply within 1 business day',
         parse_mode: 'HTML'
       });
     }
     return;
   }
 
-  // 14. /faq Topics
-  if (dataStr === 'faq_menu') {
+  // 9. /faq Topics
+  if (dataStr === 'faq_menu' || dataStr === 'btn_legal_guide' || dataStr === 'legal_back' || dataStr === 'guide_back') {
     const card = getFaqMenu(userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
     return;
@@ -579,69 +689,292 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
   }
 }
 
-// ── 5. CARD RENDERERS (MATCHING EXACT BOT SPEC) ───────────────
+// ── 5. MAIN MENU, MORE MENU & LANGUAGE MENU (EXACT ALIGNMENT) ──
 
 function getMainMenu(lang, firstName) {
-  const isJP = lang === 'JP';
-  const name = firstName || (isJP ? 'お客様' : 'Client');
+  if (lang === 'JP') {
+    return {
+      text: '<b>NICK | カンボジア不動産投資</b>\n' +
+        '<i>プノンペン在住・日本語対応</i>\n\n' +
+        '買う前に、正しく比較しましょう。\n' +
+        'ご用件をお選びください：',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '物件を購入する', callback_data: 'lead_flow_buy' }],
+          [{ text: '賃貸物件を探す', callback_data: 'lead_flow_rent' }],
+          [{ text: '内覧を予約する', callback_data: 'btn_book_PORTFOLIO' }],
+          [{ text: '購入ガイド (PDF)', callback_data: 'btn_purchase_guide' }],
+          [{ text: 'その他', callback_data: 'btn_more_menu' }],
+          [
+            { text: '言語', callback_data: 'btn_change_lang' },
+            { text: 'Nickに相談', url: 'https://line.me/ti/p/@615ueovq' }
+          ]
+        ]
+      }
+    };
+  }
 
-  const text = isJP ?
-    '🏢 <b>カンボジア不動産コンシェルジュ</b>\n' +
-    'リアルエステート・ドットコム・ケーエイチ\n\n' +
-    'ようこそ、<b>' + escapeHtml(name) + '</b>様。\n' +
-    'プノンペンの優良物件、開発プロジェクト、ご購入ガイドをご案内します。\n\n' +
-    '知りたい項目をお選びください：' :
-    '🏢 <b>Realestate.com.kh Concierge</b>\n' +
-    'Phnom Penh Property Advisory\n\n' +
-    'Welcome, <b>' + escapeHtml(name) + '</b>.\n' +
-    'Explore verified condos, developer portfolios, and market pricing in Phnom Penh.\n\n' +
-    'Select a service below:';
+  if (lang === 'KH') {
+    return {
+      text: '<b>NICK | カンボジア不動産投資</b>\n' +
+        '<i>ទិញអចលនទ្រព្យនៅកម្ពុជា ជាមួយភាពច្បាស់លាស់</i>\n\n' +
+        'ប្រៀបធៀបឱ្យបានត្រឹមត្រូវ មុនពេលទិញ។\n' +
+        'តើអ្នកចង់ធ្វើអ្វី?',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'ទិញអចលនទ្រព្យ', callback_data: 'lead_flow_buy' }],
+          [{ text: 'រកផ្ទះជួល', callback_data: 'lead_flow_rent' }],
+          [{ text: 'ណាត់ការមើលអចលនទ្រព្យ', callback_data: 'btn_book_PORTFOLIO' }],
+          [{ text: 'ឯកសារឥតគិតថ្លៃ (PDF)', callback_data: 'btn_purchase_guide' }],
+          [{ text: 'ផ្សេងៗ', callback_data: 'btn_more_menu' }],
+          [
+            { text: 'ភាសា', callback_data: 'btn_change_lang' },
+            { text: 'ទាក់ទង Nick', url: 'https://t.me/Nick_REAKH' }
+          ]
+        ]
+      }
+    };
+  }
 
-  const inline_keyboard = isJP ? [
-    [{ text: '🏙️ 開発プロジェクト一覧', callback_data: 'proj_dir_menu' }],
-    [{ text: '🔍 条件で物件を探す (売買・賃貸)', callback_data: 'srch_step0_start' }],
-    [
-      { text: '📅 内覧を予約する', callback_data: 'tour_start_wizard' },
-      { text: '🤝 物件を掲載する', callback_data: 'owner_start_wizard' }
-    ],
-    [
-      { text: '📖 購入ガイド (PDF)', callback_data: 'btn_get_guide' },
-      { text: '👤 Nickに相談', callback_data: 'ask_start_wizard' }
-    ],
-    [
-      { text: '📚 よくある質問', callback_data: 'faq_menu' },
-      { text: '🌐 言語 / Language', callback_data: 'menu_lang' }
-    ]
-  ] : [
-    [{ text: '🏙️ Developer Projects', callback_data: 'proj_dir_menu' }],
-    [{ text: '🔍 Explore Condos (Buy / Rent)', callback_data: 'srch_step0_start' }],
-    [
-      { text: '📅 Book a Tour', callback_data: 'tour_start_wizard' },
-      { text: '🤝 List Your Property', callback_data: 'owner_start_wizard' }
-    ],
-    [
-      { text: '📖 Free Guide (PDF)', callback_data: 'btn_get_guide' },
-      { text: '👤 Ask Nick', callback_data: 'ask_start_wizard' }
-    ],
-    [
-      { text: '📚 Common Questions', callback_data: 'faq_menu' },
-      { text: '🌐 Language / 言語', callback_data: 'menu_lang' }
-    ]
-  ];
+  // Default: EN
+  return {
+    text: '<b>NICK | カンボジア不動産投資</b>\n' +
+      '<i>Phnom Penh property, by the numbers</i>\n\n' +
+      'Compare properly before you buy.\n' +
+      'What would you like to do?',
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Find a property to buy', callback_data: 'lead_flow_buy' }],
+        [{ text: 'Find a place to rent', callback_data: 'lead_flow_rent' }],
+        [{ text: 'Book a tour', callback_data: 'btn_book_PORTFOLIO' }],
+        [{ text: 'Free Guide (PDF)', callback_data: 'btn_purchase_guide' }],
+        [{ text: 'More', callback_data: 'btn_more_menu' }],
+        [
+          { text: 'Language', callback_data: 'btn_change_lang' },
+          { text: 'Talk to Nick', url: 'https://t.me/Nick_REAKH' }
+        ]
+      ]
+    }
+  };
+}
 
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+function getMoreMenu(lang) {
+  if (lang === 'JP') {
+    return {
+      text: '<b>その他</b>\n\nそのほかのメニューです。',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'よくある質問', callback_data: 'faq_menu' }],
+          [{ text: '物件のチェックを依頼', callback_data: 'btn_check_listing' }],
+          [{ text: 'ご自身の数値で試算', callback_data: 'btn_estimate_yield' }],
+          [{ text: '物件を貸したい・売りたい (オーナー様)', callback_data: 'owner_start_wizard' }],
+          [{ text: '開発プロジェクト一覧', callback_data: 'menu_projects' }],
+          [{ text: '戻る', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  if (lang === 'KH') {
+    return {
+      text: '<b>ផ្សេងៗ</b>\n\nអ្វីៗផ្សេងទៀតដែលប្រព័ន្ធអាចធ្វើបាន។',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'សំណួរញឹកញាប់', callback_data: 'faq_menu' }],
+          [{ text: 'ពិនិត្យបញ្ជីអចលនទ្រព្យឱ្យខ្ញុំ', callback_data: 'btn_check_listing' }],
+          [{ text: 'ប៉ាន់ស្មានតាមលេខខ្ញុំ', callback_data: 'btn_estimate_yield' }],
+          [{ text: 'ដាក់លក់ ឬដាក់ជួល (ម្ចាស់ផ្ទះ)', callback_data: 'owner_start_wizard' }],
+          [{ text: 'គម្រោងអភិវឌ្ឍន៍', callback_data: 'menu_projects' }],
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  return {
+    text: '<b>More</b>\n\nEverything else the bot can do.',
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Common questions', callback_data: 'faq_menu' }],
+        [{ text: 'Check a listing for me', callback_data: 'btn_check_listing' }],
+        [{ text: 'Estimate with my numbers', callback_data: 'btn_estimate_yield' }],
+        [{ text: 'List Your Property (Owners & Landlords)', callback_data: 'owner_start_wizard' }],
+        [{ text: 'Developer projects', callback_data: 'menu_projects' }],
+        [{ text: 'Back', callback_data: 'menu_main' }]
+      ]
+    }
+  };
+}
+
+function getCheckListingCard(lang) {
+  if (lang === 'JP') {
+    return {
+      text: '<b>物件のチェックを依頼</b>\n\n他のサイトで気になる物件を見つけましたか？リンク、スクリーンショット、またはご自身の計算をお送りください。購入を進める前に確認すべき点をNickがお伝えします。',
+      reply_markup: { inline_keyboard: [[{ text: '戻る', callback_data: 'btn_more_menu' }]] }
+    };
+  }
+  if (lang === 'KH') {
+    return {
+      text: '<b>ពិនិត្យបញ្ជីអចលនទ្រព្យឱ្យខ្ញុំ</b>\n\nរកឃើញអ្វីមួយនៅលើអ៊ីនធឺណិតឬ? សូមផ្ញើតំណ ឬរូបថតអេក្រង់។\nNick នឹងប្រាប់អ្នកថាគួរពិនិត្យអ្វីមុនពេលបន្ត។',
+      reply_markup: { inline_keyboard: [[{ text: 'ត្រឡប់ក្រោយ', callback_data: 'btn_more_menu' }]] }
+    };
+  }
+  return {
+    text: '<b>Check a listing for me</b>\n\nFound something online? Send the link, a screenshot or your own calculation. Nick will tell you what to check before you go further.',
+    reply_markup: { inline_keyboard: [[{ text: 'Back', callback_data: 'btn_more_menu' }]] }
+  };
+}
+
+function getEstimateYieldCard(lang) {
+  if (lang === 'JP') {
+    return {
+      text: '<b>ご自身の数値で試算</b>\n\n3つの質問のあと、年間の手取りが分かります。\n\n<b>① 物件の価格は？</b>（ドル）\n例：<code>68000</code>\n\n<i>価格、家賃、広さの3つをまとめて <code>68000 650 35</code> と送ることもできます。</i>',
+      reply_markup: { inline_keyboard: [[{ text: '戻る', callback_data: 'btn_more_menu' }]] }
+    };
+  }
+  return {
+    text: '<b>Estimate with my numbers</b>\n\nThree short questions, then you see what you keep each year.\n\n<b>① What is the price?</b> (USD)\nExample: <code>68000</code>\n\n<i>You can also send all three at once: price, rent, size, like <code>68000 650 35</code></i>',
+    reply_markup: { inline_keyboard: [[{ text: 'Back', callback_data: 'btn_more_menu' }]] }
+  };
+}
+
+function handleEstimateInput(chatId, text, modeState, userLang, token) {
+  const isJP = userLang === 'JP';
+  const nums = (String(text || '').replace(/[,，]/g, '').match(/\d+(?:\.\d+)?/g) || []).map(Number);
+
+  if (nums.length >= 2) {
+    clearUserMode(chatId);
+    const price = nums[0];
+    const rent = nums[1];
+    const size = nums[2] || 0;
+    return sendEstimateResult(chatId, price, rent, size, isJP, token);
+  }
+
+  const val = nums[0] || 0;
+  if (modeState.step === 'price') {
+    if (val <= 0) {
+      sendTelegram('sendMessage', token, {
+        chat_id: chatId,
+        text: isJP ? '価格を数字で送ってください。\n例：<code>68000</code>' : 'Please send the price as a number.\nExample: <code>68000</code>',
+        parse_mode: 'HTML'
+      });
+      return;
+    }
+    setUserMode(chatId, { mode: 'estimate', step: 'rent', price: val });
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: isJP ? '<b>② 想定の月額家賃は？</b>（ドル）\n例：<code>650</code>' : '<b>② What is the monthly rent?</b> (USD)\nExample: <code>650</code>',
+      parse_mode: 'HTML'
+    });
+    return;
+  }
+
+  if (modeState.step === 'rent') {
+    if (val <= 0) {
+      sendTelegram('sendMessage', token, {
+        chat_id: chatId,
+        text: isJP ? '月額家賃を数字で送ってください。\n例：<code>650</code>' : 'Please send the monthly rent as a number.\nExample: <code>650</code>',
+        parse_mode: 'HTML'
+      });
+      return;
+    }
+    setUserMode(chatId, { mode: 'estimate', step: 'size', price: modeState.price, rent: val });
+    sendTelegram('sendMessage', token, {
+      chat_id: chatId,
+      text: isJP ? '<b>③ お部屋の広さは？</b>（㎡）\n例：<code>35</code>（不明な場合は <code>0</code>）' : '<b>③ What is the unit size?</b> (sqm)\nExample: <code>35</code> (or send <code>0</code> if unknown)',
+      parse_mode: 'HTML'
+    });
+    return;
+  }
+
+  clearUserMode(chatId);
+  sendEstimateResult(chatId, modeState.price, modeState.rent, val, isJP, token);
+}
+
+function sendEstimateResult(chatId, price, rent, size, isJP, token) {
+  const year = rent * 12;
+  const tax = year * 0.14;
+  const mgmt = year * 0.10;
+  const empty = rent;
+  const bld = size > 0 ? 1.5 * size * 12 : 0;
+  const net = year - tax - mgmt - empty - bld;
+  const grossPct = price > 0 ? ((year / price) * 100).toFixed(1) : null;
+  const netPct = price > 0 ? ((net / price) * 100).toFixed(1) : null;
+
+  const usd = function(n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  const dol = function(n) { return Math.round(n).toLocaleString('en-US') + 'ドル'; };
+
+  let text;
+  if (isJP) {
+    const lines = [
+      '<b>試算結果（年間）</b>',
+      '<i>お送りいただいた数値に基づきます</i>',
+      '',
+      '家賃：' + dol(year),
+      '▫️ 税金 14%：' + dol(tax),
+      '▫️ 賃貸管理費 10%：' + dol(mgmt),
+      '▫️ 空室 1か月：' + dol(empty)
+    ];
+    if (size > 0) lines.push('▫️ 建物の管理費（' + size + '㎡、1㎡あたり月1.5ドル）：' + dol(bld));
+    lines.push('<b>手取り：' + dol(net) + '</b>');
+    if (price > 0) lines.push('', '表面利回り ' + grossPct + '% → <b>手取りの利回り 約' + netPct + '%</b>');
+    lines.push('');
+    if (size <= 0) lines.push('※建物の管理費（1㎡あたり月1から2ドル）は含みません。');
+    lines.push('※税金は海外在住の場合の14%です。修繕費は含みません。');
+    lines.push('※利回り・価格は参考値であり、将来の収益を保証するものではありません。');
+    text = lines.join('\n');
+  } else {
+    const lines = [
+      '<b>Your estimate (per year)</b>',
+      '<i>Based on the numbers you sent</i>',
+      '',
+      'Rent: ' + usd(year),
+      '▫️ Tax 14%: ' + usd(tax),
+      '▫️ Rental management 10%: ' + usd(mgmt),
+      '▫️ Empty months, 1 month: ' + usd(empty)
+    ];
+    if (size > 0) lines.push('▫️ Building management (' + size + ' sqm at $1.5 per sqm a month): ' + usd(bld));
+    lines.push('<b>You keep: ' + usd(net) + '</b>');
+    if (price > 0) lines.push('', 'Gross yield ' + grossPct + '% → <b>net yield about ' + netPct + '%</b>');
+    lines.push('');
+    if (size <= 0) lines.push('Building management ($1 to $2 per sqm a month) is not included.');
+    lines.push('Tax is the 14% for owners living abroad. Repairs are not included.');
+    lines.push('Yields and prices are for reference only and do not guarantee future income.');
+    text = lines.join('\n');
+  }
+
+  sendTelegram('sendMessage', token, {
+    chat_id: chatId,
+    text: text,
+    parse_mode: 'HTML',
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: isJP ? 'もう一度試算する' : 'Estimate again', callback_data: 'btn_estimate_yield' }],
+        [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
+      ]
+    }
+  });
 }
 
 function getLanguageMenu() {
-  const text = '🌐 <b>Select Language / 言語を選択</b>\n\nPlease select your preferred language:';
-  const inline_keyboard = [
-    [{ text: '🇬🇧 English', callback_data: 'lang_set_en' }],
-    [{ text: '🇯🇵 日本語 (Japanese)', callback_data: 'lang_set_jp' }],
-    [{ text: '🇰🇭 ភាសាខ្មែរ (Khmer)', callback_data: 'lang_set_kh' }],
-    [{ text: 'Main Menu', callback_data: 'menu_main' }]
-  ];
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+  return {
+    text: 'Choose your language / 言語を選択してください / ជ្រើសរើសភាសា',
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: 'English', callback_data: 'set_lang_EN' },
+          { text: '日本語', callback_data: 'set_lang_JP' },
+          { text: 'ខ្មែរ', callback_data: 'set_lang_KH' }
+        ],
+        [
+          { text: 'Back', callback_data: 'menu_main' }
+        ]
+      ]
+    }
+  };
 }
+
+// ── 6. /EXPLORE 3-STEP SEARCH CONCIERGE (V3.1 CLEAN) ──────────
 
 function getSearchStep1(lang) {
   const isJP = lang === 'JP';
@@ -717,7 +1050,7 @@ function getSearchStep3(state, lang) {
   const isJP = lang === 'JP';
   const text = isJP ?
     '<b>エリア</b>\n<i>ステップ3/3</i>\n\nプノンペンのどのエリアをご希望ですか？' :
-    '<b>Target district</b>\n<i>Step 3 of 3</i>\n\nWhere in Phnom Penh?';
+    '<b>Your district</b>\n<i>Step 3 of 3</i>\n\nWhere in Phnom Penh?';
 
   const inline_keyboard = isJP ? [
     [
@@ -730,9 +1063,8 @@ function getSearchStep3(state, lang) {
     ],
     [
       { text: 'トゥールコック', callback_data: 'srch_loc_tk' },
-      { text: 'チュロイチャンバー', callback_data: 'srch_loc_cc' }
+      { text: '市内全域', callback_data: 'srch_loc_any' }
     ],
-    [{ text: '市内全域', callback_data: 'srch_loc_any' }],
     [{ text: 'ご予算の選択に戻る', callback_data: 'srch_back_to_budget' }]
   ] : [
     [
@@ -745,9 +1077,8 @@ function getSearchStep3(state, lang) {
     ],
     [
       { text: 'Toul Kork', callback_data: 'srch_loc_tk' },
-      { text: 'Chroy Changvar', callback_data: 'srch_loc_cc' }
+      { text: 'All Districts', callback_data: 'srch_loc_any' }
     ],
-    [{ text: 'All Districts', callback_data: 'srch_loc_any' }],
     [{ text: 'Back to budget', callback_data: 'srch_back_to_budget' }]
   ];
 
@@ -820,7 +1151,6 @@ function renderResultsCard(state, page, lang) {
 
 function formatListingBlock(l, isJP) {
   const priceFormatted = fmtUsd(l.price) + (l.type === 'Rent' ? (isJP ? '/月' : '/mo') : ' USD');
-  
   let perSqmText = '';
   const areaForCalc = l.net || l.gross || l.sqm;
   if (l.type === 'Sale' && l.price > 0 && areaForCalc > 0) {
@@ -860,87 +1190,123 @@ function formatListingBlock(l, isJP) {
   return block;
 }
 
-// ── 6. PROJECT DIRECTORY HELPERS ──────────────────────────────
+// ── 7. DEVELOPER PROJECTS DIRECTORY ───────────────────────────
 
 function getProjectsMenu(lang) {
   const isJP = lang === 'JP';
   const text = isJP ?
-    '🏙️ <b>開発プロジェクト一覧</b>\n\nプノンペンの主要な優良コンドミニアム開発です。知りたいプロジェクトをお選びください：' :
-    '🏙️ <b>Developer Projects Directory</b>\n\nPrime condominium developments in Phnom Penh. Select a project to view pricing and unit layouts:';
-
-  const inline_keyboard = isJP ? [
-    [{ text: 'Time Square 7 (トゥールコック) · $81k〜', callback_data: 'proj_view_ts7' }],
-    [{ text: 'Time Square 8 (ロシアンマーケット) · $99k〜', callback_data: 'proj_view_ts8' }],
-    [{ text: 'Time Square 9 (BKK1近接) · $50k〜', callback_data: 'proj_view_ts9' }],
-    [{ text: 'Time Square 10 (トゥールコック) · $125k〜', callback_data: 'proj_view_ts10' }],
-    [{ text: 'Time Square 11 (タイムキャッスルXI) · $39k〜', callback_data: 'proj_view_ts11' }],
-    [
-      { text: 'Mekong View 2', callback_data: 'proj_view_mvt2' },
-      { text: 'Mekong View 6', callback_data: 'proj_view_mvt6' }
-    ],
-    [{ text: 'メインメニュー', callback_data: 'menu_main' }]
-  ] : [
-    [{ text: 'Time Square 7 (Toul Kork) · From $81k', callback_data: 'proj_view_ts7' }],
-    [{ text: 'Time Square 8 (Toul Tompoung) · From $99k', callback_data: 'proj_view_ts8' }],
-    [{ text: 'Time Square 9 (Near BKK1) · From $50k', callback_data: 'proj_view_ts9' }],
-    [{ text: 'Time Square 10 (Toul Kork) · From $125k', callback_data: 'proj_view_ts10' }],
-    [{ text: 'Time Square 11 (Time Castle XI) · From $39k', callback_data: 'proj_view_ts11' }],
-    [
-      { text: 'Mekong View 2', callback_data: 'proj_view_mvt2' },
-      { text: 'Mekong View 6', callback_data: 'proj_view_mvt6' }
-    ],
-    [{ text: 'Main Menu', callback_data: 'menu_main' }]
-  ];
-
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
-}
-
-function getProjectUnitsMenu(slug, lang) {
-  const isJP = lang === 'JP';
-  const projMap = {
-    ts7: { name: 'Time Square 7', dist: 'Toul Kork', min: '$81,315' },
-    ts8: { name: 'Time Square 8', dist: 'Toul Tompoung', min: '$99,000' },
-    ts9: { name: 'Time Square 9', dist: 'Boeung Trabek', min: '$50,058' },
-    ts10: { name: 'Time Square 10', dist: 'Toul Kork', min: '$125,341' },
-    ts11: { name: 'Time Square 11 (Time Castle XI)', dist: 'Toul Kork', min: '$39,443' },
-    mvt2: { name: 'Mekong View 2', dist: 'Chroy Changvar', min: '$86,962' },
-    mvt6: { name: 'Mekong View 6', dist: 'Chroy Changvar', min: '$65,436' }
-  };
-
-  const p = projMap[slug] || projMap.ts8;
-  const text = isJP ?
-    '🏙️ <b>' + p.name + '</b>\n▫️ <b>エリア：</b> ' + p.dist + '\n▫️ <b>参考価格：</b> ' + p.min + '〜\n\nご希望の代表間取り、または内覧・ご相談をお選びください：' :
-    '🏙️ <b>' + p.name + '</b>\n▫️ <b>District:</b> ' + p.dist + '\n▫️ <b>Entry Price:</b> ' + p.min + '\n\nSelect an action below:';
-
-  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickに問い合わせ ↗' : 'Inquire on Telegram ↗';
+    '<b>開発プロジェクト一覧</b>\n\n▫️ <i>プノンペン・シアヌークビルのデベロッパー直接販売物件（無金利分割対応）</i>\n\n詳細・代表間取りを見るプロジェクトをお選びください：' :
+    '<b>DEVELOPER PROJECTS</b>\n\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh & Sihanoukville.</i>\n\nSelect a development below to view pricing and payment terms:';
 
   const inline_keyboard = [
-    [{ text: isJP ? '📅 この物件の内覧を予約する' : '📅 Book a Tour for this Project', callback_data: 'tour_fmt_inperson_' + slug.toUpperCase() }],
-    [{ text: contactText, url: contactUrl }],
-    [{ text: isJP ? '⬅ プロジェクト一覧に戻る' : '⬅ Back to Projects', callback_data: 'proj_dir_menu' }],
-    [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]
+    [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'menu_ts7' }],
+    [{ text: 'Time Square 8 (TTP) · From $101k', callback_data: 'ts8_menu_main' }],
+    [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
+    [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
+    [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'menu_ts11' }],
+    [
+      { text: 'Mekong View 2 · From $87k', callback_data: 'menu_mvt2' },
+      { text: 'Mekong View 6 · From $94k', callback_data: 'menu_mvt6' }
+    ],
+    [{ text: isJP ? '条件を指定して探す' : 'Other Projects (Custom Search)', callback_data: 'srch_step0_start' }],
+    [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
   ];
 
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
 
-// ── 7. TOUR HELPERS ───────────────────────────────────────────
+function getProjectOverviewCard(slug, lang) {
+  const isJP = lang === 'JP';
+  const specs = {
+    ts7: {
+      title: 'TIME SQUARE 7 · TOUL KORK',
+      loc: 'Toul Kork, Phnom Penh',
+      handover: 'Q4 2027',
+      price: 'From $81,315 Net ($1,251 / sqm)',
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
+    },
+    ts8: {
+      title: 'TIME SQUARE 8 · TOUL TOMPOUNG',
+      loc: 'Toul Tompoung (Russian Market), Phnom Penh',
+      handover: 'Q4 2028',
+      price: 'From $101,990 Net ($1,397 / sqm)',
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 40 Months @ 1%/mo\n▫️ Handover: 50% on completion (0% interest)'
+    },
+    ts9: {
+      title: 'TIME SQUARE 9 · BKK1',
+      loc: 'Street 306, BKK1, Phnom Penh',
+      handover: 'Q4 2027',
+      price: 'From $50,058 Net ($1,726 / sqm)',
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
+    },
+    ts10: {
+      title: 'TIME SQUARE 10 · BEACHFRONT',
+      loc: 'Otres Beachfront, Sihanoukville',
+      handover: 'Q4 2027',
+      price: 'From $67,738 Net ($1,042 / sqm)',
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
+    },
+    ts11: {
+      title: 'TIME SQUARE 11 · BKK3',
+      loc: 'BKK3 / Toul Tompoung, Phnom Penh',
+      handover: 'Q4 2027',
+      price: 'From $38,245 Net ($1,274 / sqm)',
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
+    },
+    mvt2: {
+      title: 'MEKONG VIEW 2 · CHROY CHANGVAR',
+      loc: 'Chroy Changvar Peninsula, Phnom Penh',
+      handover: 'Completed (Ready to Move In)',
+      price: 'From $87,495 Net ($940 / sqm)',
+      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
+    },
+    mvt6: {
+      title: 'MEKONG VIEW 6 · CHROY CHANGVAR',
+      loc: 'Riverfront Chroy Changvar, Phnom Penh',
+      handover: 'Completed (Ready to Move In)',
+      price: 'From $94,810 Net ($1,243 / sqm)',
+      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
+    }
+  };
+
+  const p = specs[slug] || specs.ts8;
+  const text = '<b>' + p.title + '</b>\n\n' +
+    '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + p.loc + '\n' +
+    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + p.handover + '\n' +
+    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n' +
+    '▫️ <b>' + (isJP ? '参考価格' : 'Starting Price') + ':</b> ' + p.price + '\n\n' +
+    '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer Payment Plan') + ':</b>\n' +
+    p.plan + '</blockquote>\n\n' +
+    '<i>' + (isJP ? '※利回り・価格は参考値であり、将来の収益を保証するものではありません。' : 'Yields and prices are for reference only and do not guarantee future income.') + '</i>';
+
+  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+  const contactText = isJP ? 'LINEでNickに詳細を聞く ↗' : 'Ask Nick for floor plans & sheets ↗';
+
+  const inline_keyboard = [
+    [{ text: contactText, url: contactUrl }],
+    [{ text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + slug.toUpperCase() }],
+    [{ text: isJP ? 'プロジェクト一覧に戻る' : '« Back to All Projects', callback_data: 'menu_projects' }]
+  ];
+
+  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+}
+
+// ── 8. /TOUR 3-STEP HELPERS ───────────────────────────────────
 
 function getTourStep1(lang, unitRef) {
   const isJP = lang === 'JP';
   const unit = unitRef || 'PORTFOLIO';
   const text = isJP ?
-    '📅 <b>内覧予約</b>\n<i>ステップ1/3 · 形式</i>\n\nご希望の内覧形式をお選びください：' :
-    '📅 <b>Book a Tour</b>\n<i>Step 1 of 3 · Format</i>\n\nHow would you prefer to view?';
+    '📅 <b>内覧を予約</b>\n<i>ステップ1/3</i>\n\nどのように物件をご覧になりますか？' :
+    '📅 <b>Book a Tour</b>\n<i>Step 1 of 3</i>\n\nHow would you like to see the property?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '🏢 プノンペン現地対面内覧', callback_data: 'tour_fmt_inperson_' + unit }],
-    [{ text: '📱 オンラインビデオ内覧', callback_data: 'tour_fmt_video_' + unit }],
+    [{ text: '🏢 プノンペンで現地内覧', callback_data: 'tour_fmt_inperson_' + unit }],
+    [{ text: '🎥 ビデオ通話で内覧', callback_data: 'tour_fmt_video_' + unit }],
     [{ text: 'メインメニュー', callback_data: 'menu_main' }]
   ] : [
-    [{ text: '🏢 In Person (Phnom Penh)', callback_data: 'tour_fmt_inperson_' + unit }],
-    [{ text: '📱 Live Video Call', callback_data: 'tour_fmt_video_' + unit }],
+    [{ text: '🏢 In person in Phnom Penh', callback_data: 'tour_fmt_inperson_' + unit }],
+    [{ text: '🎥 Video call', callback_data: 'tour_fmt_video_' + unit }],
     [{ text: 'Main Menu', callback_data: 'menu_main' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -988,7 +1354,7 @@ function getTourStep3(lang, day, fmt, unitRef) {
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
 
-// ── 8. ASK NICK HELPERS ───────────────────────────────────────
+// ── 9. /NICK 3-STEP HELPERS ───────────────────────────────────
 
 function getAskNickStep1(lang) {
   const isJP = lang === 'JP';
@@ -1012,19 +1378,20 @@ function getAskNickStep1(lang) {
 
 function getAskNickStep2(lang, goal) {
   const isJP = lang === 'JP';
+  const g = goal || 'invest';
   const text = isJP ?
-    '👤 <b>Nickに相談</b>\n<i>ステップ2/3</i>\n\nご検討の時期をお選びください。' :
-    '👤 <b>Ask Nick</b>\n<i>Step 2 of 3</i>\n\nWhat is your timeline?';
+    '👤 <b>Nickに相談</b>\n<i>ステップ2/3</i>\n\nいつ頃をご検討ですか？' :
+    '👤 <b>Ask Nick</b>\n<i>Step 2 of 3</i>\n\nWhen are you planning to buy or rent?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '今すぐ', callback_data: 'ask_time_' + goal + '_now' }],
-    [{ text: '3〜6ヶ月以内', callback_data: 'ask_time_' + goal + '_months3to6' }],
-    [{ text: '情報収集・未定', callback_data: 'ask_time_' + goal + '_later' }],
+    [{ text: '⚡ すぐに', callback_data: 'ask_time_now_' + g }],
+    [{ text: '⏳ 3か月から6か月後', callback_data: 'ask_time_mid_' + g }],
+    [{ text: '🗓️ まだ先', callback_data: 'ask_time_later_' + g }],
     [{ text: '⬅ 戻る', callback_data: 'ask_back_goal' }]
   ] : [
-    [{ text: 'Now', callback_data: 'ask_time_' + goal + '_now' }],
-    [{ text: 'In 3 to 6 months', callback_data: 'ask_time_' + goal + '_months3to6' }],
-    [{ text: 'Later / Exploring', callback_data: 'ask_time_' + goal + '_later' }],
+    [{ text: '⚡ Now', callback_data: 'ask_time_now_' + g }],
+    [{ text: '⏳ In 3 to 6 months', callback_data: 'ask_time_mid_' + g }],
+    [{ text: '🗓️ Later', callback_data: 'ask_time_later_' + g }],
     [{ text: '⬅ Back', callback_data: 'ask_back_goal' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -1032,39 +1399,39 @@ function getAskNickStep2(lang, goal) {
 
 function getAskNickStep3(lang, goal, time) {
   const isJP = lang === 'JP';
+  const g = goal || 'invest';
+  const t = time || 'now';
   const text = isJP ?
-    '👤 <b>Nickに相談</b>\n<i>ステップ3/3</i>\n\nどちらの方法でご案内しますか？' :
-    '👤 <b>Ask Nick</b>\n<i>Step 3 of 3</i>\n\nHow would you like Nick to reply?';
+    '👤 <b>Nickに相談</b>\n<i>ステップ3/3</i>\n\nご希望の連絡方法をお選びください。' :
+    '👤 <b>Ask Nick</b>\n<i>Step 3 of 3</i>\n\nHow should Nick reply?';
 
   const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickに今すぐ連絡 ↗' : 'Message Nick on Telegram ↗';
-
   const inline_keyboard = isJP ? [
-    [{ text: contactText, url: contactUrl }],
-    [{ text: 'Nickからメッセージをもらう', callback_data: 'ask_reply_first_' + goal + '_' + time }],
-    [{ text: '⬅ 戻る', callback_data: 'ask_back_time_' + goal }]
+    [{ text: 'LINEで直接相談 ↗', url: contactUrl }],
+    [{ text: 'TelegramでNickから連絡', callback_data: 'ask_reply_first_' + g + '_' + t }],
+    [{ text: '⬅ 戻る', callback_data: 'ask_back_time_' + g }]
   ] : [
-    [{ text: contactText, url: contactUrl }],
-    [{ text: 'Nick messages me first', callback_data: 'ask_reply_first_' + goal + '_' + time }],
-    [{ text: '⬅ Back', callback_data: 'ask_back_time_' + goal }]
+    [{ text: '💬 Message Nick now on Telegram ↗', url: contactUrl }],
+    [{ text: '📩 Nick messages me first', callback_data: 'ask_reply_first_' + g + '_' + t }],
+    [{ text: '⬅ Back', callback_data: 'ask_back_time_' + g }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
 
-// ── 9. OWNER INTAKE HELPERS ───────────────────────────────────
+// ── 10. /LIST OWNER INTAKE 3-STEP HELPERS ─────────────────────
 
 function getOwnerIntakeStep1(lang) {
   const isJP = lang === 'JP';
   const text = isJP ?
-    '🤝 <b>オーナー様専用窓口</b>\n<i>ステップ1/3</i>\n\n所有物件のご計画をお選びください：' :
-    '🤝 <b>List Your Property</b>\n<i>Step 1 of 3</i>\n\nWhat is your goal for this property?';
+    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ1/3 · 目的</i>\n\n所有コンドミニアムの売却または賃貸募集をお選びください：' :
+    '🤝 <b>List Your Property</b>\n<i>Step 1 of 3 · Owner Intake</i>\n\nAre you looking to sell or rent out your condominium in Phnom Penh?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '💰 物件を売却したい (売買)', callback_data: 'owner_goal_sell' }],
-    [{ text: '🔑 賃貸で貸し出したい (賃貸)', callback_data: 'owner_goal_rent' }],
+    [{ text: '🏷️ コンドミニアム売却', callback_data: 'owner_goal_sell' }],
+    [{ text: '🔑 賃貸募集（入居者募集）', callback_data: 'owner_goal_rent' }],
     [{ text: 'メインメニュー', callback_data: 'menu_main' }]
   ] : [
-    [{ text: '💰 Sell My Condo', callback_data: 'owner_goal_sell' }],
+    [{ text: '🏷️ Sell My Condo', callback_data: 'owner_goal_sell' }],
     [{ text: '🔑 Rent My Condo', callback_data: 'owner_goal_rent' }],
     [{ text: 'Main Menu', callback_data: 'menu_main' }]
   ];
@@ -1073,21 +1440,22 @@ function getOwnerIntakeStep1(lang) {
 
 function getOwnerIntakeStep2(lang, goal) {
   const isJP = lang === 'JP';
+  const g = goal || 'sell';
   const text = isJP ?
-    '🤝 <b>オーナー様専用窓口</b>\n<i>ステップ2/3</i>\n\n所有されている建物をお選びください：' :
-    '🤝 <b>List Your Property</b>\n<i>Step 2 of 3</i>\n\nWhich development is your unit in?';
+    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ2/3 · 物件名</i>\n\n所有物件のプロジェクトまたはエリアをお選びください：' :
+    '🤝 <b>List Your Property</b>\n<i>Step 2 of 3 · Development</i>\n\nWhich development or project is your property in?';
 
   const inline_keyboard = isJP ? [
-    [{ text: 'Time Square シリーズ', callback_data: 'owner_proj_' + goal + '_ts' }],
-    [{ text: 'Mekong View シリーズ', callback_data: 'owner_proj_' + goal + '_mvt' }],
-    [{ text: 'BKK1 / 桑園エリアの物件', callback_data: 'owner_proj_' + goal + '_bkk' }],
-    [{ text: 'その他エリアの物件', callback_data: 'owner_proj_' + goal + '_other' }],
+    [{ text: 'Time Square シリーズ', callback_data: 'owner_proj_TS_' + g }],
+    [{ text: 'Mekong View シリーズ', callback_data: 'owner_proj_MV_' + g }],
+    [{ text: 'BKK1 / 桑園エリア', callback_data: 'owner_proj_BKK_' + g }],
+    [{ text: 'その他プノンペン市内', callback_data: 'owner_proj_OTHER_' + g }],
     [{ text: '⬅ 戻る', callback_data: 'owner_start_wizard' }]
   ] : [
-    [{ text: 'Time Square Series', callback_data: 'owner_proj_' + goal + '_ts' }],
-    [{ text: 'Mekong View Series', callback_data: 'owner_proj_' + goal + '_mvt' }],
-    [{ text: 'BKK1 / Chamkarmon', callback_data: 'owner_proj_' + goal + '_bkk' }],
-    [{ text: 'Other District', callback_data: 'owner_proj_' + goal + '_other' }],
+    [{ text: '🏢 Time Square Series', callback_data: 'owner_proj_TS_' + g }],
+    [{ text: '🌊 Mekong View Series', callback_data: 'owner_proj_MV_' + g }],
+    [{ text: '📍 BKK1 / Chamkarmon', callback_data: 'owner_proj_BKK_' + g }],
+    [{ text: '🌐 Other Phnom Penh District', callback_data: 'owner_proj_OTHER_' + g }],
     [{ text: '⬅ Back', callback_data: 'owner_start_wizard' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -1095,112 +1463,143 @@ function getOwnerIntakeStep2(lang, goal) {
 
 function getOwnerIntakeStep3(lang, goal, proj) {
   const isJP = lang === 'JP';
+  const g = goal || 'sell';
+  const p = proj || 'TS';
   const text = isJP ?
-    '🤝 <b>オーナー様専用窓口</b>\n<i>ステップ3/3</i>\n\nお部屋の間取りをお選びください：' :
-    '🤝 <b>List Your Property</b>\n<i>Step 3 of 3</i>\n\nWhat is the layout of your unit?';
+    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\n<i>ステップ3/3 · 間取り</i>\n\nお部屋の間取り・広さをお選びください：' :
+    '🤝 <b>List Your Property</b>\n<i>Step 3 of 3 · Unit Layout</i>\n\nWhat is the bedroom count or layout of your unit?';
 
   const inline_keyboard = isJP ? [
-    [{ text: 'スタジオ / 1ベッドルーム', callback_data: 'owner_bed_' + goal + '_' + proj + '_studio' }],
-    [{ text: '2ベッドルーム', callback_data: 'owner_bed_' + goal + '_' + proj + '_bed2' }],
-    [{ text: '3ベッドルーム以上 / ペントハウス', callback_data: 'owner_bed_' + goal + '_' + proj + '_bed3plus' }],
-    [{ text: '⬅ 戻る', callback_data: 'owner_back_proj_' + goal }]
+    [{ text: '1LDK / スタジオ (30から50㎡)', callback_data: 'owner_bed_1BR_' + p + '_' + g }],
+    [{ text: '2LDK (55から80㎡)', callback_data: 'owner_bed_2BR_' + p + '_' + g }],
+    [{ text: '3LDK以上 / ペントハウス (90㎡以上)', callback_data: 'owner_bed_3BR_' + p + '_' + g }],
+    [{ text: '⬅ 戻る', callback_data: 'owner_back_proj_' + g }]
   ] : [
-    [{ text: 'Studio / 1-BR', callback_data: 'owner_bed_' + goal + '_' + proj + '_studio' }],
-    [{ text: '2-BR', callback_data: 'owner_bed_' + goal + '_' + proj + '_bed2' }],
-    [{ text: '3+ BR / Penthouse', callback_data: 'owner_bed_' + goal + '_' + proj + '_bed3plus' }],
-    [{ text: '⬅ Back', callback_data: 'owner_back_proj_' + goal }]
+    [{ text: 'Studio / 1 bedroom (30 to 50 sqm)', callback_data: 'owner_bed_1BR_' + p + '_' + g }],
+    [{ text: '2 bedrooms (55 to 80 sqm)', callback_data: 'owner_bed_2BR_' + p + '_' + g }],
+    [{ text: '3+ bedrooms / Penthouse (90+ sqm)', callback_data: 'owner_bed_3BR_' + p + '_' + g }],
+    [{ text: '⬅ Back', callback_data: 'owner_back_proj_' + g }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
 
-// ── 10. FAQ HELPERS ───────────────────────────────────────────
+// ── 11. /FAQ 5-TOPIC HELPERS (EXACT ALIGNMENT, ZERO HYPHENS) ─
 
 function getFaqMenu(lang) {
-  const isJP = lang === 'JP';
-  const text = isJP ?
-    '<b>よくある質問</b>\n\n知りたい項目をお選びください。' :
-    '<b>Common questions</b>\n\nPick a topic:';
+  if (lang === 'JP') {
+    return {
+      text: '<b>よくある質問</b>\n\n知りたい項目をお選びください。',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: '外国人の所有', callback_data: 'faq_1' }],
+          [{ text: '購入にかかる費用', callback_data: 'faq_2' }],
+          [{ text: '賃貸収入の税金', callback_data: 'faq_3' }],
+          [{ text: '購入の流れ', callback_data: 'faq_4' }],
+          [{ text: '海外から購入', callback_data: 'faq_5' }],
+          [{ text: '戻る', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
 
-  const inline_keyboard = isJP ? [
-    [{ text: '外国人の所有', callback_data: 'faq_1' }],
-    [{ text: '購入にかかる費用', callback_data: 'faq_2' }],
-    [{ text: '賃貸収入の税金', callback_data: 'faq_3' }],
-    [{ text: '購入の流れ', callback_data: 'faq_4' }],
-    [{ text: '海外から購入', callback_data: 'faq_5' }],
-    [{ text: '戻る', callback_data: 'menu_main' }]
-  ] : [
-    [{ text: 'Foreign ownership', callback_data: 'faq_1' }],
-    [{ text: 'Extra costs', callback_data: 'faq_2' }],
-    [{ text: 'Rental tax and fees', callback_data: 'faq_3' }],
-    [{ text: 'How buying works', callback_data: 'faq_4' }],
-    [{ text: 'Buying from abroad', callback_data: 'faq_5' }],
-    [{ text: 'Back', callback_data: 'menu_main' }]
-  ];
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+  if (lang === 'KH') {
+    return {
+      text: '<b>សំណួរញឹកញាប់</b>\n\nសូមជ្រើសរើសប្រធានបទ។',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: 'កម្មសិទ្ធិជនបរទេស', callback_data: 'faq_1' }],
+          [{ text: 'ចំណាយផ្សេងៗ', callback_data: 'faq_2' }],
+          [{ text: 'ពន្ធ និងថ្លៃលើការជួល', callback_data: 'faq_3' }],
+          [{ text: 'ដំណើរការទិញ', callback_data: 'faq_4' }],
+          [{ text: 'ទិញពីក្រៅប្រទេស', callback_data: 'faq_5' }],
+          [{ text: 'ត្រឡប់ក្រោយ', callback_data: 'menu_main' }]
+        ]
+      }
+    };
+  }
+
+  return {
+    text: '<b>Common questions</b>\n\nPick a topic.',
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: 'Foreign ownership', callback_data: 'faq_1' }],
+        [{ text: 'Extra costs', callback_data: 'faq_2' }],
+        [{ text: 'Rental tax and fees', callback_data: 'faq_3' }],
+        [{ text: 'How buying works', callback_data: 'faq_4' }],
+        [{ text: 'Buying from abroad', callback_data: 'faq_5' }],
+        [{ text: 'Back', callback_data: 'menu_main' }]
+      ]
+    }
+  };
 }
 
 function getFaqTopicCard(topicId, lang) {
   const isJP = lang === 'JP';
+  const isKH = lang === 'KH';
+
   const topics = {
-    faq_1: {
-      text: isJP
-        ? '<b>外国人も所有できます</b>\n\n▫️ <b>階数：</b>地上階より上の部屋\n▫️ <b>外国人枠：</b>1棟の70%まで\n▫️ <b>権利証：</b>ストラタタイトルが必要\n\n<blockquote>土地は、外国人の名義では所有できません。</blockquote>\n詳しくはLINEでご相談ください。'
-        : '<b>Foreigners can own property</b>\n\n▫️ <b>Floor:</b> a unit above the ground floor\n▫️ <b>Foreign quota:</b> up to 70% of a building\n▫️ <b>Title:</b> a strata title is required\n\n<blockquote>Foreigners cannot own land in their own name.</blockquote>\nAsk Nick on Telegram for the details.'
-    },
-    faq_2: {
-      text: isJP
-        ? '<b>物件価格以外の費用</b>\n\n<b>購入時</b>\n▫️ <b>移転税：</b>4%\n▫️ <b>名義変更・登記手数料：</b>約$1,000〜\n\n<b>保有中（毎月・毎年）</b>\n▫️ <b>管理費：</b>約$1〜$2 / ㎡\n▫️ <b>固定資産税：</b>年0.1%（一定評価額以上）'
-        : '<b>Costs on top of the price</b>\n\n<b>At purchase</b>\n▫️ <b>Transfer tax:</b> 4%\n▫️ <b>Title registration:</b> around $1,000+\n\n<b>Ongoing</b>\n▫️ <b>Management fee:</b> about $1 to $2 / sqm\n▫️ <b>Property tax:</b> 0.1% yearly'
-    },
-    faq_3: {
-      text: isJP
-        ? '<b>賃貸収入にかかる税金</b>\n\n▫️ <b>非居住者源泉徴収税：</b>14%（賃料収入に対して）\n▫️ <b>管理委託手数料：</b>賃料の約8〜10%\n\n<blockquote>手取り利回り（ネット）で比較することをお勧めします。</blockquote>'
-        : '<b>Taxes on rental income</b>\n\n▫️ <b>Non-resident withholding tax:</b> 14%\n▫️ <b>Management commission:</b> about 8% to 10%\n\n<blockquote>Always compare properties on net yield.</blockquote>'
-    },
-    faq_4: {
-      text: isJP
-        ? '<b>購入の流れ（完成物件）</b>\n\n① <b>物件選定：</b>条件に合うお部屋を確認\n② <b>手付金支払い：</b>予約金（約$1,000〜$2,000）で部屋を確保\n③ <b>売買契約締結：</b>原本書類に署名\n④ <b>残金決済・引渡し：</b>名義変更を行い完了'
-        : '<b>How buying works</b>\n\n① <b>Selection:</b> choose your verified unit\n② <b>Deposit:</b> reservation deposit ($1,000 to $2,000)\n③ <b>Contract:</b> sign the original agreements\n④ <b>Settlement & Handover:</b> transfer title and receive keys'
-    },
-    faq_5: {
-      text: isJP
-        ? '<b>海外からでも購入できます</b>\n\n① <b>オンライン：</b>物件選び、ご相談、送金まで\n② <b>契約書：</b>原本に手書きで署名（電子署名は不可）\n③ <b>国際宅配便：</b>DHLなどで原本を送り、デベロッパーや売主も署名します\n\n<blockquote>委任状による購入も可能ですが、手続きが複雑になります。</blockquote>'
-        : '<b>You can buy from abroad</b>\n\n① <b>Online:</b> choosing the unit, questions and transfers\n② <b>Contract:</b> signed by hand on the originals (no e-signature)\n③ <b>Courier:</b> originals go by DHL, and developer or seller signs\n\n<blockquote>A power of attorney is possible, but more involved.</blockquote>'
-    }
+    faq_1: isJP
+      ? '<b>外国人も所有できます</b>\n\n▫️ <b>階数：</b>地上階より上の部屋\n▫️ <b>外国人枠：</b>1棟の70%まで\n▫️ <b>権利証：</b>ストラタタイトルが必要\n\n<blockquote>土地は、外国人の名義では所有できません。</blockquote>\n詳しくはLINEでご相談ください。'
+      : (isKH
+          ? '<b>ជនបរទេសអាចកាន់កាប់អចលនទ្រព្យបាន</b>\n\n▫️ <b>ជាន់៖</b> ចាប់ពីជាន់ទី ១ ឡើងទៅ (ក្រៅពីជាន់ផ្ទាល់ដី)\n▫️ <b>កូតាជនបរទេស៖</b> មិនលើស 70% ក្នុងមួយអគារ\n▫️ <b>ប្លង់៖</b> ត្រូវមាន Strata Title\n\n<blockquote>ជនបរទេសមិនអាចកាន់កាប់ដីក្រោមឈ្មោះខ្លួនបានទេ។</blockquote>\nសូមសាកសួរ Nick តាម Telegram សម្រាប់ព័ត៌មានលម្អិត។'
+          : '<b>Foreigners can own property</b>\n\n▫️ <b>Floor:</b> a unit above the ground floor\n▫️ <b>Foreign quota:</b> up to 70% of a building\n▫️ <b>Title:</b> a strata title is required\n\n<blockquote>Foreigners cannot own land in their own name.</blockquote>\nAsk Nick on Telegram for the details.'),
+    faq_2: isJP
+      ? '<b>物件価格以外の費用</b>\n\n<b>購入時</b>\n▫️ <b>移転税：</b>4%\n▫️ <b>弁護士：</b>500ドル※\n▫️ <b>所有権移転の手続き費用：</b>物件による\n\n<b>保有中</b>\n▫️ <b>固定資産税：</b>年0.1%（評価額のうち約2万5,000ドルを超える部分）\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>賃貸収入の税金：</b>海外在住14%、居住者10%\n\n<b>売却時</b>\n▫️ <b>キャピタルゲイン税：</b>売却益の20%（2027年1月から開始予定、変更の可能性あり）\n\n<i>※カンボジアでの一般的な費用です。弁護士によって異なり、日本人弁護士の場合は高くなります。</i>\n\n<blockquote>予約金と頭金は、物件価格に含まれます。追加の費用ではありません。</blockquote>\n移転税をデベロッパーが負担するキャンペーンもあります。金額は物件ごとに確認してお伝えします。'
+      : (isKH
+          ? '<b>ចំណាយផ្សេងៗ</b>\n\n<b>ពេលទិញ</b>\n▫️ <b>ពន្ធផ្ទេរកម្មសិទ្ធិ៖</b> 4%\n▫️ <b>មេធាវី៖</b> 500 ដុល្លារ*\n▫️ <b>ថ្លៃផ្ទេរកម្មសិទ្ធិ៖</b> អាស្រ័យលើគម្រោង\n\n<b>ពេលកាន់កាប់</b>\n▫️ <b>ពន្ធលើអចលនទ្រព្យ៖</b> 0.1% ក្នុងមួយឆ្នាំ លើតម្លៃលើសពីប្រហែល 25,000 ដុល្លារ\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ពន្ធលើចំណូលជួល៖</b> 14% បើរស់នៅក្រៅប្រទេស និង 10% បើរស់នៅក្នុងប្រទេស\n\n<blockquote>ប្រាក់កក់ និងប្រាក់បង់ដំបូង ជាផ្នែកនៃតម្លៃ មិនមែនជាចំណាយបន្ថែមទេ។</blockquote>'
+          : '<b>Costs beyond the price</b>\n\n<b>When you buy</b>\n▫️ <b>Transfer tax:</b> 4%\n▫️ <b>Lawyer:</b> $500*\n▫️ <b>Title transfer fee:</b> depends on the project\n\n<b>While you own it</b>\n▫️ <b>Property tax:</b> 0.1% a year on the value above about $25,000\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Rental income tax:</b> 14% if you live abroad, 10% if resident\n\n<b>When you sell</b>\n▫️ <b>Capital gains tax:</b> 20% of the gain, scheduled from January 2027, may change\n\n<i>*The usual fee in Cambodia. It depends on the lawyer, and a foreign lawyer may cost more.</i>\n\n<blockquote>The booking fee and down payment are part of the price, not extra costs.</blockquote>\nSome developers pay the transfer tax as a promotion. Nick confirms the figures for each project.'),
+    faq_3: isJP
+      ? '<b>家賃から引かれるもの</b>\n\n▫️ <b>税金：</b>海外在住14%、居住者10%\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>空室：</b>年に約10%を見込みます\n\n<blockquote>手取り ＝ 家賃 － 税金 － 賃貸管理費 － 建物の管理費 － 空室</blockquote>\n実際の物件での試算はLINEでどうぞ。'
+      : (isKH
+          ? '<b>អ្វីដែលកាត់ពីថ្លៃជួល</b>\n\n▫️ <b>ពន្ធ៖</b> 14% បើរស់នៅក្រៅប្រទេស និង 10% បើជានិវាសនជន\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ខែទំនេរ៖</b> ប្រហែល 10% ក្នុងមួយឆ្នាំ\n\n<blockquote>ចំណូលសុទ្ធ = ថ្លៃជួល − ពន្ធ − ថ្លៃគ្រប់គ្រងការជួល − ថ្លៃគ្រប់គ្រងអគារ − ខែទំនេរ</blockquote>'
+          : '<b>What comes off the rent</b>\n\n▫️ <b>Tax:</b> 14% if you live abroad, 10% if resident\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Empty months:</b> plan for about 10% a year\n\n<blockquote>What you keep = rent minus tax, rental management, building management and empty months</blockquote>\nAsk Nick for an estimate on a real unit.'),
+    faq_4: isJP
+      ? '<b>購入の流れ（6ステップ）</b>\n\n① <b>予約：</b>予約金 500ドルから2,000ドル\n② <b>頭金と契約：</b>価格の20%から30%\n③ <b>分割払い：</b>建設中に支払い\n④ <b>残金：</b>引き渡し時に支払い（割合は物件によります）\n⑤ <b>引き渡し：</b>部屋を点検して鍵を受け取り\n⑥ <b>登記：</b>ご本人の名義に\n\n<blockquote>手順はほぼ共通です。違うのは、各段階の金額と期間です。</blockquote>\n物件ごとの支払い計画はLINEでお伝えします。'
+      : (isKH
+          ? '<b>ដំណើរការទិញ (៦ ជំហាន)</b>\n\n① <b>ប្រាក់កក់៖</b> 500 ~ 2,000 ដុល្លារ\n② <b>ប្រាក់បង់ដំបូង និងកិច្ចសន្យា៖</b> 20% ~ 30% នៃតម្លៃ\n③ <b>បង់រំលោះ៖</b> ក្នុងអំឡុងពេលសាងសង់\n④ <b>ប្រាក់នៅសល់៖</b> ចំនួនប្រាក់នៅសល់ បង់ពេលប្រគល់\n⑤ <b>ការប្រគល់៖</b> ពិនិត្យបន្ទប់ ហើយទទួលកូនសោ\n⑥ <b>ប្លង់៖</b> ចុះបញ្ជីផ្ទេរកម្មសិទ្ធិក្នុងនាមរបស់អ្នក\n\n<blockquote>ដំណាក់កាលជាទូទៅដូចគ្នា។ អ្វីដែលខុសគ្នា គឺចំនួនទឹកប្រាក់ និងពេលវេលានៃការបង់។</blockquote>'
+          : '<b>The buying process: 6 steps</b>\n\n① <b>Booking:</b> fee of $500 to $2,000\n② <b>Down payment and contract:</b> 20% to 30%\n③ <b>Instalments:</b> during construction\n④ <b>Balance:</b> paid at handover (the share depends on the project)\n⑤ <b>Handover:</b> inspect the unit, collect the keys\n⑥ <b>Title:</b> registered in your name\n\n<blockquote>The steps are almost always the same. What changes is the amount and timing of each payment.</blockquote>\nAsk Nick for the plan of a specific project.'),
+    faq_5: isJP
+      ? '<b>海外からでも購入できます</b>\n\n① <b>オンライン：</b>物件選び、ご相談、送金まで\n② <b>契約書：</b>原本に手書きで署名（電子署名は不可）\n③ <b>国際宅配便：</b>DHLなどで原本を送り、デベロッパーや売主も署名します\n\n<blockquote>委任状による購入も可能ですが、手続きが複雑になります。</blockquote>\n価格と家賃は、通常、米ドルで取引されます。'
+      : (isKH
+          ? '<b>អាចទិញពីក្រៅប្រទេសបាន</b>\n\n① <b>តាមអនឡាញ៖</b> ជ្រើសបន្ទប់ សួរព័ត៌មាន និងផ្ទេរប្រាក់\n② <b>កិច្ចសន្យា៖</b> ចុះហត្ថលេខាដៃលើច្បាប់ដើម (មិនអាចចុះហត្ថលេខាអេឡិចត្រូនិកបានទេ)\n③ <b>ផ្ញើតាម DHL៖</b> ផ្ញើច្បាប់ដើម ហើយអ្នកលក់ ឬអ្នកអភិវឌ្ឍនឹងចុះហត្ថលេខាដែរ\n\n<blockquote>អាចប្រើលិខិតប្រគល់សិទ្ធិបាន ប៉ុន្តែដំណើរការអាចនឹងស្មុគស្មាញជាង។</blockquote>'
+          : '<b>You can buy from abroad</b>\n\n① <b>Online:</b> choosing the unit, questions and transfers\n② <b>Contract:</b> signed by hand on the originals (no digital signature)\n③ <b>Courier:</b> originals go by DHL or similar, and the developer or seller signs them too\n\n<blockquote>A power of attorney is also possible, but the process is more involved.</blockquote>\nPrices and rents are usually in US dollars.')
   };
 
-  const item = topics[topicId] || topics.faq_1;
+  const text = topics[topicId] || topics.faq_1;
   const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickに相談 ↗' : 'Message Nick on Telegram ↗';
+  const contactText = isJP ? 'LINEでNickに相談 ↗' : (isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗');
 
   const inline_keyboard = [
     [{ text: contactText, url: contactUrl }],
-    [{ text: isJP ? 'よくある質問' : 'Common questions', callback_data: 'faq_menu' }],
-    [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
+    [{ text: isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions'), callback_data: 'faq_menu' }],
+    [{ text: isJP ? '戻る' : (isKH ? 'ត្រឡប់ក្រោយ' : 'Back'), callback_data: 'menu_main' }]
   ];
 
-  return { text: item.text, reply_markup: { inline_keyboard: inline_keyboard } };
+  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
 
-// ── 11. GUIDE DISPATCH HELPERS ────────────────────────────────
+// ── 12. GUIDE DISPATCH HELPERS ────────────────────────────────
 
 function sendGuidePdf(chatId, lang, token) {
   const isJP = lang === 'JP';
+  const isKH = lang === 'KH';
   const cacheKey = isJP ? 'jp' : 'en';
   const fileId = GUIDE_FILE_IDS[cacheKey];
 
   const caption = isJP
-    ? '📖 <b>購入手順・諸費用ガイド（PDF）</b>\n\nカンボジア不動産を購入する前に知っておくべき5つの要点（所有権・税金・購入手順など）をまとめた公式ガイドです。'
-    : '📖 <b>Buyer Guide (PDF)</b>\n\n5 things you need to know before buying in Cambodia (ownership, extra costs, rental tax, buying process, and buying from abroad).';
+    ? '📖 <b>購入手順・諸費用ガイド（PDF）</b>\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。'
+    : (isKH
+        ? '📖 <b>សៀវភៅណែនាំការទិញខុនដូ (PDF)</b>\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។'
+        : '📖 <b>5 things to know before you buy (2026)</b>\nQuestions? Message Nick on Telegram. He replies within 1 business day.');
 
   const contactBtn = isJP
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
-    : { text: 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
+    : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
 
   const replyMarkup = {
     inline_keyboard: [
       [contactBtn],
-      [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
+      [{ text: isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu'), callback_data: 'menu_main' }]
     ]
   };
 
@@ -1213,7 +1612,7 @@ function sendGuidePdf(chatId, lang, token) {
   });
 }
 
-// ── 12. INVENTORY & SEARCH LOGIC ──────────────────────────────
+// ── 13. INVENTORY & SEARCH LOGIC ──────────────────────────────
 
 function filterInventory(state) {
   const isRent = state.type === 'Rent';
@@ -1312,7 +1711,7 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
-// ── 13. USER STATE & SECRETS ──────────────────────────────────
+// ── 14. USER STATE & SECRETS ──────────────────────────────────
 
 function getBotToken() {
   return PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN');
@@ -1325,7 +1724,7 @@ function getUserLang(chatId) {
 
 function setUserLang(chatId, lang) {
   const cache = CacheService.getScriptCache();
-  cache.put('lang_' + chatId, lang, 21600); // 6 hours
+  cache.put('lang_' + chatId, lang, 21600);
 }
 
 function getUserSearchState(chatId) {
@@ -1343,7 +1742,27 @@ function setUserSearchState(chatId, state) {
   cache.put('srch_' + chatId, JSON.stringify(state), 3600);
 }
 
-// ── 14. TELEGRAM API CLIENT ───────────────────────────────────
+function getUserMode(chatId) {
+  const cache = CacheService.getScriptCache();
+  const raw = cache.get('mode_' + chatId);
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function setUserMode(chatId, obj) {
+  const cache = CacheService.getScriptCache();
+  cache.put('mode_' + chatId, JSON.stringify(obj), 1800);
+}
+
+function clearUserMode(chatId) {
+  const cache = CacheService.getScriptCache();
+  cache.remove('mode_' + chatId);
+}
+
+// ── 15. TELEGRAM API CLIENT ───────────────────────────────────
 
 function sendTelegram(method, token, payload) {
   try {
@@ -1371,25 +1790,6 @@ function editTelegram(chatId, messageId, token, text, replyMarkup) {
     disable_web_page_preview: true,
     reply_markup: replyMarkup
   });
-}
-
-// ── 15. ONE-TAP SETUP / WEBHOOK MANAGEMENT ────────────────────
-
-function setWebhookUrl() {
-  const token = getBotToken();
-  const webAppUrl = ScriptApp.getService().getUrl();
-  if (!token || !webAppUrl) {
-    Logger.log('Missing TELEGRAM_BOT_TOKEN or Web App deployment.');
-    return;
-  }
-  const res = sendTelegram('setWebhook', token, { url: webAppUrl });
-  Logger.log('setWebhook Result: ' + JSON.stringify(res));
-}
-
-function deleteWebhookUrl() {
-  const token = getBotToken();
-  const res = sendTelegram('deleteWebhook', token, {});
-  Logger.log('deleteWebhook Result: ' + JSON.stringify(res));
 }
 
 // ── 16. EMBEDDED VERIFIED INVENTORY ───────────────────────────
