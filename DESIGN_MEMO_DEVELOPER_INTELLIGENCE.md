@@ -80,3 +80,16 @@
 3. **Secrets & Bot Tokens = Never in GitHub or Google Drive**
    - Local bot credentials live strictly in `~/.phc-secrets/*`.
    - Cloud bot credentials (`TELEGRAM_BOT_TOKEN`, `SPREADSHEET_ID`) live strictly inside Google Apps Script **Project Settings > Script Properties**.
+
+---
+
+## 4. End-of-Day Progress & Parked Decisions (Dec 1, 2026)
+
+- **Live End-to-End Stack Verified:**
+  - `@Nick_REAKH_Bot` (`NickReakhBot_Cloud.gs`, Version 13) ↔ **PHC Master Inventory & Leads** Google Sheet (`Overview`, 11-column `Leads`, 10-column `Visitors`, and 7 project tabs `TS7..MVT6` holding 878 units) ↔ **Google Calendar** (`[Tour - Pending]` live busy/free checks + recommendations) ↔ **`nickcambodia.com/vip-desk/`** (15s cold-start fetch timeout + `localStorage` cache + Vercel CSP/security headers).
+  - Direct unit lookup (`5X1`) + 1-tap admin status updates (`Set Available`, `Set Reserved`, `Set Sold`) with Telegram toast feedback verified live.
+  - Visitor demography (`Menu Lang`, Telegram `App Lang`) and traffic source attribution (`?start=youtube`, `?start=website`, etc.) verified live with `/stats` founder summary.
+- **Explicitly Parked Decisions (Nick, Dec 1, 2026):**
+  - **Video call Meet link automation:** Kept `CalendarApp` fallback (manual Meet/Zoom link takes ~1 minute when Nick confirms with the client).
+  - **Gmail `hello@nickcambodia.com` Send-Mail-As (Resend SMTP):** Confirmed free ($0 within Resend 3,000/mo free tier) and safe (`Sending access` scoped to `nickcambodia.com`); parked until incoming email replies grow (steps saved in `NICK_Website/00_README_START_HERE.md`).
+  - **Team Group alerts (`TEAM_GROUP_CHAT_ID`) & `/projects` 1-tap unit buttons:** Parked until current live lead flow builds steady volume.
