@@ -87,7 +87,9 @@ function handleUpdate(update) {
     const userLang = getUserLang(chatId);
 
     if (String(chatId) !== String(NICK_CHAT_ID)) {
-      trackVisitorToSheet(chatId, msg.from || {}, userLang, text ? text.slice(0, 60) : '[Media]');
+      const startMatch = text.match(/^\\/start(?:@[A-Za-z0-9_]+)?\\s+([A-Za-z0-9_-]{1,32})/i);
+      const startSource = startMatch ? startMatch[1].toLowerCase() : '';
+      trackVisitorToSheet(chatId, msg.from || {}, userLang, text ? text.slice(0, 60) : '[Media]', startSource);
     }
     handleMessage(chatId, text, senderName, userName, userLang, token, msg);
     return;
@@ -106,7 +108,10 @@ function handleUpdate(update) {
     CURRENT_MSG_IS_MEDIA = Boolean(msg && (msg.photo || msg.document));
 
     if (String(userId) !== String(NICK_CHAT_ID) && String(chatId) !== String(NICK_CHAT_ID)) {
-      trackVisitorToSheet(chatId || userId, user, userLang, summarizeVisitorAction(dataStr));
+      const effectiveLang = (dataStr.indexOf('set_lang_') === 0 || dataStr.indexOf('lang_set_') === 0)
+        ? dataStr.replace('set_lang_', '').replace('lang_set_', '').toUpperCase()
+        : userLang;
+      trackVisitorToSheet(chatId || userId, user, effectiveLang, summarizeVisitorAction(dataStr), '');
     }
     handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token);
     CURRENT_MSG_IS_MEDIA = false;
@@ -1943,11 +1948,32 @@ function ensureLeadsSheet(ss) {
 
 function ensureVisitorsSheet(ss) {
   let tab = ss.getSheetByName('Visitors');
+  const headers = [[
+    'Chat ID', 'Client / Handle', 'Telegram Link', 'Menu Lang', 'App Lang', 'Source', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps'
+  ]];
   if (!tab) {
     tab = ss.insertSheet('Visitors');
-    tab.getRange(1, 1, 1, 8).setValues([[
-      'Chat ID', 'Client / Handle', 'Telegram Link', 'Language', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps'
-    ]]).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    tab.getRange(1, 1, 1, 10).setValues(headers)
+      .setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    tab.setFrozenRows(1);
+    return tab;
+  }
+
+  // Safely upgrade legacy 8-column Visitors sheet if present
+  const col5Header = String(tab.getRange(1, 5, 1, 1).getValues()[0][0] || '').trim();
+  if (col5Header === 'First Seen (PP)') {
+    const lastRow = tab.getLastRow();
+    if (lastRow >= 2) {
+      const oldRows = tab.getRange(2, 1, lastRow - 1, 8).getValues();
+      const upgraded = oldRows.map(function(r) {
+        return [r[0], r[1], r[2], r[3] || 'EN', 'unknown', 'direct', r[4], r[5], r[6], r[7]];
+      });
+      tab.clear();
+      tab.getRange(1, 1, 1, 10).setValues(headers).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+      tab.getRange(2, 1, upgraded.length, 10).setValues(upgraded);
+    } else {
+      tab.getRange(1, 1, 1, 10).setValues(headers).setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
+    }
     tab.setFrozenRows(1);
   }
   return tab;
@@ -1970,7 +1996,7 @@ function summarizeVisitorAction(dataStr) {
   return s.slice(0, 50);
 }
 
-function trackVisitorToSheet(chatId, userObj, lang, actionLabel) {
+function trackVisitorToSheet(chatId, userObj, lang, actionLabel, startSource) {
   try {
     const cid = String(chatId || '').trim();
     if (!cid || cid === String(NICK_CHAT_ID)) return false;
@@ -1979,8 +2005,12 @@ function trackVisitorToSheet(chatId, userObj, lang, actionLabel) {
     const tab = ensureVisitorsSheet(ss);
     const idObj = formatClientIdentity(userObj);
     const stamp = nowPhnomPenhStamp();
+    const appLang = String((userObj && userObj.language_code) || 'unknown').trim().toLowerCase() || 'unknown';
+    const cleanNewSrc = String(startSource || '').trim().toLowerCase();
 
     const cache = CacheService.getScriptCache();
+    if (cleanNewSrc) cache.put('src_' + cid, cleanNewSrc, 21600);
+
     const cacheKey = 'vis_row_' + cid;
     let cachedInfo = null;
     const rawCache = cache.get(cacheKey);
@@ -1991,6 +2021,7 @@ function trackVisitorToSheet(chatId, userObj, lang, actionLabel) {
     let rowNum = -1;
     let firstSeen = stamp;
     let prevTaps = 0;
+    let savedSource = 'direct';
 
     if (cachedInfo && cachedInfo.row >= 2) {
       const checkId = String(tab.getRange(cachedInfo.row, 1, 1, 1).getValues()[0][0] || '').trim();
@@ -1998,34 +2029,39 @@ function trackVisitorToSheet(chatId, userObj, lang, actionLabel) {
         rowNum = cachedInfo.row;
         firstSeen = cachedInfo.firstSeen || stamp;
         prevTaps = Number(cachedInfo.taps || 0);
+        savedSource = cachedInfo.source || 'direct';
       }
     }
 
     if (rowNum === -1) {
       const lastRow = tab.getLastRow();
       if (lastRow >= 2) {
-        const ids = tab.getRange(2, 1, lastRow - 1, 8).getValues();
+        const ids = tab.getRange(2, 1, lastRow - 1, 10).getValues();
         for (let r = 0; r < ids.length; r++) {
           if (String(ids[r][0] || '').trim() === cid) {
             rowNum = r + 2;
-            firstSeen = ids[r][4] || stamp;
-            prevTaps = Number(ids[r][7] || 0);
+            savedSource = String(ids[r][5] || 'direct').trim() || 'direct';
+            firstSeen = ids[r][6] || stamp;
+            prevTaps = Number(ids[r][9] || 0);
             break;
           }
         }
       }
     }
 
+    const finalSource = cleanNewSrc || savedSource || 'direct';
+    cache.put('src_' + cid, finalSource, 21600);
+
     const nextTaps = prevTaps + 1;
     if (rowNum !== -1) {
-      tab.getRange(rowNum, 2, 1, 7).setValues([[
-        idObj.label, idObj.tgLink, lang || 'EN', firstSeen, stamp, actionLabel || '', nextTaps
+      tab.getRange(rowNum, 2, 1, 9).setValues([[
+        idObj.label, idObj.tgLink, lang || 'EN', appLang, finalSource, firstSeen, stamp, actionLabel || '', nextTaps
       ]]);
-      cache.put(cacheKey, JSON.stringify({ row: rowNum, firstSeen: firstSeen, taps: nextTaps }), 21600);
+      cache.put(cacheKey, JSON.stringify({ row: rowNum, firstSeen: firstSeen, taps: nextTaps, source: finalSource }), 21600);
     } else {
-      tab.appendRow([cid, idObj.label, idObj.tgLink, lang || 'EN', stamp, stamp, actionLabel || '', 1]);
+      tab.appendRow([cid, idObj.label, idObj.tgLink, lang || 'EN', appLang, finalSource, stamp, stamp, actionLabel || '', 1]);
       const newRow = tab.getLastRow();
-      cache.put(cacheKey, JSON.stringify({ row: newRow, firstSeen: stamp, taps: 1 }), 21600);
+      cache.put(cacheKey, JSON.stringify({ row: newRow, firstSeen: stamp, taps: 1, source: finalSource }), 21600);
     }
     return true;
   } catch (e) {
@@ -2042,8 +2078,15 @@ function logLeadToSheet(flow, userOrName, chatId, lang, details, timeline) {
     const idObj = formatClientIdentity(userOrName);
     const stamp = nowPhnomPenhStamp();
     const defaultAgent = lang === 'JP' ? 'Nick' : 'Unassigned';
+    const src = CacheService.getScriptCache().get('src_' + String(chatId)) || '';
+    const appLang = (userOrName && typeof userOrName === 'object' && userOrName.language_code)
+      ? String(userOrName.language_code).toLowerCase()
+      : '';
+    const noteParts = [];
+    if (src && src !== 'direct') noteParts.push('Source: ' + src);
+    if (appLang) noteParts.push('App: ' + appLang);
     tab.appendRow([
-      stamp, flow, idObj.label, idObj.tgLink, String(chatId), lang || 'EN', details || '', timeline || '', 'New', defaultAgent, ''
+      stamp, flow, idObj.label, idObj.tgLink, String(chatId), lang || 'EN', details || '', timeline || '', 'New', defaultAgent, noteParts.join(' · ')
     ]);
     return true;
   } catch (e) {
@@ -2194,10 +2237,12 @@ function handleAdminSheetCommand(chatId, rawText, token) {
     const leadsTab = ensureLeadsSheet(ss);
 
     let totalVis = 0, visEN = 0, visJP = 0, visKH = 0, active7d = 0;
+    const appLangCounts = {};
+    const sourceCounts = {};
     const sevenDaysAgoMs = Date.now() - (7 * 24 * 60 * 60 * 1000);
     const visLastRow = visTab.getLastRow();
     if (visLastRow >= 2) {
-      const visRows = visTab.getRange(2, 1, visLastRow - 1, 8).getValues();
+      const visRows = visTab.getRange(2, 1, visLastRow - 1, 10).getValues();
       for (let i = 0; i < visRows.length; i++) {
         if (!String(visRows[i][0] || '').trim()) continue;
         totalVis++;
@@ -2205,13 +2250,28 @@ function handleAdminSheetCommand(chatId, rawText, token) {
         if (l === 'JP') visJP++;
         else if (l === 'KH') visKH++;
         else visEN++;
-        const activeStr = String(visRows[i][5] || '').trim();
+        const al = String(visRows[i][4] || 'unknown').toLowerCase();
+        appLangCounts[al] = (appLangCounts[al] || 0) + 1;
+        const src = String(visRows[i][5] || 'direct').toLowerCase();
+        sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+        const activeStr = String(visRows[i][7] || '').trim();
         if (activeStr) {
           const parsedMs = Date.parse(activeStr.replace(' ', 'T') + '+07:00');
           if (!isNaN(parsedMs) && parsedMs >= sevenDaysAgoMs) active7d++;
         }
       }
     }
+
+    const appLangTop = Object.keys(appLangCounts)
+      .sort(function(a, b) { return appLangCounts[b] - appLangCounts[a]; })
+      .slice(0, 5)
+      .map(function(k) { return escapeHtml(k) + ' (' + appLangCounts[k] + ')'; })
+      .join(' · ');
+    const srcTop = Object.keys(sourceCounts)
+      .sort(function(a, b) { return sourceCounts[b] - sourceCounts[a]; })
+      .slice(0, 5)
+      .map(function(k) { return escapeHtml(k) + ' (' + sourceCounts[k] + ')'; })
+      .join(' · ');
 
     let totalLeads = 0, waitingNew = 0, unassignedLeads = 0;
     const latestList = [];
@@ -2235,8 +2295,10 @@ function handleAdminSheetCommand(chatId, rawText, token) {
 
     const msgLines = [
       '📈 <b>BOT VISITORS &amp; LEADS</b>\\n',
-      '▫️ <b>Unique Visitors:</b> ' + totalVis + ' (EN: ' + visEN + ' · JP: ' + visJP + ' · KH: ' + visKH + ')',
+      '▫️ <b>Unique Visitors:</b> ' + totalVis + ' (Menu EN: ' + visEN + ' · JP: ' + visJP + ' · KH: ' + visKH + ')',
       '▫️ <b>Active Last 7 Days:</b> ' + active7d,
+      appLangTop ? ('▫️ <b>App Languages:</b> ' + appLangTop) : '▫️ <b>App Languages:</b> None yet',
+      srcTop ? ('▫️ <b>Sources:</b> ' + srcTop) : '▫️ <b>Sources:</b> None yet',
       '▫️ <b>Total Inquiries:</b> ' + totalLeads,
       '▫️ <b>Waiting Reply (New):</b> ' + waitingNew + ' (' + unassignedLeads + ' unassigned)'
     ];

@@ -72,22 +72,24 @@ function setupAllProjectTabs() {
     leadsTab.setColumnWidth(11, 220);
   }
 
-  // 1B. Setup Visitors Analytics tab (8 columns, unique non-Nick bot visitors)
+  // 1B. Setup Visitors Analytics tab (10 columns, unique non-Nick bot visitors + demography/source)
   let visitorsTab = ss.getSheetByName('Visitors');
   if (!visitorsTab) {
     visitorsTab = ss.insertSheet('Visitors');
-    const visHeaders = [['Chat ID', 'Client / Handle', 'Telegram Link', 'Language', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps']];
-    visitorsTab.getRange(1, 1, 1, 8).setValues(visHeaders)
+    const visHeaders = [['Chat ID', 'Client / Handle', 'Telegram Link', 'Menu Lang', 'App Lang', 'Source', 'First Seen (PP)', 'Last Active (PP)', 'Last Action', 'Total Taps']];
+    visitorsTab.getRange(1, 1, 1, 10).setValues(visHeaders)
       .setBackground('#1F5641').setFontColor('#FFFFFF').setFontWeight('bold');
     visitorsTab.setFrozenRows(1);
     visitorsTab.setColumnWidth(1, 105);
     visitorsTab.setColumnWidth(2, 160);
     visitorsTab.setColumnWidth(3, 175);
-    visitorsTab.setColumnWidth(4, 75);
-    visitorsTab.setColumnWidth(5, 140);
-    visitorsTab.setColumnWidth(6, 140);
-    visitorsTab.setColumnWidth(7, 220);
-    visitorsTab.setColumnWidth(8, 90);
+    visitorsTab.setColumnWidth(4, 80);
+    visitorsTab.setColumnWidth(5, 85);
+    visitorsTab.setColumnWidth(6, 115);
+    visitorsTab.setColumnWidth(7, 140);
+    visitorsTab.setColumnWidth(8, 140);
+    visitorsTab.setColumnWidth(9, 210);
+    visitorsTab.setColumnWidth(10, 85);
   }
 
   // 2. Setup Overview tab
