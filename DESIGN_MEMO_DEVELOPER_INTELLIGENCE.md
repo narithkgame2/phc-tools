@@ -63,3 +63,20 @@
 
 ### 4. Live Developer Inventory Sync Webhooks
 - **Opportunity:** Connect unit status updates (`available` vs `sold`) directly to Google Sheets or developer spreadsheets so price or inventory changes update automatically without editing JSON files.
+
+---
+
+## 3. Storage & Single Source of Truth Architecture (Settled Dec 1, 2026)
+
+1. **GitHub = Code & Websites Only**
+   - `narithkgame2/phc-tools` (`phc-tools/`: Telegram bots, Sales Desk HTML, Apps Script repo copies)
+   - `narithkgame2/phc-website` (`phc-website/`: `propertyhubcambodia.com`, auto-deploys via Vercel)
+   - `narithkgame2/nickcambodia` (`~/Documents/GitHub/nickcambodia`: `nickcambodia.com` + `vip-desk/`, auto-deploys via Vercel)
+   - **Rule:** Never rely on Google Drive sync as the primary home for code edits (`git` conflicts / duplicate files). Always commit and push code changes to GitHub.
+2. **Google Sheets & Google Drive = Live Business Operations & Documents**
+   - Master Google Sheet (`PHC_Project_Tabs_Setup.gs`): `Overview`, `Leads`, and 1 tab per project (`TS7..MVT6`, 878 units).
+   - **Single Source of Truth Rule:** Only the Google Sheet (or Nick's admin-only bot commands `/sold`, `/reserve`, `/available`) writes status changes. Both `@Nick_REAKH_Bot` (`/projects`) and the VIP Sales Desk (`?action=inventory` read-only JSON feed) read live availability from Google Sheets rather than maintaining competing copies.
+   - PDFs, developer price list flyers, contracts, and guides stay organized in Google Drive.
+3. **Secrets & Bot Tokens = Never in GitHub or Google Drive**
+   - Local bot credentials live strictly in `~/.phc-secrets/*`.
+   - Cloud bot credentials (`TELEGRAM_BOT_TOKEN`, `SPREADSHEET_ID`) live strictly inside Google Apps Script **Project Settings > Script Properties**.

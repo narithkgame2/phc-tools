@@ -40,6 +40,12 @@ let CURRENT_MSG_IS_MEDIA = false;
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
 
 function doGet(e) {
+  const action = e && e.parameter && e.parameter.action ? String(e.parameter.action).toLowerCase() : '';
+  if (action === 'inventory') {
+    const projectParam = e && e.parameter && e.parameter.project ? String(e.parameter.project).toLowerCase() : '';
+    return ContentService.createTextOutput(JSON.stringify(getLiveInventoryJson(projectParam)))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   return ContentService.createTextOutput(JSON.stringify({
     status: 'online',
     service: '@Nick_REAKH_Bot Cloud Engine',
@@ -1921,7 +1927,47 @@ function clearAllSheetCaches() {
   const slugs = Object.keys(SHEET_PROJECT_TABS);
   for (let i = 0; i < slugs.length; i++) {
     cache.remove('sh_stats_' + slugs[i]);
+    cache.remove('sh_map_' + slugs[i]);
   }
+}
+
+function getLiveInventoryJson(projectSlug) {
+  const ss = getTargetSpreadsheet();
+  if (!ss) {
+    return { ok: true, source: 'fallback', updatedAt: new Date().toISOString(), projects: {} };
+  }
+  const cache = CacheService.getScriptCache();
+  const slugs = projectSlug && SHEET_PROJECT_TABS[projectSlug] ? [projectSlug] : Object.keys(SHEET_PROJECT_TABS);
+  const out = {};
+
+  for (let s = 0; s < slugs.length; s++) {
+    const slug = slugs[s];
+    const cacheKey = 'sh_map_' + slug;
+    const cached = cache.get(cacheKey);
+    if (cached) {
+      try { out[slug] = JSON.parse(cached); continue; } catch (e) {}
+    }
+    const resolved = resolveProjectTab(ss, slug);
+    const map = {};
+    if (resolved) {
+      const sheet = resolved.sheet;
+      const lastRow = sheet.getLastRow();
+      if (lastRow >= 2) {
+        const vals = sheet.getRange(2, 1, lastRow - 1, 11).getValues();
+        for (let r = 0; r < vals.length; r++) {
+          const code = String(vals[r][0] || '').trim().toUpperCase();
+          if (!code) continue;
+          const stRaw = String(vals[r][10] || 'Available').trim().toLowerCase();
+          if (stRaw.indexOf('sold') !== -1) map[code] = 'sold';
+          else if (stRaw.indexOf('reserv') !== -1 || stRaw.indexOf('hold') !== -1) map[code] = 'reserved';
+        }
+      }
+    }
+    cache.put(cacheKey, JSON.stringify(map), 60);
+    out[slug] = map;
+  }
+
+  return { ok: true, source: 'google-sheet', updatedAt: new Date().toISOString(), projects: out };
 }
 
 function handleAdminSheetCommand(chatId, rawText, token) {

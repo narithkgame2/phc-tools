@@ -11305,7 +11305,35 @@
       function getImageSrc(img) {
         return img?.src || img?.dataUrl || "";
       }
+      const LIVE_SHEET_FEED_URL =
+        "https://script.google.com/macros/s/AKfycbwgO7uw6eglEtEt8_EBfT_2krfwVd7fhyPtnE68ttZBzeU1SbhQKQTKYuxaGt72nibu/exec?action=inventory";
+      let LIVE_SHEET_STATUS = {};
+
+      async function syncInventoryFromSheetFeed() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const feedUrl = params.get("sheetUrl") || LIVE_SHEET_FEED_URL;
+          if (!feedUrl) return;
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+          const res = await fetch(feedUrl, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok && data.projects && Object.keys(data.projects).length > 0) {
+            LIVE_SHEET_STATUS = data.projects;
+            if (typeof renderInventory === "function") renderInventory();
+            if (typeof updateHealthPanel === "function") updateHealthPanel();
+          }
+        } catch (e) {}
+      }
+
       function getInventoryStatus(projectId, uid) {
+        const normUid = String(uid || "").trim().toUpperCase();
+        const sheetOverride =
+          LIVE_SHEET_STATUS?.[projectId]?.[normUid] ||
+          LIVE_SHEET_STATUS?.[projectId]?.[uid];
+        if (sheetOverride) return sheetOverride;
         return (
           getProjectCfg(projectId).inventoryStatus[uid] ||
           PROJECTS[projectId]?.defaultStatus?.[uid] ||
@@ -16378,6 +16406,7 @@ tr:nth-child(even) td{background:#faf8f4}
         $("handoverDate").value = ho.toISOString().slice(0, 7);
         bindCfgPreviewInputs();
         await lsLoad();
+        syncInventoryFromSheetFeed();
         ensureTransactionDefaults();
         updateRoiCostStatus();
         toggleROITimingMode();
