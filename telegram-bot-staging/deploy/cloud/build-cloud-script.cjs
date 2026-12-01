@@ -530,10 +530,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const unit = parts.slice(3).join('_') || 'PORTFOLIO';
 
     const timeMap = { '0900': '09:00', '1100': '11:00', '1400': '14:00', '1600': '16:00' };
-    const dayMapEN = { today: 'Today', tomorrow: 'Tomorrow', thisweek: 'This week' };
-    const dayMapJP = { today: '今日', tomorrow: '明日', thisweek: '今週中' };
     const timeLabel = timeMap[timeCode] || '09:00';
-    const dayLabel = (isJP ? dayMapJP[dayCode] : dayMapEN[dayCode]) || 'Today';
     const fmtLabel = fmt === 'video' ? (isJP ? 'ビデオ通話' : 'Video call') : (isJP ? 'プノンペン現地対面内覧' : 'In person in Phnom Penh');
 
     let displayName = unit;
@@ -541,17 +538,37 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     else if (unit === 'RENT') displayName = isJP ? 'プノンペン厳選賃貸物件' : 'Curated Rental Residences';
     else if (unit === 'SALE') displayName = isJP ? 'プノンペン厳選購入物件' : 'Curated Acquisition Condos';
 
+    const targetYmd = resolveTourDayYmd(dayCode);
+    const slotWindow = buildTourSlotWindow(targetYmd, timeCode);
+    const dayLabel = formatTourDayLabel(dayCode, targetYmd, isJP);
+
+    // Re-check Google Calendar availability before confirming (prevents double-booking)
+    if (slotWindow && !isTourSlotAvailable(slotWindow.start, slotWindow.end)) {
+      const recSlots = findNextOpenTourSlots(1, 4, fmt, unit, isJP);
+      const conflictText = isJP
+        ? '⚠️ <b>ご指定の日時（' + escapeHtml(dayLabel) + ' ' + timeLabel + '）は先約が入りました。</b>\\n\\n空きのある別の日時をお選びください：'
+        : '⚠️ <b>' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' is no longer available.</b>\\n\\nHere are the next available times:';
+      const altKeyboard = buildRecommendedSlotsKeyboard(recSlots, fmt, unit, isJP);
+      editTelegram(chatId, messageId, token, conflictText, altKeyboard);
+      return;
+    }
+
+    let calAdded = false;
+    if (String(userId) !== String(NICK_CHAT_ID) && slotWindow) {
+      calAdded = createPendingTourEvent(slotWindow.start, slotWindow.end, displayName, fmtLabel, user, userLang);
+    }
+
     const confirmText = isJP ?
       '✅ <b>内覧のご希望を受け付けました</b>\\n\\n' +
       '▫️ <b>形式：</b> ' + fmtLabel + '\\n' +
-      '▫️ <b>希望枠：</b> ' + dayLabel + ' ' + timeLabel + '（プノンペン時間）\\n' +
+      '▫️ <b>希望枠：</b> ' + escapeHtml(dayLabel) + ' ' + timeLabel + '（プノンペン時間）\\n' +
       '▫️ <b>対象：</b> ' + escapeHtml(displayName) + '\\n' +
       '▫️ <b>担当：</b> Nick (@Nick_REAKH)\\n\\n' +
       '<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\\n\\n' +
       'お急ぎの場合は、以下のボタンより直接ご連絡いただけます：' :
       '✅ <b>Tour requested</b>\\n\\n' +
       '▫️ <b>Format:</b> ' + fmtLabel + '\\n' +
-      '▫️ <b>Requested slot:</b> ' + dayLabel + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
+      '▫️ <b>Requested slot:</b> ' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
       '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\\n' +
       '▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\\n\\n' +
       '<blockquote>Nick confirms the exact time and replies within 1 business day.</blockquote>\\n\\n' +
@@ -574,9 +591,10 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW TOUR REQUEST</b>\\n\\n' +
           '▫️ <b>Client:</b> ' + escapeHtml(userName) + '\\n' +
-          '▫️ <b>Slot:</b> ' + dayLabel + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
+          '▫️ <b>Slot:</b> ' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
           '▫️ <b>Format:</b> ' + fmtLabel + '\\n' +
           '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\\n' +
+          (calAdded ? '▫️ <b>Calendar:</b> Added as [Tour - Pending]\\n' : '') +
           '▫️ <b>Status:</b> Reply within 1 business day',
         parse_mode: 'HTML'
       });
@@ -1462,22 +1480,49 @@ function getTourStep2(lang, fmt, unitRef) {
 function getTourStep3(lang, day, fmt, unitRef) {
   const isJP = lang === 'JP';
   const unit = unitRef || 'PORTFOLIO';
-  const text = isJP ?
-    '📅 <b>時間を選択</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\nご希望の時間帯をお選びください：' :
-    '📅 <b>Pick a time</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nSelect a time window:';
 
-  const inline_keyboard = [
-    [
-      { text: '09:00', callback_data: 'tour_time_0900_' + day + '_' + fmt + '_' + unit },
-      { text: '11:00', callback_data: 'tour_time_1100_' + day + '_' + fmt + '_' + unit }
-    ],
-    [
-      { text: '14:00', callback_data: 'tour_time_1400_' + day + '_' + fmt + '_' + unit },
-      { text: '16:00', callback_data: 'tour_time_1600_' + day + '_' + fmt + '_' + unit }
-    ],
-    [{ text: isJP ? '⬅ 戻る' : '⬅ Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]
-  ];
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+  if (day === 'thisweek') {
+    const weekSlots = findNextOpenTourSlots(1, 4, fmt, unit, isJP);
+    const text = isJP
+      ? '📅 <b>空き時間を選択</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n今週の予約可能な時間帯はこちらです：'
+      : '📅 <b>Pick an available time</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nNext open slots this week:';
+    return { text: text, reply_markup: buildRecommendedSlotsKeyboard(weekSlots, fmt, unit, isJP) };
+  }
+
+  const offset = day === 'tomorrow' ? 1 : 0;
+  const ymd = getPhnomPenhYmd(offset);
+  const dateStr = formatYmdIso(ymd);
+  const dayLabel = formatTourDayLabel(day, ymd, isJP);
+  const openSlots = getOpenSlotsForYmd(ymd);
+
+  if (openSlots.length > 0) {
+    const rows = [];
+    for (let i = 0; i < openSlots.length; i += 2) {
+      const row = [{
+        text: openSlots[i].label,
+        callback_data: 'tour_time_' + openSlots[i].code + '_' + dateStr + '_' + fmt + '_' + unit
+      }];
+      if (openSlots[i + 1]) {
+        row.push({
+          text: openSlots[i + 1].label,
+          callback_data: 'tour_time_' + openSlots[i + 1].code + '_' + dateStr + '_' + fmt + '_' + unit
+        });
+      }
+      rows.push(row);
+    }
+    rows.push([{ text: isJP ? '⬅ 戻る' : '⬅ Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
+    const text = isJP
+      ? '📅 <b>時間を選択（' + escapeHtml(dayLabel) + '）</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\nご希望の時間帯をお選びください：'
+      : '📅 <b>Pick a time (' + escapeHtml(dayLabel) + ')</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nAvailable time windows:';
+    return { text: text, reply_markup: { inline_keyboard: rows } };
+  }
+
+  // Chosen day is full or past -> automatically recommend next open slots
+  const recSlots = findNextOpenTourSlots(offset + 1, 4, fmt, unit, isJP);
+  const text = isJP
+    ? '📅 <b>' + escapeHtml(dayLabel) + ' は満席です</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n代わりに予約可能な直近の候補時間はこちらです：'
+    : '📅 <b>No open slots left for ' + escapeHtml(dayLabel) + '</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nRecommended next available times:';
+  return { text: text, reply_markup: buildRecommendedSlotsKeyboard(recSlots, fmt, unit, isJP) };
 }
 
 // ── 9. /NICK 3-STEP HELPERS ───────────────────────────────────
@@ -2598,6 +2643,194 @@ function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
     reply_markup: { inline_keyboard: pickerRows }
   });
   return true;
+}
+
+// ── 14C. GOOGLE CALENDAR LIVE AVAILABILITY & PENDING HOLD ─────
+
+const TOUR_TIME_SLOTS = [
+  { code: '0900', hour: 9, minute: 0, label: '09:00' },
+  { code: '1100', hour: 11, minute: 0, label: '11:00' },
+  { code: '1400', hour: 14, minute: 0, label: '14:00' },
+  { code: '1600', hour: 16, minute: 0, label: '16:00' }
+];
+
+function getPhnomPenhYmd(dayOffset) {
+  const ppMs = Date.now() + (7 * 3600 * 1000) + ((dayOffset || 0) * 86400 * 1000);
+  const d = new Date(ppMs);
+  return {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth(),
+    day: d.getUTCDate(),
+    weekday: d.getUTCDay()
+  };
+}
+
+function formatYmdIso(ymd) {
+  const m = String(ymd.month + 1).padStart(2, '0');
+  const d = String(ymd.day).padStart(2, '0');
+  return ymd.year + '-' + m + '-' + d;
+}
+
+function resolveTourDayYmd(dayCode) {
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(String(dayCode || ''))) {
+    const p = String(dayCode).split('-');
+    const dt = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]), 12, 0, 0));
+    return { year: Number(p[0]), month: Number(p[1]) - 1, day: Number(p[2]), weekday: dt.getUTCDay() };
+  }
+  if (dayCode === 'tomorrow') return getPhnomPenhYmd(1);
+  if (dayCode === 'thisweek') return getPhnomPenhYmd(1);
+  return getPhnomPenhYmd(0);
+}
+
+function formatTourDayLabel(dayCode, ymd, isJP) {
+  const monthsEN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const daysEN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const daysJP = ['日', '月', '火', '水', '木', '金', '土'];
+  const shortDate = isJP
+    ? (ymd.month + 1) + '月' + ymd.day + '日 (' + daysJP[ymd.weekday] + ')'
+    : daysEN[ymd.weekday] + ' ' + monthsEN[ymd.month] + ' ' + ymd.day;
+  if (dayCode === 'today') return (isJP ? '今日 ' : 'Today · ') + shortDate;
+  if (dayCode === 'tomorrow') return (isJP ? '明日 ' : 'Tomorrow · ') + shortDate;
+  return shortDate;
+}
+
+function buildPhnomPenhDate(ymd, hour, minute) {
+  return new Date(Date.UTC(ymd.year, ymd.month, ymd.day, hour - 7, minute, 0, 0));
+}
+
+function buildTourSlotWindow(ymd, timeCode) {
+  const match = TOUR_TIME_SLOTS.filter(function(s) { return s.code === timeCode; })[0] || TOUR_TIME_SLOTS[0];
+  const start = buildPhnomPenhDate(ymd, match.hour, match.minute);
+  const end = new Date(start.getTime() + (60 * 60 * 1000));
+  return { start: start, end: end, code: match.code, label: match.label };
+}
+
+function getDefaultCalendarSafe() {
+  try {
+    if (typeof CalendarApp === 'undefined') return null;
+    const calId = PropertiesService.getScriptProperties().getProperty('CALENDAR_ID');
+    if (calId && String(calId).trim()) {
+      return CalendarApp.getCalendarById(String(calId).trim()) || CalendarApp.getDefaultCalendar();
+    }
+    return CalendarApp.getDefaultCalendar();
+  } catch (e) {
+    Logger.log('Calendar access error: ' + e.toString());
+    return null;
+  }
+}
+
+function getCalendarEventsForYmd(ymd) {
+  const cal = getDefaultCalendarSafe();
+  if (!cal) return [];
+  try {
+    const dayStart = buildPhnomPenhDate(ymd, 0, 0);
+    const dayEnd = buildPhnomPenhDate(ymd, 23, 59);
+    return cal.getEvents(dayStart, dayEnd) || [];
+  } catch (e) {
+    Logger.log('Calendar getEvents error: ' + e.toString());
+    return [];
+  }
+}
+
+function hasCalendarConflict(events, slotStart, slotEnd) {
+  const sMs = slotStart.getTime();
+  const eMs = slotEnd.getTime();
+  // Require at least 30 minutes lead time for bookings
+  if (sMs < Date.now() + (30 * 60 * 1000)) return true;
+
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    if (typeof ev.isAllDayEvent === 'function' && ev.isAllDayEvent()) continue;
+    if (typeof ev.getMyStatus === 'function') {
+      const st = String(ev.getMyStatus() || '');
+      if (st === 'NO') continue;
+    }
+    const evS = ev.getStartTime().getTime();
+    const evE = ev.getEndTime().getTime();
+    if (evS < eMs && evE > sMs) return true;
+  }
+  return false;
+}
+
+function isTourSlotAvailable(slotStart, slotEnd) {
+  if (slotStart.getTime() < Date.now() + (30 * 60 * 1000)) return false;
+  const cal = getDefaultCalendarSafe();
+  if (!cal) return true;
+  try {
+    const events = cal.getEvents(slotStart, slotEnd) || [];
+    return !hasCalendarConflict(events, slotStart, slotEnd);
+  } catch (e) {
+    Logger.log('isTourSlotAvailable error: ' + e.toString());
+    return true;
+  }
+}
+
+function getOpenSlotsForYmd(ymd) {
+  const events = getCalendarEventsForYmd(ymd);
+  const open = [];
+  for (let i = 0; i < TOUR_TIME_SLOTS.length; i++) {
+    const slot = TOUR_TIME_SLOTS[i];
+    const start = buildPhnomPenhDate(ymd, slot.hour, slot.minute);
+    const end = new Date(start.getTime() + (60 * 60 * 1000));
+    if (!hasCalendarConflict(events, start, end)) {
+      open.push(slot);
+    }
+  }
+  return open;
+}
+
+function findNextOpenTourSlots(startOffset, maxCount, fmt, unit, isJP) {
+  const results = [];
+  for (let offset = startOffset; offset <= startOffset + 6 && results.length < maxCount; offset++) {
+    const ymd = getPhnomPenhYmd(offset);
+    const dateStr = formatYmdIso(ymd);
+    const dayLabel = formatTourDayLabel(dateStr, ymd, isJP);
+    const open = getOpenSlotsForYmd(ymd);
+    for (let j = 0; j < open.length && results.length < maxCount; j++) {
+      results.push({
+        label: dayLabel + ' · ' + open[j].label,
+        callback_data: 'tour_time_' + open[j].code + '_' + dateStr + '_' + fmt + '_' + unit
+      });
+    }
+  }
+  return results;
+}
+
+function buildRecommendedSlotsKeyboard(slots, fmt, unit, isJP) {
+  const rows = [];
+  for (let i = 0; i < slots.length; i++) {
+    rows.push([{ text: slots[i].label, callback_data: slots[i].callback_data }]);
+  }
+  if (rows.length === 0) {
+    const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+    rows.push([{ text: isJP ? 'LINEで日程を相談 ↗' : 'Ask Nick for custom time ↗', url: contactUrl }]);
+  }
+  rows.push([{ text: isJP ? '⬅ 戻る' : '⬅ Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
+  return { inline_keyboard: rows };
+}
+
+function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang) {
+  const cal = getDefaultCalendarSafe();
+  if (!cal) return false;
+  try {
+    const idObj = formatClientIdentity(userObj);
+    const title = '[Tour - Pending] ' + displayName + ' · ' + idObj.label;
+    const desc = [
+      'Client: ' + idObj.label,
+      'Telegram: ' + idObj.tgLink,
+      'Format: ' + fmtLabel,
+      'Property: ' + displayName,
+      'Language: ' + (userLang || 'EN'),
+      '',
+      'Status: Pending confirmation from Nick (booked via @Nick_REAKH_Bot).',
+      'Delete or move this event to free up the time slot automatically.'
+    ].join('\\n');
+    cal.createEvent(title, slotStart, slotEnd, { description: desc });
+    return true;
+  } catch (e) {
+    Logger.log('createPendingTourEvent error: ' + e.toString());
+    return false;
+  }
 }
 
 function getUserLang(chatId) {
