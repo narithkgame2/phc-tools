@@ -1453,8 +1453,8 @@ function getLegalGuideMenu(lang = 'EN') {
 }
 
 const guideFileIdCache = {
-  en: 'BQACAgUAAxkDAAIC_GsNlbGnAR_055ziN2vlLpPUq05ZAAIUJQAChmRwVFYpBTViBXDPPQQ',
-  jp: 'BQACAgUAAxkDAAIC_WsNlcaM_sGKaMWwGVAGX1Kmm9ERAAIVJQAChmRwVLC7zCTC4fNaPQQ'
+  en: 'BQACAgUAAxkDAAIDI2sOMXWbajspAhRr8hsEVesty6knAAK-IwACbk5xVLfe7FWISfjkPQQ',
+  jp: 'BQACAgUAAxkDAAIDJGsOMXuTiC4SJnTQo_5V7epo1BJwAAK_IwACbk5xVBSYLpKGHqHtPQQ'
 };
 
 async function sendGuidePdf(chatId, lang = 'EN') {
@@ -1510,11 +1510,18 @@ async function sendGuidePdf(chatId, lang = 'EN') {
     }
   }
 
-  // 2. Identify local PDF path (lightweight 642KB / 1MB guides)
-  let pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
+  // 2. Identify local PDF path (2026 Condo Investment Guide first, lightweight fallback second)
+  let pdfFilename = isJP ? 'Condo_Investment_Guide_2026_JP.pdf' : 'Cambodia_Condo_Investment_Guide_2026.pdf';
   let pdfPath = isJP
-    ? path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-jp.pdf')
-    : path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-en.pdf');
+    ? path.join(__dirname, '../NICK_Knowledge_Base/sources/Condo_Investment_Guide_2026_JP.pdf')
+    : path.join(__dirname, '../Cambodia_Condo_Investment_Guide_2026.pdf');
+
+  if (!fs.existsSync(pdfPath)) {
+    pdfFilename = isJP ? 'guide-5-things-2026-jp.pdf' : 'guide-5-things-2026-en.pdf';
+    pdfPath = isJP
+      ? path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-jp.pdf')
+      : path.join(__dirname, 'telegram-bot-public/assets/faq/guide-5-things-2026-en.pdf');
+  }
 
   try {
     if (fs.existsSync(pdfPath)) {

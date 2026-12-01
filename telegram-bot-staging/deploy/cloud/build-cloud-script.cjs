@@ -22,8 +22,8 @@ const code = `// ═════════════════════
 const NICK_CHAT_ID = '353195979';
 
 const GUIDE_FILE_IDS = {
-  en: 'BQACAgUAAxkDAAIC_GsNlbGnAR_055ziN2vlLpPUq05ZAAIUJQAChmRwVFYpBTViBXDPPQQ',
-  jp: 'BQACAgUAAxkDAAIC_WsNlcaM_sGKaMWwGVAGX1Kmm9ERAAIVJQAChmRwVLC7zCTC4fNaPQQ'
+  en: 'BQACAgUAAxkDAAIDI2sOMXWbajspAhRr8hsEVesty6knAAK-IwACbk5xVLfe7FWISfjkPQQ',
+  jp: 'BQACAgUAAxkDAAIDJGsOMXuTiC4SJnTQo_5V7epo1BJwAAK_IwACbk5xVBSYLpKGHqHtPQQ'
 };
 
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
@@ -1602,10 +1602,10 @@ function sendGuidePdf(chatId, lang, token) {
   const fileId = GUIDE_FILE_IDS[cacheKey];
 
   const caption = isJP
-    ? '📖 <b>購入手順・諸費用ガイド（PDF）</b>\\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。'
+    ? '📖 <b>カンボジア・コンドミニアム投資ガイド2026（日本語版）</b>\\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。'
     : (isKH
-        ? '📖 <b>សៀវភៅណែនាំការទិញខុនដូ (PDF)</b>\\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។'
-        : '📖 <b>5 things to know before you buy (2026)</b>\\nQuestions? Message Nick on Telegram. He replies within 1 business day.');
+        ? '📖 <b>Cambodia Condo Investment Guide 2026 (PDF)</b>\\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។'
+        : '📖 <b>Cambodia Condo Investment Guide 2026</b>\\nQuestions? Message Nick on Telegram. He replies within 1 business day.');
 
   const contactBtn = isJP
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
