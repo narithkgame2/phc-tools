@@ -553,9 +553,9 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       return;
     }
 
-    let calAdded = false;
+    let calRes = { created: false, meetLink: '' };
     if (String(userId) !== String(NICK_CHAT_ID) && slotWindow) {
-      calAdded = createPendingTourEvent(slotWindow.start, slotWindow.end, displayName, fmtLabel, user, userLang);
+      calRes = createPendingTourEvent(slotWindow.start, slotWindow.end, displayName, fmtLabel, user, userLang, fmt === 'video');
     }
 
     const confirmText = isJP ?
@@ -586,7 +586,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     editTelegram(chatId, messageId, token, confirmText, confirmKeyboard);
 
     if (String(userId) !== String(NICK_CHAT_ID)) {
-      logLeadToSheet('Tour', user, userId, userLang, displayName, dayLabel + ' ' + timeLabel + ' (' + fmtLabel + ')');
+      logLeadToSheet('Tour', user, userId, userLang, displayName, dayLabel + ' ' + timeLabel + ' (' + fmtLabel + ')', calRes.meetLink ? ('Meet: ' + calRes.meetLink) : '');
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
         text: '🚨 <b>NEW TOUR REQUEST</b>\\n\\n' +
@@ -594,7 +594,8 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
           '▫️ <b>Slot:</b> ' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
           '▫️ <b>Format:</b> ' + fmtLabel + '\\n' +
           '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\\n' +
-          (calAdded ? '▫️ <b>Calendar:</b> Added as [Tour - Pending]\\n' : '') +
+          (calRes.created ? '▫️ <b>Calendar:</b> Added as [Tour - Pending]\\n' : '') +
+          (calRes.meetLink ? '▫️ <b>Google Meet:</b> ' + escapeHtml(calRes.meetLink) + '\\n' : '') +
           '▫️ <b>Status:</b> Reply within 1 business day',
         parse_mode: 'HTML'
       });
@@ -2115,7 +2116,7 @@ function trackVisitorToSheet(chatId, userObj, lang, actionLabel, startSource) {
   }
 }
 
-function logLeadToSheet(flow, userOrName, chatId, lang, details, timeline) {
+function logLeadToSheet(flow, userOrName, chatId, lang, details, timeline, extraNote) {
   try {
     const ss = getTargetSpreadsheet();
     if (!ss) return false;
@@ -2130,6 +2131,7 @@ function logLeadToSheet(flow, userOrName, chatId, lang, details, timeline) {
     const noteParts = [];
     if (src && src !== 'direct') noteParts.push('Source: ' + src);
     if (appLang) noteParts.push('App: ' + appLang);
+    if (extraNote) noteParts.push(extraNote);
     tab.appendRow([
       stamp, flow, idObj.label, idObj.tgLink, String(chatId), lang || 'EN', details || '', timeline || '', 'New', defaultAgent, noteParts.join(' · ')
     ]);
@@ -2809,27 +2811,56 @@ function buildRecommendedSlotsKeyboard(slots, fmt, unit, isJP) {
   return { inline_keyboard: rows };
 }
 
-function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang) {
+function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang, isVideo) {
+  const idObj = formatClientIdentity(userObj);
+  const title = '[Tour - Pending] ' + displayName + ' · ' + idObj.label;
+  const desc = [
+    'Client: ' + idObj.label,
+    'Telegram: ' + idObj.tgLink,
+    'Format: ' + fmtLabel,
+    'Property: ' + displayName,
+    'Language: ' + (userLang || 'EN'),
+    '',
+    'Status: Pending confirmation from Nick (booked via @Nick_REAKH_Bot).',
+    'Delete or move this event to free up the time slot automatically.'
+  ].join('\\n');
+
+  // If Video call + Calendar Advanced Service enabled, generate a real Google Meet link
+  if (isVideo && typeof Calendar !== 'undefined' && Calendar.Events && typeof Calendar.Events.insert === 'function') {
+    try {
+      const calProp = PropertiesService.getScriptProperties().getProperty('CALENDAR_ID');
+      const calId = calProp && String(calProp).trim() ? String(calProp).trim() : 'primary';
+      const resource = {
+        summary: title,
+        description: desc,
+        start: { dateTime: slotStart.toISOString(), timeZone: 'Asia/Phnom_Penh' },
+        end: { dateTime: slotEnd.toISOString(), timeZone: 'Asia/Phnom_Penh' },
+        conferenceData: {
+          createRequest: {
+            requestId: 'tour_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
+            conferenceSolutionKey: { type: 'hangoutsMeet' }
+          }
+        }
+      };
+      const ev = Calendar.Events.insert(resource, calId, { conferenceDataVersion: 1 });
+      const epUri = ev && ev.conferenceData && ev.conferenceData.entryPoints && ev.conferenceData.entryPoints[0]
+        ? ev.conferenceData.entryPoints[0].uri
+        : '';
+      const meetLink = (ev && ev.hangoutLink) || epUri || '';
+      return { created: true, meetLink: meetLink };
+    } catch (e) {
+      Logger.log('Calendar API Meet error (falling back to CalendarApp): ' + e.toString());
+    }
+  }
+
   const cal = getDefaultCalendarSafe();
-  if (!cal) return false;
+  if (!cal) return { created: false, meetLink: '' };
   try {
-    const idObj = formatClientIdentity(userObj);
-    const title = '[Tour - Pending] ' + displayName + ' · ' + idObj.label;
-    const desc = [
-      'Client: ' + idObj.label,
-      'Telegram: ' + idObj.tgLink,
-      'Format: ' + fmtLabel,
-      'Property: ' + displayName,
-      'Language: ' + (userLang || 'EN'),
-      '',
-      'Status: Pending confirmation from Nick (booked via @Nick_REAKH_Bot).',
-      'Delete or move this event to free up the time slot automatically.'
-    ].join('\\n');
     cal.createEvent(title, slotStart, slotEnd, { description: desc });
-    return true;
+    return { created: true, meetLink: '' };
   } catch (e) {
     Logger.log('createPendingTourEvent error: ' + e.toString());
-    return false;
+    return { created: false, meetLink: '' };
   }
 }
 
