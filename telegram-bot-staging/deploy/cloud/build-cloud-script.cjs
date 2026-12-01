@@ -1628,19 +1628,32 @@ function sendGuidePdf(chatId, lang, token) {
   const fileId = GUIDE_FILE_IDS[cacheKey];
 
   const caption = isJP
-    ? '📖 <b>カンボジア・コンドミニアム投資ガイド2026（日本語版）</b>\\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。'
+    ? '<b>カンボジア・コンドミニアム投資ガイド 2026</b>\\n\\n' +
+      '▫️ <b>内容：</b> エリア相場・利回り・所有ルール\\n' +
+      '▫️ <b>次のステップ：</b> 下のよくある質問もご覧ください\\n\\n' +
+      'ご不明点は公式LINEからNick本人へ直接どうぞ。'
     : (isKH
-        ? '📖 <b>Cambodia Condo Investment Guide 2026 (PDF)</b>\\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។'
-        : '📖 <b>Cambodia Condo Investment Guide 2026</b>\\nQuestions? Message Nick on Telegram. He replies within 1 business day.');
+        ? '<b>2026 Cambodia Condo Investment Guide</b>\\n\\n' +
+          '▫️ <b>ខ្លឹមសារ៖</b> តម្លៃ ផលចំណេញ និងតំបន់សំខាន់ៗ\\n' +
+          '▫️ <b>ជំហានបន្ទាប់៖</b> មើលសំណួរញឹកញាប់ខាងក្រោម\\n\\n' +
+          'ឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick ខាងក្រោម。'
+        : '<b>2026 Cambodia Condo Investment Guide</b>\\n\\n' +
+          '▫️ <b>Topics:</b> Areas, prices and rental yields\\n' +
+          '▫️ <b>Next step:</b> Read common questions below\\n\\n' +
+          'Questions? Message Nick directly below.');
 
   const contactBtn = isJP
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
     : { text: isKH ? 'និយាយជាមួយ Nick តាម Telegram ↗' : 'Message Nick on Telegram ↗', url: 'https://t.me/Nick_REAKH' };
 
+  const faqBtnText = isJP ? 'よくある質問' : (isKH ? 'សំណួរញឹកញាប់' : 'Common questions');
+  const menuBtnText = isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu');
+
   const replyMarkup = {
     inline_keyboard: [
       [contactBtn],
-      [{ text: isJP ? 'メインメニュー' : (isKH ? 'ម៉ឺនុយដើម' : 'Main menu'), callback_data: 'menu_main' }]
+      [{ text: faqBtnText, callback_data: 'faq_menu' }],
+      [{ text: menuBtnText, callback_data: 'menu_main' }]
     ]
   };
 
