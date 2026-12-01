@@ -11308,6 +11308,10 @@
       const LIVE_SHEET_FEED_URL =
         "https://script.google.com/macros/s/AKfycbwgO7uw6eglEtEt8_EBfT_2krfwVd7fhyPtnE68ttZBzeU1SbhQKQTKYuxaGt72nibu/exec?action=inventory";
       let LIVE_SHEET_STATUS = {};
+      try {
+        const cachedSheet = localStorage.getItem("phc_live_sheet_status_v1");
+        if (cachedSheet) LIVE_SHEET_STATUS = JSON.parse(cachedSheet) || {};
+      } catch (e) {}
 
       async function syncInventoryFromSheetFeed() {
         try {
@@ -11315,13 +11319,16 @@
           const feedUrl = params.get("sheetUrl") || LIVE_SHEET_FEED_URL;
           if (!feedUrl) return;
           const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
           const res = await fetch(feedUrl, ctrl ? { signal: ctrl.signal } : undefined);
           if (timer) clearTimeout(timer);
           if (!res.ok) return;
           const data = await res.json();
           if (data && data.ok && data.projects && Object.keys(data.projects).length > 0) {
             LIVE_SHEET_STATUS = data.projects;
+            try {
+              localStorage.setItem("phc_live_sheet_status_v1", JSON.stringify(data.projects));
+            } catch (e) {}
             if (typeof renderInventory === "function") renderInventory();
             if (typeof updateHealthPanel === "function") updateHealthPanel();
           }
