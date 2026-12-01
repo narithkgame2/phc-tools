@@ -86,7 +86,7 @@
 ## 4. End-of-Day Progress & Parked Decisions (Dec 1, 2026)
 
 - **Live End-to-End Stack Verified:**
-  - `@Nick_REAKH_Bot` (`NickReakhBot_Cloud.gs`, Version 13) ↔ **PHC Master Inventory & Leads** Google Sheet (`Overview`, 11-column `Leads`, 10-column `Visitors`, and 7 project tabs `TS7..MVT6` holding 878 units) ↔ **Google Calendar** (`[Tour - Pending]` live busy/free checks + recommendations) ↔ **`nickcambodia.com/vip-desk/`** (15s cold-start fetch timeout + `localStorage` cache + Vercel CSP/security headers).
+  - `@Nick_REAKH_Bot` (`NickReakhBot_Cloud.gs`, Version 13) ↔ **`NICK Cambodia — Master Inventory & Leads`** Google Sheet (Spreadsheet ID `1ixyRWcaY9Xn6e1UZ1GiF0uPXJLQ-UwAPQA3DayGrjCo`; `Overview`, 11-column `Leads`, 10-column `Visitors`, and 7 project tabs `TS7..MVT6` holding 878 units; strictly NICK Cambodia branding — not PHC) ↔ **Google Calendar** (`[Tour - Pending]` live busy/free checks + recommendations) ↔ **`nickcambodia.com/vip-desk/`** (15s cold-start fetch timeout + `localStorage` cache + Vercel CSP/security headers).
   - Direct unit lookup (`5X1`) + 1-tap admin status updates (`Set Available`, `Set Reserved`, `Set Sold`) with Telegram toast feedback verified live.
   - Visitor demography (`Menu Lang`, Telegram `App Lang`) and traffic source attribution (`?start=youtube`, `?start=website`, etc.) verified live with `/stats` founder summary.
 - **Explicitly Parked Decisions (Nick, Dec 1, 2026):**

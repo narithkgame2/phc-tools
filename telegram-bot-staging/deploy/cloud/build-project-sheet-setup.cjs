@@ -74,12 +74,12 @@ for (const proj of PROJECT_TABS) {
 
 const gsContent = `/**
  * ═══════════════════════════════════════════════════════════════════════════
- *  PHC PROJECT INVENTORY & BOT SYNC WORKBOOK (PER-PROJECT TABS)
+ *  NICK CAMBODIA — INVENTORY & LEADS WORKBOOK (PER-PROJECT TABS)
  *  Auto-generated from phc-tools/data/projects/*.json (${grandTotalUnits} verified units)
  * ═══════════════════════════════════════════════════════════════════════════
  *  Tabs Created:
  *   1. Overview — Live counts (Available / Reserved / Sold) & starting prices
- *   2. Leads    — Auto-logged client inquiries from @Nick_REAKH_Bot
+ *   2. Leads    — Auto-logged client inquiries (no PHC branding)
  *   3..9. One tab per project (TS7, TS8, TS9, TS10, TS11, MVT2, MVT6)
  *
  *  How Two-Way Sync Works:
@@ -181,7 +181,7 @@ function setupAllProjectTabs() {
   const projects = ${JSON.stringify(dataset)};
 
   const overviewRows = [
-    ['PHC DEVELOPER INVENTORY · LIVE PORTFOLIO SUMMARY', '', '', '', '', '', '', ''],
+    ['NICK CAMBODIA · LIVE INVENTORY & LEADS SUMMARY', '', '', '', '', '', '', ''],
     ['Code', 'Project Tab', 'Total Units', 'Available', 'Reserved', 'Sold', 'Lowest Available Net ($)', 'Last Tab Sync']
   ];
 
