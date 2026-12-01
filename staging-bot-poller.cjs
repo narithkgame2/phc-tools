@@ -1462,28 +1462,25 @@ async function sendGuidePdf(chatId, lang = 'EN') {
   const isKH = lang === 'KH';
 
   const caption = isJP
-    ? `<b>カンボジア・コンドミニアム投資ガイド 2026</b>\n\n` +
-      `▫️ <b>エリア別相場マップ：</b> BKK1、トンレバサック、TTP、トゥールコックの平米単価と家賃水準\n` +
-      `▫️ <b>5年間の実例試算：</b> 購入価格、手取り家賃、転売益の実データ（J Tower 2）\n` +
-      `▫️ <b>税金・維持費一覧：</b> 移転税4%、賃貸収入税14%、管理費、固定資産税\n` +
-      `▫️ <b>購入チェックリスト：</b> 購入7ステップ、ストラタタイトル確認、契約時の注意点\n\n` +
-      `<blockquote>物件を比較する前に、まずは主要エリアの実勢単価と諸費用の全体像をご確認いただけます。</blockquote>\n` +
-      `気になる点や個別物件の確認は、公式LINEまたは下のよくある質問をご利用ください。`
+    ? `<b>カンボジア投資ガイド 2026</b>\n\n` +
+      `▫️ <b>相場：</b> 主要エリアの平米単価と家賃\n` +
+      `▫️ <b>実例：</b> 5年間の手取り利回り（J Tower 2）\n` +
+      `▫️ <b>税金：</b> 移転税4%と賃貸税14%の内訳\n` +
+      `▫️ <b>手順：</b> 購入7ステップと権利証の確認点\n\n` +
+      `<blockquote>購入前に市場価格と比較できます。ご質問は公式LINEまたは下のよくある質問へ。</blockquote>`
     : (isKH
-        ? `<b>2026 Cambodia Condo Investment Guide (45 pages)</b>\n\n` +
-          `▫️ <b>តម្លៃតាមតំបន់៖</b> តម្លៃក្នុងមួយម៉ែត្រការ៉េ និងថ្លៃជួលនៅ BKK1 ទន្លេបាសាក់ TTP និងទួលគោក\n` +
-          `▫️ <b>ករណីសិក្សា ៥ ឆ្នាំ៖</b> តម្លៃទិញ ចំណូលជួលសុទ្ធ និងតម្លៃលក់បន្តជាក់ស្តែង (J Tower 2)\n` +
-          `▫️ <b>តារាងពន្ធ និងចំណាយ៖</b> ពន្ធផ្ទេរ 4% ពន្ធជួល 14% ថ្លៃគ្រប់គ្រង និងពន្ធប្រចាំឆ្នាំ\n` +
-          `▫️ <b>បញ្ជីត្រួតពិនិត្យ៖</b> ដំណើរការទិញ 7 ជំហាន ការផ្ទៀងផ្ទាត់ប្លង់ Strata និងកិច្ចសន្យា\n\n` +
-          `<blockquote>ឯកសារនេះជាភាសាអង់គ្លេស។ ប្រើតួលេខទាំងនេះដើម្បីប្រៀបធៀបមុនពេលសម្រេចចិត្តទិញ។</blockquote>\n` +
-          `មានសំណួរ? សូមផ្ញើសារទៅ Nick ឬមើលសំណួរញឹកញាប់ខាងក្រោម។`
-        : `<b>2026 Cambodia Condo Investment Guide (45 pages)</b>\n\n` +
-          `▫️ <b>District pricing map:</b> Average price per sqm and rent across BKK1, Tonle Bassac, TTP and Toul Kork\n` +
-          `▫️ <b>Real 5 year case study:</b> Actual purchase, net rental income and resale numbers (J Tower 2)\n` +
-          `▫️ <b>Tax and cost tables:</b> 4% transfer tax, 14% rental tax, management fees and annual property tax\n` +
-          `▫️ <b>Buyer checklist:</b> 7 step buying flow, strata title verification and SPA review points\n\n` +
-          `<blockquote>Use these benchmarks before choosing a unit so you can compare asking prices and yields against actual market data.</blockquote>\n` +
-          `Questions or want to check a specific project? Message Nick or read common questions below.`);
+        ? `<b>Cambodia Condo Guide 2026 (45 pages)</b>\n\n` +
+          `▫️ <b>តម្លៃ៖</b> តម្លៃតាមតំបន់ និងថ្លៃជួលសង្កាត់សំខាន់ៗ\n` +
+          `▫️ <b>ករណីសិក្សា៖</b> ផលចំណេញ 5 ឆ្នាំជាក់ស្តែង (J Tower 2)\n` +
+          `▫️ <b>ពន្ធ៖</b> ពន្ធផ្ទេរ 4% និងពន្ធជួល 14%\n` +
+          `▫️ <b>បញ្ជី៖</b> 7 ជំហានទិញ និងការផ្ទៀងផ្ទាត់ប្លង់\n\n` +
+          `<blockquote>ប្រៀបធៀបតម្លៃទីផ្សារជាក់ស្តែង មុនពេលទិញ។ ឯកសារនេះជាភាសាអង់គ្លេស។</blockquote>`
+        : `<b>Cambodia Condo Guide 2026 (45 pages)</b>\n\n` +
+          `▫️ <b>Prices:</b> Sqm and rent map by district\n` +
+          `▫️ <b>Case study:</b> Real 5 year ROI (J Tower 2)\n` +
+          `▫️ <b>Taxes:</b> Transfer, rental and annual fees\n` +
+          `▫️ <b>Checklist:</b> 7 steps and title checks\n\n` +
+          `<blockquote>Benchmark prices and costs before you buy. Questions? Message Nick below.</blockquote>`);
 
   const contactBtn = isJP
     ? { text: 'LINEでNickに相談 ↗', url: 'https://line.me/ti/p/@615ueovq' }
@@ -1590,42 +1587,42 @@ async function sendFaqTopic(chatId, topicId, lang = 'EN') {
     faq_1: {
       photo: isJP ? 'faq-01-ownership.png' : (isKH ? 'faq-01-ownership-kh.png' : 'faq-01-ownership-en.png'),
       text: isJP
-        ? `<b>外国人も所有できます</b>\n\n▫️ <b>階数：</b>地上階より上の部屋\n▫️ <b>外国人枠：</b>1棟の70%まで\n▫️ <b>権利証：</b>ストラタタイトルが必要\n\n<blockquote>土地は、外国人の名義では所有できません。</blockquote>\n詳しくはLINEでご相談ください。`
+        ? `<b>外国人も所有できます</b>\n\n▫️ <b>階数：</b>地上階より上の部屋\n▫️ <b>外国人枠：</b>1棟の70%まで\n▫️ <b>権利証：</b>ストラタタイトルが必要\n\n<blockquote>土地は、外国人の名義では所有できません。</blockquote>\n\n詳しくはLINEでご相談ください。`
         : (isKH
-            ? `<b>ជនបរទេសអាចកាន់កាប់អចលនទ្រព្យបាន</b>\n\n▫️ <b>ជាន់៖</b> ចាប់ពីជាន់ទី ១ ឡើងទៅ (ក្រៅពីជាន់ផ្ទាល់ដី)\n▫️ <b>កូតាជនបរទេស៖</b> មិនលើស 70% ក្នុងមួយអគារ\n▫️ <b>ប្លង់៖</b> ត្រូវមាន Strata Title\n\n<blockquote>ជនបរទេសមិនអាចកាន់កាប់ដីក្រោមឈ្មោះខ្លួនបានទេ។</blockquote>\nសូមសាកសួរ Nick តាម Telegram សម្រាប់ព័ត៌មានលម្អិត។`
-            : `<b>Foreigners can own property</b>\n\n▫️ <b>Floor:</b> a unit above the ground floor\n▫️ <b>Foreign quota:</b> up to 70% of a building\n▫️ <b>Title:</b> a strata title is required\n\n<blockquote>Foreigners cannot own land in their own name.</blockquote>\nAsk Nick on Telegram for the details.`)
+            ? `<b>ជនបរទេសអាចកាន់កាប់អចលនទ្រព្យបាន</b>\n\n▫️ <b>ជាន់៖</b> ចាប់ពីជាន់ទី ១ ឡើងទៅ (ក្រៅពីជាន់ផ្ទាល់ដី)\n▫️ <b>កូតាជនបរទេស៖</b> មិនលើស 70% ក្នុងមួយអគារ\n▫️ <b>ប្លង់៖</b> ត្រូវមាន Strata Title\n\n<blockquote>ជនបរទេសមិនអាចកាន់កាប់ដីក្រោមឈ្មោះខ្លួនបានទេ។</blockquote>\n\nសូមសាកសួរ Nick តាម Telegram សម្រាប់ព័ត៌មានលម្អិត។`
+            : `<b>Foreigners can own property</b>\n\n▫️ <b>Floor:</b> a unit above the ground floor\n▫️ <b>Foreign quota:</b> up to 70% of a building\n▫️ <b>Title:</b> a strata title is required\n\n<blockquote>Foreigners cannot own land in their own name.</blockquote>\n\nAsk Nick on Telegram for the details.`)
     },
     faq_2: {
       photo: isJP ? 'faq-03-costs.png' : (isKH ? 'faq-03-costs-kh.png' : 'faq-03-costs-en.png'),
       text: isJP
-        ? `<b>物件価格以外の費用</b>\n\n<b>購入時</b>\n▫️ <b>移転税：</b>4%\n▫️ <b>弁護士：</b>500ドル※\n▫️ <b>所有権移転の手続き費用：</b>物件による\n\n<b>保有中</b>\n▫️ <b>固定資産税：</b>年0.1%（評価額のうち約2万5,000ドルを超える部分）\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>賃貸収入の税金：</b>海外在住14%、居住者10%\n\n<b>売却時</b>\n▫️ <b>キャピタルゲイン税：</b>売却益の20%（2027年1月から開始予定、変更の可能性あり）\n\n<b>物件による</b>\n▫️ <b>家具：</b>家具付きの物件もあります\n\n<i>※カンボジアでの一般的な費用です。弁護士によって異なり、日本人弁護士の場合は高くなります。</i>\n\n<blockquote>予約金と頭金は、物件価格に含まれます。追加の費用ではありません。</blockquote>\n移転税をデベロッパーが負担するキャンペーンもあります。金額は物件ごとに確認してお伝えします。`
+        ? `<b>物件価格以外の費用</b>\n\n<b>購入時</b>\n▫️ <b>移転税：</b>4%\n▫️ <b>弁護士：</b>500ドル※\n▫️ <b>所有権移転の手続き費用：</b>物件による\n\n<b>保有中</b>\n▫️ <b>固定資産税：</b>年0.1%（評価額のうち約2万5,000ドルを超える部分）\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>賃貸収入の税金：</b>海外在住14%、居住者10%\n\n<b>売却時</b>\n▫️ <b>キャピタルゲイン税：</b>売却益の20%（2027年1月から開始予定、変更の可能性あり）\n\n<b>物件による</b>\n▫️ <b>家具：</b>家具付きの物件もあります\n\n<i>※カンボジアでの一般的な費用です。弁護士によって異なり、日本人弁護士の場合は高くなります。</i>\n\n<blockquote>予約金と頭金は、物件価格に含まれます。追加の費用ではありません。</blockquote>\n\n移転税をデベロッパーが負担するキャンペーンもあります。金額は物件ごとに確認してお伝えします。`
         : (isKH
-            ? `<b>ចំណាយផ្សេងៗ</b>\n\n<b>ពេលទិញ</b>\n▫️ <b>ពន្ធផ្ទេរកម្មសិទ្ធិ៖</b> 4%\n▫️ <b>មេធាវី៖</b> 500 ដុល្លារ*\n▫️ <b>ថ្លៃផ្ទេរកម្មសិទ្ធិ៖</b> អាស្រ័យលើគម្រោង\n\n<b>ពេលកាន់កាប់</b>\n▫️ <b>ពន្ធលើអចលនទ្រព្យ៖</b> 0.1% ក្នុងមួយឆ្នាំ លើតម្លៃលើសពីប្រហែល 25,000 ដុល្លារ\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ពន្ធលើចំណូលជួល៖</b> 14% បើរស់នៅក្រៅប្រទេស (អនិវាសនជន) និង 10% បើរស់នៅក្នុងប្រទេស (និវាសនជន)\n\n<b>ពេលលក់</b>\n▫️ <b>ពន្ធលើចំណេញមូលធន៖</b> 20% នៃចំណេញ គ្រោងចាប់ផ្តើមខែមករា ឆ្នាំ 2027 (អាចផ្លាស់ប្តូរ)\n\n<b>អាស្រ័យលើគម្រោង</b>\n▫️ <b>គ្រឿងសង្ហារិម៖</b> បន្ទប់ខ្លះមានគ្រឿងសង្ហារិមស្រាប់\n\n<i>*តម្លៃទូទៅនៅកម្ពុជា។ ប្រែប្រួលទៅតាមមេធាវី ហើយមេធាវីបរទេសអាចថ្លៃជាង。</i>\n\n<blockquote>ប្រាក់កក់ និងប្រាក់បង់ដំបូង ជាផ្នែកនៃតម្លៃ មិនមែនជាចំណាយបន្ថែមទេ។</blockquote>\nអ្នកអភិវឌ្ឍខ្លះបង់ពន្ធផ្ទេរកម្មសិទ្ធិជំនួស ជាប្រូម៉ូសិន។ Nick នឹងបញ្ជាក់តួលេខសម្រាប់គម្រោងនីមួយៗ។`
-            : `<b>Costs beyond the price</b>\n\n<b>When you buy</b>\n▫️ <b>Transfer tax:</b> 4%\n▫️ <b>Lawyer:</b> $500*\n▫️ <b>Title transfer fee:</b> depends on the project\n\n<b>While you own it</b>\n▫️ <b>Property tax:</b> 0.1% a year on the value above about $25,000\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Rental income tax:</b> 14% if you live abroad, 10% if resident\n\n<b>When you sell</b>\n▫️ <b>Capital gains tax:</b> 20% of the gain, scheduled from January 2027, may change\n\n<b>Depends on the project</b>\n▫️ <b>Furniture:</b> some units come furnished\n\n<i>*The usual fee in Cambodia. It depends on the lawyer, and a foreign lawyer may cost more.</i>\n\n<blockquote>The booking fee and down payment are part of the price, not extra costs.</blockquote>\nSome developers pay the transfer tax as a promotion. Nick confirms the figures for each project.`)
+            ? `<b>ចំណាយផ្សេងៗ</b>\n\n<b>ពេលទិញ</b>\n▫️ <b>ពន្ធផ្ទេរកម្មសិទ្ធិ៖</b> 4%\n▫️ <b>មេធាវី៖</b> 500 ដុល្លារ*\n▫️ <b>ថ្លៃផ្ទេរកម្មសិទ្ធិ៖</b> អាស្រ័យលើគម្រោង\n\n<b>ពេលកាន់កាប់</b>\n▫️ <b>ពន្ធលើអចលនទ្រព្យ៖</b> 0.1% ក្នុងមួយឆ្នាំ លើតម្លៃលើសពីប្រហែល 25,000 ដុល្លារ\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ពន្ធលើចំណូលជួល៖</b> 14% បើរស់នៅក្រៅប្រទេស (អនិវាសនជន) និង 10% បើរស់នៅក្នុងប្រទេស (និវាសនជន)\n\n<b>ពេលលក់</b>\n▫️ <b>ពន្ធលើចំណេញមូលធន៖</b> 20% នៃចំណេញ គ្រោងចាប់ផ្តើមខែមករា ឆ្នាំ 2027 (អាចផ្លាស់ប្តូរ)\n\n<b>អាស្រ័យលើគម្រោង</b>\n▫️ <b>គ្រឿងសង្ហារិម៖</b> បន្ទប់ខ្លះមានគ្រឿងសង្ហារិមស្រាប់\n\n<i>*តម្លៃទូទៅនៅកម្ពុជា។ ប្រែប្រួលទៅតាមមេធាវី ហើយមេធាវីបរទេសអាចថ្លៃជាង。</i>\n\n<blockquote>ប្រាក់កក់ និងប្រាក់បង់ដំបូង ជាផ្នែកនៃតម្លៃ មិនមែនជាចំណាយបន្ថែមទេ។</blockquote>\n\nអ្នកអភិវឌ្ឍខ្លះបង់ពន្ធផ្ទេរកម្មសិទ្ធិជំនួស ជាប្រូម៉ូសិន។ Nick នឹងបញ្ជាក់តួលេខសម្រាប់គម្រោងនីមួយៗ។`
+            : `<b>Costs beyond the price</b>\n\n<b>When you buy</b>\n▫️ <b>Transfer tax:</b> 4%\n▫️ <b>Lawyer:</b> $500*\n▫️ <b>Title transfer fee:</b> depends on the project\n\n<b>While you own it</b>\n▫️ <b>Property tax:</b> 0.1% a year on the value above about $25,000\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Rental income tax:</b> 14% if you live abroad, 10% if resident\n\n<b>When you sell</b>\n▫️ <b>Capital gains tax:</b> 20% of the gain, scheduled from January 2027, may change\n\n<b>Depends on the project</b>\n▫️ <b>Furniture:</b> some units come furnished\n\n<i>*The usual fee in Cambodia. It depends on the lawyer, and a foreign lawyer may cost more.</i>\n\n<blockquote>The booking fee and down payment are part of the price, not extra costs.</blockquote>\n\nSome developers pay the transfer tax as a promotion. Nick confirms the figures for each project.`)
     },
     faq_3: {
       photo: isJP ? 'faq-04-rental.png' : (isKH ? 'faq-04-rental-kh.png' : 'faq-04-rental-en.png'),
       text: isJP
-        ? `<b>家賃から引かれるもの</b>\n\n▫️ <b>税金：</b>海外在住14%、居住者10%\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>空室：</b>年に約10%を見込みます\n\n<blockquote>手取り ＝ 家賃 － 税金 － 賃貸管理費 － 建物の管理費 － 空室</blockquote>\n実際の物件での試算はLINEでどうぞ。`
+        ? `<b>家賃から引かれるもの</b>\n\n▫️ <b>税金：</b>海外在住14%、居住者10%\n▫️ <b>賃貸管理費：</b>家賃の5%から10%\n▫️ <b>建物の管理費：</b>1㎡あたり月1ドルから2ドル\n▫️ <b>空室：</b>年に約10%を見込みます\n\n<blockquote>手取り ＝ 家賃 － 税金 － 賃貸管理費 － 建物の管理費 － 空室</blockquote>\n\n実際の物件での試算はLINEでどうぞ。`
         : (isKH
-            ? `<b>អ្វីដែលកាត់ពីថ្លៃជួល</b>\n\n▫️ <b>ពន្ធ៖</b> 14% បើរស់នៅក្រៅប្រទេស និង 10% បើជានិវាសនជន\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ខែទំនេរ៖</b> ប្រហែល 10% ក្នុងមួយឆ្នាំ\n\n<blockquote>ចំណូលសុទ្ធ = ថ្លៃជួល − ពន្ធ − ថ្លៃគ្រប់គ្រងការជួល − ថ្លៃគ្រប់គ្រងអគារ − ខែទំនេរ</blockquote>\nសូមសួរ Nick ដើម្បីគណនាលើបន្ទប់ជាក់ស្តែង។`
-            : `<b>What comes off the rent</b>\n\n▫️ <b>Tax:</b> 14% if you live abroad, 10% if resident\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Empty months:</b> plan for about 10% a year\n\n<blockquote>What you keep = rent minus tax, rental management, building management and empty months</blockquote>\nAsk Nick for an estimate on a real unit.`)
+            ? `<b>អ្វីដែលកាត់ពីថ្លៃជួល</b>\n\n▫️ <b>ពន្ធ៖</b> 14% បើរស់នៅក្រៅប្រទេស និង 10% បើជានិវាសនជន\n▫️ <b>ថ្លៃគ្រប់គ្រងការជួល៖</b> 5% ~ 10% នៃថ្លៃជួល\n▫️ <b>ថ្លៃគ្រប់គ្រងអគារ៖</b> 1 ~ 2 ដុល្លារ ក្នុងមួយម៉ែត្រការ៉េ ក្នុងមួយខែ\n▫️ <b>ខែទំនេរ៖</b> ប្រហែល 10% ក្នុងមួយឆ្នាំ\n\n<blockquote>ចំណូលសុទ្ធ = ថ្លៃជួល − ពន្ធ − ថ្លៃគ្រប់គ្រងការជួល − ថ្លៃគ្រប់គ្រងអគារ − ខែទំនេរ</blockquote>\n\nសូមសួរ Nick ដើម្បីគណនាលើបន្ទប់ជាក់ស្តែង។`
+            : `<b>What comes off the rent</b>\n\n▫️ <b>Tax:</b> 14% if you live abroad, 10% if resident\n▫️ <b>Rental management:</b> 5% to 10% of the rent\n▫️ <b>Building management:</b> $1 to $2 per sqm a month\n▫️ <b>Empty months:</b> plan for about 10% a year\n\n<blockquote>What you keep = rent minus tax, rental management, building management and empty months</blockquote>\n\nAsk Nick for an estimate on a real unit.`)
     },
     faq_4: {
       photo: isJP ? 'faq-02-process.png' : (isKH ? 'faq-02-process-kh.png' : 'faq-02-process-en.png'),
       text: isJP
-        ? `<b>購入の流れ（6ステップ）</b>\n\n① <b>予約：</b>予約金 500ドルから2,000ドル\n② <b>頭金と契約：</b>価格の20%から30%\n③ <b>分割払い：</b>建設中に支払い\n④ <b>残金：</b>引き渡し時に支払い（割合は物件によります）\n⑤ <b>引き渡し：</b>部屋を点検して鍵を受け取り\n⑥ <b>登記：</b>ご本人の名義に\n\n<blockquote>手順はほぼ共通です。違うのは、各段階の金額と期間です。</blockquote>\n物件ごとの支払い計画はLINEでお伝えします。`
+        ? `<b>購入の流れ（6ステップ）</b>\n\n① <b>予約：</b>予約金 500ドルから2,000ドル\n② <b>頭金と契約：</b>価格の20%から30%\n③ <b>分割払い：</b>建設中に支払い\n④ <b>残金：</b>引き渡し時に支払い（割合は物件によります）\n⑤ <b>引き渡し：</b>部屋を点検して鍵を受け取り\n⑥ <b>登記：</b>ご本人の名義に\n\n<blockquote>手順はほぼ共通です。違うのは、各段階の金額と期間です。</blockquote>\n\n物件ごとの支払い計画はLINEでお伝えします。`
         : (isKH
-            ? `<b>ដំណើរការទិញ (៦ ជំហាន)</b>\n\n① <b>ប្រាក់កក់៖</b> 500 ~ 2,000 ដុល្លារ\n② <b>ប្រាក់បង់ដំបូង និងកិច្ចសន្យា៖</b> 20% ~ 30% នៃតម្លៃ\n③ <b>បង់រំលោះ៖</b> ក្នុងអំឡុងពេលសាងសង់\n④ <b>ប្រាក់នៅសល់៖</b> ចំនួនប្រាក់នៅសល់ បង់ពេលប្រគល់\n⑤ <b>ការប្រគល់៖</b> ពិនិត្យបន្ទប់ ហើយទទួលកូនសោ\n⑥ <b>ប្លង់៖</b> ចុះបញ្ជីផ្ទេរកម្មសិទ្ធិក្នុងនាមរបស់អ្នក\n\n<blockquote>ដំណាក់កាលជាទូទៅដូចគ្នា។ អ្វីដែលខុសគ្នា គឺចំនួនទឹកប្រាក់ និងពេលវេលានៃការបង់។</blockquote>\nសូមសួរ Nick អំពីផែនការបង់ប្រាក់របស់គម្រោងនីមួយៗ។`
-            : `<b>The buying process: 6 steps</b>\n\n① <b>Booking:</b> fee of $500 to $2,000\n② <b>Down payment and contract:</b> 20% to 30%\n③ <b>Instalments:</b> during construction\n④ <b>Balance:</b> paid at handover (the share depends on the project)\n⑤ <b>Handover:</b> inspect the unit, collect the keys\n⑥ <b>Title:</b> registered in your name\n\n<blockquote>The steps are almost always the same. What changes is the amount and timing of each payment.</blockquote>\nAsk Nick for the plan of a specific project.`)
+            ? `<b>ដំណើរការទិញ (៦ ជំហាន)</b>\n\n① <b>ប្រាក់កក់៖</b> 500 ~ 2,000 ដុល្លារ\n② <b>ប្រាក់បង់ដំបូង និងកិច្ចសន្យា៖</b> 20% ~ 30% នៃតម្លៃ\n③ <b>បង់រំលោះ៖</b> ក្នុងអំឡុងពេលសាងសង់\n④ <b>ប្រាក់នៅសល់៖</b> ចំនួនប្រាក់នៅសល់ បង់ពេលប្រគល់\n⑤ <b>ការប្រគល់៖</b> ពិនិត្យបន្ទប់ ហើយទទួលកូនសោ\n⑥ <b>ប្លង់៖</b> ចុះបញ្ជីផ្ទេរកម្មសិទ្ធិក្នុងនាមរបស់អ្នក\n\n<blockquote>ដំណាក់កាលជាទូទៅដូចគ្នា។ អ្វីដែលខុសគ្នា គឺចំនួនទឹកប្រាក់ និងពេលវេលានៃការបង់។</blockquote>\n\nសូមសួរ Nick អំពីផែនការបង់ប្រាក់របស់គម្រោងនីមួយៗ។`
+            : `<b>The buying process: 6 steps</b>\n\n① <b>Booking:</b> fee of $500 to $2,000\n② <b>Down payment and contract:</b> 20% to 30%\n③ <b>Instalments:</b> during construction\n④ <b>Balance:</b> paid at handover (the share depends on the project)\n⑤ <b>Handover:</b> inspect the unit, collect the keys\n⑥ <b>Title:</b> registered in your name\n\n<blockquote>The steps are almost always the same. What changes is the amount and timing of each payment.</blockquote>\n\nAsk Nick for the plan of a specific project.`)
     },
     faq_5: {
       photo: isJP ? 'faq-05-abroad.png' : (isKH ? 'faq-05-abroad-kh.png' : 'faq-05-abroad-en.png'),
       text: isJP
-        ? `<b>海外からでも購入できます</b>\n\n① <b>オンライン：</b>物件選び、ご相談、送金まで\n② <b>契約書：</b>原本に手書きで署名（電子署名は不可）\n③ <b>国際宅配便：</b>DHLなどで原本を送り、デベロッパーや売主も署名します\n\n<blockquote>委任状による購入も可能ですが、手続きが複雑になります。</blockquote>\n価格と家賃は、通常、米ドルで取引されます。`
+        ? `<b>海外からでも購入できます</b>\n\n① <b>オンライン：</b>物件選び、ご相談、送金まで\n② <b>契約書：</b>原本に手書きで署名（電子署名は不可）\n③ <b>国際宅配便：</b>DHLなどで原本を送り、デベロッパーや売主も署名します\n\n<blockquote>委任状による購入も可能ですが、手続きが複雑になります。</blockquote>\n\n価格と家賃は、通常、米ドルで取引されます。`
         : (isKH
-            ? `<b>អាចទិញពីក្រៅប្រទេសបាន</b>\n\n① <b>តាមអនឡាញ៖</b> ជ្រើសបន្ទប់ សួរព័ត៌មាន និងផ្ទេរប្រាក់\n② <b>កិច្ចសន្យា៖</b> ចុះហត្ថលេខាដៃលើច្បាប់ដើម (មិនអាចចុះហត្ថលេខាអេឡិចត្រូនិកបានទេ)\n③ <b>ផ្ញើតាម DHL៖</b> ផ្ញើច្បាប់ដើម ហើយអ្នកលក់ ឬអ្នកអភិវឌ្ឍនឹងចុះហត្ថលេខាដែរ\n\n<blockquote>អាចប្រើលិខិតប្រគល់សិទ្ធិបាន ប៉ុន្តែដំណើរការអាចនឹងស្មុគស្មាញជាង。</blockquote>\nតម្លៃ និងថ្លៃជួល ជាធម្មតាគិតជាដុល្លារអាមេរិក。`
-            : `<b>You can buy from abroad</b>\n\n① <b>Online:</b> choosing the unit, questions and transfers\n② <b>Contract:</b> signed by hand on the originals (no e-signature)\n③ <b>Courier:</b> originals go by DHL or similar, and the developer or seller signs them too\n\n<blockquote>A power of attorney is also possible, but the process is more involved.</blockquote>\nPrices and rents are usually in US dollars.`)
+            ? `<b>អាចទិញពីក្រៅប្រទេសបាន</b>\n\n① <b>តាមអនឡាញ៖</b> ជ្រើសបន្ទប់ សួរព័ត៌មាន និងផ្ទេរប្រាក់\n② <b>កិច្ចសន្យា៖</b> ចុះហត្ថលេខាដៃលើច្បាប់ដើម (មិនអាចចុះហត្ថលេខាអេឡិចត្រូនិកបានទេ)\n③ <b>ផ្ញើតាម DHL៖</b> ផ្ញើច្បាប់ដើម ហើយអ្នកលក់ ឬអ្នកអភិវឌ្ឍនឹងចុះហត្ថលេខាដែរ\n\n<blockquote>អាចប្រើលិខិតប្រគល់សិទ្ធិបាន ប៉ុន្តែដំណើរការអាចនឹងស្មុគស្មាញជាង។</blockquote>\n\nតម្លៃ និងថ្លៃជួល ជាធម្មតាគិតជាដុល្លារអាមេរិក។`
+            : `<b>You can buy from abroad</b>\n\n① <b>Online:</b> choosing the unit, questions and transfers\n② <b>Contract:</b> signed by hand on the originals (no e-signature)\n③ <b>Courier:</b> originals go by DHL or similar, and the developer or seller signs them too\n\n<blockquote>A power of attorney is also possible, but the process is more involved.</blockquote>\n\nPrices and rents are usually in US dollars.`)
     }
   };
 
@@ -6063,14 +6060,14 @@ async function pollUpdates() {
             `▫️ <b>希望枠：</b> ${dayLabel} ${timeLabel}（プノンペン時間）\n` +
             `▫️ <b>対象：</b> ${displayName}\n` +
             `▫️ <b>担当：</b> Nick (@Nick_REAKH)\n\n` +
-            `<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\n` +
+            `<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\n\n` +
             `お急ぎの場合は、以下のボタンより直接ご連絡いただけます：` :
             `✅ <b>Tour requested</b>\n\n` +
             `▫️ <b>Format:</b> ${fmtLabel}\n` +
             `▫️ <b>Requested slot:</b> ${dayLabel} at ${timeLabel} (Phnom Penh time)\n` +
             `▫️ <b>Property:</b> ${displayName}\n` +
             `▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\n\n` +
-            `<blockquote>Nick confirms the exact time and replies within 1 business day.</blockquote>\n` +
+            `<blockquote>Nick confirms the exact time and replies within 1 business day.</blockquote>\n\n` +
             `Need immediate confirmation? Tap below:`;
 
           const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
@@ -7050,14 +7047,14 @@ async function pollUpdates() {
             `▫️ <b>プロジェクト：</b> ${projLabel}\n` +
             `▫️ <b>間取り：</b> ${bedLabel}\n` +
             `▫️ <b>担当窓口：</b> Nick (@Nick_REAKH)\n\n` +
-            `<blockquote>Nickが近隣相場と成約データを精査し、1営業日以内にご連絡いたします。</blockquote>\n` +
+            `<blockquote>Nickが近隣相場と成約データを精査し、1営業日以内にご連絡いたします。</blockquote>\n\n` +
             `お部屋の写真や希望価格を直接お送りいただく場合は、以下よりご連絡ください：` :
             `✅ <b>Property intake received</b>\n\n` +
             `▫️ <b>Goal:</b> ${goalLabel}\n` +
             `▫️ <b>Project:</b> ${projLabel}\n` +
             `▫️ <b>Layout:</b> ${bedLabel}\n` +
             `▫️ <b>Desk:</b> Nick (@Nick_REAKH)\n\n` +
-            `<blockquote>Nick will review comparative pricing and market absorption, then contact you within 1 business day.</blockquote>\n` +
+            `<blockquote>Nick will review comparative pricing and market absorption, then contact you within 1 business day.</blockquote>\n\n` +
             `You can also send photos and exact pricing directly to Nick:`;
 
           const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
