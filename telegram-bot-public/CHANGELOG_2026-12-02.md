@@ -18,6 +18,9 @@
      - On `tourtime`: filters out busy calendar windows (`getTourAvailability`) and shows a live availability note in `JP`/`EN`/`KH`.
      - On `tourok`: calls `bookTourHold()` to create a **`[Tour - Pending]`** 1-hour Calendar event + `Leads` row; if already booked, blocks double-booking and replies with open alternative slots + Official LINE (`https://line.me/ti/p/@615ueovq`) / EN Telegram (`https://t.me/Nick_REAKH`).
    - Wired `hub.filterListings` into `loadListings(viewerId)`.
+   - Cleaned legacy `| PHC` / `| Property Hub Cambodia` suffixes from custom `/guide` PDF titles (`bot.js` + `NickBot_Backup.gs`) and added the **`Common questions`** (`g:more:0`) button directly on `/guide`.
+   - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet counts and `nickcambodia.com/vip-desk/` links.
+   - Added direct unit code lookup (`5X1`, `38C1`, `/5X1`, `#5X1`) and Nick-only 1-tap Sheet controls (`Available` / `Reserved` / `Sold` + `/sold`, `/reserve`, `/available`, `/sheetstatus`, `/sheetsync`).
 
 3. **Backup Alert Anti-Spam: [`deploy/backup/NickBot_Backup.gs`](deploy/backup/NickBot_Backup.gs) & [`engines/backup.js`](engines/backup.js)**
    - Added **`NOTIFY_COOLDOWN_MS = 60 * 60 * 1000`** (60-minute cooldown per alert direction: `lastSilentAlertAt` and `lastBackAlertAt`) so repeated Mac/Backup handover alerts stop firing during short wakes or flaky Wi-Fi.

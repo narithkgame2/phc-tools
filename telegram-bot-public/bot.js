@@ -264,8 +264,99 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     return {};
   }
 
+  const PROJECTS = {
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $101,990 Net ($1,397 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,245 Net ($1,274 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+  };
+  const projBtnLabel = (l) => (l === 'jp' ? '開発プロジェクト一覧' : l === 'kh' ? 'គម្រោងអភិវឌ្ឍន៍' : 'Developer projects');
+  function buildProjectsMenuCard(lang) {
+    const isJP = lang === 'jp';
+    const text = isJP
+      ? '<b>開発プロジェクト一覧</b>\n\n▫️ <i>デベロッパー直接販売物件（無金利分割プラン対応）</i>\n\n詳細・現在の販売状況を見るプロジェクトをお選びください。'
+      : '<b>DEVELOPER PROJECTS</b>\n\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh and Sihanoukville.</i>\n\nSelect a project below to see live sheet availability and pricing.';
+    const inline_keyboard = [
+      [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'pj:view:ts7' }],
+      [{ text: 'Time Square 8 (TTP) · From $101k', callback_data: 'pj:view:ts8' }],
+      [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'pj:view:ts9' }],
+      [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'pj:view:ts10' }],
+      [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'pj:view:ts11' }],
+      [{ text: 'Mekong View 2 · From $87k', callback_data: 'pj:view:mvt2' }, { text: 'Mekong View 6 · From $94k', callback_data: 'pj:view:mvt6' }],
+      [{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }],
+    ];
+    return { text, reply_markup: { inline_keyboard } };
+  }
+  function buildProjectDetailCard(slug, lang, stats) {
+    const p = PROJECTS[slug] || PROJECTS.ts9;
+    const isJP = lang === 'jp';
+    const priceLine = stats && stats.minAvailablePrice ? 'From ' + fmtUsd(stats.minAvailablePrice) + ' Net' : p.price;
+    const availRow = stats && stats.total > 0
+      ? '\n▫️ <b>' + (isJP ? '現在の空室状況' : 'Availability') + ':</b> ' + (isJP ? stats.available + '戸 販売中 / ' + stats.reserved + '戸 商談中 / ' + stats.sold + '戸 成約済み' : stats.available + ' available · ' + stats.reserved + ' reserved · ' + stats.sold + ' sold')
+      : '';
+    const text = '<b>' + R.esc(p.title) + '</b>\n\n'
+      + '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + R.esc(p.loc) + '\n'
+      + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc(p.handover) + '\n'
+      + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
+      + '▫️ <b>' + (isJP ? '参考価格' : 'Starting price') + ':</b> ' + R.esc(priceLine) + availRow + '\n\n'
+      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + R.esc(p.plan) + '</blockquote>\n\n'
+      + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+    const inline_keyboard = [
+      [{ text: isJP ? 'VIP Deskで詳細・一覧を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+      [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
+      [{ text: isJP ? 'プロジェクト一覧に戻る' : 'Back to projects', callback_data: 'pj:menu' }],
+    ];
+    return { text, reply_markup: { inline_keyboard } };
+  }
+  function buildSheetUnitCard(unit, lang, admin) {
+    const isJP = lang === 'jp';
+    const stLower = String(unit.status || 'Available').toLowerCase();
+    const badge = stLower.includes('sold') ? (isJP ? '❌ 成約済み (Sold)' : '❌ Sold') : stLower.includes('reserv') ? (isJP ? '🟡 商談中 (Reserved)' : '🟡 Reserved') : (isJP ? '✅ 販売中 (Available)' : '✅ Available');
+    const areaParts = [];
+    if (unit.gross > 0) areaParts.push(unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross'));
+    if (unit.net > 0) areaParts.push(unit.net + ' sqm ' + (isJP ? '専有面積' : 'net'));
+    const areaLine = areaParts.join(' · ') || 'See floor plan';
+    const bedPart = unit.beds ? ' · ' + unit.beds + (isJP ? 'LDK' : ' Bed') : '';
+    const discPct = unit.discount > 0 ? (unit.discount <= 1 ? Math.round(unit.discount * 100) : Math.round(unit.discount)) : 0;
+    const incentive = (discPct > 0 || unit.rebate > 0) ? '\n▫️ <b>' + (isJP ? '特典' : 'Incentive') + ':</b> ' + [discPct > 0 ? discPct + '% discount' : '', unit.rebate > 0 ? fmtUsd(unit.rebate) + ' rebate' : ''].filter(Boolean).join(' + ') : '';
+    const ppsqm = unit.ppsqm > 0 ? ' (' + fmtUsd(unit.ppsqm) + ' / sqm)' : '';
+    const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
+    const text = '<b>' + R.esc(projTitle) + ' · Unit ' + R.esc(unit.unitCode) + '</b>\n\n'
+      + '▫️ <b>' + (isJP ? '状況' : 'Status') + ':</b> ' + badge + '\n'
+      + '▫️ <b>' + (isJP ? '間取り・階数' : 'Specs') + ':</b> ' + R.esc(unit.floor || 'TBD') + bedPart + '\n'
+      + '▫️ <b>' + (isJP ? '面積' : 'Area') + ':</b> ' + R.esc(areaLine) + '\n'
+      + '▫️ <b>' + (isJP ? '定価' : 'List price') + ':</b> ' + fmtUsd(unit.listPrice) + incentive + '\n'
+      + '▫️ <b>' + (isJP ? '割引後価格' : 'Net price') + ':</b> ' + fmtUsd(unit.netPrice) + ppsqm + '\n\n'
+      + '<blockquote>' + R.esc(unit.notes || (isJP ? '公式デベロッパー価格表に基づく最新データです。' : 'Verified live from the developer sheet.')) + '</blockquote>\n\n'
+      + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(unit.slug) + '&unit=' + encodeURIComponent(unit.unitCode);
+    const kb = [
+      [{ text: isJP ? 'VIP Deskで支払い表を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+      [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
+    ];
+    if (admin) {
+      kb.push([
+        { text: 'Set Available', callback_data: 'hu:' + unit.slug + ':' + unit.unitCode + ':Available' },
+        { text: 'Set Reserved', callback_data: 'hu:' + unit.slug + ':' + unit.unitCode + ':Reserved' },
+        { text: 'Set Sold', callback_data: 'hu:' + unit.slug + ':' + unit.unitCode + ':Sold' },
+      ]);
+    }
+    kb.push([{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+
   async function send(chatId, u, step, vars, edit) {
     const body = R.render(step, u.lang || 'jp', vars);
+    if (step.id === 'more' && hub && hub.getProjectsSummary) {
+      const kb = body.reply_markup && body.reply_markup.inline_keyboard ? body.reply_markup.inline_keyboard.slice() : [];
+      const row = [{ text: projBtnLabel(u.lang || 'jp'), callback_data: 'pj:menu' }];
+      if (kb.length > 1) kb.splice(kb.length - 1, 0, row); else kb.push(row);
+      body.reply_markup = { inline_keyboard: kb };
+    }
     // a screen with a picture: the picture carries the text as its caption and the buttons (a new message, a text message cannot become a photo)
     const pic = step.photo && step.photo[u.lang || 'jp'];
     if (pic) {
@@ -619,14 +710,17 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   // wins over the small built guide. Telegram keeps the file, so a big PDF is no problem and it is never put on a public website.
   const gmem = {};
   const guides = guideStore || { get: (k) => gmem[k], set: (k, v) => { gmem[k] = v; } };
+  const cleanGuideTitle = (t) => String(t || '').replace(/\s*[|·\-–]\s*(Property Hub Cambodia|PHC).*$/gi, '').trim();
   async function sendGuide(chatId, from, u) {
     if (!u.lang) u.lang = 'jp';
     const first = !(u.int && u.int.guide);
     u.int = u.int || {}; u.int.guide = new Date(clock()).toISOString().slice(0, 10); save(u);
     const own = guides.get(u.lang === 'jp' ? 'jp' : 'en');
     const file = own ? own.fileId : MEDIA_BASE + 'faq/' + (u.lang === 'jp' ? GUIDE.jp : GUIDE.en);
-    const cap = own ? '<b>' + R.esc(own.title) + '</b>\n' + MSG.guideAsk[u.lang] : MSG.guideCap[u.lang];
-    const kb = { inline_keyboard: [[{ text: MSG.nickBtn[u.lang], url: contactUrl(u.lang) }], [{ text: MSG.menuBtn[u.lang], callback_data: 'm:menu' }]] };
+    const faqLabel = u.lang === 'jp' ? 'よくある質問' : u.lang === 'kh' ? 'សំណួរញឹកញាប់' : 'Common questions';
+    const safeTitle = own ? (cleanGuideTitle(own.title) || (u.lang === 'jp' ? 'カンボジア投資ガイド 2026' : 'Cambodia Condo Guide 2026')) : '';
+    const cap = own ? '<b>' + R.esc(safeTitle) + '</b>\n' + MSG.guideAsk[u.lang] : MSG.guideCap[u.lang];
+    const kb = { inline_keyboard: [[{ text: MSG.nickBtn[u.lang], url: contactUrl(u.lang) }], [{ text: faqLabel, callback_data: 'g:more:0' }], [{ text: MSG.menuBtn[u.lang], callback_data: 'm:menu' }]] };
     const r = await api('sendDocument', { chat_id: chatId, document: file, caption: cap, parse_mode: 'HTML', reply_markup: kb });
     if (!r || r.ok === false) await api('sendMessage', { chat_id: chatId, text: MSG.guideCap[u.lang] + '\n' + MEDIA_BASE + 'faq/' + (u.lang === 'jp' ? GUIDE.jp : GUIDE.en), parse_mode: 'HTML', reply_markup: kb });
     if (isNick(u.id) || !first) return;
@@ -702,9 +796,54 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
   async function handleCallback(cb) {
     const from = cb.from, data = cb.data || '', msg = cb.message;
+    if (data.startsWith('hu:')) {
+      if (!isNick(from.id)) return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'Admin only', show_alert: true });
+      const [, slug, unitCode, nextStatus] = data.split(':');
+      const res = hub && hub.setUnitStatus ? await hub.setUnitStatus({ chatId: from.id, slug, unitCode, status: nextStatus }).catch(() => null) : null;
+      if (!res || !res.ok || !res.unit) {
+        return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'Could not update Google Sheet.', show_alert: true });
+      }
+      await api('answerCallbackQuery', { callback_query_id: cb.id, text: unitCode + ' set to ' + nextStatus });
+      if (msg) {
+        const u = user(from);
+        const card = buildSheetUnitCard(res.unit, u.lang || 'jp', true);
+        await api('editMessageText', Object.assign({ chat_id: msg.chat.id, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      }
+      return;
+    }
     await api('answerCallbackQuery', { callback_query_id: cb.id });
     if (!msg) return;
     const chatId = msg.chat.id, u = user(from);
+    if (data === 'pj:menu') {
+      if (!u.lang) u.lang = 'jp';
+      save(u);
+      const card = buildProjectsMenuCard(u.lang);
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      if (!r || !r.ok) return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return r;
+    }
+    if (data.startsWith('pj:view:')) {
+      const slug = data.slice(8);
+      if (!u.lang) u.lang = 'jp';
+      save(u);
+      const sum = hub && hub.getProjectsSummary ? await hub.getProjectsSummary().catch(() => null) : null;
+      const stats = sum && sum.ok && sum.projects ? sum.projects[slug] : null;
+      const card = buildProjectDetailCard(slug, u.lang, stats);
+      hubTrack(u, from, 'Project: ' + slug);
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      if (!r || !r.ok) return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return r;
+    }
+    if (data.startsWith('pj:pick:')) {
+      const [, , slug, unitCode] = data.split(':');
+      if (!u.lang) u.lang = 'jp';
+      const found = hub && hub.lookupUnit ? await hub.lookupUnit(unitCode, slug).catch(() => null) : null;
+      if (found && found.ok && found.matches && found.matches[0]) {
+        const card = buildSheetUnitCard(found.matches[0], u.lang, isNick(from.id));
+        return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      }
+      return;
+    }
     if (data.startsWith('l:')) {
       const lang = data.slice(2);
       if (R.LANGS.includes(lang)) {
@@ -774,7 +913,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (isNick(from.id) && m.document && /^\/setguide\b/i.test(m.caption || '')) {
       const lg = /^\/setguide\s+en\b/i.test(m.caption) ? 'en' : 'jp';
       // the title clients see: the text after "/setguide jp", else the file name (Telegram may turn its dots and spaces into _)
-      const title = (m.caption.replace(/^\/setguide\s*(jp|en)?\s*/i, '').trim() || String(m.document.file_name || 'Guide').replace(/\.pdf$/i, '')).slice(0, 200);
+      const rawTitle = (m.caption.replace(/^\/setguide\s*(jp|en)?\s*/i, '').trim() || String(m.document.file_name || 'Guide').replace(/\.pdf$/i, '')).slice(0, 200);
+      const title = cleanGuideTitle(rawTitle) || rawTitle;
       guides.set(lg, { fileId: m.document.file_id, title, size: m.document.file_size || 0, at: new Date(clock()).toISOString() });
       return api('sendMessage', { chat_id: chatId, text: 'Saved. ' + (lg === 'jp' ? 'Japanese clients' : 'English and Khmer clients') + ' who tap the guide button now get:\n' + title + (m.document.file_size ? ' (' + (m.document.file_size / 1048576).toFixed(1) + ' MB)' : '') });
     }
@@ -827,6 +967,38 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         lines.push('▫️ <b>Master Sheet Inquiries:</b> ' + (sheetStats.totalLeads || 0) + ' (Waiting New: ' + (sheetStats.waitingNew || 0) + ')');
       }
       return api('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML' });
+    }
+    if (cmd === '/projects') {
+      save(u);
+      return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, buildProjectsMenuCard(u.lang || 'jp')));
+    }
+    if (isNick(from.id) && (cmd === '/sold' || cmd === '/reserve' || cmd === '/reserved' || cmd === '/available' || cmd === '/sheetstatus' || cmd === '/sheetsync')) {
+      if (!hub || !hub.getProjectsSummary) {
+        return api('sendMessage', { chat_id: chatId, text: '⚠️ NICK Hub is not configured on this bot yet.' });
+      }
+      if (cmd === '/sheetsync') {
+        const r = await hub.syncSheets().catch(() => null);
+        return api('sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: r && r.ok ? '✅ <b>Google Sheet cache refreshed.</b>' : '⚠️ Could not refresh Google Sheet.' });
+      }
+      if (cmd === '/sheetstatus') {
+        const r = await hub.getProjectsSummary().catch(() => null);
+        if (!r || !r.ok || !r.projects) return api('sendMessage', { chat_id: chatId, text: '⚠️ Could not load Sheet status.' });
+        const lines = ['📊 <b>GOOGLE SHEET LIVE INVENTORY</b>\n'];
+        Object.keys(r.projects).forEach((s) => {
+          const st = r.projects[s];
+          if (st) lines.push('▫️ <b>' + s.toUpperCase() + ':</b> ' + st.available + ' available · ' + st.reserved + ' reserved · ' + st.sold + ' sold');
+        });
+        return api('sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: lines.join('\n') });
+      }
+      const parts = text.split(/\s+/);
+      const slug = (parts[1] || '').toLowerCase();
+      const unitCode = (parts[2] || '').toUpperCase().replace(/^[/#]/, '');
+      const status = cmd === '/sold' ? 'Sold' : cmd === '/available' ? 'Available' : 'Reserved';
+      if (!slug || !unitCode) return api('sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: 'Usage: <code>/sold TS9 5X1</code> · <code>/reserve TS9 5X1</code> · <code>/available TS9 5X1</code>' });
+      const res = await hub.setUnitStatus({ chatId: from.id, slug, unitCode, status }).catch(() => null);
+      if (!res || !res.ok || !res.unit) return api('sendMessage', { chat_id: chatId, text: '⚠️ Unit not found in Sheet: ' + slug.toUpperCase() + ' ' + unitCode });
+      const card = buildSheetUnitCard(res.unit, u.lang || 'jp', true);
+      return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
     }
     if (cmd === '/link' && isNick(from.id)) {
       const ref = (text.split(/\s+/)[1] || '').trim();
@@ -899,6 +1071,19 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (u.awaiting === 'check') {
       await api('forwardMessage', { chat_id: nickId, from_chat_id: chatId, message_id: m.message_id });
       return goto(chatId, from, u, 'check2');
+    }
+    if (text && /^[#/]?[a-z0-9]{2,10}$/i.test(text) && /\d/.test(text) && hub && hub.lookupUnit) {
+      const found = await hub.lookupUnit(text).catch(() => null);
+      if (found && found.ok && Array.isArray(found.matches) && found.matches.length > 0) {
+        if (!isNick(from.id)) hubTrack(u, from, 'Unit lookup: ' + text.toUpperCase());
+        if (found.matches.length === 1) {
+          const card = buildSheetUnitCard(found.matches[0], u.lang || 'jp', isNick(from.id));
+          return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+        }
+        const rows = found.matches.map((x) => [{ text: x.tabName + ' · ' + x.unitCode + ' (' + x.status + ')', callback_data: 'pj:pick:' + x.slug + ':' + x.unitCode }]);
+        rows.push([{ text: MSG.menuBtn[u.lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
+        return api('sendMessage', { chat_id: chatId, parse_mode: 'HTML', text: '<b>Unit ' + R.esc(text.toUpperCase().replace(/^[/#]/, '')) + '</b> found in ' + found.matches.length + ' projects:', reply_markup: { inline_keyboard: rows } });
+      }
     }
     save(u);
     return goto(chatId, from, u, 'unknown');

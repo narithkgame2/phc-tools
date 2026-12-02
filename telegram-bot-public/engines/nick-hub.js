@@ -102,6 +102,10 @@ function createNickHub({ url, key, inventoryUrl, fetchImpl, onError, ttlMs, cloc
       return postHub(Object.assign({ hubAction: 'book_tour' }, info || {}));
     },
     getStats: () => postHub({ hubAction: 'stats' }),
+    getProjectsSummary: () => postHub({ hubAction: 'projects_summary' }),
+    syncSheets: () => postHub({ hubAction: 'sheet_sync' }),
+    lookupUnit: (code, slug) => postHub({ hubAction: 'unit_lookup', code: String(code || ''), slug: slug ? String(slug) : '' }),
+    setUnitStatus: ({ chatId, slug, unitCode, status }) => postHub({ hubAction: 'unit_status', chatId, slug, unitCode, status }),
     filterListings: async (listings) => applyInventoryStatus(listings, await loadInventory()),
   };
 }

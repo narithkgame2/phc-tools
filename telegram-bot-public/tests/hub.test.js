@@ -212,6 +212,65 @@ async function t(name, fn) {
     assert.strictEqual(sent.length, 2, 'must stay silent during 22:00-07:00 ICT quiet hours');
   });
 
+  await t('/guide strips PHC branding from custom PDF titles and adds Common questions button', async () => {
+    const sent = [], db = {}, guides = { en: { fileId: 'file_en_26', title: 'Cambodia Condo Investment Guide 2026 | PHC' } };
+    const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
+    const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
+    const guideStore = { get: (k) => guides[k], set: (k, v) => { guides[k] = v; } };
+    const bot = createBot({ api, store, flow, nickId: '353195979', guideStore });
+    await bot.handleUpdate({ update_id: 20, message: { message_id: 1, chat: { id: 8801, type: 'private' }, from: { id: 8801, first_name: 'Sam', language_code: 'en' }, text: '/guide' } });
+    const doc = sent.find((s) => s.method === 'sendDocument');
+    assert.ok(doc && !/PHC|Property Hub/i.test(doc.body.caption), 'legacy PHC branding must be scrubbed from caption');
+    assert.ok(/Cambodia Condo Investment Guide 2026/.test(doc.body.caption));
+    assert.ok(doc.body.reply_markup.inline_keyboard.some((row) => row[0].callback_data === 'g:more:0'), 'Common questions button missing');
+  });
+
+  await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {
+    const sent = [], db = {};
+    const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
+    const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
+    let unitStatus = 'Available';
+    const unitObj = () => ({ slug: 'ts9', tabName: 'TS9', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, discount: 10, rebate: 0, netPrice: 72000, ppsqm: 2057, status: unitStatus, notes: 'Corner unit' });
+    const hub = {
+      getProjectsSummary: async () => ({ ok: true, projects: { ts9: { total: 50, available: 45, reserved: 2, sold: 3, minAvailablePrice: 50058 } } }),
+      lookupUnit: async (code) => ({ ok: true, matches: /5X1/i.test(code) ? [unitObj()] : [] }),
+      setUnitStatus: async ({ status }) => { unitStatus = status; return { ok: true, unit: unitObj() }; },
+    };
+    const bot = createBot({ api, store, flow, nickId: '353195979', hub });
+    const jpClient = { id: 9001, first_name: 'Yuki', language_code: 'ja' };
+
+    // 1. /projects + project detail card
+    await bot.handleUpdate({ update_id: 30, message: { message_id: 1, chat: { id: 9001, type: 'private' }, from: jpClient, text: '/projects' } });
+    assert.ok(sent.some((s) => /開発プロジェクト一覧/.test(s.body.text || '')));
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 31, callback_query: { id: 'c1', from: jpClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9001, type: 'private' } } } });
+    const pCard = sent.find((s) => /TIME SQUARE 9/i.test(s.body.text || ''));
+    assert.ok(pCard && /45戸 販売中/.test(pCard.body.text) && pCard.body.reply_markup.inline_keyboard.some((r) => r[0].url === 'https://line.me/ti/p/@615ueovq'));
+
+    // 2. Client looks up 5X1 -> sees VIP Desk link & LINE link (no admin buttons)
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 32, message: { message_id: 3, chat: { id: 9001, type: 'private' }, from: jpClient, text: '5X1' } });
+    const cUnit = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
+    assert.ok(cUnit && !JSON.stringify(cUnit.body.reply_markup).includes('hu:ts9'), 'client must not see admin buttons');
+    assert.ok(cUnit.body.reply_markup.inline_keyboard.some((r) => /vip-desk\/\?project=ts9&unit=5X1/.test(r[0].url || '')));
+
+    // 3. Nick looks up 5X1 + taps Set Sold -> Sheet updated + toast sent
+    sent.length = 0;
+    const nick = { id: 353195979, first_name: 'Nick' };
+    await bot.handleUpdate({ update_id: 33, message: { message_id: 4, chat: { id: 353195979, type: 'private' }, from: nick, text: '5X1' } });
+    const nUnit = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
+    assert.ok(nUnit && JSON.stringify(nUnit.body.reply_markup).includes('hu:ts9:5X1:Sold'));
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 34, callback_query: { id: 'c2', from: nick, data: 'hu:ts9:5X1:Sold', message: { message_id: 5, chat: { id: 353195979, type: 'private' } } } });
+    assert.strictEqual(unitStatus, 'Sold');
+    assert.ok(sent.some((s) => s.method === 'answerCallbackQuery' && /5X1 set to Sold/.test(s.body.text || '')));
+
+    // 4. Nick runs /sheetstatus
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 35, message: { message_id: 6, chat: { id: 353195979, type: 'private' }, from: nick, text: '/sheetstatus' } });
+    assert.ok(sent.some((s) => /TS9:.*45 available/.test(s.body.text || '')));
+  });
+
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);
   process.exit(passed === total ? 0 : 1);
 })();

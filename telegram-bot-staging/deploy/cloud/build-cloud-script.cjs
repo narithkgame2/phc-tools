@@ -3242,6 +3242,48 @@ function handleHubAction_(body) {
     return Object.assign({ ok: true }, computeSheetStatsSummary(ss));
   }
 
+  if (action === 'projects_summary' || action === 'sheet_sync') {
+    if (action === 'sheet_sync') clearAllSheetCaches();
+    const ss = getTargetSpreadsheet();
+    if (!ss) return { ok: false, error: 'no_sheet' };
+    const slugs = Object.keys(SHEET_PROJECT_TABS);
+    const projects = {};
+    for (let i = 0; i < slugs.length; i++) {
+      projects[slugs[i]] = getSheetProjectStats(slugs[i]);
+    }
+    return { ok: true, projects: projects };
+  }
+
+  if (action === 'unit_lookup') {
+    const ss = getTargetSpreadsheet();
+    if (!ss) return { ok: false, error: 'no_sheet' };
+    const cleanCode = String(body.code || '').trim().toUpperCase().replace(/^[/#]/, '');
+    if (!cleanCode) return { ok: true, matches: [] };
+    const targetSlug = String(body.slug || '').trim().toLowerCase();
+    const slugs = targetSlug && SHEET_PROJECT_TABS[targetSlug] ? [targetSlug] : Object.keys(SHEET_PROJECT_TABS);
+    const matches = [];
+    for (let s = 0; s < slugs.length; s++) {
+      const item = findSheetUnitInTab(slugs[s], cleanCode);
+      if (item) matches.push(item);
+    }
+    return { ok: true, matches: matches };
+  }
+
+  if (action === 'unit_status') {
+    if (String(body.chatId || '') !== String(NICK_CHAT_ID)) {
+      return { ok: false, error: 'admin_only' };
+    }
+    const slug = String(body.slug || '').trim().toLowerCase();
+    const code = String(body.unitCode || '').trim().toUpperCase().replace(/^[/#]/, '');
+    const status = String(body.status || '').trim();
+    if (!slug || !code || ['Available', 'Reserved', 'Sold'].indexOf(status) === -1) {
+      return { ok: false, error: 'invalid_unit_status' };
+    }
+    const updated = setSheetUnitStatusBySlug(slug, code, status);
+    if (!updated) return { ok: false, error: 'unit_not_found' };
+    return { ok: true, unit: updated };
+  }
+
   if (action === 'tour_slots') {
     const days = [];
     for (let offset = 0; offset < 7; offset++) {

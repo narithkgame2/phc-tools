@@ -181,14 +181,18 @@ function forget_(ctx, id) {
 }
 
 // the guide PDF: the one Nick sent to the bot (/setguide), else the built guide in the repository
+function cleanGuideTitle_(t) {
+  return String(t || '').replace(/\s*[|·\-–]\s*(Property Hub Cambodia|PHC).*$/gi, '').trim();
+}
 function sendGuide_(ctx, chatId, from, u) {
   if (!u.lang) u.lang = 'jp';
   var first = !(u.int && u.int.guide);
   u.int = u.int || {}; u.int.guide = new Date().toISOString().slice(0, 10); save_(ctx, u);
   var lang = u.lang, own = (ctx.cfg.guides || {})[lang === 'jp' ? 'jp' : 'en'];
   var built = ctx.cfg.media + 'faq/' + (lang === 'jp' ? ctx.cfg.guide.jp : ctx.cfg.guide.en);
-  var cap = own ? '<b>' + esc_(own.title) + '</b>\n' + msg_(ctx, 'guideAsk', lang) : msg_(ctx, 'guideCap', lang);
-  var kb = { inline_keyboard: [[{ text: msg_(ctx, 'nickBtn', lang), url: contactUrl_(ctx, lang) }], [{ text: msg_(ctx, 'menuBtn', lang), callback_data: 'm:menu' }]] };
+  var faqLabel = msg_(ctx, 'faqBtn', lang) || (lang === 'jp' ? 'よくある質問' : (lang === 'kh' ? 'សំណួរញឹកញាប់' : 'Common questions'));
+  var cap = own ? '<b>' + esc_(cleanGuideTitle_(own.title) || (lang === 'jp' ? 'カンボジア投資ガイド 2026' : 'Cambodia Condo Guide 2026')) + '</b>\n' + msg_(ctx, 'guideAsk', lang) : msg_(ctx, 'guideCap', lang);
+  var kb = { inline_keyboard: [[{ text: msg_(ctx, 'nickBtn', lang), url: contactUrl_(ctx, lang) }], [{ text: faqLabel, callback_data: 'g:more:0' }], [{ text: msg_(ctx, 'menuBtn', lang), callback_data: 'm:menu' }]] };
   var r = tg_(ctx, 'sendDocument', { chat_id: chatId, document: own ? own.fileId : built, caption: cap, parse_mode: 'HTML', reply_markup: kb });
   if (!r || r.ok === false) tg_(ctx, 'sendMessage', { chat_id: chatId, text: msg_(ctx, 'guideCap', lang) + '\n' + built, parse_mode: 'HTML', reply_markup: kb });
   if (isNick_(ctx, u.id) || !first) return;
