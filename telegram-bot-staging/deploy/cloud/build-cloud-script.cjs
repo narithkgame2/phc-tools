@@ -2972,7 +2972,7 @@ function formatBotModeCard(snapshot, titleLine, extraQuote) {
     : snapshot.mode === 'webhook_error'
       ? '⚠️ Cloud Webhook Delivery Warning'
       : '💻 Local Mac (Offline / Lab Polling)';
-  const triggerLabel = snapshot.triggerActive ? 'Active (every 15 min)' : 'Not installed yet (run installCloudWatchdog once)';
+  const triggerLabel = snapshot.triggerActive ? 'Active (every 15 min)' : 'Waiting for first check (or add via Triggers UI)';
   const lines = [
     '<b>' + titleLine + '</b>',
     '',
@@ -3014,15 +3014,23 @@ function getBotModeSnapshot() {
   }
 
   let triggerActive = false;
-  try {
-    const triggers = ScriptApp.getProjectTriggers();
-    for (let i = 0; i < triggers.length; i++) {
-      if (triggers[i].getHandlerFunction() === 'cloudModeWatchdog') {
-        triggerActive = true;
-        break;
-      }
+  if (all.BOT_MODE_LAST_CHECK) {
+    const lastMs = Date.parse(all.BOT_MODE_LAST_CHECK);
+    if (!isNaN(lastMs) && (Date.now() - lastMs) <= (35 * 60 * 1000)) {
+      triggerActive = true;
     }
-  } catch (e) {}
+  }
+  if (!triggerActive) {
+    try {
+      const triggers = ScriptApp.getProjectTriggers();
+      for (let i = 0; i < triggers.length; i++) {
+        if (triggers[i].getHandlerFunction() === 'cloudModeWatchdog') {
+          triggerActive = true;
+          break;
+        }
+      }
+    } catch (e) {}
+  }
 
   return {
     ok: true,
@@ -3123,16 +3131,22 @@ function cloudModeWatchdog() {
 }
 
 function installCloudWatchdog() {
-  const existing = ScriptApp.getProjectTriggers();
-  for (let i = 0; i < existing.length; i++) {
-    if (existing[i].getHandlerFunction() === 'cloudModeWatchdog') {
-      ScriptApp.deleteTrigger(existing[i]);
+  let installedByApi = false;
+  try {
+    const existing = ScriptApp.getProjectTriggers();
+    for (let i = 0; i < existing.length; i++) {
+      if (existing[i].getHandlerFunction() === 'cloudModeWatchdog') {
+        ScriptApp.deleteTrigger(existing[i]);
+      }
     }
+    ScriptApp.newTrigger('cloudModeWatchdog')
+      .timeBased()
+      .everyMinutes(WATCHDOG_INTERVAL_MINUTES)
+      .create();
+    installedByApi = true;
+  } catch (e) {
+    Logger.log('ScriptApp trigger API not authorized (' + e.message + '). Use Apps Script left sidebar > Triggers (clock icon) > + Add Trigger > Function: cloudModeWatchdog > Time-driven > Minutes timer > Every 15 minutes.');
   }
-  ScriptApp.newTrigger('cloudModeWatchdog')
-    .timeBased()
-    .everyMinutes(WATCHDOG_INTERVAL_MINUTES)
-    .create();
   const snap = getBotModeSnapshot();
   if (snap.mode !== 'unknown') {
     PropertiesService.getScriptProperties().setProperties({
@@ -3142,7 +3156,7 @@ function installCloudWatchdog() {
       BOT_MODE_LAST_CHECK: new Date().toISOString()
     });
   }
-  Logger.log('Installed @Nick_REAKH_Bot cloudModeWatchdog (every ' + WATCHDOG_INTERVAL_MINUTES + ' minutes). Current mode: ' + snap.mode);
+  Logger.log((installedByApi ? 'Installed' : 'Initialized state for') + ' @Nick_REAKH_Bot cloudModeWatchdog (every ' + WATCHDOG_INTERVAL_MINUTES + ' minutes). Current mode: ' + snap.mode);
 }
 
 // ── 16. EMBEDDED VERIFIED INVENTORY ───────────────────────────
