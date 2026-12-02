@@ -222,7 +222,25 @@ async function t(name, fn) {
     const doc = sent.find((s) => s.method === 'sendDocument');
     assert.ok(doc && !/PHC|Property Hub/i.test(doc.body.caption), 'legacy PHC branding must be scrubbed from caption');
     assert.ok(/Cambodia Condo Investment Guide 2026/.test(doc.body.caption));
+    assert.ok(/▫️ <b>Prices:<\/b>/.test(doc.body.caption) && /<blockquote>/.test(doc.body.caption), 'new structured 4-bullet + quote caption required');
     assert.ok(doc.body.reply_markup.inline_keyboard.some((row) => row[0].callback_data === 'g:more:0'), 'Common questions button missing');
+  });
+
+  await t('/list 3-step owner intake wizard collects goal, project, layout and notifies Nick', async () => {
+    const sent = [], db = {};
+    const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
+    const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
+    const bot = createBot({ api, store, flow, nickId: '353195979' });
+    const jp = { id: 9101, first_name: 'Satoshi', language_code: 'ja' };
+    await bot.handleUpdate({ update_id: 40, message: { message_id: 1, chat: { id: 9101, type: 'private' }, from: jp, text: '/list' } });
+    assert.ok(sent.some((s) => /物件の掲載/.test(s.body.text || '')));
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 41, callback_query: { id: 'c1', from: jp, data: 'ol:goal:sell', message: { message_id: 2, chat: { id: 9101, type: 'private' } } } });
+    await bot.handleUpdate({ update_id: 42, callback_query: { id: 'c2', from: jp, data: 'ol:proj:TS:sell', message: { message_id: 2, chat: { id: 9101, type: 'private' } } } });
+    await bot.handleUpdate({ update_id: 43, callback_query: { id: 'c3', from: jp, data: 'ol:bed:1BR:TS:sell', message: { message_id: 2, chat: { id: 9101, type: 'private' } } } });
+    const conf = sent.find((s) => /物件掲載のお申し込みを受け付けました/.test(s.body.text || ''));
+    assert.ok(conf && conf.body.reply_markup.inline_keyboard.some((r) => r[0].url === 'https://line.me/ti/p/@615ueovq'));
+    assert.ok(sent.some((s) => s.body.chat_id === '353195979' && /New Owner Listing Intake/.test(s.body.text || '')));
   });
 
   await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {

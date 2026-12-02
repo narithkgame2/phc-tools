@@ -35,14 +35,14 @@ const MSG = {
     kh: 'Nick ឆ្លើយតបតាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។',
   },
   guideAsk: {
-    jp: 'ご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。',
-    en: 'Questions? Message Nick on Telegram. He replies within 1 business day.',
-    kh: 'មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។',
+    jp: '\n▫️ <b>相場：</b>主要エリアの平米単価と家賃\n▫️ <b>実例：</b>5年間の手取り利回り（J Tower 2）\n▫️ <b>税金：</b>移転税4%と賃貸税14%の内訳\n▫️ <b>手順：</b>購入7ステップと権利証の確認点\n\n<blockquote>購入前に市場価格と比較できます。ご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。</blockquote>',
+    en: '\n▫️ <b>Prices:</b> Sqm and rent map by district\n▫️ <b>Case study:</b> Real 5 year ROI (J Tower 2)\n▫️ <b>Taxes:</b> Transfer, rental and annual fees\n▫️ <b>Checklist:</b> 7 steps and title checks\n\n<blockquote>Benchmark prices and costs before you buy. Questions? Message Nick on Telegram. He replies within 1 business day.</blockquote>',
+    kh: '\n▫️ <b>តម្លៃ៖</b> តម្លៃតាមតំបន់ និងថ្លៃជួលសង្កាត់សំខាន់ៗ\n▫️ <b>ករណីសិក្សា៖</b> ផលចំណេញ 5 ឆ្នាំជាក់ស្តែង (J Tower 2)\n▫️ <b>ពន្ធ៖</b> ពន្ធផ្ទេរ 4% និងពន្ធជួល 14%\n▫️ <b>បញ្ជី៖</b> 7 ជំហានទិញ និងការផ្ទៀងផ្ទាត់ប្លង់\n\n<blockquote>ឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។</blockquote>',
   },
   guideCap: {
-    jp: '<b>購入前に知っておきたい5つのこと（2026年版）</b>\nご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。',
-    en: '<b>5 things to know before you buy (2026)</b>\nQuestions? Message Nick on Telegram. He replies within 1 business day.',
-    kh: '<b>រឿង 5 ដែលគួរដឹងមុនពេលទិញ (2026)</b>\nឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។',
+    jp: '<b>購入前に知っておきたい5つのこと（2026年版）</b>\n\n▫️ <b>相場：</b>主要エリアの平米単価と家賃\n▫️ <b>実例：</b>5年間の手取り利回り（J Tower 2）\n▫️ <b>税金：</b>移転税4%と賃貸税14%の内訳\n▫️ <b>手順：</b>購入7ステップと権利証の確認点\n\n<blockquote>購入前に市場価格と比較できます。ご質問はLINEでどうぞ。Nick本人が1営業日以内にお答えします。</blockquote>',
+    en: '<b>5 things to know before you buy (2026)</b>\n\n▫️ <b>Prices:</b> Sqm and rent map by district\n▫️ <b>Case study:</b> Real 5 year ROI (J Tower 2)\n▫️ <b>Taxes:</b> Transfer, rental and annual fees\n▫️ <b>Checklist:</b> 7 steps and title checks\n\n<blockquote>Benchmark prices and costs before you buy. Questions? Message Nick on Telegram. He replies within 1 business day.</blockquote>',
+    kh: '<b>រឿង 5 ដែលគួរដឹងមុនពេលទិញ (2026)</b>\n\n▫️ <b>តម្លៃ៖</b> តម្លៃតាមតំបន់ និងថ្លៃជួលសង្កាត់សំខាន់ៗ\n▫️ <b>ករណីសិក្សា៖</b> ផលចំណេញ 5 ឆ្នាំជាក់ស្តែង (J Tower 2)\n▫️ <b>ពន្ធ៖</b> ពន្ធផ្ទេរ 4% និងពន្ធជួល 14%\n▫️ <b>បញ្ជី៖</b> 7 ជំហានទិញ និងការផ្ទៀងផ្ទាត់ប្លង់\n\n<blockquote>ឯកសារនេះជាភាសាអង់គ្លេស។ មានសំណួរ? សូមផ្ញើសារទៅ Nick តាម Telegram។ គាត់ឆ្លើយក្នុងរយៈពេល 24 ម៉ោង។</blockquote>',
   },
   nickBtn: { jp: 'LINEでNickに相談', en: 'Message Nick on Telegram', kh: 'និយាយជាមួយ Nick តាម Telegram' },
   listHead: { jp: '<b>ご希望に近い物件</b>', en: '<b>Close to your search</b>', kh: '<b>ជម្រើសដែលសមនឹងការស្វែងរករបស់អ្នក</b>' },
@@ -349,12 +349,70 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     return { text, reply_markup: { inline_keyboard: kb } };
   }
 
+  const listOwnerLabel = (l) => (l === 'jp' ? '物件を貸したい・売りたい' : l === 'kh' ? 'ដាក់លក់ ឬដាក់ជួល' : 'List Your Property');
+  function buildOwnerStep1Card(lang) {
+    const isJP = lang === 'jp';
+    const text = isJP
+      ? '<b>物件の掲載・売却・賃貸募集</b>\n<i>ステップ1/3</i>\n\nどのようなご相談ですか？'
+      : '<b>List Your Property</b>\n<i>Step 1 of 3</i>\n\nWhat would you like to do with your property?';
+    const kb = isJP
+      ? [[{ text: '売却を相談する', callback_data: 'ol:goal:sell' }], [{ text: '賃貸募集を相談する', callback_data: 'ol:goal:rent' }], [{ text: 'メインメニュー', callback_data: 'm:menu' }]]
+      : [[{ text: 'Sell My Condo', callback_data: 'ol:goal:sell' }], [{ text: 'Rent My Condo', callback_data: 'ol:goal:rent' }], [{ text: 'Main menu', callback_data: 'm:menu' }]];
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+  function buildOwnerStep2Card(lang, goal) {
+    const isJP = lang === 'jp';
+    const g = goal === 'rent' ? 'rent' : 'sell';
+    const text = isJP
+      ? '<b>物件のエリア・シリーズ</b>\n<i>ステップ2/3</i>\n\nどちらのプロジェクト・エリアですか？'
+      : '<b>Select Project or Area</b>\n<i>Step 2 of 3</i>\n\nWhere is your unit located?';
+    const kb = isJP
+      ? [
+          [{ text: 'Time Square シリーズ', callback_data: 'ol:proj:TS:' + g }],
+          [{ text: 'Mekong View シリーズ', callback_data: 'ol:proj:MV:' + g }],
+          [{ text: 'BKK1 / 桑園エリア', callback_data: 'ol:proj:BKK:' + g }],
+          [{ text: 'その他プノンペン市内', callback_data: 'ol:proj:OTHER:' + g }],
+          [{ text: '戻る', callback_data: 'ol:start' }],
+        ]
+      : [
+          [{ text: 'Time Square Series', callback_data: 'ol:proj:TS:' + g }],
+          [{ text: 'Mekong View Series', callback_data: 'ol:proj:MV:' + g }],
+          [{ text: 'BKK1 / Chamkarmon', callback_data: 'ol:proj:BKK:' + g }],
+          [{ text: 'Other Phnom Penh', callback_data: 'ol:proj:OTHER:' + g }],
+          [{ text: 'Back', callback_data: 'ol:start' }],
+        ];
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+  function buildOwnerStep3Card(lang, goal, proj) {
+    const isJP = lang === 'jp';
+    const g = goal === 'rent' ? 'rent' : 'sell';
+    const p = proj || 'TS';
+    const text = isJP
+      ? '<b>間取りの選択</b>\n<i>ステップ3/3</i>\n\nお部屋のタイプをお選びください。'
+      : '<b>Select Unit Type</b>\n<i>Step 3 of 3</i>\n\nWhat layout is your condo?';
+    const kb = isJP
+      ? [
+          [{ text: '1LDK / スタジオ (30から50㎡)', callback_data: 'ol:bed:1BR:' + p + ':' + g }],
+          [{ text: '2LDK (55から80㎡)', callback_data: 'ol:bed:2BR:' + p + ':' + g }],
+          [{ text: '3LDK以上 (90㎡以上)', callback_data: 'ol:bed:3BR:' + p + ':' + g }],
+          [{ text: '戻る', callback_data: 'ol:goal:' + g }],
+        ]
+      : [
+          [{ text: 'Studio / 1 Bed (30 to 50 sqm)', callback_data: 'ol:bed:1BR:' + p + ':' + g }],
+          [{ text: '2 Bedrooms (55 to 80 sqm)', callback_data: 'ol:bed:2BR:' + p + ':' + g }],
+          [{ text: '3+ Bedrooms (90+ sqm)', callback_data: 'ol:bed:3BR:' + p + ':' + g }],
+          [{ text: 'Back', callback_data: 'ol:goal:' + g }],
+        ];
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+
   async function send(chatId, u, step, vars, edit) {
     const body = R.render(step, u.lang || 'jp', vars);
     if (step.id === 'more' && hub && hub.getProjectsSummary) {
       const kb = body.reply_markup && body.reply_markup.inline_keyboard ? body.reply_markup.inline_keyboard.slice() : [];
-      const row = [{ text: projBtnLabel(u.lang || 'jp'), callback_data: 'pj:menu' }];
-      if (kb.length > 1) kb.splice(kb.length - 1, 0, row); else kb.push(row);
+      const projRow = [{ text: projBtnLabel(u.lang || 'jp'), callback_data: 'pj:menu' }];
+      const ownerRow = [{ text: listOwnerLabel(u.lang || 'jp'), callback_data: 'ol:start' }];
+      if (kb.length > 1) kb.splice(kb.length - 1, 0, projRow, ownerRow); else kb.push(projRow, ownerRow);
       body.reply_markup = { inline_keyboard: kb };
     }
     // a screen with a picture: the picture carries the text as its caption and the buttons (a new message, a text message cannot become a photo)
@@ -844,6 +902,49 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       }
       return;
     }
+    if (data === 'ol:start') {
+      if (!u.lang) u.lang = 'jp';
+      const card = buildOwnerStep1Card(u.lang);
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return (r && r.ok) ? r : api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+    }
+    if (data.startsWith('ol:goal:')) {
+      if (!u.lang) u.lang = 'jp';
+      const card = buildOwnerStep2Card(u.lang, data.slice(8));
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return (r && r.ok) ? r : api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+    }
+    if (data.startsWith('ol:proj:')) {
+      if (!u.lang) u.lang = 'jp';
+      const [, , proj, goal] = data.split(':');
+      const card = buildOwnerStep3Card(u.lang, goal, proj);
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return (r && r.ok) ? r : api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+    }
+    if (data.startsWith('ol:bed:')) {
+      if (!u.lang) u.lang = 'jp';
+      const [, , bedCode, projCode, goalCode] = data.split(':');
+      const isJP = u.lang === 'jp';
+      const projMap = isJP ? { TS: 'Time Square シリーズ', MV: 'Mekong View シリーズ', BKK: 'BKK1 / 桑園エリア', OTHER: 'その他プノンペン市内' } : { TS: 'Time Square Series', MV: 'Mekong View Series', BKK: 'BKK1 / Chamkarmon', OTHER: 'Other Phnom Penh' };
+      const goalMap = isJP ? { sell: 'コンドミニアム売却', rent: '賃貸募集' } : { sell: 'Sell My Condo', rent: 'Rent My Condo' };
+      const bedMap = isJP ? { '1BR': '1LDK / スタジオ (30から50㎡)', '2BR': '2LDK (55から80㎡)', '3BR': '3LDK以上 (90㎡以上)' } : { '1BR': 'Studio / 1 Bed (30 to 50 sqm)', '2BR': '2 Bedrooms (55 to 80 sqm)', '3BR': '3+ Bedrooms (90+ sqm)' };
+      const gLbl = goalMap[goalCode] || goalMap.sell, pLbl = projMap[projCode] || projMap.TS, bLbl = bedMap[bedCode] || bedMap['1BR'];
+      const confirm = isJP
+        ? '✅ <b>物件掲載のお申し込みを受け付けました</b>\n\n▫️ <b>目的：</b>' + R.esc(gLbl) + '\n▫️ <b>プロジェクト：</b>' + R.esc(pLbl) + '\n▫️ <b>間取り：</b>' + R.esc(bLbl) + '\n\n<blockquote>Nickが近隣相場を確認し、1営業日以内にご連絡いたします。</blockquote>'
+        : '✅ <b>Property intake received</b>\n\n▫️ <b>Goal:</b> ' + R.esc(gLbl) + '\n▫️ <b>Project:</b> ' + R.esc(pLbl) + '\n▫️ <b>Layout:</b> ' + R.esc(bLbl) + '\n\n<blockquote>Nick will review market pricing and reply within 1 business day.</blockquote>';
+      const kb = [[{ text: MSG.nickBtn[u.lang] || MSG.nickBtn.en, url: contactUrl(u.lang) }], [{ text: MSG.menuBtn[u.lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]];
+      await api('editMessageText', { chat_id: chatId, message_id: msg.message_id, text: confirm, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: { inline_keyboard: kb } });
+      if (!isNick(u.id)) {
+        ops.track('lead');
+        noteInt(u, 'asks', gLbl + ': ' + pLbl);
+        if (nickId) {
+          await api('sendMessage', { chat_id: nickId, parse_mode: 'HTML', text: '<b>New Owner Listing Intake</b>\nClient: ' + R.esc(nameOf(from)) + ' (' + u.id + ')\nGoal: ' + R.esc(gLbl) + '\nProject: ' + R.esc(pLbl) + '\nLayout: ' + R.esc(bLbl) + '\nOpen chat: tg://user?id=' + u.id });
+        }
+        await toCrm(u, from, 'Owner listing intake (' + gLbl + ' · ' + pLbl + ' · ' + bLbl + ')');
+        hubTrack(u, from, 'Owner intake: ' + projCode + ' ' + goalCode);
+      }
+      return;
+    }
     if (data.startsWith('l:')) {
       const lang = data.slice(2);
       if (R.LANGS.includes(lang)) {
@@ -967,6 +1068,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         lines.push('▫️ <b>Master Sheet Inquiries:</b> ' + (sheetStats.totalLeads || 0) + ' (Waiting New: ' + (sheetStats.waitingNew || 0) + ')');
       }
       return api('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML' });
+    }
+    if (cmd === '/list') {
+      save(u);
+      return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, buildOwnerStep1Card(u.lang || 'jp')));
     }
     if (cmd === '/projects') {
       save(u);

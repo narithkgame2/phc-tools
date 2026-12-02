@@ -18,8 +18,10 @@
      - On `tourtime`: filters out busy calendar windows (`getTourAvailability`) and shows a live availability note in `JP`/`EN`/`KH`.
      - On `tourok`: calls `bookTourHold()` to create a **`[Tour - Pending]`** 1-hour Calendar event + `Leads` row; if already booked, blocks double-booking and replies with open alternative slots + Official LINE (`https://line.me/ti/p/@615ueovq`) / EN Telegram (`https://t.me/Nick_REAKH`).
    - Wired `hub.filterListings` into `loadListings(viewerId)`.
-   - Cleaned legacy `| PHC` / `| Property Hub Cambodia` suffixes from custom `/guide` PDF titles (`bot.js` + `NickBot_Backup.gs`) and added the **`Common questions`** (`g:more:0`) button directly on `/guide`.
+   - Cleaned legacy `| PHC` / `| Property Hub Cambodia` suffixes from custom `/guide` PDF titles (`bot.js` + `NickBot_Backup.gs`), updated `/guide` captions (`MSG.guideCap` + `MSG.guideAsk`) to the structured 4-bullet `▫️` + `<blockquote>` format, and added the **`Common questions`** (`g:more:0`) button directly on `/guide`.
+   - Upgraded **all 15 FAQ PNG cards (`JP`, `EN`, `KH`)** in `assets/faq/`, rebuilt `config/flow.json` fingerprints (`?v=<sha1>`) and `</blockquote>\n\n` blockquote spacing across `build-flow.cjs` and `kh-review.cjs`, and updated `index.js` `api()` to upload local `assets/` files directly via `FormData`+`Blob` so new images serve immediately without waiting on GitHub CDN cache.
    - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet counts and `nickcambodia.com/vip-desk/` links.
+   - Added **`/list`** 3-step owner intake wizard (`List Your Property` button in `More` when Hub is active) collecting goal, project/area, and bedroom layout, routing JP to Official LINE and logging to Leads + Nick alerts.
    - Added direct unit code lookup (`5X1`, `38C1`, `/5X1`, `#5X1`) and Nick-only 1-tap Sheet controls (`Available` / `Reserved` / `Sold` + `/sold`, `/reserve`, `/available`, `/sheetstatus`, `/sheetsync`).
 
 3. **Backup Alert Anti-Spam: [`deploy/backup/NickBot_Backup.gs`](deploy/backup/NickBot_Backup.gs) & [`engines/backup.js`](engines/backup.js)**

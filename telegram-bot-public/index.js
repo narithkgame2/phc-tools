@@ -80,7 +80,24 @@ const eventStore = {
 
 async function api(method, body) {
   try {
-    const r = await fetch('https://api.telegram.org/bot' + token + '/' + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const { MEDIA_BASE } = require('./bot.js');
+    const mediaField = method === 'sendPhoto' ? 'photo' : (method === 'sendDocument' ? 'document' : '');
+    const mediaVal = mediaField && body && typeof body[mediaField] === 'string' ? body[mediaField] : '';
+    let reqInit = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    if (mediaField && mediaVal.startsWith(MEDIA_BASE)) {
+      const rel = mediaVal.slice(MEDIA_BASE.length).split('?')[0].replace(/^\/+/, '');
+      const localPath = path.join(__dirname, 'assets', rel);
+      if (fs.existsSync(localPath)) {
+        const fd = new FormData();
+        Object.keys(body || {}).forEach((k) => {
+          if (k === mediaField || body[k] === undefined || body[k] === null) return;
+          fd.append(k, typeof body[k] === 'object' ? JSON.stringify(body[k]) : String(body[k]));
+        });
+        fd.append(mediaField, new Blob([fs.readFileSync(localPath)]), path.basename(localPath));
+        reqInit = { method: 'POST', body: fd };
+      }
+    }
+    const r = await fetch('https://api.telegram.org/bot' + token + '/' + method, reqInit);
     const j = await r.json();
     if (!j.ok && /Conflict/i.test(j.description || '') && /webhook/i.test(j.description || '')) console.log('The backup was answering while this Mac was away. The Mac takes over again.');
     else if (!j.ok && /Conflict/i.test(j.description || '')) console.error('Another copy of this bot is already running with the same token. Stop one of them (only one may run at a time).');
