@@ -265,13 +265,13 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
 
   const PROJECTS = {
-    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
-    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $101,990 Net ($1,397 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
-    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
-    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
-    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,245 Net ($1,274 / sqm)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
-    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
-    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', campaign: '0% interest developer installment plan', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $101,990 Net ($1,397 / sqm)', campaign: '10% developer discount + $3,000 to $5,000 cash rebate', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% developer discount + up to $3,000 rebate', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,245 Net ($1,274 / sqm)', campaign: '10% developer discount', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
   };
   const projBtnLabel = (l) => (l === 'jp' ? '開発プロジェクト一覧' : l === 'kh' ? 'គម្រោងអភិវឌ្ឍន៍' : 'Developer projects');
   function buildProjectsMenuCard(lang) {
@@ -293,7 +293,21 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   function buildProjectDetailCard(slug, lang, stats) {
     const p = PROJECTS[slug] || PROJECTS.ts9;
     const isJP = lang === 'jp';
-    const priceLine = stats && stats.minAvailablePrice ? 'From ' + fmtUsd(stats.minAvailablePrice) + ' Net' : p.price;
+    const priceLine = stats && stats.minAvailablePrice
+      ? (stats.maxAvailablePrice && stats.maxAvailablePrice > stats.minAvailablePrice
+          ? fmtUsd(stats.minAvailablePrice) + ' to ' + fmtUsd(stats.maxAvailablePrice) + ' Net'
+          : 'From ' + fmtUsd(stats.minAvailablePrice) + ' Net')
+      : p.price;
+    let campaignText = p.campaign || '';
+    if (stats && (stats.maxDiscount > 0 || stats.maxRebate > 0)) {
+      const cParts = [];
+      if (stats.maxDiscount > 0) cParts.push(isJP ? '最大' + stats.maxDiscount + '%割引' : 'Up to ' + stats.maxDiscount + '% discount');
+      if (stats.maxRebate > 0) cParts.push(isJP ? '最大' + fmtUsd(stats.maxRebate) + 'キャッシュバック' : 'Up to ' + fmtUsd(stats.maxRebate) + ' rebate');
+      campaignText = cParts.join(' + ');
+    }
+    const campRow = campaignText
+      ? '\n▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + R.esc(campaignText)
+      : '';
     const availRow = stats && stats.total > 0
       ? '\n▫️ <b>' + (isJP ? '現在の空室状況' : 'Availability') + ':</b> ' + (isJP ? stats.available + '戸 販売中 / ' + stats.reserved + '戸 商談中 / ' + stats.sold + '戸 成約済み' : stats.available + ' available · ' + stats.reserved + ' reserved · ' + stats.sold + ' sold')
       : '';
@@ -301,16 +315,52 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + R.esc(p.loc) + '\n'
       + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc(p.handover) + '\n'
       + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
-      + '▫️ <b>' + (isJP ? '参考価格' : 'Starting price') + ':</b> ' + R.esc(priceLine) + availRow + '\n\n'
+      + '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + R.esc(priceLine) + campRow + availRow + '\n\n'
       + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + R.esc(p.plan) + '</blockquote>\n\n'
       + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
     const inline_keyboard = [
-      [{ text: isJP ? 'VIP Deskで詳細・一覧を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+      [{ text: isJP ? '🏠 空室一覧・見積もりを見る' : '🏠 Available Units & Quotations', callback_data: 'pj:units:' + slug }],
+      [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
       [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
       [{ text: isJP ? 'プロジェクト一覧に戻る' : 'Back to projects', callback_data: 'pj:menu' }],
     ];
     return { text, reply_markup: { inline_keyboard } };
+  }
+
+  function buildProjectUnitsBrowserCard(slug, lang, stats) {
+    const p = PROJECTS[slug] || PROJECTS.ts9;
+    const isJP = lang === 'jp';
+    const units = stats && Array.isArray(stats.topUnits) ? stats.topUnits : [];
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+    if (units.length === 0) {
+      return {
+        text: '<b>' + R.esc(p.title) + '</b>\n\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
+            [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
+            [{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }],
+          ],
+        },
+      };
+    }
+    const rows = units.map((unit) => {
+      const areaPart = unit.gross > 0 ? ' · ' + unit.gross + ' sqm' : (unit.net > 0 ? ' · ' + unit.net + ' sqm' : '');
+      const bedPart = unit.beds ? ' · ' + unit.beds + 'BR' : '';
+      return [{
+        text: 'Unit ' + unit.unitCode + ' · ' + fmtUsd(unit.netPrice) + bedPart + areaPart,
+        callback_data: 'pj:pick:' + slug + ':' + unit.unitCode,
+      }];
+    });
+    const availCount = stats && stats.available ? stats.available : units.length;
+    rows.push([{ text: isJP ? '📋 VIP Deskで全' + availCount + '戸を見る ↗' : '📋 View all ' + availCount + ' units in VIP Desk ↗', url: vipUrl }]);
+    rows.push([{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }]);
+    const sampleCode = R.esc(units[0].unitCode);
+    const text = isJP
+      ? '🏢 <b>' + R.esc(p.title) + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると詳細・<b>お見積り作成</b>ができます。直接番号（例：<code>' + sampleCode + '</code>）を送っても検索できます。'
+      : '🏢 <b>' + R.esc(p.title) + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view specs &amp; <b>Generate Quotation</b>, or type any unit code directly (e.g. <code>' + sampleCode + '</code>).';
+    return { text, reply_markup: { inline_keyboard: rows } };
   }
   function buildSheetUnitCard(unit, lang, admin) {
     const isJP = lang === 'jp';
@@ -953,6 +1003,19 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       const stats = sum && sum.ok && sum.projects ? sum.projects[slug] : null;
       const card = buildProjectDetailCard(slug, u.lang, stats);
       hubTrack(u, from, 'Project: ' + slug);
+      const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      if (!r || !r.ok) return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      return r;
+    }
+
+    if (data.startsWith('pj:units:')) {
+      const slug = data.slice(9);
+      if (!u.lang) u.lang = 'jp';
+      save(u);
+      const sum = hub && hub.getProjectsSummary ? await hub.getProjectsSummary().catch(() => null) : null;
+      const stats = sum && sum.ok && sum.projects ? sum.projects[slug] : null;
+      const card = buildProjectUnitsBrowserCard(slug, u.lang, stats);
+      hubTrack(u, from, 'Project Units: ' + slug);
       const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
       if (!r || !r.ok) return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
       return r;

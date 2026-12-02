@@ -20,7 +20,7 @@
    - Wired `hub.filterListings` into `loadListings(viewerId)`.
    - Cleaned legacy `| PHC` / `| Property Hub Cambodia` suffixes from custom `/guide` PDF titles (`bot.js` + `NickBot_Backup.gs`), updated `/guide` captions (`MSG.guideCap` + `MSG.guideAsk`) to the structured 4-bullet `▫️` + `<blockquote>` format, and added the **`Common questions`** (`g:more:0`) button directly on `/guide`.
    - Upgraded **all 15 FAQ PNG cards (`JP`, `EN`, `KH`)** in `assets/faq/`, rebuilt `config/flow.json` fingerprints (`?v=<sha1>`) and `</blockquote>\n\n` blockquote spacing across `build-flow.cjs` and `kh-review.cjs`, and updated `index.js` `api()` to upload local `assets/` files directly via `FormData`+`Blob` so new images serve immediately without waiting on GitHub CDN cache.
-   - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet counts and `nickcambodia.com/vip-desk/` links.
+   - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet **Price Range**, **Developer Campaign / Discount & Cash Rebate**, live unit counts, **`🏠 Available Units & Quotations`** (`pj:units:<slug>`) interactive unit picker (lowest net-priced available units), and `📋 Open Price List (VIP Desk) ↗` links.
    - Added **`/list`** 3-step owner intake wizard (`List Your Property` button in `More` when Hub is active) collecting goal, project/area, and bedroom layout, routing JP to Official LINE and logging to Leads + Nick alerts.
    - Added **`/explore`** (`Your Objective` Step 1 of 3 -> Developer Projects / Buy / Rent / List) and bumped `MENU_V = 3` so `@Nick_Cambodia_Bot`'s Telegram `☰` command menu automatically updates to show `/projects`, `/explore`, `/list`, etc.
    - Added **1-tap `💰 Generate Quotation`** (`qt:<slug>:<unit>`) directly on Sheet unit cards, generating a verified payment schedule in chat (Booking deposit, SPA 10% balance, monthly construction installments, handover balance) alongside the `nickcambodia.com/vip-desk/` quotation/print link.
@@ -33,7 +33,7 @@
 
 4. **Test Fixes & Regression Coverage: [`tests/listings.test.js`](tests/listings.test.js), [`tests/hub.test.js`](tests/hub.test.js), [`package.json`](package.json)**
    - Fixed pre-existing clock drift bug in `tests/listings.test.js` (`now: () => NOW` passed to `createBot` so `A1 Alpha Tower` is evaluated against test fixture date `2026-10-25` rather than wall-clock date).
-   - Added `tests/hub.test.js` (`5` tests) covering `Sold`/`Reserved` Sheet status sync, `appLang`/`source`/`/stats` (with admin guard), `/tour` Calendar slot filtering + conflict prevention + `[Tour - Pending]`, and `NickBot_Backup.gs` 60-min cooldown + quiet hours.
+   - Added `tests/hub.test.js` (`10` tests) covering `Sold`/`Reserved` Sheet status sync, `appLang`/`source`/`/stats` (with admin guard), `/tour` Calendar slot filtering + conflict prevention + `[Tour - Pending]`, `NickBot_Backup.gs` 60-min cooldown + quiet hours, `/guide` `| PHC` cleanup + `Common questions` button, `/list`, `/explore` + `MENU_V=3`, Project **Campaign** + **Price Range** + `pj:units:` unit browser, and `qt:` 1-tap unit quotation schedule.
 
 ---
 

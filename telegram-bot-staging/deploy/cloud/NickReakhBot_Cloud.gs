@@ -499,6 +499,31 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  if (dataStr.startsWith('proj_units_')) {
+    const slug = dataStr.replace('proj_units_', '').toLowerCase();
+    const card = getProjectUnitsBrowserCard(slug, userLang);
+    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+    return;
+  }
+
+  if (dataStr.startsWith('quote_')) {
+    const parts = dataStr.replace('quote_', '').split('_');
+    const slug = (parts[0] || '').toLowerCase();
+    const unitCode = parts.slice(1).join('_').toUpperCase();
+    const u = findSheetUnitInTab(slug, unitCode);
+    if (u) {
+      const card = buildCloudUnitQuotationCard(u, userLang);
+      sendTelegram('sendMessage', token, {
+        chat_id: chatId,
+        text: card.text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        reply_markup: card.reply_markup
+      });
+    }
+    return;
+  }
+
   // 6. /tour: 3-Step Flow
   if (dataStr === 'tour' || dataStr === 'tour_start_wizard' || dataStr.startsWith('btn_book_')) {
     const unit = dataStr.startsWith('btn_book_') ? dataStr.replace('btn_book_', '') : 'PORTFOLIO';
@@ -1376,6 +1401,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Toul Kork, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $81,315 Net ($1,251 / sqm)',
+      campaign: '0% interest developer installment plan',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
     },
     ts8: {
@@ -1383,6 +1409,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Toul Tompoung (Russian Market), Phnom Penh',
       handover: 'Q4 2028',
       price: 'From $101,990 Net ($1,397 / sqm)',
+      campaign: '10% developer discount + $3,000 to $5,000 cash rebate',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 40 Months @ 1%/mo\n▫️ Handover: 50% on completion (0% interest)'
     },
     ts9: {
@@ -1390,6 +1417,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Street 306, BKK1, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $50,058 Net ($1,726 / sqm)',
+      campaign: '10% to 15% developer discount + up to $3,000 rebate',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
     },
     ts10: {
@@ -1397,6 +1425,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Otres Beachfront, Sihanoukville',
       handover: 'Q4 2027',
       price: 'From $67,738 Net ($1,042 / sqm)',
+      campaign: '14% developer discount',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
     },
     ts11: {
@@ -1404,6 +1433,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'BKK3 / Toul Tompoung, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $38,245 Net ($1,274 / sqm)',
+      campaign: '10% developer discount',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
     },
     mvt2: {
@@ -1411,6 +1441,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Chroy Changvar Peninsula, Phnom Penh',
       handover: 'Completed (Ready to Move In)',
       price: 'From $87,495 Net ($940 / sqm)',
+      campaign: '5% developer discount (or 15% cash discount)',
       plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
     },
     mvt6: {
@@ -1418,6 +1449,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Riverfront Chroy Changvar, Phnom Penh',
       handover: 'Completed (Ready to Move In)',
       price: 'From $94,810 Net ($1,243 / sqm)',
+      campaign: '5% developer discount (or 15% cash discount)',
       plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
     }
   };
@@ -1425,8 +1457,17 @@ function getProjectOverviewCard(slug, lang) {
   const p = specs[slug] || specs.ts8;
   const sheetStats = getSheetProjectStats(slug);
   const priceLine = sheetStats && sheetStats.minAvailablePrice
-    ? 'From ' + fmtUsd(sheetStats.minAvailablePrice) + ' Net'
+    ? (sheetStats.maxAvailablePrice && sheetStats.maxAvailablePrice > sheetStats.minAvailablePrice
+        ? fmtUsd(sheetStats.minAvailablePrice) + ' to ' + fmtUsd(sheetStats.maxAvailablePrice) + ' Net'
+        : 'From ' + fmtUsd(sheetStats.minAvailablePrice) + ' Net')
     : (sheetStats && sheetStats.total > 0 && sheetStats.available === 0 ? 'Sold Out' : p.price);
+  let campaignText = p.campaign;
+  if (sheetStats && (sheetStats.maxDiscount > 0 || sheetStats.maxRebate > 0)) {
+    const cParts = [];
+    if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
+    if (sheetStats.maxRebate > 0) cParts.push((isJP ? '最大' + fmtUsd(sheetStats.maxRebate) + 'キャッシュバック' : 'Up to ' + fmtUsd(sheetStats.maxRebate) + ' rebate'));
+    campaignText = cParts.join(' + ');
+  }
   const availabilityRow = sheetStats && sheetStats.total > 0
     ? '▫️ <b>' + (isJP ? '現在の空き状況' : 'Availability') + ':</b> ' +
       (isJP
@@ -1438,22 +1479,105 @@ function getProjectOverviewCard(slug, lang) {
     '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + p.loc + '\n' +
     '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + p.handover + '\n' +
     '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n' +
-    '▫️ <b>' + (isJP ? '参考価格' : 'Starting Price') + ':</b> ' + priceLine + '\n' +
+    '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + priceLine + '\n' +
+    '▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + escapeHtml(campaignText) + '\n' +
     availabilityRow + '\n' +
     '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer Payment Plan') + ':</b>\n' +
     p.plan + '</blockquote>\n\n' +
     '<i>' + (isJP ? '※利回り・価格は参考値であり、将来の収益を保証するものではありません。' : 'Yields and prices are for reference only and do not guarantee future income.') + '</i>';
 
+  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
   const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
   const contactText = isJP ? 'LINEでNickに詳細を聞く ↗' : 'Ask Nick for floor plans & sheets ↗';
 
   const inline_keyboard = [
+    [{ text: isJP ? '🏠 空室一覧・見積もりを見る' : '🏠 Available Units & Quotations', callback_data: 'proj_units_' + slug }],
+    [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
     [{ text: contactText, url: contactUrl }],
     [{ text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + slug.toUpperCase() }],
     [{ text: isJP ? 'プロジェクト一覧に戻る' : '« Back to All Projects', callback_data: 'menu_projects' }]
   ];
 
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
+}
+
+function getProjectUnitsBrowserCard(slug, lang) {
+  const isJP = lang === 'JP';
+  const st = getSheetProjectStats(slug);
+  const units = st && Array.isArray(st.topUnits) ? st.topUnits : [];
+  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+  if (units.length === 0) {
+    return {
+      text: '<b>' + slug.toUpperCase() + '</b>\n\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
+          [{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]
+        ]
+      }
+    };
+  }
+  const rows = units.map(function(u) {
+    const areaPart = u.gross > 0 ? (' · ' + u.gross + '㎡') : (u.net > 0 ? (' · ' + u.net + '㎡') : '');
+    const bedPart = u.beds ? (' · ' + u.beds + 'BR') : '';
+    return [{
+      text: 'Unit ' + u.unitCode + ' · ' + fmtUsd(u.netPrice) + bedPart + areaPart,
+      callback_data: 'unit_pick_' + slug + '_' + u.unitCode
+    }];
+  });
+  rows.push([{ text: isJP ? '📋 VIP Deskで全' + st.available + '戸を見る ↗' : '📋 View all ' + st.available + ' units in VIP Desk ↗', url: vipUrl }]);
+  rows.push([{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]);
+  const text = isJP
+    ? '🏢 <b>' + slug.toUpperCase() + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると詳細・<b>お見積り作成</b>ができます。直接番号（例：<code>' + escapeHtml(units[0].unitCode) + '</code>）を送っても検索できます。'
+    : '🏢 <b>' + slug.toUpperCase() + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view specs &amp; <b>Generate Quotation</b>, or type any unit code (e.g. <code>' + escapeHtml(units[0].unitCode) + '</code>).';
+  return { text: text, reply_markup: { inline_keyboard: rows } };
+}
+
+function buildCloudUnitQuotationCard(u, lang) {
+  const isJP = lang === 'JP';
+  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
+  const booking = Math.min(1000, net);
+  const spaTotal = Math.round(net * 0.10);
+  const spaBalance = Math.max(0, spaTotal - booking);
+  const monthsMap = { ts7: 36, ts8: 40, ts9: 38, ts10: 36, ts11: 38, mvt2: 24, mvt6: 24 };
+  const months = monthsMap[u.slug] || 36;
+  const monthly = Math.round(net * 0.01);
+  const instTotal = monthly * months;
+  const handover = Math.max(0, net - booking - spaBalance - instTotal);
+  const handoverPct = net > 0 ? Math.round((handover / net) * 100) : 0;
+  const areaStr = [u.gross > 0 ? (u.gross + ' sqm gross') : '', u.net > 0 ? (u.net + ' sqm net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
+  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + u.slug + '&unit=' + encodeURIComponent(u.unitCode);
+  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
+  const text = isJP
+    ? '📄 <b>物件お見積り・支払いスケジュール</b>\n' +
+      '<b>' + escapeHtml(u.tabName) + ' · ' + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\n\n' +
+      '▫️ <b>割引後価格 (Net):</b> ' + fmtUsd(net) + '\n' +
+      '▫️ <b>① 予約金 (Booking):</b> ' + fmtUsd(booking) + '\n' +
+      '▫️ <b>② SPA頭金残額 (10%合計から予約金差引):</b> ' + fmtUsd(spaBalance) + '\n' +
+      '▫️ <b>③ 建設中分割 (' + months + 'か月 × 1%):</b> 月々 ' + fmtUsd(monthly) + ' (計 ' + fmtUsd(instTotal) + ')\n' +
+      '▫️ <b>④ 引き渡し時残金 (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n' +
+      '<blockquote>合計：' + fmtUsd(booking + spaBalance + instTotal + handover) + '（無金利分割プラン・銀行審査不要）</blockquote>\n\n' +
+      '<i>※利回り・価格は参考値であり、将来の収益を保証するものではありません。</i>'
+    : '📄 <b>UNIT QUOTATION &amp; PAYMENT SCHEDULE</b>\n' +
+      '<b>' + escapeHtml(u.tabName) + ' · Unit ' + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\n\n' +
+      '▫️ <b>Net Price:</b> ' + fmtUsd(net) + '\n' +
+      '▫️ <b>① Booking Deposit:</b> ' + fmtUsd(booking) + '\n' +
+      '▫️ <b>② SPA Down Payment Balance (10% less deposit):</b> ' + fmtUsd(spaBalance) + '\n' +
+      '▫️ <b>③ Monthly Installments (' + months + ' mos @ 1%):</b> ' + fmtUsd(monthly) + '/mo (' + fmtUsd(instTotal) + ')\n' +
+      '▫️ <b>④ Handover Balance (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n' +
+      '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>\n\n' +
+      '<i>Yields and prices are for reference only and do not guarantee future income.</i>';
+  return {
+    text: text,
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: isJP ? 'VIP Deskで印刷・詳細 ↗' : 'Print / Customize in VIP Desk ↗', url: vipUrl }],
+        [{ text: isJP ? 'LINEでNickへ相談 ↗' : 'Message Nick on Telegram ↗', url: contactUrl }],
+        [{ text: isJP ? '⬅ 部屋詳細へ戻る' : '⬅ Back to Unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }],
+        [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
+      ]
+    }
+  };
 }
 
 // ── 8. /TOUR 3-STEP HELPERS ───────────────────────────────────
@@ -2200,10 +2324,11 @@ function getSheetProjectStats(slug) {
     return emptyStats;
   }
 
-  // Read Columns A..K (Unit Code = idx 0, Net Price = idx 8, Status = idx 10)
-  const vals = sheet.getRange(2, 1, lastRow - 1, 11).getValues();
+  // Read Columns A..M
+  const vals = sheet.getRange(2, 1, lastRow - 1, 13).getValues();
   let total = 0, available = 0, reserved = 0, sold = 0;
-  let minAvailablePrice = null;
+  let minAvailablePrice = null, maxAvailablePrice = null, maxDiscount = 0, maxRebate = 0;
+  const availUnits = [];
 
   for (let i = 0; i < vals.length; i++) {
     const unitCode = String(vals[i][0] || '').trim();
@@ -2211,19 +2336,47 @@ function getSheetProjectStats(slug) {
     total++;
     const st = String(vals[i][10] || 'Available').trim().toLowerCase();
     const netPrice = Number(vals[i][8] || 0);
+    const rawDisc = Number(vals[i][6] || 0);
+    const discPct = rawDisc > 0 ? (rawDisc <= 1 ? Math.round(rawDisc * 100) : Math.round(rawDisc)) : 0;
+    const rebate = Number(vals[i][7] || 0);
+    if (discPct > maxDiscount) maxDiscount = discPct;
+    if (rebate > maxRebate) maxRebate = rebate;
+
     if (st.indexOf('sold') !== -1) {
       sold++;
     } else if (st.indexOf('reserv') !== -1 || st.indexOf('hold') !== -1) {
       reserved++;
     } else {
       available++;
-      if (netPrice > 0 && (minAvailablePrice === null || netPrice < minAvailablePrice)) {
-        minAvailablePrice = netPrice;
-      }
+      if (netPrice > 0 && (minAvailablePrice === null || netPrice < minAvailablePrice)) minAvailablePrice = netPrice;
+      if (netPrice > 0 && (maxAvailablePrice === null || netPrice > maxAvailablePrice)) maxAvailablePrice = netPrice;
+      availUnits.push({
+        unitCode: unitCode,
+        floor: String(vals[i][1] || ''),
+        beds: vals[i][2] !== '' && vals[i][2] != null ? String(vals[i][2]) : '',
+        gross: Number(vals[i][3] || 0),
+        net: Number(vals[i][4] || 0),
+        netPrice: netPrice,
+        listPrice: Number(vals[i][5] || 0),
+        discount: discPct,
+        rebate: rebate,
+        ppsqm: Number(vals[i][9] || 0)
+      });
     }
   }
 
-  const stats = { total: total, available: available, reserved: reserved, sold: sold, minAvailablePrice: minAvailablePrice };
+  availUnits.sort(function(a, b) { return (a.netPrice || 9999999) - (b.netPrice || 9999999); });
+  const stats = {
+    total: total,
+    available: available,
+    reserved: reserved,
+    sold: sold,
+    minAvailablePrice: minAvailablePrice,
+    maxAvailablePrice: maxAvailablePrice,
+    maxDiscount: maxDiscount,
+    maxRebate: maxRebate,
+    topUnits: availUnits.slice(0, 8)
+  };
   cache.put(key, JSON.stringify(stats), 60);
   return stats;
 }
@@ -2633,7 +2786,8 @@ function buildSheetUnitCard(u, lang, isAdmin) {
     '<i>' + (isJP ? '※販売・空室状況と価格は参考値であり、お問い合わせ時点で確認します。' : 'Status and pricing are live from the sheet and confirmed when you ask.') + '</i>';
 
   const keyboard = [
-    [{ text: isJP ? 'VIP Deskで支払い表を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+    [{ text: isJP ? '💰 支払い見積書を作成' : '💰 Generate Quotation', callback_data: 'quote_' + u.slug + '_' + u.unitCode }],
+    [{ text: isJP ? 'VIP Deskで詳細・印刷を開く ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
     [{ text: isJP ? 'この部屋の内覧を予約する' : 'Book Tour for ' + u.unitCode, callback_data: 'btn_book_' + u.slug.toUpperCase() + '_' + u.unitCode }],
     [{ text: contactText, url: contactUrl }]
   ];

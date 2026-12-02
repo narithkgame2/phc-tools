@@ -277,7 +277,22 @@ async function t(name, fn) {
     let unitStatus = 'Available';
     const unitObj = () => ({ slug: 'ts9', tabName: 'TS9', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, discount: 10, rebate: 0, netPrice: 72000, ppsqm: 2057, status: unitStatus, notes: 'Corner unit' });
     const hub = {
-      getProjectsSummary: async () => ({ ok: true, projects: { ts9: { total: 50, available: 45, reserved: 2, sold: 3, minAvailablePrice: 50058 } } }),
+      getProjectsSummary: async () => ({
+        ok: true,
+        projects: {
+          ts9: {
+            total: 50,
+            available: 45,
+            reserved: 2,
+            sold: 3,
+            minAvailablePrice: 50058,
+            maxAvailablePrice: 120000,
+            maxDiscount: 15,
+            maxRebate: 3000,
+            topUnits: [{ unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, netPrice: 72000, listPrice: 80000, discount: 10, rebate: 0, ppsqm: 2057 }],
+          },
+        },
+      }),
       lookupUnit: async (code) => ({ ok: true, matches: /5X1/i.test(code) ? [unitObj()] : [] }),
       setUnitStatus: async ({ status }) => { unitStatus = status; return { ok: true, unit: unitObj() }; },
     };
@@ -314,6 +329,64 @@ async function t(name, fn) {
     sent.length = 0;
     await bot.handleUpdate({ update_id: 35, message: { message_id: 6, chat: { id: 353195979, type: 'private' }, from: nick, text: '/sheetstatus' } });
     assert.ok(sent.some((s) => /TS9:.*45 available/.test(s.body.text || '')));
+  });
+
+  await t('project overview shows Campaign & Price Range, pj:units browses units, pj:pick + qt generates quotation', async () => {
+    const sent = [], db = {};
+    const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
+    const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
+    const unitRec = { slug: 'ts9', tabName: 'Time Square 9 (TS9)', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, discount: 10, rebate: 0, netPrice: 72000, ppsqm: 2057, status: 'Available' };
+    const hub = {
+      getProjectsSummary: async () => ({
+        ok: true,
+        projects: {
+          ts9: {
+            total: 50,
+            available: 45,
+            reserved: 2,
+            sold: 3,
+            minAvailablePrice: 50058,
+            maxAvailablePrice: 120000,
+            maxDiscount: 15,
+            maxRebate: 3000,
+            topUnits: [unitRec],
+          },
+        },
+      }),
+      lookupUnit: async () => ({ ok: true, matches: [unitRec] }),
+    };
+    const bot = createBot({ api, store, flow, nickId: '353195979', hub });
+    const enClient = { id: 9301, first_name: 'Ben', language_code: 'en' };
+    await bot.handleUpdate({ update_id: 60, callback_query: { id: 'c0', from: enClient, data: 'l:en', message: { message_id: 1, chat: { id: 9301, type: 'private' } } } });
+
+    // 1. pj:view:ts9 -> Campaign, Price Range, Available Units button & VIP Desk Price List URL
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 61, callback_query: { id: 'c1', from: enClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const ov = sent.find((s) => /Time Square 9/.test(s.body.text || ''));
+    assert.ok(ov, 'project detail card rendered');
+    assert.ok(/Price Range:.*\$50,058 to \$120,000 Net/.test(ov.body.text), 'must show live Price Range');
+    assert.ok(/Campaign:.*Up to 15% discount \+ Up to \$3,000 rebate/.test(ov.body.text), 'must show live Campaign');
+    const ovBtns = JSON.stringify(ov.body.reply_markup);
+    assert.ok(ovBtns.includes('pj:units:ts9'), 'must have pj:units:ts9 button');
+    assert.ok(ovBtns.includes('vip-desk/?project=ts9'), 'must have VIP Desk price list link');
+
+    // 2. pj:units:ts9 -> clickable unit pick button (pj:pick:ts9:5X1)
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:units:ts9', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const br = sent.find((s) => /Available Units/.test(s.body.text || ''));
+    assert.ok(br, 'units browser rendered');
+    assert.ok(JSON.stringify(br.body.reply_markup).includes('pj:pick:ts9:5X1'), 'must include pj:pick button');
+
+    // 3. pj:pick:ts9:5X1 -> unit sheet card with qt:ts9:5X1 button -> quote schedule
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 63, callback_query: { id: 'c3', from: enClient, data: 'pj:pick:ts9:5X1', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const uc = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
+    assert.ok(uc && JSON.stringify(uc.body.reply_markup).includes('qt:ts9:5X1'), 'unit card must include quotation button');
+
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
+    const qt = sent.find((s) => /UNIT QUOTATION/.test(s.body.text || ''));
+    assert.ok(qt && /Total Schedule: \$72,000/.test(qt.body.text), 'quotation schedule must show $72,000 net');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);
