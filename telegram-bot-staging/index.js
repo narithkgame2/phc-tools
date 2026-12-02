@@ -6745,7 +6745,7 @@ async function ensureSafeLocalTakeover() {
           '▫️ <b>Check interval:</b> Every 15 minutes (2 checks to confirm)',
           '▫️ <b>Notification limit:</b> Max 1 alert per 60 minutes (quiet 22:00 to 07:00 ICT)',
           '',
-          '<blockquote>Cloud webhook was paused for local testing. Reconnect Cloud when done using deploy/cloud/set-webhook.cjs.</blockquote>',
+          '<blockquote>Cloud webhook was paused for local testing. Reconnect Cloud when done using deploy/cloud/set-webhook.cjs.</blockquote>\n',
           'Send /botmode anytime for an instant check.'
         ].join('\n')
       });

@@ -42,7 +42,7 @@ async function notifyNickModeChange(mode, extraNote) {
     '▫️ <b>Notification limit:</b> Max 1 alert per 60 minutes (quiet 22:00 to 07:00 ICT)',
     extraNote ? `▫️ <b>Note:</b> ${extraNote}` : null,
     '',
-    `<blockquote>${quote}</blockquote>`,
+    `<blockquote>${quote}</blockquote>\n`,
     'Send /botmode anytime for an instant check.'
   ].filter(Boolean).join('\n');
 

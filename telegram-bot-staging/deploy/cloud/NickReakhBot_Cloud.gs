@@ -2990,7 +2990,7 @@ function formatBotModeCard(snapshot, titleLine, extraQuote) {
     lines.push('▫️ <b>Last Telegram notice:</b> ' + escapeHtml(String(snapshot.lastError).slice(0, 120)));
   }
   lines.push('');
-  lines.push('<blockquote>' + (extraQuote || 'Only one controller runs at a time so there are no duplicate replies.') + '</blockquote>');
+  lines.push('<blockquote>' + (extraQuote || 'Only one controller runs at a time so there are no duplicate replies.') + '</blockquote>\n');
   lines.push('Send /botmode anytime for an instant check.');
   return lines.join('\n');
 }
