@@ -22,6 +22,8 @@
    - Upgraded **all 15 FAQ PNG cards (`JP`, `EN`, `KH`)** in `assets/faq/`, rebuilt `config/flow.json` fingerprints (`?v=<sha1>`) and `</blockquote>\n\n` blockquote spacing across `build-flow.cjs` and `kh-review.cjs`, and updated `index.js` `api()` to upload local `assets/` files directly via `FormData`+`Blob` so new images serve immediately without waiting on GitHub CDN cache.
    - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet counts and `nickcambodia.com/vip-desk/` links.
    - Added **`/list`** 3-step owner intake wizard (`List Your Property` button in `More` when Hub is active) collecting goal, project/area, and bedroom layout, routing JP to Official LINE and logging to Leads + Nick alerts.
+   - Added **`/explore`** (`Your Objective` Step 1 of 3 -> Developer Projects / Buy / Rent / List) and bumped `MENU_V = 3` so `@Nick_Cambodia_Bot`'s Telegram `☰` command menu automatically updates to show `/projects`, `/explore`, `/list`, etc.
+   - Added **1-tap `💰 Generate Quotation`** (`qt:<slug>:<unit>`) directly on Sheet unit cards, generating a verified payment schedule in chat (Booking deposit, SPA 10% balance, monthly construction installments, handover balance) alongside the `nickcambodia.com/vip-desk/` quotation/print link.
    - Added direct unit code lookup (`5X1`, `38C1`, `/5X1`, `#5X1`) and Nick-only 1-tap Sheet controls (`Available` / `Reserved` / `Sold` + `/sold`, `/reserve`, `/available`, `/sheetstatus`, `/sheetsync`).
 
 3. **Backup Alert Anti-Spam: [`deploy/backup/NickBot_Backup.gs`](deploy/backup/NickBot_Backup.gs) & [`engines/backup.js`](engines/backup.js)**

@@ -243,6 +243,33 @@ async function t(name, fn) {
     assert.ok(sent.some((s) => s.body.chat_id === '353195979' && /New Owner Listing Intake/.test(s.body.text || '')));
   });
 
+  await t('/explore, updated Telegram ☰ commands (MENU_V=3), and 1-tap unit quotation schedule work cleanly', async () => {
+    const { commandList, MENU_V } = require('../bot.js');
+    assert.strictEqual(MENU_V, 3);
+    assert.ok(['projects', 'explore', 'list'].every((c) => commandList('en').some((x) => x.command === c)));
+    assert.ok(['projects', 'explore', 'list'].every((c) => commandList('jp').some((x) => x.command === c)));
+
+    const sent = [], db = {};
+    const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
+    const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
+    const hub = {
+      lookupUnit: async () => ({ ok: true, matches: [{ slug: 'ts9', tabName: 'TS9', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, netPrice: 72000, status: 'Available' }] }),
+    };
+    const bot = createBot({ api, store, flow, nickId: '353195979', hub });
+    const en = { id: 9201, first_name: 'Alex', language_code: 'en' };
+    await bot.handleUpdate({ update_id: 50, message: { message_id: 1, chat: { id: 9201, type: 'private' }, from: en, text: '/start' } });
+    await bot.handleUpdate({ update_id: 51, callback_query: { id: 'c0', from: en, data: 'l:en', message: { message_id: 1, chat: { id: 9201, type: 'private' } } } });
+    sent.length = 0;
+
+    await bot.handleUpdate({ update_id: 52, message: { message_id: 2, chat: { id: 9201, type: 'private' }, from: en, text: '/explore' } });
+    assert.ok(sent.some((s) => /Your Objective/.test(s.body.text || '')));
+
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
+    const q = sent.find((s) => /UNIT QUOTATION/.test(s.body.text || ''));
+    assert.ok(q && /Total Schedule: \$72,000/.test(q.body.text) && /vip-desk\/\?project=ts9&unit=5X1/.test(JSON.stringify(q.body.reply_markup)));
+  });
+
   await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {
     const sent = [], db = {};
     const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };

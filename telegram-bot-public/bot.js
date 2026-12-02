@@ -165,11 +165,11 @@ const MEDIA_BASE = process.env.MEDIA_BASE_URL || 'https://raw.githubusercontent.
 
 // the ☰ command menu; Khmer clients get the English list until Nick has checked a Khmer one
 const COMMANDS = {
-  jp: [['start', 'メインメニュー'], ['buy', '購入物件を探す'], ['rent', '賃貸物件を探す'], ['tour', '内覧を予約する'], ['guide', '無料資料（PDF）を受け取る'], ['faq', 'よくある質問'], ['nick', 'Nickに相談する'], ['stop', '新着通知を停止する']],
-  en: [['start', 'Main menu'], ['buy', 'Find a property to buy'], ['rent', 'Find a place to rent'], ['tour', 'Book a tour'], ['guide', 'Get the free guide (PDF)'], ['faq', 'Common questions'], ['nick', 'Talk to Nick'], ['stop', 'Stop new listing alerts']],
+  jp: [['start', 'メインメニュー'], ['projects', '開発プロジェクト一覧'], ['explore', '物件を検索する'], ['buy', '購入物件を探す'], ['rent', '賃貸物件を探す'], ['tour', '内覧を予約する'], ['list', '物件の売却・賃貸相談'], ['guide', '無料資料（PDF）'], ['faq', 'よくある質問'], ['nick', 'Nickに相談'], ['stop', '新着通知を停止']],
+  en: [['start', 'Main menu'], ['projects', 'Developer projects'], ['explore', 'Explore properties'], ['buy', 'Find a property to buy'], ['rent', 'Find a place to rent'], ['tour', 'Book a tour'], ['list', 'List a property'], ['guide', 'Free guide (PDF)'], ['faq', 'Common questions'], ['nick', 'Talk to Nick'], ['stop', 'Stop alerts']],
 };
 // the ☰ list a chat has; raise it when COMMANDS changes so every chat gets the new list once (the estimate left the list 2026-10-28)
-const MENU_V = 2;
+const MENU_V = 3;
 const commandList = (lang) => (COMMANDS[lang] || COMMANDS.en).map(([command, description]) => ({ command, description }));
 
 function createBot({ api, store, flow, nickId, onError, getListings, listingState, alertStore, testerIds, isPrivate, agentData, channels, places, events, botUsername, now, translate, crm, guideStore, later, hub }) {
@@ -335,7 +335,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(unit.slug) + '&unit=' + encodeURIComponent(unit.unitCode);
     const kb = [
-      [{ text: isJP ? 'VIP Deskで支払い表を見る ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
+      [{ text: isJP ? '💰 支払い見積書を作成' : '💰 Generate Quotation', callback_data: 'qt:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: isJP ? 'VIP Deskで詳細・印刷を開く ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
       [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
     ];
     if (admin) {
@@ -346,6 +347,70 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       ]);
     }
     kb.push([{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+  const PROJECT_MONTHS = { ts7: 36, ts8: 40, ts9: 38, ts10: 36, ts11: 38, mvt2: 24, mvt6: 24 };
+  function buildUnitQuotationCard(unit, lang) {
+    const isJP = lang === 'jp';
+    const net = Math.round(Number(unit.netPrice || unit.listPrice || 0));
+    const booking = Math.min(1000, net);
+    const spaTotal = Math.round(net * 0.10);
+    const spaBalance = Math.max(0, spaTotal - booking);
+    const months = PROJECT_MONTHS[unit.slug] || 36;
+    const monthly = Math.round(net * 0.01);
+    const instTotal = monthly * months;
+    const handover = Math.max(0, net - booking - spaBalance - instTotal);
+    const handoverPct = net > 0 ? Math.round((handover / net) * 100) : 0;
+    const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
+    const areaStr = [unit.gross > 0 ? unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross') : '', unit.net > 0 ? unit.net + ' sqm ' + (isJP ? '専有面積' : 'net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
+    const text = isJP
+      ? '📄 <b>物件お見積り・支払いスケジュール</b>\n'
+        + '<b>' + R.esc(projTitle) + ' · ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
+        + '▫️ <b>割引後価格 (Net):</b> ' + fmtUsd(net) + '\n'
+        + '▫️ <b>① 予約金 (Booking):</b> ' + fmtUsd(booking) + '\n'
+        + '▫️ <b>② SPA頭金残額 (10%合計から予約金差引):</b> ' + fmtUsd(spaBalance) + '\n'
+        + '▫️ <b>③ 建設中分割 (' + months + 'か月 × 1%):</b> 月々 ' + fmtUsd(monthly) + ' (計 ' + fmtUsd(instTotal) + ')\n'
+        + '▫️ <b>④ 引き渡し時残金 (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
+        + '<blockquote>合計：' + fmtUsd(booking + spaBalance + instTotal + handover) + '（無金利分割プラン・銀行審査不要）</blockquote>\n\n'
+        + '<i>' + R.esc(DISCLAIMER.jp) + '</i>'
+      : '📄 <b>UNIT QUOTATION &amp; PAYMENT SCHEDULE</b>\n'
+        + '<b>' + R.esc(projTitle) + ' · Unit ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
+        + '▫️ <b>Net Price:</b> ' + fmtUsd(net) + '\n'
+        + '▫️ <b>① Booking Deposit:</b> ' + fmtUsd(booking) + '\n'
+        + '▫️ <b>② SPA Down Payment Balance (10% less deposit):</b> ' + fmtUsd(spaBalance) + '\n'
+        + '▫️ <b>③ Monthly Installments (' + months + ' mos @ 1%):</b> ' + fmtUsd(monthly) + '/mo (' + fmtUsd(instTotal) + ')\n'
+        + '▫️ <b>④ Handover Balance (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
+        + '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>\n\n'
+        + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(unit.slug) + '&unit=' + encodeURIComponent(unit.unitCode);
+    const kb = [
+      [{ text: isJP ? 'VIP Deskで印刷・詳細 ↗' : 'Print / Customize in VIP Desk ↗', url: vipUrl }],
+      [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
+      [{ text: isJP ? '⬅ 物件詳細に戻る' : '⬅ Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }],
+    ];
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+  function buildExploreCard(lang) {
+    const isJP = lang === 'jp';
+    const text = isJP
+      ? '<b>ご希望の目的</b>\n<i>ステップ1/3</i>\n\nプノンペンでのご用件をお選びください。'
+      : '<b>Your Objective</b>\n<i>Step 1 of 3</i>\n\nWhat are you looking for in Phnom Penh?';
+    const kb = isJP
+      ? [
+          [{ text: '🏢 デベロッパー物件一覧 (878戸)', callback_data: 'pj:menu' }],
+          [{ text: '🏠 物件を購入する (売買)', callback_data: 'ex:buy' }],
+          [{ text: '🔑 賃貸物件を探す (賃貸)', callback_data: 'ex:rent' }],
+          [{ text: '📋 所有物件を掲載する', callback_data: 'ol:start' }],
+          [{ text: 'メインメニュー', callback_data: 'm:menu' }],
+        ]
+      : [
+          [{ text: '🏢 Developer Projects (TS7 to MVT6)', callback_data: 'pj:menu' }],
+          [{ text: '🏠 Buy a property', callback_data: 'ex:buy' }],
+          [{ text: '🔑 Find a place to rent', callback_data: 'ex:rent' }],
+          [{ text: '📋 List your property (Owners)', callback_data: 'ol:start' }],
+          [{ text: 'Main menu', callback_data: 'm:menu' }],
+        ];
     return { text, reply_markup: { inline_keyboard: kb } };
   }
 
@@ -902,6 +967,19 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       }
       return;
     }
+    if (data.startsWith('qt:')) {
+      const [, slug, unitCode] = data.split(':');
+      if (!u.lang) u.lang = 'jp';
+      const found = hub && hub.lookupUnit ? await hub.lookupUnit(unitCode, slug).catch(() => null) : null;
+      if (found && found.ok && found.matches && found.matches[0]) {
+        hubTrack(u, from, 'Quotation: ' + slug + ' ' + unitCode);
+        const card = buildUnitQuotationCard(found.matches[0], u.lang);
+        return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+      }
+      return;
+    }
+    if (data === 'ex:buy') { if (!u.lang) u.lang = 'jp'; return goto(chatId, from, u, 'b1', msg); }
+    if (data === 'ex:rent') { if (!u.lang) u.lang = 'jp'; return goto(chatId, from, u, 'rr1', msg); }
     if (data === 'ol:start') {
       if (!u.lang) u.lang = 'jp';
       const card = buildOwnerStep1Card(u.lang);
@@ -1068,6 +1146,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         lines.push('▫️ <b>Master Sheet Inquiries:</b> ' + (sheetStats.totalLeads || 0) + ' (Waiting New: ' + (sheetStats.waitingNew || 0) + ')');
       }
       return api('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML' });
+    }
+    if (cmd === '/explore') {
+      save(u);
+      return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, buildExploreCard(u.lang || 'jp')));
     }
     if (cmd === '/list') {
       save(u);
