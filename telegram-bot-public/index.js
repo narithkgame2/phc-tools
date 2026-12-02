@@ -103,13 +103,17 @@ console.log('Translator for unknown lines: ' + (translate ? 'on' : 'off (set TRA
 const { createCrm } = require('./engines/crm.js');
 const crm = createCrm({ url: process.env.CRM_URL, key: process.env.CRM_KEY, onError: (e) => console.error(e.message) });
 console.log('PHC CRM link: ' + (crm ? 'on' : 'off (run deploy/crm/setup-crm.sh to switch it on)'));
-const bot = createBot({ api, translate, crm, guideStore, store, flow, nickId: NICK_ID, listingState, alertStore, testerIds, agentData, channels, places, events: eventStore, botUsername: process.env.BOT_USERNAME || 'Nick_Cambodia_Bot', isPrivate: () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } }, getListings: combine(makeLoader(listingsSource, 300000, places), makeWebsiteLoader(websiteFeed, 300000, { photos: process.env.SHOW_WEBSITE_PHOTOS === '1', places, boundaries })), onError: (e) => console.error('Handler error:', e.message) });
+// NICK Cambodia Hub link (NICK Cambodia — Master Inventory & Leads Sheet + Google Calendar)
+const { createNickHub } = require('./engines/nick-hub.js');
+const hub = createNickHub({ url: process.env.NICK_HUB_URL, key: process.env.NICK_HUB_KEY, inventoryUrl: process.env.NICK_INVENTORY_URL, onError: (e) => console.error(e.message) });
+console.log('NICK Hub (Calendar/Visitors/Sheet): ' + (hub.enabled ? 'on' : 'off') + ' · Inventory sync: ' + (hub.hasInventorySync ? 'on' : 'off'));
+const bot = createBot({ api, translate, crm, hub, guideStore, store, flow, nickId: NICK_ID, listingState, alertStore, testerIds, agentData, channels, places, events: eventStore, botUsername: process.env.BOT_USERNAME || 'Nick_Cambodia_Bot', isPrivate: () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } }, getListings: combine(makeLoader(listingsSource, 300000, places), makeWebsiteLoader(websiteFeed, 300000, { photos: process.env.SHOW_WEBSITE_PHOTOS === '1', places, boundaries })), onError: (e) => console.error('Handler error:', e.message) });
 
 // The backup in Google Apps Script answers clients while this Mac is off (deploy/backup/). Heartbeat every minute.
 const { createBackupLink, backupConfig } = require('./engines/backup.js');
 const backup = createBackupLink({
   url: process.env.BACKUP_URL, key: process.env.BACKUP_KEY,
-  config: () => { const B = require('./bot.js'); return backupConfig({ flow, MSG: B.MSG, GUIDE: B.GUIDE, MEDIA_BASE: B.MEDIA_BASE, commandList: B.commandList, nickId: NICK_ID, testers: testerIds, priv: (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } })(), guides: gd }); },
+  config: () => { const B = require('./bot.js'); return backupConfig({ flow, MSG: B.MSG, GUIDE: B.GUIDE, MEDIA_BASE: B.MEDIA_BASE, commandList: B.commandList, nickId: NICK_ID, testers: testerIds, priv: (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } })(), guides: gd, quietHours: true }); },
   live: () => { const langs = {}; Object.keys(users).forEach((k) => { if (users[k] && users[k].lang) langs[k] = users[k].lang; }); return { langs, alerts: Object.keys(astate), agents: Object.keys(ad.agents || {}) }; },
   replay: (it) => bot.replay(it),
   log: (m) => console.log(m),

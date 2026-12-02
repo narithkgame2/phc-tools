@@ -29,7 +29,7 @@ function rig(rows) {
   const sent = [], db = {};
   const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
   const store = { get: (id) => db[String(id)], set: (id, v) => { db[String(id)] = JSON.parse(JSON.stringify(v)); }, delete: (id) => { delete db[String(id)]; } };
-  const bot = createBot({ api, store, flow, nickId: '353195979', getListings: async () => rows });
+  const bot = createBot({ api, store, flow, nickId: '353195979', now: () => NOW, getListings: async () => rows });
   const from = { id: 1, first_name: 'K', language_code: 'ja' };
   const say = (text) => bot.handleUpdate({ update_id: 1, message: { message_id: 2, chat: { id: 1, type: 'private' }, from, text } });
   const tapIdx = (stepId, i) => bot.handleUpdate({ update_id: 2, callback_query: { id: 'c', from, data: 'g:' + stepId + ':' + i, message: { message_id: 5, chat: { id: 1, type: 'private' } } } });
@@ -153,7 +153,7 @@ function rig(rows) {
     const sent = []; const db = {};
     const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
     const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
-    const bot = createBot({ api, store, flow, nickId: '353195979', getListings: async () => rows });
+    const bot = createBot({ api, store, flow, nickId: '353195979', now: () => NOW, getListings: async () => rows });
     const from = { id: 71, first_name: 'K', language_code: 'ja' };
     await bot.handleUpdate({ update_id: 1, message: { message_id: 2, chat: { id: 71, type: 'private' }, from, text: '/buy' } });
     await bot.handleUpdate({ update_id: 2, callback_query: { id: 'c', from, data: 'g:b1:1', message: { message_id: 5, chat: { id: 71, type: 'private' } } } });
@@ -210,7 +210,7 @@ function rig(rows) {
     const mk = (id) => { const sent = []; const db = {};
       const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
       const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
-      const bot = createBot({ api, store, flow, nickId: '353195979', getListings: async () => rows });
+      const bot = createBot({ api, store, flow, nickId: '353195979', now: () => NOW, getListings: async () => rows });
       const from = { id, first_name: 'K', language_code: 'ja' };
       const tap = (st, i) => bot.handleUpdate({ update_id: 2, callback_query: { id: 'c', from, data: 'g:' + st + ':' + i, message: { message_id: 5, chat: { id, type: 'private' } } } });
       return { sent, tap, say: (text) => bot.handleUpdate({ update_id: 1, message: { message_id: 2, chat: { id, type: 'private' }, from, text } }), bot, from }; };

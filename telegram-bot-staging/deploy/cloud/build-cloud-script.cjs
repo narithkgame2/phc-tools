@@ -61,6 +61,10 @@ function doPost(e) {
       return HtmlService.createHtmlOutput('');
     }
     const update = JSON.parse(e.postData.contents);
+    if (update && update.hubAction) {
+      return ContentService.createTextOutput(JSON.stringify(handleHubAction_(update)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     if (update && update.update_id) {
       const cache = CacheService.getScriptCache();
       const seenKey = 'seen_up_' + update.update_id;
@@ -2267,6 +2271,77 @@ function getLiveInventoryJson(projectSlug) {
   return { ok: true, source: 'google-sheet', updatedAt: new Date().toISOString(), projects: out };
 }
 
+function computeSheetStatsSummary(ss) {
+  const visTab = ensureVisitorsSheet(ss);
+  const leadsTab = ensureLeadsSheet(ss);
+
+  let totalVis = 0, visEN = 0, visJP = 0, visKH = 0, active7d = 0;
+  const appLangCounts = {};
+  const sourceCounts = {};
+  const sevenDaysAgoMs = Date.now() - (7 * 24 * 60 * 60 * 1000);
+  const visLastRow = visTab.getLastRow();
+  if (visLastRow >= 2) {
+    const visRows = visTab.getRange(2, 1, visLastRow - 1, 10).getValues();
+    for (let i = 0; i < visRows.length; i++) {
+      if (!String(visRows[i][0] || '').trim()) continue;
+      totalVis++;
+      const l = String(visRows[i][3] || 'EN').toUpperCase();
+      if (l === 'JP') visJP++;
+      else if (l === 'KH') visKH++;
+      else visEN++;
+      const al = String(visRows[i][4] || 'unknown').toLowerCase();
+      appLangCounts[al] = (appLangCounts[al] || 0) + 1;
+      const src = String(visRows[i][5] || 'direct').toLowerCase();
+      sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+      const activeStr = String(visRows[i][7] || '').trim();
+      if (activeStr) {
+        const parsedMs = Date.parse(activeStr.replace(' ', 'T') + '+07:00');
+        if (!isNaN(parsedMs) && parsedMs >= sevenDaysAgoMs) active7d++;
+      }
+    }
+  }
+
+  let totalLeads = 0, waitingNew = 0, unassignedLeads = 0;
+  const latestRows = [];
+  const leadLastRow = leadsTab.getLastRow();
+  if (leadLastRow >= 2) {
+    const leadRows = leadsTab.getRange(2, 1, leadLastRow - 1, 11).getValues();
+    for (let j = 0; j < leadRows.length; j++) {
+      if (!String(leadRows[j][0] || '').trim() && !String(leadRows[j][2] || '').trim()) continue;
+      totalLeads++;
+      const stg = String(leadRows[j][8] || 'New').trim();
+      const agt = String(leadRows[j][9] || 'Unassigned').trim();
+      if (stg.toLowerCase() === 'new') waitingNew++;
+      if (agt.toLowerCase() === 'unassigned') unassignedLeads++;
+    }
+    for (let k = Math.max(0, leadRows.length - 3); k < leadRows.length; k++) {
+      const r = leadRows[k];
+      if (!String(r[2] || '').trim()) continue;
+      latestRows.unshift({
+        ts: String(r[1] || ''),
+        name: String(r[2] || ''),
+        lang: String(r[5] || 'EN'),
+        stage: String(r[8] || 'New'),
+        agent: String(r[9] || 'Unassigned')
+      });
+    }
+  }
+
+  return {
+    totalVis: totalVis,
+    visEN: visEN,
+    visJP: visJP,
+    visKH: visKH,
+    active7d: active7d,
+    appLangCounts: appLangCounts,
+    sourceCounts: sourceCounts,
+    totalLeads: totalLeads,
+    waitingNew: waitingNew,
+    unassignedLeads: unassignedLeads,
+    latestRows: latestRows
+  };
+}
+
 function handleAdminSheetCommand(chatId, rawText, token) {
   const parts = String(rawText || '').trim().split(/\\s+/);
   const cmd = (parts[0] || '').toLowerCase().split('@')[0];
@@ -2291,78 +2366,33 @@ function handleAdminSheetCommand(chatId, rawText, token) {
       });
       return;
     }
-    const visTab = ensureVisitorsSheet(ss);
-    const leadsTab = ensureLeadsSheet(ss);
-
-    let totalVis = 0, visEN = 0, visJP = 0, visKH = 0, active7d = 0;
-    const appLangCounts = {};
-    const sourceCounts = {};
-    const sevenDaysAgoMs = Date.now() - (7 * 24 * 60 * 60 * 1000);
-    const visLastRow = visTab.getLastRow();
-    if (visLastRow >= 2) {
-      const visRows = visTab.getRange(2, 1, visLastRow - 1, 10).getValues();
-      for (let i = 0; i < visRows.length; i++) {
-        if (!String(visRows[i][0] || '').trim()) continue;
-        totalVis++;
-        const l = String(visRows[i][3] || 'EN').toUpperCase();
-        if (l === 'JP') visJP++;
-        else if (l === 'KH') visKH++;
-        else visEN++;
-        const al = String(visRows[i][4] || 'unknown').toLowerCase();
-        appLangCounts[al] = (appLangCounts[al] || 0) + 1;
-        const src = String(visRows[i][5] || 'direct').toLowerCase();
-        sourceCounts[src] = (sourceCounts[src] || 0) + 1;
-        const activeStr = String(visRows[i][7] || '').trim();
-        if (activeStr) {
-          const parsedMs = Date.parse(activeStr.replace(' ', 'T') + '+07:00');
-          if (!isNaN(parsedMs) && parsedMs >= sevenDaysAgoMs) active7d++;
-        }
-      }
-    }
-
-    const appLangTop = Object.keys(appLangCounts)
-      .sort(function(a, b) { return appLangCounts[b] - appLangCounts[a]; })
+    const summary = computeSheetStatsSummary(ss);
+    const appLangTop = Object.keys(summary.appLangCounts)
+      .sort(function(a, b) { return summary.appLangCounts[b] - summary.appLangCounts[a]; })
       .slice(0, 5)
-      .map(function(k) { return escapeHtml(k) + ' (' + appLangCounts[k] + ')'; })
+      .map(function(k) { return escapeHtml(k) + ' (' + summary.appLangCounts[k] + ')'; })
       .join(' · ');
-    const srcTop = Object.keys(sourceCounts)
-      .sort(function(a, b) { return sourceCounts[b] - sourceCounts[a]; })
+    const srcTop = Object.keys(summary.sourceCounts)
+      .sort(function(a, b) { return summary.sourceCounts[b] - summary.sourceCounts[a]; })
       .slice(0, 5)
-      .map(function(k) { return escapeHtml(k) + ' (' + sourceCounts[k] + ')'; })
+      .map(function(k) { return escapeHtml(k) + ' (' + summary.sourceCounts[k] + ')'; })
       .join(' · ');
-
-    let totalLeads = 0, waitingNew = 0, unassignedLeads = 0;
-    const latestList = [];
-    const leadLastRow = leadsTab.getLastRow();
-    if (leadLastRow >= 2) {
-      const leadRows = leadsTab.getRange(2, 1, leadLastRow - 1, 11).getValues();
-      for (let j = 0; j < leadRows.length; j++) {
-        if (!String(leadRows[j][0] || '').trim() && !String(leadRows[j][2] || '').trim()) continue;
-        totalLeads++;
-        const stg = String(leadRows[j][8] || 'New').trim();
-        const agt = String(leadRows[j][9] || 'Unassigned').trim();
-        if (stg.toLowerCase() === 'new') waitingNew++;
-        if (agt.toLowerCase() === 'unassigned') unassignedLeads++;
-      }
-      for (let k = Math.max(0, leadRows.length - 3); k < leadRows.length; k++) {
-        const r = leadRows[k];
-        if (!String(r[2] || '').trim()) continue;
-        latestList.unshift('▫️ ' + escapeHtml(String(r[1] || '')) + ' · ' + escapeHtml(String(r[2] || '')) + ' (' + escapeHtml(String(r[5] || 'EN')) + ') · <b>' + escapeHtml(String(r[8] || 'New')) + '</b> / ' + escapeHtml(String(r[9] || 'Unassigned')));
-      }
-    }
 
     const msgLines = [
       '📈 <b>BOT VISITORS &amp; LEADS</b>\\n',
-      '▫️ <b>Unique Visitors:</b> ' + totalVis + ' (Menu EN: ' + visEN + ' · JP: ' + visJP + ' · KH: ' + visKH + ')',
-      '▫️ <b>Active Last 7 Days:</b> ' + active7d,
+      '▫️ <b>Unique Visitors:</b> ' + summary.totalVis + ' (Menu EN: ' + summary.visEN + ' · JP: ' + summary.visJP + ' · KH: ' + summary.visKH + ')',
+      '▫️ <b>Active Last 7 Days:</b> ' + summary.active7d,
       appLangTop ? ('▫️ <b>App Languages:</b> ' + appLangTop) : '▫️ <b>App Languages:</b> None yet',
       srcTop ? ('▫️ <b>Sources:</b> ' + srcTop) : '▫️ <b>Sources:</b> None yet',
-      '▫️ <b>Total Inquiries:</b> ' + totalLeads,
-      '▫️ <b>Waiting Reply (New):</b> ' + waitingNew + ' (' + unassignedLeads + ' unassigned)'
+      '▫️ <b>Total Inquiries:</b> ' + summary.totalLeads,
+      '▫️ <b>Waiting Reply (New):</b> ' + summary.waitingNew + ' (' + summary.unassignedLeads + ' unassigned)'
     ];
-    if (latestList.length > 0) {
+    if (summary.latestRows.length > 0) {
       msgLines.push('\\n<b>Latest Inquiries:</b>');
-      for (let m = 0; m < latestList.length; m++) msgLines.push(latestList[m]);
+      for (let m = 0; m < summary.latestRows.length; m++) {
+        const lr = summary.latestRows[m];
+        msgLines.push('▫️ ' + escapeHtml(lr.ts) + ' · ' + escapeHtml(lr.name) + ' (' + escapeHtml(lr.lang) + ') · <b>' + escapeHtml(lr.stage) + '</b> / ' + escapeHtml(lr.agent));
+      }
     }
     sendTelegram('sendMessage', token, { chat_id: chatId, text: msgLines.join('\\n'), parse_mode: 'HTML' });
     return;
@@ -3157,6 +3187,117 @@ function installCloudWatchdog() {
     });
   }
   Logger.log((installedByApi ? 'Installed' : 'Initialized state for') + ' @Nick_REAKH_Bot cloudModeWatchdog (every ' + WATCHDOG_INTERVAL_MINUTES + ' minutes). Current mode: ' + snap.mode);
+}
+
+// ── 15C. NICK HUB BRIDGE FOR @Nick_Cambodia_Bot ────────────────
+
+function mapHubDayToYmd_(dayKey) {
+  const k = String(dayKey || '').toLowerCase();
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(k)) return resolveTourDayYmd(k);
+  if (/tomorrow|明日|ថ្ងៃស្អែក/.test(k)) return getPhnomPenhYmd(1);
+  if (/weekend|週末|ចុងសប្តាហ៍/.test(k)) {
+    const today = getPhnomPenhYmd(0);
+    const delta = (6 - today.weekday + 7) % 7 || 6;
+    return getPhnomPenhYmd(delta);
+  }
+  if (/next week|来週|សប្តាហ៍ក្រោយ/.test(k)) {
+    const today = getPhnomPenhYmd(0);
+    const delta = (8 - today.weekday) % 7 || 7;
+    return getPhnomPenhYmd(delta);
+  }
+  return getPhnomPenhYmd(0);
+}
+
+function mapHubTimeCode_(timeKey) {
+  const k = String(timeKey || '').toLowerCase();
+  if (/afternoon|午後|រសៀល|13|14|15/.test(k)) return '1400';
+  if (/evening|夕方|ល្ងាច|17|18|19/.test(k)) return '1700';
+  if (/morning|午前|ព្រឹក|10|11/.test(k)) return '1000';
+  return '1000';
+}
+
+function handleHubAction_(body) {
+  const props = PropertiesService.getScriptProperties();
+  const expectedKey = String(props.getProperty('HUB_API_KEY') || props.getProperty('BOT_HUB_KEY') || '').trim();
+  const providedKey = String(body && body.hubKey || '').trim();
+  if (!expectedKey || providedKey !== expectedKey) {
+    return { ok: false, error: 'unauthorized' };
+  }
+  const action = String(body.hubAction || '').toLowerCase();
+
+  if (action === 'visitor') {
+    const ok = trackVisitorToSheet(
+      body.chatId,
+      body.from || {},
+      String(body.lang || 'JP').toUpperCase(),
+      String(body.actionLabel || ''),
+      String(body.startSource || '')
+    );
+    return { ok: !!ok };
+  }
+
+  if (action === 'stats') {
+    const ss = getTargetSpreadsheet();
+    if (!ss) return { ok: false, error: 'no_sheet' };
+    return Object.assign({ ok: true }, computeSheetStatsSummary(ss));
+  }
+
+  if (action === 'tour_slots') {
+    const days = [];
+    for (let offset = 0; offset < 7; offset++) {
+      const ymd = getPhnomPenhYmd(offset);
+      const open = getOpenSlotsForYmd(ymd);
+      days.push({
+        offset: offset,
+        date: formatYmdIso(ymd),
+        openCodes: open.map(function(s) { return s.code; }),
+        openLabels: open.map(function(s) { return s.label; })
+      });
+    }
+    return { ok: true, days: days };
+  }
+
+  if (action === 'book_tour') {
+    const ymd = mapHubDayToYmd_(body.dayKey);
+    const timeCode = mapHubTimeCode_(body.timeKey);
+    const win = buildTourSlotWindow(ymd, timeCode);
+    const available = isTourSlotAvailable(win.start, win.end);
+    if (!available) {
+      const nextSlots = findNextOpenTourSlots(0, 3, 'inperson', 'general', String(body.lang || '').toUpperCase() === 'JP');
+      return {
+        ok: true,
+        available: false,
+        created: false,
+        conflict: true,
+        nextOpen: nextSlots.map(function(s) { return s.label; })
+      };
+    }
+    const userObj = body.from || { id: body.chatId, first_name: body.clientName || 'Client' };
+    const idObj = formatClientIdentity(userObj);
+    const fmtLabel = String(body.modeLabel || 'Viewing');
+    const langUpper = String(body.lang || 'JP').toUpperCase();
+    const res = createPendingTourEvent(win.start, win.end, '@Nick_Cambodia_Bot Tour', fmtLabel, userObj, langUpper, false);
+    logLeadToSheet(
+      'Tour Request (@Nick_Cambodia_Bot)',
+      userObj,
+      body.chatId,
+      langUpper,
+      fmtLabel + ' · ' + formatYmdIso(ymd) + ' ' + win.label,
+      formatYmdIso(ymd),
+      res && res.created ? '[Tour - Pending]' : ''
+    );
+    return {
+      ok: true,
+      available: true,
+      created: !!(res && res.created),
+      conflict: false,
+      date: formatYmdIso(ymd),
+      slotLabel: win.label,
+      clientLabel: idObj.label
+    };
+  }
+
+  return { ok: false, error: 'unknown_hub_action' };
 }
 
 // ── 16. EMBEDDED VERIFIED INVENTORY ───────────────────────────

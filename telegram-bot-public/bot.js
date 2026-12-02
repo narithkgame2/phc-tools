@@ -104,6 +104,22 @@ const MSG = {
     kh: 'ភាពអាចរកបាន និងតម្លៃនឹងត្រូវបញ្ជាក់នៅពេលអ្នកសួរ។',
   },
   myid: { jp: 'あなたのTelegram IDは {id} です。', en: 'Your Telegram ID is {id}.', kh: 'Telegram ID របស់អ្នកគឺ {id}។' },
+  tourConflict: {
+    jp: '恐れ入りますが、その時間帯はすでに予約が入っています。別の日時をお選びいただくか、公式LINEでご相談ください。',
+    en: 'That time slot is already booked on the calendar. Please pick another time or message Nick directly.',
+    kh: 'ម៉ោងនោះត្រូវបានកក់រួចហើយ។ សូមជ្រើសរើសម៉ោងផ្សេង ឬសាកសួរ Nick ដោយផ្ទាល់។',
+  },
+  tourNextSlots: {
+    jp: '近い空き候補：',
+    en: 'Next open times:',
+    kh: 'ម៉ោងទំនេរបន្ទាប់៖',
+  },
+  tourOpenNote: {
+    jp: 'カレンダーで確認できた空き時間帯をご案内します。',
+    en: 'Checked against live calendar availability.',
+    kh: 'បានពិនិត្យម៉ោងទំនេរតាមប្រតិទិនរួចរាល់។',
+  },
+  tourChangeBtn: { jp: '別の日時を選ぶ', en: 'Pick another time', kh: 'ជ្រើសរើសម៉ោងផ្សេង' },
 };
 // Nick's Khmer review (2026-11-01) replaces these Khmer texts; the file also feeds the screens (config/build-flow.cjs)
 Object.entries(require('./config/kh-review.cjs').msgs).forEach(([k, v]) => {
@@ -156,7 +172,7 @@ const COMMANDS = {
 const MENU_V = 2;
 const commandList = (lang) => (COMMANDS[lang] || COMMANDS.en).map(([command, description]) => ({ command, description }));
 
-function createBot({ api, store, flow, nickId, onError, getListings, listingState, alertStore, testerIds, isPrivate, agentData, channels, places, events, botUsername, now, translate, crm, guideStore, later }) {
+function createBot({ api, store, flow, nickId, onError, getListings, listingState, alertStore, testerIds, isPrivate, agentData, channels, places, events, botUsername, now, translate, crm, guideStore, later, hub }) {
   // Phase 2 agent units join the listings the Sheet and the website provide
   const baseListings = getListings || (async () => []);
   let agentArea = null;
@@ -183,7 +199,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (fresh && (clock() - fresh) / DAY > L.MAX_AGE_DAYS) return false; // not re-checked for too long
     return true;
   }
-  const loadListings = async (viewerId) => (await rawListings()).filter((l) => visible(l, viewerId));
+  const loadListings = async (viewerId) => {
+    const list = (await rawListings()).filter((l) => visible(l, viewerId));
+    return hub && hub.filterListings ? hub.filterListings(list) : list;
+  };
   const ops = createOps({ api, nickId, clock, state, events: eventStore, rawListings, alerts, L, esc: R.esc });
   const botLink = (ref) => 'https://t.me/' + (botUsername || 'Nick_Cambodia_Bot') + (ref ? '?start=' + ref : '');
   const byId = {};
@@ -193,9 +212,23 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
 
   const user = (from) => {
     let u = store.get(from.id);
-    if (!u) { u = { id: from.id, lang: null, answers: {}, awaiting: null, firstSeen: new Date().toISOString() }; }
+    if (!u) { u = { id: from.id, lang: null, answers: {}, awaiting: null, firstSeen: new Date(clock()).toISOString(), taps: 0 }; }
+    const appLang = from.language_code ? String(from.language_code).toLowerCase() : (u.appLang || 'unknown');
+    if (appLang && u.appLang !== appLang) u.appLang = appLang;
+    u.lastActive = new Date(clock()).toISOString();
+    u.taps = (Number(u.taps) || 0) + 1;
     if (from.username && u.username !== from.username.toLowerCase()) { u.username = from.username.toLowerCase(); store.set(u.id, u); } // lets Nick add an agent by @username
     return u;
+  };
+  const hubTrack = (u, from, actionLabel, startSource) => {
+    if (!hub || !hub.trackVisitor || !from || isNick(from.id)) return;
+    Promise.resolve(hub.trackVisitor({
+      chatId: u.id,
+      from: { id: from.id, first_name: from.first_name || '', last_name: from.last_name || '', username: from.username || '', language_code: from.language_code || '' },
+      lang: String(u.lang || 'jp').toUpperCase(),
+      actionLabel: String(actionLabel || '').slice(0, 60),
+      startSource: String(startSource || (u.int && u.int.source) || '').slice(0, 40),
+    })).catch(() => {});
   };
   const findUserByUsername = (name) => (store.all ? store.all().find((x) => x.username === String(name).toLowerCase()) : null) || null;
   const save = (u) => store.set(u.id, u);
@@ -262,7 +295,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (step.id === 'bres') { add('b1', 'Budget'); add('b2', 'District'); }
     if (step.id === 'rres') { add('rr1', 'Monthly budget'); add('rr2', 'District'); }
     if (step.id === 'leaddone') { add('lead1', 'Goal'); add('lead2', 'Timeline'); add('lead3', 'Reply by'); if (a.b1 || a.rr1) lines.push('Last search: ' + R.esc(summaryFor(u, a.rr1 ? ['rr1', 'rr2'] : ['b1', 'b2']))); }
-    if (step.id === 'tourok') { add('tour', 'Tour'); add('tourday', 'Day'); add('tourtime', 'Time'); }
+    if (step.id === 'tourok') { add('tour', 'Tour'); add('tourday', 'Day'); add('tourtime', 'Time'); if (u._calNote) lines.push('Calendar: ' + R.esc(u._calNote)); delete u._calNote; }
     lines.push.apply(lines, interestLines(u));
     lines.push('Open chat: tg://user?id=' + u.id);
     await api('sendMessage', { chat_id: nickId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true });
@@ -416,9 +449,67 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (/^faq[1-5]$/.test(step.id) && byId.faq) noteInt(u, 'faq', (byId.faq.buttons.find((b) => b.to === step.id) || {}).l);
     if (step.id === 'leaddone' && u.keys && u.keys.lead2) { u.int = u.int || {}; u.int.timeline = u.keys.lead2; }
     u.awaiting = step.await || null;
+    if (step.id === 'tourok' && hub && hub.bookTourHold && !isNick(u.id)) {
+      const a = u.answers || {}, k = u.keys || {};
+      const cal = await hub.bookTourHold({
+        chatId: u.id,
+        from,
+        lang: String(u.lang || 'jp').toUpperCase(),
+        modeLabel: k.tour || a.tour || 'Viewing',
+        dayKey: k.tourday || a.tourday || 'Today',
+        timeKey: k.tourtime || a.tourtime || 'Any time',
+      }).catch(() => null);
+      if (cal && cal.conflict) {
+        const lg = u.lang || 'jp';
+        const nextLine = Array.isArray(cal.nextOpen) && cal.nextOpen.length
+          ? '\n\n<b>' + MSG.tourNextSlots[lg] + '</b>\n' + cal.nextOpen.map((x) => '▫️ ' + R.esc(x)).join('\n')
+          : '';
+        save(u);
+        await api('sendMessage', {
+          chat_id: chatId,
+          text: MSG.tourConflict[lg] + nextLine,
+          parse_mode: 'HTML',
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: MSG.tourChangeBtn[lg], callback_data: 'g:tourtime:4' }],
+              [{ text: MSG.nickBtn[lg], url: contactUrl(lg) }],
+              [{ text: MSG.menuBtn[lg], callback_data: 'm:menu' }],
+            ],
+          },
+        });
+        hubTrack(u, from, 'Tour conflict');
+        return;
+      }
+      if (cal && cal.created) u._calNote = '[Tour - Pending] ' + (cal.date || '') + ' ' + (cal.slotLabel || '');
+    }
+    let stepOut = step;
+    if (step.id === 'tourtime' && hub && hub.getTourAvailability) {
+      const avail = await hub.getTourAvailability().catch(() => null);
+      if (avail && avail.ok && Array.isArray(avail.days) && avail.days.length) {
+        const dayKey = String((u.keys && u.keys.tourday) || u.answers.tourday || '').toLowerCase();
+        const offset = /tomorrow/.test(dayKey) ? 1 : /today/.test(dayKey) ? 0 : -1;
+        const matchDay = offset >= 0 ? avail.days.find((d) => d.offset === offset) : null;
+        if (matchDay && Array.isArray(matchDay.openCodes)) {
+          const openMap = { 0: '1000', 1: '1400', 2: '1700' };
+          const filteredBtns = step.buttons.filter((b, idx) => idx > 2 || matchDay.openCodes.includes(openMap[idx]));
+          if (filteredBtns.length >= 2 && filteredBtns.length < step.buttons.length) {
+            const trCopy = {};
+            Object.keys(step.tr || {}).forEach((lg) => {
+              const orig = step.tr[lg];
+              trCopy[lg] = {
+                t: (orig.t || step.text) + '\n\n<i>' + (MSG.tourOpenNote[lg] || MSG.tourOpenNote.en) + '</i>',
+                b: step.buttons.map((b, idx) => ({ idx, label: (orig.b && orig.b[idx]) || b.l })).filter((x) => filteredBtns.includes(step.buttons[x.idx])).map((x) => x.label),
+              };
+            });
+            stepOut = Object.assign({}, step, { text: step.text + '\n\n<i>' + MSG.tourOpenNote.en + '</i>', buttons: filteredBtns, tr: trCopy });
+          }
+        }
+      }
+    }
     save(u);
+    hubTrack(u, from, step.title || step.id);
     const shown = (step.id === 'bres' || step.id === 'rres') && await sendListings(chatId, u, step.id === 'bres' ? 'buy' : 'rent');
-    await send(chatId, u, step, Object.assign(varsFor(u, step.id), extraVars || {}), shown ? null : edit);
+    await send(chatId, u, stepOut, Object.assign(varsFor(u, step.id), extraVars || {}), shown ? null : edit);
     await notifyNick(u, from, step);
     if (step.id === 'forgetdone') { store.delete(u.id); alerts.delete(u.id); if (crm) await crm.forget(u.id); } // the client asked to delete everything, the CRM row included
   }
@@ -691,6 +782,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (cmd === '/start' || cmd === '/menu') {
       const payload = cmd === '/start' ? (text.split(/\s+/)[1] || '') : '';
       const ref = /^[A-Za-z0-9_-]{3,40}$/.test(payload) ? payload : '';
+      if (ref) { u.int = u.int || {}; u.int.source = ref.toLowerCase(); }
+      hubTrack(u, from, ref ? 'start:' + ref : cmd, ref);
       if (!u.lang) {
         if (/^ja/i.test(from.language_code || '')) u.lang = 'jp';
         else { if (ref) u.pendingRef = ref; save(u); return goto(chatId, from, u, 'start'); }
@@ -702,6 +795,39 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     }
     if (await agentArea.handleMessage(m, u, text, cmd)) return; // Phase 2: agent area and Nick's agent commands
     if (!u.lang) u.lang = /^ja/i.test(from.language_code || '') ? 'jp' : 'en';
+    if (cmd === '/stats' && isNick(from.id)) {
+      const allUsers = store.all ? store.all() : [];
+      const sevenDaysMs = clock() - (7 * DAY);
+      let totalVis = 0, visJP = 0, visEN = 0, visKH = 0, active7d = 0;
+      const appLangs = {}, sources = {};
+      allUsers.forEach((x) => {
+        if (!x || isNick(x.id)) return;
+        totalVis++;
+        if (x.lang === 'jp') visJP++; else if (x.lang === 'kh') visKH++; else visEN++;
+        const al = String(x.appLang || 'unknown').toLowerCase();
+        appLangs[al] = (appLangs[al] || 0) + 1;
+        const src = String((x.int && x.int.source) || 'direct').toLowerCase();
+        sources[src] = (sources[src] || 0) + 1;
+        if (x.lastActive && Date.parse(x.lastActive) >= sevenDaysMs) active7d++;
+      });
+      const topOf = (m) => Object.keys(m).sort((a, b) => m[b] - m[a]).slice(0, 5).map((k) => R.esc(k) + ' (' + m[k] + ')').join(' · ') || 'None yet';
+      const wk = ops.weekCounts();
+      const sheetStats = hub && hub.getStats ? await hub.getStats().catch(() => null) : null;
+      const lines = [
+        '📈 <b>@Nick_Cambodia_Bot · VISITORS &amp; LEADS</b>',
+        '',
+        '▫️ <b>Local Mac Visitors:</b> ' + totalVis + ' (JP: ' + visJP + ' · EN: ' + visEN + ' · KH: ' + visKH + ')',
+        '▫️ <b>Active Last 7 Days:</b> ' + active7d,
+        '▫️ <b>App Languages:</b> ' + topOf(appLangs),
+        '▫️ <b>Sources:</b> ' + topOf(sources),
+        '▫️ <b>Last 7d Events:</b> ' + (wk.asks || 0) + ' asks · ' + (wk.tours || 0) + ' tours · ' + (wk.leads || 0) + ' leads',
+      ];
+      if (sheetStats && sheetStats.ok) {
+        lines.push('▫️ <b>Master Sheet Visitors:</b> ' + (sheetStats.totalVis || 0) + ' (7d active: ' + (sheetStats.active7d || 0) + ')');
+        lines.push('▫️ <b>Master Sheet Inquiries:</b> ' + (sheetStats.totalLeads || 0) + ' (Waiting New: ' + (sheetStats.waitingNew || 0) + ')');
+      }
+      return api('sendMessage', { chat_id: chatId, text: lines.join('\n'), parse_mode: 'HTML' });
+    }
     if (cmd === '/link' && isNick(from.id)) {
       const ref = (text.split(/\s+/)[1] || '').trim();
       return api('sendMessage', { chat_id: chatId, text: ref ? 'Link for ' + ref + ':\n' + botLink(ref) : 'Bot link:\n' + botLink() + '\n\nFor one unit send /link REF, for example /link TS5-5008', disable_web_page_preview: true });

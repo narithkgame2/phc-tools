@@ -15,6 +15,8 @@
 
 var STALE_MS = 3 * 60 * 1000; // the Mac has been silent this long: the backup starts answering
 var BACKOFF_MS = 10 * 60 * 1000; // the Mac removed the backup's link although its beats do not reach us: wait before trying again
+var NOTIFY_COOLDOWN_MS = 60 * 60 * 1000; // avoid repeated Mac/Backup handover alerts within 60 minutes
+function isQuietICT_(now) { var h = new Date(now + 7 * 3600000).getUTCHours(); return h >= 22 || h < 7; }
 var CHUNK = 8000; // script properties hold at most 9 KB per value
 var LANGS = ['jp', 'en', 'kh'];
 var LANG_BUTTONS = ['en', 'jp', 'kh']; // order of the buttons on the language screen (engines/render.js)
@@ -411,7 +413,12 @@ function sync_(e) {
       if (all.told === 'backup') {
         set.told = 'mac';
         var cfg = parse_(getBig_(all, 'cfg'), null);
-        if (cfg && cfg.nickId && all.TELEGRAM_BOT_TOKEN) tg_({ token: all.TELEGRAM_BOT_TOKEN }, 'sendMessage', { chat_id: String(cfg.nickId), text: 'The Mac is back and answering clients again. It now sends what the backup could not (listings, photos, alerts, CRM rows): ' + delta.items.length + ' item(s).' });
+        var backCool = now - Number(all.lastBackAlertAt || 0) >= NOTIFY_COOLDOWN_MS;
+        var quietSkip = !!(cfg && cfg.quietHours && isQuietICT_(now));
+        if (cfg && cfg.nickId && all.TELEGRAM_BOT_TOKEN && backCool && !quietSkip) {
+          set.lastBackAlertAt = String(now);
+          tg_({ token: all.TELEGRAM_BOT_TOKEN }, 'sendMessage', { chat_id: String(cfg.nickId), text: 'The Mac is back and answering clients again. It now sends what the backup could not (listings, photos, alerts, CRM rows): ' + delta.items.length + ' item(s).\n(Alert cooldown: 60 min · quiet 22:00 to 07:00 ICT)' });
+        }
       }
     }
     p.setProperties(set);
@@ -441,7 +448,12 @@ function watchdog() {
     if (all.told !== 'backup') {
       set.told = 'backup';
       var cfg = parse_(getBig_(all, 'cfg'), null);
-      if (cfg && cfg.nickId) tg_(ctx, 'sendMessage', { chat_id: String(cfg.nickId), text: 'The Mac bot has been silent for ' + Math.round((now - beat) / 60000) + ' minutes (power or internet?). The backup is answering clients now with the same screens. Listings, photos, alerts and CRM rows wait for the Mac.' });
+      var silentCool = now - Number(all.lastSilentAlertAt || 0) >= NOTIFY_COOLDOWN_MS;
+      var quietSkip = !!(cfg && cfg.quietHours && isQuietICT_(now));
+      if (cfg && cfg.nickId && silentCool && !quietSkip) {
+        set.lastSilentAlertAt = String(now);
+        tg_(ctx, 'sendMessage', { chat_id: String(cfg.nickId), text: 'The Mac bot has been silent for ' + Math.round((now - beat) / 60000) + ' minutes (power or internet?). The backup is answering clients now with the same screens. Listings, photos, alerts and CRM rows wait for the Mac.\n(Alert cooldown: 60 min · quiet 22:00 to 07:00 ICT)' });
+      }
     }
     p.setProperties(set);
   } finally { lock.releaseLock(); }

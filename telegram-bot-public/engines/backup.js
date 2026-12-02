@@ -8,10 +8,12 @@ const crypto = require('crypto');
 const hashOf = (o) => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 16);
 
 // what the backup needs to draw the same screens as the Mac
-function backupConfig({ flow, MSG, GUIDE, MEDIA_BASE, commandList, nickId, testers, priv, guides }) {
+function backupConfig({ flow, MSG, GUIDE, MEDIA_BASE, commandList, nickId, testers, priv, guides, quietHours }) {
   const g = {};
   Object.keys(guides || {}).forEach((k) => { const x = guides[k]; if (x && x.fileId) g[k] = { fileId: x.fileId, title: x.title || '' }; });
-  return { v: 1, flow, msg: MSG, guide: GUIDE, media: MEDIA_BASE, cmds: { jp: commandList('jp'), en: commandList('en'), kh: commandList('kh') }, nickId: String(nickId || ''), testers: (testers || []).map(String), priv: !!priv, guides: g };
+  const out = { v: 1, flow, msg: MSG, guide: GUIDE, media: MEDIA_BASE, cmds: { jp: commandList('jp'), en: commandList('en'), kh: commandList('kh') }, nickId: String(nickId || ''), testers: (testers || []).map(String), priv: !!priv, guides: g };
+  if (quietHours) out.quietHours = true;
+  return out;
 }
 
 function createBackupLink({ url, key, fetchImpl, config, live, replay, log }) {
