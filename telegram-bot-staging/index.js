@@ -6707,7 +6707,7 @@ const healthServer = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'online',
-      service: 'PHC Telegram Staging Bot (@Nick_REAKH_Bot)',
+      service: 'NICK Cambodia Staging Bot (@Nick_REAKH_Bot)',
       timestamp: new Date().toISOString(),
       uptime: Math.floor(process.uptime()) + 's'
     }));
@@ -6720,7 +6720,45 @@ healthServer.listen(PORT, HOST, () => {
   console.log(`🌐 Health Server listening on ${HOST}:${PORT}`);
 });
 
+async function ensureSafeLocalTakeover() {
+  const allowTakeover = process.env.ALLOW_LOCAL_TAKEOVER === '1' || process.argv.includes('--takeover');
+  try {
+    const info = await telegramApi('getWebhookInfo', {});
+    const url = (info && info.ok && info.result && info.result.url) || '';
+    if (url && !allowTakeover) {
+      console.log('☁️ Cloud (24/7 Apps Script) is currently in charge of @Nick_REAKH_Bot.');
+      console.log('Exiting local poller to avoid duplicate 409 conflicts. Run with ALLOW_LOCAL_TAKEOVER=1 or --takeover to switch to Local Mac mode.');
+      healthServer.close(() => process.exit(0));
+      setTimeout(() => process.exit(0), 300);
+      return false;
+    }
+    if (url && allowTakeover) {
+      await telegramApi('deleteWebhook', {});
+      await telegramApi('sendMessage', {
+        chat_id: nickChatId,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        text: [
+          '<b>💻 @Nick_REAKH_Bot · Offline Local Mac is now in charge</b>',
+          '',
+          '▫️ <b>Active engine:</b> 💻 Local Mac (Offline / Lab Polling)',
+          '▫️ <b>Check interval:</b> Every 15 minutes (2 checks to confirm)',
+          '▫️ <b>Notification limit:</b> Max 1 alert per 60 minutes (quiet 22:00 to 07:00 ICT)',
+          '',
+          '<blockquote>Cloud webhook was paused for local testing. Reconnect Cloud when done using deploy/cloud/set-webhook.cjs.</blockquote>',
+          'Send /botmode anytime for an instant check.'
+        ].join('\n')
+      });
+    }
+  } catch (err) {
+    console.error('Webhook guard check skipped:', err.message);
+  }
+  return true;
+}
+
 async function runLoop() {
+  const canPoll = await ensureSafeLocalTakeover();
+  if (!canPoll) return;
   while (true) {
     await pollUpdates();
     await new Promise(r => setTimeout(r, 1000));

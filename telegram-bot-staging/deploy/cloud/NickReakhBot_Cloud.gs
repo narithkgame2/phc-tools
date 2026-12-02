@@ -5,6 +5,9 @@
 // ═══════════════════════════════════════════════════════════════
 
 const NICK_CHAT_ID = '353195979';
+const WATCHDOG_INTERVAL_MINUTES = 15;
+const MODE_CONFIRM_CHECKS = 2;
+const MODE_NOTIFY_COOLDOWN_MS = 60 * 60 * 1000;
 
 const GUIDE_FILE_IDS = {
   en: 'BQACAgUAAxkDAAIDI2sOMXWbajspAhRr8hsEVesty6knAAK-IwACbk5xVLfe7FWISfjkPQQ',
@@ -44,6 +47,10 @@ function doGet(e) {
   if (action === 'inventory') {
     const projectParam = e && e.parameter && e.parameter.project ? String(e.parameter.project).toLowerCase() : '';
     return ContentService.createTextOutput(JSON.stringify(getLiveInventoryJson(projectParam)))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  if (action === 'mode') {
+    return ContentService.createTextOutput(JSON.stringify(getBotModeSnapshot()))
       .setMimeType(ContentService.MimeType.JSON);
   }
   return ContentService.createTextOutput(JSON.stringify({
@@ -290,7 +297,11 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
     return;
   }
 
-  // Admin-only Google Sheet Two-Way Inventory & Stats Commands (Nick ID: 353195979)
+  // Admin-only Google Sheet Two-Way Inventory, Stats & Mode Watchdog Commands (Nick ID: 353195979)
+  if (String(chatId) === String(NICK_CHAT_ID) && cmd === '/botmode') {
+    handleBotModeCommand(chatId, token);
+    return;
+  }
   if (String(chatId) === String(NICK_CHAT_ID) && (cmd === '/sold' || cmd === '/reserve' || cmd === '/reserved' || cmd === '/available' || cmd === '/unitstatus' || cmd === '/sheetsync' || cmd === '/sheetstatus' || cmd === '/stats')) {
     handleAdminSheetCommand(chatId, text, token);
     return;
@@ -2951,6 +2962,192 @@ function editTelegram(chatId, messageId, token, text, replyMarkup) {
     disable_web_page_preview: true,
     reply_markup: replyMarkup
   });
+}
+
+// ── 15B. ONLINE (CLOUD) VS OFFLINE (LOCAL MAC) MODE WATCHDOG ──
+
+function isQuietHoursICT_(nowMs) {
+  const ictHour = new Date((nowMs || Date.now()) + (7 * 60 * 60 * 1000)).getUTCHours();
+  return ictHour >= 22 || ictHour < 7;
+}
+
+function formatBotModeCard(snapshot, titleLine, extraQuote) {
+  const modeLabel = snapshot.mode === 'cloud_online'
+    ? '☁️ Cloud (Online 24/7 Apps Script)'
+    : snapshot.mode === 'webhook_error'
+      ? '⚠️ Cloud Webhook Delivery Warning'
+      : '💻 Local Mac (Offline / Lab Polling)';
+  const triggerLabel = snapshot.triggerActive ? 'Active (every 15 min)' : 'Not installed yet (run installCloudWatchdog once)';
+  const lines = [
+    '<b>' + titleLine + '</b>',
+    '',
+    '▫️ <b>Active engine:</b> ' + modeLabel,
+    '▫️ <b>Check interval:</b> Every ' + WATCHDOG_INTERVAL_MINUTES + ' minutes (' + MODE_CONFIRM_CHECKS + ' checks to confirm)',
+    '▫️ <b>Notification limit:</b> Max 1 alert per 60 minutes (quiet 22:00 to 07:00 ICT)',
+    '▫️ <b>Watchdog trigger:</b> ' + triggerLabel
+  ];
+  if (snapshot.lastError) {
+    lines.push('▫️ <b>Last Telegram notice:</b> ' + escapeHtml(String(snapshot.lastError).slice(0, 120)));
+  }
+  lines.push('');
+  lines.push('<blockquote>' + (extraQuote || 'Only one controller runs at a time so there are no duplicate replies.') + '</blockquote>');
+  lines.push('Send /botmode anytime for an instant check.');
+  return lines.join('\n');
+}
+
+function getBotModeSnapshot() {
+  const props = PropertiesService.getScriptProperties();
+  const all = props.getProperties();
+  const token = all.TELEGRAM_BOT_TOKEN || '';
+  let detected = 'unknown';
+  let webhookUrl = '';
+  let lastError = '';
+
+  if (token) {
+    const info = sendTelegram('getWebhookInfo', token, {});
+    if (info && info.ok && info.result) {
+      webhookUrl = String(info.result.url || '');
+      lastError = String(info.result.last_error_message || '');
+      if (/script\.google\.com/i.test(webhookUrl)) {
+        detected = lastError ? 'webhook_error' : 'cloud_online';
+      } else if (!webhookUrl) {
+        detected = 'mac_offline';
+      } else {
+        detected = 'cloud_online';
+      }
+    }
+  }
+
+  let triggerActive = false;
+  try {
+    const triggers = ScriptApp.getProjectTriggers();
+    for (let i = 0; i < triggers.length; i++) {
+      if (triggers[i].getHandlerFunction() === 'cloudModeWatchdog') {
+        triggerActive = true;
+        break;
+      }
+    }
+  } catch (e) {}
+
+  return {
+    ok: true,
+    mode: detected,
+    storedMode: all.BOT_MODE || '',
+    webhookUrlSet: !!webhookUrl,
+    lastError: lastError,
+    lastCheckIso: all.BOT_MODE_LAST_CHECK || '',
+    lastNotifyIso: all.BOT_MODE_NOTIFY_AT ? new Date(Number(all.BOT_MODE_NOTIFY_AT)).toISOString() : '',
+    intervalMinutes: WATCHDOG_INTERVAL_MINUTES,
+    confirmChecks: MODE_CONFIRM_CHECKS,
+    cooldownMinutes: Math.round(MODE_NOTIFY_COOLDOWN_MS / 60000),
+    quietHours: '22:00 to 07:00 ICT',
+    triggerActive: triggerActive
+  };
+}
+
+function handleBotModeCommand(chatId, token) {
+  const snap = getBotModeSnapshot();
+  sendTelegram('sendMessage', token, {
+    chat_id: chatId,
+    text: formatBotModeCard(snap, '🛰 @Nick_REAKH_Bot · Active Engine Status'),
+    parse_mode: 'HTML',
+    disable_web_page_preview: true
+  });
+}
+
+function cloudModeWatchdog() {
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(15000); } catch (e) { return; }
+  try {
+    const token = getBotToken();
+    if (!token) return;
+    const props = PropertiesService.getScriptProperties();
+    const all = props.getProperties();
+    const now = Date.now();
+    const snap = getBotModeSnapshot();
+    if (snap.mode === 'unknown') return;
+
+    const prevMode = all.BOT_MODE || '';
+    const lastNotifyAt = Number(all.BOT_MODE_NOTIFY_AT || 0);
+    const updates = { BOT_MODE_LAST_CHECK: new Date(now).toISOString() };
+
+    if (!prevMode) {
+      updates.BOT_MODE = snap.mode;
+      updates.BOT_MODE_PENDING = '';
+      updates.BOT_MODE_PENDING_COUNT = '0';
+      props.setProperties(updates);
+      return;
+    }
+
+    if (snap.mode === prevMode) {
+      updates.BOT_MODE_PENDING = '';
+      updates.BOT_MODE_PENDING_COUNT = '0';
+      props.setProperties(updates);
+      return;
+    }
+
+    const pendingMode = all.BOT_MODE_PENDING || '';
+    const pendingCount = (pendingMode === snap.mode ? Number(all.BOT_MODE_PENDING_COUNT || 0) : 0) + 1;
+    if (pendingCount < MODE_CONFIRM_CHECKS) {
+      updates.BOT_MODE_PENDING = snap.mode;
+      updates.BOT_MODE_PENDING_COUNT = String(pendingCount);
+      props.setProperties(updates);
+      return;
+    }
+
+    // Confirmed change across 2 checks (about 15 to 30 min): record new mode
+    updates.BOT_MODE = snap.mode;
+    updates.BOT_MODE_PENDING = '';
+    updates.BOT_MODE_PENDING_COUNT = '0';
+
+    const cooldownOk = (now - lastNotifyAt) >= MODE_NOTIFY_COOLDOWN_MS;
+    if (cooldownOk && !isQuietHoursICT_(now)) {
+      const title = snap.mode === 'cloud_online'
+        ? '☁️ @Nick_REAKH_Bot · Cloud Online is now in charge'
+        : snap.mode === 'webhook_error'
+          ? '⚠️ @Nick_REAKH_Bot · Cloud Webhook Warning'
+          : '💻 @Nick_REAKH_Bot · Offline Local Mac is now in charge';
+      const quote = snap.mode === 'cloud_online'
+        ? 'The 24/7 Google Cloud engine is answering clients with live Sheet and Calendar sync.'
+        : snap.mode === 'webhook_error'
+          ? 'Telegram reported a webhook error. Check Apps Script Executions if replies stop.'
+          : 'The Cloud webhook is paused so local Mac testing can answer updates.';
+      sendTelegram('sendMessage', token, {
+        chat_id: NICK_CHAT_ID,
+        text: formatBotModeCard(snap, title, quote),
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      });
+      updates.BOT_MODE_NOTIFY_AT = String(now);
+    }
+
+    props.setProperties(updates);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function installCloudWatchdog() {
+  const existing = ScriptApp.getProjectTriggers();
+  for (let i = 0; i < existing.length; i++) {
+    if (existing[i].getHandlerFunction() === 'cloudModeWatchdog') {
+      ScriptApp.deleteTrigger(existing[i]);
+    }
+  }
+  ScriptApp.newTrigger('cloudModeWatchdog')
+    .timeBased()
+    .everyMinutes(WATCHDOG_INTERVAL_MINUTES)
+    .create();
+  const snap = getBotModeSnapshot();
+  if (snap.mode !== 'unknown') {
+    PropertiesService.getScriptProperties().setProperties({
+      BOT_MODE: snap.mode,
+      BOT_MODE_PENDING: '',
+      BOT_MODE_PENDING_COUNT: '0',
+      BOT_MODE_LAST_CHECK: new Date().toISOString()
+    });
+  }
+  Logger.log('Installed @Nick_REAKH_Bot cloudModeWatchdog (every ' + WATCHDOG_INTERVAL_MINUTES + ' minutes). Current mode: ' + snap.mode);
 }
 
 // ── 16. EMBEDDED VERIFIED INVENTORY ───────────────────────────
