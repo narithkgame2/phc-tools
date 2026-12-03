@@ -387,56 +387,69 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const uObj = (rich && rich.unit) || unit;
     const calc = (rich && rich.calc) || projEngine.calculateSchedule(unit.slug, uObj, null);
     const stLower = String(uObj.status || 'Available').toLowerCase();
-    const badge = stLower.includes('sold') ? (isJP ? '❌ 成約済み (Sold)' : '❌ Sold') : stLower.includes('reserv') ? (isJP ? '🟡 商談中 (Reserved)' : '🟡 Reserved') : (isJP ? '✅ 販売中 (Available)' : '✅ Available');
+    const soldBadge = stLower.includes('sold') ? (isJP ? ' (成約済み)' : ' (SOLD)') : stLower.includes('reserv') ? (isJP ? ' (商談中)' : ' (RESERVED)') : '';
+    const bedCount = uObj.beds || 1;
+    const layoutVal = isJP ? bedCount + 'LDK' : bedCount + ' Bed';
+    const typeCol = uObj.column || String(uObj.unitCode || '').replace(/[0-9]/g, '');
+    const rawFl = String(uObj.floorLabel || uObj.floor || 'TBD').trim();
+    const floorVal = /^\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
     const areaParts = [];
-    if (uObj.gross > 0) areaParts.push(uObj.gross + ' sqm ' + (isJP ? '総面積' : 'gross'));
-    if (uObj.net > 0) areaParts.push(uObj.net + ' sqm ' + (isJP ? '専有面積' : 'net'));
-    const areaLine = areaParts.join(' · ') || 'See floor plan';
-    const bedPart = uObj.beds ? ' · ' + uObj.beds + (isJP ? 'LDK' : ' Bed') : '';
+    if (uObj.gross > 0) areaParts.push(uObj.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')');
+    if (uObj.net > 0) areaParts.push(uObj.net + ' sqm (' + (isJP ? '専有面積' : 'Net') + ')');
+    const sizeVal = areaParts.join(' · ') || 'See floor plan';
     const discPct = uObj.discount > 0 ? (uObj.discount <= 1 ? Math.round(uObj.discount * 100) : Math.round(uObj.discount)) : calc.discountPercent;
     const savedAmt = Math.max(0, (calc.listPrice || 0) - (calc.netPrice || 0));
-    const incentive = (savedAmt > 0 || discPct > 0 || uObj.rebate > 0)
-      ? '\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + [savedAmt > 0 ? fmtUsd(savedAmt) + ' saved' : '', discPct > 0 ? discPct + '% Off' : '', uObj.rebate > 0 ? fmtUsd(uObj.rebate) + ' rebate' : ''].filter(Boolean).join(' · ')
+    const discParts = [discPct > 0 ? discPct + '% Off' : '', uObj.rebate > 0 ? fmtUsd(uObj.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
+    const discRow = (savedAmt > 0 || discParts)
+      ? '\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + (savedAmt > 0 ? fmtUsd(savedAmt) + (isJP ? ' 割引' : ' Saved') : '') + (discParts ? (savedAmt > 0 ? ' (' + discParts + ')' : discParts) : '')
       : '';
     const ppsqmVal = uObj.ppsqm > 0 ? uObj.ppsqm : (uObj.gross > 0 && calc.netPrice > 0 ? Math.round(calc.netPrice / uObj.gross) : 0);
     const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
     const projMeta = PROJECTS[uObj.slug] || PROJECTS[unit.slug];
-    const projTitle = (projMeta && projMeta.title.split(' · ')[0]) || uObj.tabName || unit.tabName;
+    const projTitle = ((projMeta && projMeta.title.split(' · ')[0]) || uObj.tabName || unit.tabName || '').replace(/\s*\(.*\)/, '').toUpperCase();
     const sched = calc.schedule || {};
     const booking = Math.min(sched.bookingDeposit || 1000, calc.netPrice || 1000);
-    const spaAmt = Math.round((calc.netPrice || 0) * ((sched.downPaymentPercent || 10) / 100));
+    const downPct = sched.downPaymentPercent || 10;
+    const spaAmt = Math.round((calc.netPrice || 0) * (downPct / 100));
     const moPct = sched.monthlyPercent || 1;
     const moCount = sched.durationMonths || 36;
     const moAmt = Math.round((calc.netPrice || 0) * (moPct / 100));
     const handoverAmt = Math.max(0, (calc.netPrice || 0) - spaAmt - moAmt * moCount);
-    const hoPct = Math.max(0, 100 - (sched.downPaymentPercent || 10) - moPct * moCount);
-    const text = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(uObj.unitCode) + '</b>\n\n'
-      + '▫️ <b>' + (isJP ? '状況' : 'Status') + ':</b> ' + badge + '\n'
-      + '▫️ <b>' + (isJP ? '間取り・階数' : 'Specs') + ':</b> Floor ' + R.esc(uObj.floor || 'TBD') + bedPart + '\n'
-      + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + R.esc(areaLine) + '\n'
+    const hoPct = Math.max(0, 100 - downPct - moPct * moCount);
+    const feeBlock = (uObj.slug === 'mvt2' || uObj.slug === 'mvt6')
+      ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
+      : '';
+    const text = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(uObj.unitCode) + soldBadge + '</b>\n\n'
+      + '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n'
+      + '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + R.esc(layoutVal) + '\n'
+      + (typeCol ? '▫️ <b>' + (isJP ? 'タイプ' : 'Type') + ':</b> ' + R.esc(typeCol) + '\n' : '')
+      + '▫️ <b>' + (isJP ? '階数' : 'Floor') + ':</b> ' + R.esc(floorVal) + '\n'
+      + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + R.esc(sizeVal) + '\n'
       + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc((projMeta && projMeta.handover) || 'Q4 2027') + '\n'
-      + '▫️ <b>' + (isJP ? '最終価格 (Net)' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ppsqm + incentive + '\n\n'
-      + '<blockquote><b>' + (isJP ? '支払いプラン概算' : 'Payment Plan') + ':</b>\n'
+      + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + '\n\n'
+      + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
       + '▫️ Booking: ' + fmtUsd(booking) + '\n'
-      + '▫️ SPA (' + (sched.downPaymentPercent || 10) + '%): ' + fmtUsd(spaAmt) + '\n'
-      + '▫️ Installments: ' + fmtUsd(moAmt) + '/mo (' + moCount + ' mos)\n'
-      + '▫️ Handover (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>\n\n'
+      + '▫️ SPA (' + downPct + '%): ' + fmtUsd(spaAmt) + '\n'
+      + '▫️ Installments: ' + fmtUsd(moAmt) + ' / mo (' + moCount + ' Months)\n'
+      + '▫️ Handover (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>' + feeBlock + '\n\n'
       + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(uObj.slug) + '&unit=' + encodeURIComponent(uObj.unitCode);
+    const shortProj = (uObj.slug || 'project').toUpperCase();
     const kb = [];
     if (showQuoteFiles !== false) {
       kb.push([
-        { text: isJP ? '📄 PDF見積書' : '📄 VIP PDF Quotation', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
-        { text: isJP ? '🖼️ 画像見積書' : '🖼️ Quotation Image', callback_data: 'qtimg:' + uObj.slug + ':' + uObj.unitCode },
+        { text: isJP ? '📄 PDF見積書' : '📄 VIP PDF Quote', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
+        { text: isJP ? '🖼️ 画像見積書' : '🖼️ Image Quote', callback_data: 'qtimg:' + uObj.slug + ':' + uObj.unitCode },
       ]);
     }
     kb.push([
       { text: isJP ? '💰 テキスト明細' : '💰 Text Schedule', callback_data: 'qt:' + uObj.slug + ':' + uObj.unitCode },
-      { text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) },
+      { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
     ]);
     kb.push([
       { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'g:tour:0' },
-      { text: isJP ? '« プロジェクト詳細' : '« Back to Project', callback_data: 'pj:view:' + uObj.slug },
+      { text: '« Back to ' + shortProj, callback_data: 'pj:view:' + uObj.slug },
     ]);
     if (admin) {
       kb.push([
@@ -444,7 +457,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         { text: 'Set Reserved', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Reserved' },
         { text: 'Set Sold', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Sold' },
       ]);
-      kb.push([{ text: isJP ? 'VIP Desk ↗' : 'VIP Desk ↗', url: vipUrl }, { text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
+      kb.push([{ text: 'VIP Desk ↗', url: vipUrl }, { text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
     }
     const layoutPhoto = projEngine.getUnitLayoutPhoto(uObj.slug, uObj);
     return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto };
@@ -1236,15 +1249,26 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
           : await projEngine.generateQuotationImage(slug, unitCode, { clientName, lang, hubMatch });
         hubTrack(u, from, (isPdf ? 'PDF Quote: ' : 'Img Quote: ') + slug + ' ' + unitCode);
         const projMeta = PROJECTS[slug] || PROJECTS.ts9;
-        const projTitle = (gen.project && gen.project.name) || projMeta.title.split(' · ')[0];
+        const projTitle = ((gen.project && gen.project.name) || projMeta.title.split(' · ')[0]).replace(/\s*\(.*\)/, '').toUpperCase();
         const calc = gen.calc || projEngine.calculateSchedule(slug, picked, gen.project);
-        const cap = '<b>' + R.esc(projTitle.toUpperCase()) + ' · UNIT ' + R.esc(picked.unitCode) + '</b>\n\n'
+        const bedLbl = isJP ? (picked.beds || 1) + 'LDK' : (picked.beds || 1) + ' Bed';
+        const sizeLbl = picked.gross > 0 ? picked.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')' : 'See floor plan';
+        const handoverLbl = (projMeta && projMeta.handover) || 'Q4 2027';
+        const discParts = [calc.discountPercent > 0 ? calc.discountPercent + '% Off' : '', picked.rebate > 0 ? fmtUsd(picked.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
+        const discRow = calc.discountAmount > 0
+          ? '▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + fmtUsd(calc.discountAmount) + (isJP ? ' 割引' : ' Saved') + (discParts ? ' (' + discParts + ')' : '') + '\n'
+          : '';
+        const cap = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(picked.unitCode) + '</b>\n\n'
+          + '<b>' + (isJP ? '公式お見積書ファイル:' : 'Official Quotation File:') + '</b>\n'
+          + '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + R.esc(bedLbl) + '\n'
+          + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + R.esc(sizeLbl) + '\n'
+          + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc(handoverLbl) + '\n'
           + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice) + ' USD\n'
-          + (calc.discountAmount > 0 ? '▫️ <b>' + (isJP ? '割引額' : 'You Save') + ':</b> ' + fmtUsd(calc.discountAmount) + ' USD\n' : '')
-          + '\n<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+          + discRow + '\n'
+          + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
         const kb = [
-          [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
-          [{ text: isJP ? '⬅ 物件詳細に戻る' : '⬅ Back to Unit', callback_data: 'pj:pick:' + slug + ':' + picked.unitCode }, { text: isJP ? '⬅ プロジェクト' : '« Project', callback_data: 'pj:view:' + slug }],
+          [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
+          [{ text: isJP ? '⬅ 物件詳細に戻る' : '⬅ Back to Unit', callback_data: 'pj:pick:' + slug + ':' + picked.unitCode }, { text: '« Back to ' + slug.toUpperCase(), callback_data: 'pj:view:' + slug }],
         ];
         if (isPdf) {
           return api('sendDocument', { chat_id: chatId, document: 'local://' + gen.path, caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });

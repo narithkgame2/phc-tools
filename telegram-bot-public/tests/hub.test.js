@@ -386,23 +386,30 @@ async function t(name, fn) {
     assert.strictEqual(sheets.length, 3, 'all 3 TS8 price sheet images sent');
     assert.ok(JSON.stringify(sheets[2].body.reply_markup).includes('pj:view:ts8'));
 
-    // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + PDF & Image Quotation buttons
+    // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + Unit Overview card + PDF & Image Quotation buttons
     sent.length = 0;
     await bot.handleUpdate({ update_id: 63, callback_query: { id: 'c3', from: enClient, data: 'pj:pick:ts8:45AO', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const uc = sent.find((s) => s.method === 'sendPhoto' && /UNIT 45AO/i.test(s.body.caption || ''));
+    const uc = sent.find((s) => s.method === 'sendPhoto' && /TIME SQUARE 8 · UNIT 45AO/.test(s.body.caption || ''));
     assert.ok(uc && /1 Bed Type L,M,N,O,P\.jpg/.test(uc.body.photo), 'TS8 45AO receives exact layout photo');
+    assert.ok(/Unit Overview:/.test(uc.body.caption) && /Title:.*Foreign Freehold Strata Title/.test(uc.body.caption));
     assert.ok(JSON.stringify(uc.body.reply_markup).includes('qtpdf:ts8:45AO') && JSON.stringify(uc.body.reply_markup).includes('qtimg:ts8:45AO'));
+    assert.ok(JSON.stringify(uc.body.reply_markup).includes('Message Nick ↗'), 'button fits without truncation');
 
     // 4. qtpdf:ts8:45AO -> sends VIP PDF Quotation; qtimg:ts8:45AO -> sends Quotation Image
     sent.length = 0;
     await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qtpdf:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
     const pdfMsg = sent.find((s) => s.method === 'sendDocument' && /VIP_Quotation_TS8_45AO\.pdf/.test(s.body.document || ''));
-    assert.ok(pdfMsg && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
+    assert.ok(pdfMsg && /Official Quotation File:/.test(pdfMsg.body.caption) && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
 
     sent.length = 0;
     await bot.handleUpdate({ update_id: 65, callback_query: { id: 'c5', from: enClient, data: 'qtimg:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
     const imgMsg = sent.find((s) => s.method === 'sendPhoto' && /VIP_Quotation_TS8_45AO\.png/.test(s.body.photo || ''));
-    assert.ok(imgMsg && /\$101,990 USD/.test(imgMsg.body.caption), 'Quotation image card sent');
+    assert.ok(imgMsg && /Official Quotation File:/.test(imgMsg.body.caption) && /\$101,990 USD/.test(imgMsg.body.caption), 'Quotation image card sent');
+
+    // 5. TS7 38C1 uses actual Duplex Layout + Japanese VIP Desk quotation HTML
+    assert.ok(/2026-10-21_TS7_1Bed_Duplex_Layout\.jpg/.test(mockProjects.getUnitLayoutPhoto('ts7', { unitCode: '38C1', floor: 38 }) || ''));
+    const jpHtml = mockProjects.renderQuotationHtml('ts7', '38C1', { lang: 'jp', clientName: 'テスト様' }).html;
+    assert.ok(/お見積書 \/ Buyer Quotation/.test(jpHtml) && /最終販売価格 \(Final Price\)/i.test(jpHtml) && /@615ueovq/.test(jpHtml));
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

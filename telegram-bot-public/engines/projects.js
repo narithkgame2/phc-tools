@@ -225,8 +225,10 @@ function createProjectEngine(opts = {}) {
     const floor = parseInt((unit && unit.floor) || '0', 10) || 0;
 
     if (key === 'ts7') {
-      if (floor >= 40) return existingAsset('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp') || getHeroPhoto(key);
-      return existingAsset('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg') || getHeroPhoto(key);
+      return existingAsset('time-square-7/layouts/2026-10-21_TS7_1Bed_Duplex_Layout.jpg')
+        || (floor >= 40 ? existingAsset('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp') : null)
+        || existingAsset('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg')
+        || getHeroPhoto(key);
     }
     if (key === 'ts8') {
       if (col === 'A') return existingAsset('time-square-8/layouts/3 Bed Type A.jpg') || getHeroPhoto(key);
@@ -314,8 +316,9 @@ function createProjectEngine(opts = {}) {
     if (!found) return null;
     const tplPath = path.join(templatesDir, 'buyer-quotation.js');
     if (!fs.existsSync(tplPath)) return null;
+    delete require.cache[require.resolve(tplPath)];
     const { renderBuyerQuotationHTML } = require(tplPath);
-    const safeClient = escHtml(options.clientName || (options.lang === 'jp' ? 'お客様' : 'Valued Client'));
+    const safeClient = String(options.clientName || (options.lang === 'jp' ? 'お客様' : 'Valued Client'));
     const langCode = options.lang === 'jp' ? 'ja' : 'en';
     const html = renderBuyerQuotationHTML(found.project, found.unit, found.calc, Object.assign({}, options, {
       lang: langCode,
@@ -332,11 +335,11 @@ function createProjectEngine(opts = {}) {
   }
 
   async function generateQuotationFile(kind, slug, unitCode, options = {}) {
-    const rendered = renderQuotationHtml(slug, unitCode, options);
+    const isPdf = kind === 'pdf';
+    const rendered = renderQuotationHtml(slug, unitCode, Object.assign({}, options, { forImage: !isPdf }));
     if (!rendered) throw new Error('Unit not found for quotation');
     const safeSlug = String(slug || 'proj').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
     const safeUnit = String(unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_');
-    const isPdf = kind === 'pdf';
     const fileName = `VIP_Quotation_${safeSlug}_${safeUnit}.${isPdf ? 'pdf' : 'png'}`;
     const outPath = path.join(tmpDir, fileName);
 
@@ -347,7 +350,7 @@ function createProjectEngine(opts = {}) {
       return opts.generateImage({ rendered, outPath, fileName, slug, unitCode, options });
     }
 
-    const htmlPath = path.join(tmpDir, `VIP_Quotation_${safeSlug}_${safeUnit}.html`);
+    const htmlPath = path.join(tmpDir, `VIP_Quotation_${safeSlug}_${safeUnit}_${isPdf ? 'pdf' : 'img'}.html`);
     fs.writeFileSync(htmlPath, rendered.html, 'utf8');
     const common = [
       '--headless',
@@ -361,7 +364,7 @@ function createProjectEngine(opts = {}) {
     if (isPdf) {
       await runChrome(common.concat(['--no-pdf-header-footer', `--print-to-pdf=${outPath}`, `file://${htmlPath}`]));
     } else {
-      await runChrome(common.concat(['--hide-scrollbars', '--window-size=860,1240', `--screenshot=${outPath}`, `file://${htmlPath}`]));
+      await runChrome(common.concat(['--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=820,825', `--screenshot=${outPath}`, `file://${htmlPath}`]));
     }
     return { path: outPath, fileName, project: rendered.project, unit: rendered.unit, calc: rendered.calc };
   }
