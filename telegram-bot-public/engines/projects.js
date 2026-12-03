@@ -49,6 +49,8 @@ const PRICE_LIST_FILES = {
     'time-square-christmas-promo.jpg',
   ],
   ts11: [
+    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_BC.jpg',
+    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_S.jpg',
     'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
     'time-square-11/price-lists/Special_Layout_Price_List.jpg',
     'time-square-christmas-promo.jpg',

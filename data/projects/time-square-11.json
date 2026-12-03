@@ -6,7 +6,7 @@
     "sourceDocument": "phc-tools/Price List/TS11/TS11 Original Price List 7F-39F.jpg",
     "priceListDate": "2026-11-20",
     "verifiedBy": "Nick / Developer Release",
-    "lastUpdated": "2026-11-26"
+    "lastUpdated": "2026-12-03"
   },
   "location": {
     "district": "Boeung Keng Kang 3 (BKK3)",
@@ -53,6 +53,36 @@
       ],
       "ts9TypeX20FPlusExtraRebateUsd": 1000,
       "limitedTime": true
+    },
+    "lastUnitsSpecialOffer": {
+      "title": "Time Square 11 Last Units (Type B, C & S)",
+      "discountPercent": 10,
+      "units": {
+        "32B2": {
+          "listPriceUsd": 74808,
+          "netPriceUsd": 67327
+        },
+        "34B2": {
+          "listPriceUsd": 76320,
+          "netPriceUsd": 68688
+        },
+        "37C5": {
+          "listPriceUsd": 71940,
+          "netPriceUsd": 64746
+        },
+        "29S3": {
+          "listPriceUsd": 48666,
+          "netPriceUsd": 43799
+        },
+        "24S1": {
+          "listPriceUsd": 45980,
+          "netPriceUsd": 41382
+        },
+        "13S3": {
+          "listPriceUsd": 43294,
+          "netPriceUsd": 38965
+        }
+      }
     }
   },
   "unitTypes": [
@@ -179,7 +209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56894,
           "pricePerSqmNet": 1138,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -199,7 +229,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56894,
           "pricePerSqmNet": 1138,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -219,7 +249,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56894,
           "pricePerSqmNet": 1138,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -239,7 +269,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52153,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -299,7 +329,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52153,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -419,7 +449,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57056,
           "pricePerSqmNet": 1141,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -439,7 +469,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57056,
           "pricePerSqmNet": 1141,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -459,7 +489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57056,
           "pricePerSqmNet": 1141,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -479,7 +509,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52302,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -499,7 +529,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52302,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -519,7 +549,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52302,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -539,7 +569,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52302,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -659,7 +689,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57251,
           "pricePerSqmNet": 1145,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -679,7 +709,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57251,
           "pricePerSqmNet": 1145,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -699,7 +729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57251,
           "pricePerSqmNet": 1145,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -719,7 +749,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52480,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -739,7 +769,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52480,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -779,7 +809,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52480,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -899,7 +929,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57413,
           "pricePerSqmNet": 1148,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -959,7 +989,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52628,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -999,7 +1029,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52628,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1019,7 +1049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52628,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1139,7 +1169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57607,
           "pricePerSqmNet": 1152,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1159,7 +1189,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57607,
           "pricePerSqmNet": 1152,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1179,7 +1209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57607,
           "pricePerSqmNet": 1152,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1199,7 +1229,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52807,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1259,7 +1289,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52807,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1379,7 +1409,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57769,
           "pricePerSqmNet": 1155,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1399,7 +1429,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57769,
           "pricePerSqmNet": 1155,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1419,7 +1449,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57769,
           "pricePerSqmNet": 1155,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1439,7 +1469,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52955,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1459,7 +1489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52955,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1479,7 +1509,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52955,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1499,7 +1529,7 @@
           "cashRebateUsd": 0,
           "netPrice": 52955,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1619,7 +1649,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57964,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1639,7 +1669,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57964,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1659,7 +1689,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57964,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1679,7 +1709,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53133,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1699,7 +1729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53133,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1739,7 +1769,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53133,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1859,7 +1889,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58126,
           "pricePerSqmNet": 1163,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1879,7 +1909,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58126,
           "pricePerSqmNet": 1163,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1899,7 +1929,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58126,
           "pricePerSqmNet": 1163,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1919,7 +1949,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53282,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1939,7 +1969,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53282,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1959,7 +1989,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53282,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -1979,7 +2009,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53282,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2099,7 +2129,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58320,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2119,7 +2149,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58320,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2139,7 +2169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58320,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2159,7 +2189,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53460,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2179,7 +2209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53460,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2199,7 +2229,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53460,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2219,7 +2249,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53460,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2339,7 +2369,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58514,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2359,7 +2389,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58514,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2379,7 +2409,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58514,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2399,7 +2429,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53638,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2439,7 +2469,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53638,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2459,7 +2489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53638,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2579,7 +2609,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58676,
           "pricePerSqmNet": 1174,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2599,7 +2629,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58676,
           "pricePerSqmNet": 1174,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2619,7 +2649,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58676,
           "pricePerSqmNet": 1174,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2639,7 +2669,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53787,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2679,7 +2709,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53787,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2699,7 +2729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53787,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2819,7 +2849,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58871,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2859,7 +2889,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58871,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2879,7 +2909,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53965,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2919,7 +2949,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53965,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -2939,7 +2969,7 @@
           "cashRebateUsd": 0,
           "netPrice": 53965,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3059,7 +3089,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59033,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3079,7 +3109,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59033,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3099,7 +3129,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59033,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3119,7 +3149,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54113,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3139,7 +3169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54113,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3159,7 +3189,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54113,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3179,7 +3209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54113,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3299,7 +3329,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59227,
           "pricePerSqmNet": 1185,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3319,7 +3349,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59227,
           "pricePerSqmNet": 1185,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3339,7 +3369,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59227,
           "pricePerSqmNet": 1185,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3359,7 +3389,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54292,
           "pricePerSqmNet": 1206,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3419,7 +3449,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54292,
           "pricePerSqmNet": 1206,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3539,7 +3569,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59389,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3559,7 +3589,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59389,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3579,7 +3609,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59389,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3599,7 +3629,7 @@
           "cashRebateUsd": 0,
           "netPrice": 54440,
           "pricePerSqmNet": 1210,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3779,7 +3809,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60134,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3799,7 +3829,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60134,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3819,7 +3849,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60134,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3839,7 +3869,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55123,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3879,7 +3909,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55123,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -3899,7 +3929,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55123,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4019,7 +4049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60847,
           "pricePerSqmNet": 1217,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4039,7 +4069,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60847,
           "pricePerSqmNet": 1217,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4059,7 +4089,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60847,
           "pricePerSqmNet": 1217,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4079,7 +4109,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55777,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4099,7 +4129,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55777,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4119,7 +4149,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55777,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4139,7 +4169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 55777,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4259,7 +4289,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61560,
           "pricePerSqmNet": 1231,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4279,7 +4309,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61560,
           "pricePerSqmNet": 1231,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4299,7 +4329,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61560,
           "pricePerSqmNet": 1231,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4319,7 +4349,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56430,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4339,7 +4369,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56430,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4359,7 +4389,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56430,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4379,7 +4409,7 @@
           "cashRebateUsd": 0,
           "netPrice": 56430,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4499,7 +4529,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62273,
           "pricePerSqmNet": 1245,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4519,7 +4549,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62273,
           "pricePerSqmNet": 1245,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4539,7 +4569,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62273,
           "pricePerSqmNet": 1245,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4559,7 +4589,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57083,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4599,7 +4629,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57083,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4619,7 +4649,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57083,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4779,7 +4809,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62986,
           "pricePerSqmNet": 1260,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4839,7 +4869,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57737,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4859,7 +4889,7 @@
           "cashRebateUsd": 0,
           "netPrice": 57737,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -4999,7 +5029,7 @@
           "cashRebateUsd": 0,
           "netPrice": 63731,
           "pricePerSqmNet": 1275,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5019,7 +5049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 63731,
           "pricePerSqmNet": 1275,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5039,7 +5069,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58420,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5059,7 +5089,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58420,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5099,7 +5129,7 @@
           "cashRebateUsd": 0,
           "netPrice": 58420,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5219,7 +5249,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64444,
           "pricePerSqmNet": 1289,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5239,7 +5269,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64444,
           "pricePerSqmNet": 1289,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5259,7 +5289,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64444,
           "pricePerSqmNet": 1289,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5279,7 +5309,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59073,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5339,7 +5369,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59073,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5459,7 +5489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65156,
           "pricePerSqmNet": 1303,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5479,7 +5509,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65156,
           "pricePerSqmNet": 1303,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5499,7 +5529,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65156,
           "pricePerSqmNet": 1303,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5519,7 +5549,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59727,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5539,7 +5569,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59727,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5559,7 +5589,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59727,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5579,7 +5609,7 @@
           "cashRebateUsd": 0,
           "netPrice": 59727,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5699,7 +5729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65869,
           "pricePerSqmNet": 1317,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5719,7 +5749,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65869,
           "pricePerSqmNet": 1317,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5739,7 +5769,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65869,
           "pricePerSqmNet": 1317,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5759,7 +5789,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60380,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5779,7 +5809,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60380,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5819,7 +5849,7 @@
           "cashRebateUsd": 0,
           "netPrice": 60380,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5939,7 +5969,7 @@
           "cashRebateUsd": 0,
           "netPrice": 66614,
           "pricePerSqmNet": 1332,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5959,7 +5989,7 @@
           "cashRebateUsd": 0,
           "netPrice": 66614,
           "pricePerSqmNet": 1332,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5979,7 +6009,7 @@
           "cashRebateUsd": 0,
           "netPrice": 66614,
           "pricePerSqmNet": 1332,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -5999,7 +6029,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61063,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6019,7 +6049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61063,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6039,7 +6069,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61063,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6059,7 +6089,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61063,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6179,7 +6209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 67327,
           "pricePerSqmNet": 1347,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6200,7 +6230,7 @@
           "netPrice": 67327,
           "pricePerSqmNet": 1347,
           "status": "available",
-          "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
+          "planNote": "Last Units Special Release: $74,808 -> $67,327 Net (10% Off)",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
         {
@@ -6219,7 +6249,7 @@
           "cashRebateUsd": 0,
           "netPrice": 67327,
           "pricePerSqmNet": 1347,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6239,7 +6269,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61717,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6279,7 +6309,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61717,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6299,7 +6329,7 @@
           "cashRebateUsd": 0,
           "netPrice": 61717,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6439,7 +6469,7 @@
           "cashRebateUsd": 0,
           "netPrice": 68040,
           "pricePerSqmNet": 1361,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6459,7 +6489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 68040,
           "pricePerSqmNet": 1361,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6479,7 +6509,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62370,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6499,7 +6529,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62370,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6519,7 +6549,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62370,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6539,7 +6569,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62370,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6659,7 +6689,7 @@
           "cashRebateUsd": 0,
           "netPrice": 68688,
           "pricePerSqmNet": 1374,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6680,7 +6710,7 @@
           "netPrice": 68688,
           "pricePerSqmNet": 1374,
           "status": "available",
-          "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
+          "planNote": "Last Units Special Release: $76,320 -> $68,688 Net (10% Off)",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
         {
@@ -6699,7 +6729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 68688,
           "pricePerSqmNet": 1374,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6719,7 +6749,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62964,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6739,7 +6769,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62964,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6759,7 +6789,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62964,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6779,7 +6809,7 @@
           "cashRebateUsd": 0,
           "netPrice": 62964,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6899,7 +6929,7 @@
           "cashRebateUsd": 0,
           "netPrice": 69336,
           "pricePerSqmNet": 1387,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6939,7 +6969,7 @@
           "cashRebateUsd": 0,
           "netPrice": 69336,
           "pricePerSqmNet": 1387,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6959,7 +6989,7 @@
           "cashRebateUsd": 0,
           "netPrice": 63558,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -6979,7 +7009,7 @@
           "cashRebateUsd": 0,
           "netPrice": 63558,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7019,7 +7049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 63558,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7139,7 +7169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 69984,
           "pricePerSqmNet": 1400,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7159,7 +7189,7 @@
           "cashRebateUsd": 0,
           "netPrice": 69984,
           "pricePerSqmNet": 1400,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7179,7 +7209,7 @@
           "cashRebateUsd": 0,
           "netPrice": 69984,
           "pricePerSqmNet": 1400,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7199,7 +7229,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64152,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7219,7 +7249,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64152,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7259,7 +7289,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64152,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7379,7 +7409,7 @@
           "cashRebateUsd": 0,
           "netPrice": 70632,
           "pricePerSqmNet": 1413,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7399,7 +7429,7 @@
           "cashRebateUsd": 0,
           "netPrice": 70632,
           "pricePerSqmNet": 1413,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7419,7 +7449,7 @@
           "cashRebateUsd": 0,
           "netPrice": 70632,
           "pricePerSqmNet": 1413,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7439,7 +7469,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64746,
           "pricePerSqmNet": 1439,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7459,7 +7489,7 @@
           "cashRebateUsd": 0,
           "netPrice": 64746,
           "pricePerSqmNet": 1439,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7500,7 +7530,7 @@
           "netPrice": 64746,
           "pricePerSqmNet": 1439,
           "status": "available",
-          "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
+          "planNote": "Last Units Special Release: $71,940 -> $64,746 Net (10% Off)",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
         {
@@ -7619,7 +7649,7 @@
           "cashRebateUsd": 0,
           "netPrice": 71280,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7639,7 +7669,7 @@
           "cashRebateUsd": 0,
           "netPrice": 71280,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7659,7 +7689,7 @@
           "cashRebateUsd": 0,
           "netPrice": 71280,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7679,7 +7709,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65340,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7699,7 +7729,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65340,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7739,7 +7769,7 @@
           "cashRebateUsd": 0,
           "netPrice": 65340,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7859,7 +7889,7 @@
           "cashRebateUsd": 0,
           "netPrice": 72252,
           "pricePerSqmNet": 1445,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7879,7 +7909,7 @@
           "cashRebateUsd": 0,
           "netPrice": 72252,
           "pricePerSqmNet": 1445,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7899,7 +7929,7 @@
           "cashRebateUsd": 0,
           "netPrice": 72252,
           "pricePerSqmNet": 1445,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -7919,7 +7949,7 @@
           "cashRebateUsd": 0,
           "netPrice": 66231,
           "pricePerSqmNet": 1472,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8019,7 +8049,7 @@
           "cashRebateUsd": 0,
           "netPrice": 39443,
           "pricePerSqmNet": 1315,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8039,7 +8069,7 @@
           "cashRebateUsd": 0,
           "netPrice": 44279,
           "pricePerSqmNet": 1476,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8059,7 +8089,7 @@
           "cashRebateUsd": 0,
           "netPrice": 44780,
           "pricePerSqmNet": 1493,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8079,7 +8109,7 @@
           "cashRebateUsd": 0,
           "netPrice": 48982,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S2 (40㎡ G / 30㎡ N · West Facing (Street 113)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8100,7 +8130,7 @@
           "netPrice": 43799,
           "pricePerSqmNet": 1460,
           "status": "available",
-          "planNote": "Time Castle XI Special Layout Type S3 (30㎡ G / 23㎡ N · South Facing (New Layout)).",
+          "planNote": "Last Units Special Release: $48,666 -> $43,799 Net (10% Off)",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
         {
@@ -8119,7 +8149,7 @@
           "cashRebateUsd": 0,
           "netPrice": 44780,
           "pricePerSqmNet": 1493,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S3 (30㎡ G / 23㎡ N · South Facing (New Layout)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8139,7 +8169,7 @@
           "cashRebateUsd": 0,
           "netPrice": 45259,
           "pricePerSqmNet": 1509,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S3 (30㎡ G / 23㎡ N · South Facing (New Layout)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
@@ -8159,9 +8189,45 @@
           "cashRebateUsd": 0,
           "netPrice": 52668,
           "pricePerSqmNet": 1317,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI Special Layout Type S5 (40㎡ G / 30㎡ N · South-West Corner (St 113 & 390)).",
           "lastConfirmedWithDeveloper": "2026-11-26"
+        },
+        {
+          "unitCode": "24S1",
+          "floor": 24,
+          "floorLabel": "24F",
+          "column": "S1",
+          "unitType": "1 Bed Type S1 (Special Layout)",
+          "orientation": "North Facing",
+          "grossAreaSqm": 30,
+          "netAreaSqm": 23,
+          "bedrooms": 1,
+          "listPrice": 45980,
+          "discountPercent": 10,
+          "cashRebateUsd": 0,
+          "netPrice": 41382,
+          "pricePerSqmNet": 1379,
+          "status": "available",
+          "planNote": "Last Units Special Release: $45,980 -> $41,382 Net (10% Off)"
+        },
+        {
+          "unitCode": "13S3",
+          "floor": 13,
+          "floorLabel": "13F",
+          "column": "S3",
+          "unitType": "1 Bed Type S3 (Special Layout)",
+          "orientation": "South Facing",
+          "grossAreaSqm": 30,
+          "netAreaSqm": 23,
+          "bedrooms": 1,
+          "listPrice": 43294,
+          "discountPercent": 10,
+          "cashRebateUsd": 0,
+          "netPrice": 38965,
+          "pricePerSqmNet": 1299,
+          "status": "available",
+          "planNote": "Last Units Special Release: $43,294 -> $38,965 Net (10% Off)"
         }
       ]
     }

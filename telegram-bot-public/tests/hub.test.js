@@ -450,6 +450,24 @@ async function t(name, fn) {
     assert.ok(u8s && u8s.unit.status === 'available' && u8s.calc.listPrice === 101120 && u8s.calc.netPrice === 91008);
     assert.ok(u34c && u34c.unit.status === 'available' && u34c.calc.listPrice === 418210 && u34c.calc.netPrice === 376389);
     assert.ok(u5h && u5h.unit.status === 'sold', 'sold Gatsby units stay marked sold');
+
+    // 9. Time Square 11 Last Units (Type B, C & S) + 2 new flyers + before/after 10% discount prices
+    const ts11Sheets = mockProjects.getPriceListPhotos('ts11');
+    assert.ok(ts11Sheets.some((p) => /2026-12-03_TS11_Last_Units_Type_BC\.jpg/.test(p)));
+    assert.ok(ts11Sheets.some((p) => /2026-12-03_TS11_Last_Units_Type_S\.jpg/.test(p)));
+    const ts11Expected = [
+      ['32B2', 74808, 67327],
+      ['34B2', 76320, 68688],
+      ['37C5', 71940, 64746],
+      ['29S3', 48666, 43799],
+      ['24S1', 45980, 41382],
+      ['13S3', 43294, 38965],
+    ];
+    for (const [code, listP, netP] of ts11Expected) {
+      const hit = mockProjects.findUnit('ts11', code);
+      assert.ok(hit && hit.unit.status === 'available' && hit.calc.listPrice === listP && hit.calc.netPrice === netP && hit.calc.discountPercent === 10, `TS11 ${code} mismatch`);
+    }
+    assert.strictEqual(mockProjects.findUnit('ts11', '17S1').unit.status, 'sold');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

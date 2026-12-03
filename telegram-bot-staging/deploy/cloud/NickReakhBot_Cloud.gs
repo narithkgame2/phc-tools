@@ -1432,8 +1432,8 @@ function getProjectOverviewCard(slug, lang) {
       title: 'TIME SQUARE 11 · BKK3',
       loc: 'BKK3 / Toul Tompoung, Phnom Penh',
       handover: 'Q4 2027',
-      price: 'From $38,245 Net ($1,274 / sqm)',
-      campaign: '10% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off (excl. S Type)',
+      price: 'From $38,965 Net ($1,299 / sqm)',
+      campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
     },
     mvt2: {

@@ -9860,7 +9860,7 @@
           tabLabel: "BKK3",
           location: "Phnom Penh, BKK3",
           commission: 10,
-          discounts: { standard: 0, promo: 0 },
+          discounts: { standard: 10, promo: 10 },
           promoGroups: {},
           unitGroups: [
             { label: "2 Bed · G 75㎡ / N 56㎡", types: ["A1", "A2", "A3", "A5"] },
@@ -10133,16 +10133,16 @@
         A3: { ...TS11_PRICE_MAPS.A },
         A5: { ...TS11_PRICE_MAPS.A },
         B1: { ...TS11_PRICE_MAPS.B },
-        B2: { ...TS11_PRICE_MAPS.B },
+        B2: { ...TS11_PRICE_MAPS.B, 32: 74808, 34: 76320 },
         B3: { ...TS11_PRICE_MAPS.B },
         C1: { ...TS11_PRICE_MAPS.C },
         C2: { ...TS11_PRICE_MAPS.C },
         C3: { ...TS11_PRICE_MAPS.C },
-        C5: { ...TS11_PRICE_MAPS.C },
+        C5: { ...TS11_PRICE_MAPS.C, 37: 71940 },
         D: { ...TS11_PRICE_MAPS.D },
-        S1: { 17: 43826, 30: 49199, 31: 49755 },
+        S1: { 17: 43826, 24: 45980, 30: 49199, 31: 49755 },
         S2: { 9: 54424 },
-        S3: { 29: 48666, 31: 49755, 32: 50288 },
+        S3: { 13: 43294, 29: 48666, 31: 49755, 32: 50288 },
         S5: { 24: 58520 },
       };
 
@@ -10377,6 +10377,13 @@
         ];
         soldUids.forEach((uid) => {
           ts11.defaultStatus[uid] = "sold";
+        });
+        const ts11LastAvail = new Set(["32B2", "34B2", "37C5", "29S3", "24S1", "13S3"]);
+        ["B1", "B2", "B3", "C1", "C2", "C3", "C5", "S1", "S2", "S3", "S5"].forEach((t) => {
+          Object.keys(ts11.prices[t] || {}).forEach((fl) => {
+            const uid = `${fl}${t}`;
+            ts11.defaultStatus[uid] = ts11LastAvail.has(uid) ? "available" : "sold";
+          });
         });
       })();
       const FOLDER_PRICE_LIST_FILES = {
