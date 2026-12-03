@@ -36,6 +36,8 @@ const PRICE_LIST_FILES = {
     'time-square-christmas-promo.jpg',
   ],
   ts9: [
+    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_5F_24F_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_25F_39F_PriceList.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',

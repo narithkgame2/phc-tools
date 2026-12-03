@@ -437,6 +437,19 @@ async function t(name, fn) {
     assert.ok(u37q && u37q.calc.netPrice === 100000 && u37q.unit.grossAreaSqm === 73);
     assert.ok(u46m && u46m.calc.listPrice === 129476 && u46m.calc.netPrice === 103000 && u46m.calc.discountAmount === 26476 && u46m.calc.discountPercent === 20.45);
     assert.ok(u43g && u43g.calc.listPrice === 162981 && u43g.calc.netPrice === 130000 && u43g.calc.discountAmount === 32981 && u43g.calc.discountPercent === 20.24);
+
+    // 8. Time Square 9 Gatsby 5-39F update (24 white available units + separated X/M special units + 2 new price sheets)
+    const ts9Sheets = mockProjects.getPriceListPhotos('ts9');
+    assert.ok(ts9Sheets.some((p) => /2026-12-03_TS9_Gatsby_5F_24F_PriceList\.jpg/.test(p)));
+    assert.ok(ts9Sheets.some((p) => /2026-12-03_TS9_Gatsby_25F_39F_PriceList\.jpg/.test(p)));
+    const u36j = mockProjects.findUnit('ts9', '36J');
+    const u8s = mockProjects.findUnit('ts9', '8S');
+    const u34c = mockProjects.findUnit('ts9', '34C');
+    const u5h = mockProjects.findUnit('ts9', '5H');
+    assert.ok(u36j && u36j.unit.status === 'available' && u36j.calc.listPrice === 164150 && u36j.calc.netPrice === 147735);
+    assert.ok(u8s && u8s.unit.status === 'available' && u8s.calc.listPrice === 101120 && u8s.calc.netPrice === 91008);
+    assert.ok(u34c && u34c.unit.status === 'available' && u34c.calc.listPrice === 418210 && u34c.calc.netPrice === 376389);
+    assert.ok(u5h && u5h.unit.status === 'sold', 'sold Gatsby units stay marked sold');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);
