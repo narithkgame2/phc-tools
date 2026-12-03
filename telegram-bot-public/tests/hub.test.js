@@ -370,14 +370,20 @@ async function t(name, fn) {
     const enClient = { id: 9301, first_name: 'Ben', language_code: 'en' };
     await bot.handleUpdate({ update_id: 60, callback_query: { id: 'c0', from: enClient, data: 'l:en', message: { message_id: 1, chat: { id: 9301, type: 'private' } } } });
 
-    // 1. pj:view:ts8 -> sends Hero Photo + Campaign + Anchors + Price Sheets button
+    // 1. pj:view:ts8 -> sends clean Hero Photo (no REAKH/IPS watermark) + Campaign + Anchors + Price Sheets button
     sent.length = 0;
     await bot.handleUpdate({ update_id: 61, callback_query: { id: 'c1', from: enClient, data: 'pj:view:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
     const ov = sent.find((s) => s.method === 'sendPhoto' && /Time Square 8/i.test(s.body.caption || ''));
     assert.ok(ov, 'TS8 hero photo + caption dispatched');
-    assert.ok(/TS8_Main\.jpg/.test(ov.body.photo), 'uses verified TS8 hero photo');
+    assert.ok(/2026-11-20_TS8_Special_Discount_Flyer\.jpg/.test(ov.body.photo), 'uses unwatermarked TS8 promo flyer');
+    assert.ok(!/Yields and prices|future income/i.test(ov.body.caption), 'project card must not carry ROI yield disclaimer');
     const ovBtns = JSON.stringify(ov.body.reply_markup);
     assert.ok(ovBtns.includes('pj:pick:ts8:45AO') && ovBtns.includes('pj:sheets:ts8') && ovBtns.includes('pj:units:ts8'));
+    assert.ok(!/[🏠🖼️📋🎯🏢🔑💰📄⬅]/.test(ovBtns), 'project buttons stay free of decorative emojis');
+
+    // Clean unwatermarked heroes on TS10 and TS11 (no IPS / realestate.com.kh watermark)
+    assert.ok(/Floor_Plate_New_Layout_S1_S5\.jpg/.test(mockProjects.getHeroPhoto('ts11') || ''), 'TS11 must use clean master plan, not IPS TS11_Main');
+    assert.ok(/Crystal_Floorplan\.webp/.test(mockProjects.getHeroPhoto('ts10') || ''), 'TS10 must use clean Crystal Floorplan');
 
     // 2. pj:sheets:ts8 -> sends all 3 Price Sheet photos with Back button on the last
     sent.length = 0;
@@ -392,21 +398,24 @@ async function t(name, fn) {
     const uc = sent.find((s) => s.method === 'sendPhoto' && /TIME SQUARE 8 · UNIT 45AO/.test(s.body.caption || ''));
     assert.ok(uc && /1 Bed Type L,M,N,O,P\.jpg/.test(uc.body.photo), 'TS8 45AO receives exact layout photo');
     assert.ok(/Unit Overview:/.test(uc.body.caption) && /Title:.*Foreign Freehold Strata Title/.test(uc.body.caption));
+    assert.ok(!/Yields and prices|future income/i.test(uc.body.caption), 'unit card must not carry ROI yield disclaimer');
     const ucKb = JSON.stringify(uc.body.reply_markup);
     assert.ok(ucKb.includes('qtpdf:ts8:45AO') && ucKb.includes('Message Nick ↗'));
-    assert.ok(!ucKb.includes('qtimg:') && !ucKb.includes('qt:ts8:') && !ucKb.includes('Print / Customize'), 'no extra clutter buttons');
+    assert.ok(!ucKb.includes('qtimg:') && !ucKb.includes('qt:ts8:') && !ucKb.includes('Print / Customize') && !/[🏠🖼️📋🎯🏢🔑💰📄⬅]/.test(ucKb), 'no extra clutter buttons or emojis');
 
-    // 4. qtpdf:ts8:45AO -> sends VIP PDF Quotation cleanly
+    // 4. qtpdf:ts8:45AO -> sends VIP PDF Quotation cleanly without ROI yield disclaimer
     sent.length = 0;
     await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qtpdf:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
     const pdfMsg = sent.find((s) => s.method === 'sendDocument' && /VIP_Quotation_TS8_45AO\.pdf/.test(s.body.document || ''));
     assert.ok(pdfMsg && /Official Quotation File:/.test(pdfMsg.body.caption) && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
+    assert.ok(!/Yields and prices|future income/i.test(pdfMsg.body.caption), 'PDF caption must not carry ROI yield disclaimer');
     assert.ok(JSON.stringify(pdfMsg.body.reply_markup).includes('« Back to Time Square 8'));
 
-    // 5. TS7 38C1 uses actual Duplex Layout + Japanese VIP Desk quotation HTML
+    // 5. TS7 38C1 uses actual Duplex Layout + clean Japanese VIP Desk quotation HTML (no ROI yield disclaimer)
     assert.ok(/2026-10-21_TS7_1Bed_Duplex_Layout\.jpg/.test(mockProjects.getUnitLayoutPhoto('ts7', { unitCode: '38C1', floor: 38 }) || ''));
     const jpHtml = mockProjects.renderQuotationHtml('ts7', '38C1', { lang: 'jp', clientName: 'テスト様' }).html;
     assert.ok(/お見積書 \/ Buyer Quotation/.test(jpHtml) && /最終販売価格 \(Final Price\)/i.test(jpHtml) && /@615ueovq/.test(jpHtml));
+    assert.ok(!/future income|将来の収益を保証/.test(jpHtml), 'quotation HTML must not carry ROI yield disclaimer');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

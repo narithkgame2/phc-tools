@@ -155,9 +155,6 @@
       : '';
     const footerName = isJa ? 'Nick' : 'N I C K';
     const footerSubline = isJa ? 'カンボジア不動産アドバイザー · 公式LINE: @615ueovq' : 'Cambodia Property Advisor';
-    const discNote = isJa
-      ? '※利回り・価格は参考値であり、将来の収益を保証するものではありません。'
-      : 'Yields and prices are for reference only and do not guarantee future income.';
 
     return `<!DOCTYPE html>
 <html>
@@ -318,7 +315,6 @@ body {
   ${promoBanner}
 
   <div class="ftr">
-    <div class="disc">${discNote}</div>
     <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:5px;">
       <span style="height:1px;width:32px;background:#9E8052;"></span>
       <span style="color:#9E8052;font-size:9px;">◆</span>

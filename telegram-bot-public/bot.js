@@ -318,8 +318,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc(p.handover) + '\n'
       + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
       + '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + R.esc(priceLine) + campRow + availRow + '\n\n'
-      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + R.esc(p.plan) + '</blockquote>\n\n'
-      + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + R.esc(p.plan) + '</blockquote>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
     const anchors = projEngine.getAnchorUnits(slug, stats);
     const inline_keyboard = [];
@@ -332,12 +331,12 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       }]);
     });
     inline_keyboard.push([
-      { text: isJP ? '🖼️ 価格表画像を見る' : '🖼️ View Price Sheets', callback_data: 'pj:sheets:' + slug },
-      { text: isJP ? '🏠 空室一覧' : '🏠 All Units', callback_data: 'pj:units:' + slug },
+      { text: isJP ? '価格表画像を見る' : 'View Price Sheets', callback_data: 'pj:sheets:' + slug },
+      { text: isJP ? '空室一覧' : 'All Units', callback_data: 'pj:units:' + slug },
     ]);
     inline_keyboard.push([
-      { text: isJP ? '📋 VIP Desk ↗' : '📋 VIP Desk ↗', url: vipUrl },
-      { text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) },
+      { text: 'VIP Desk ↗', url: vipUrl },
+      { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
     ]);
     inline_keyboard.push([{ text: isJP ? 'プロジェクト一覧に戻る' : 'Back to projects', callback_data: 'pj:menu' }]);
     const heroPhoto = projEngine.getHeroPhoto(slug);
@@ -357,8 +356,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         text: '<b>' + R.esc(p.title) + '</b>\n\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
         reply_markup: {
           inline_keyboard: [
-            [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
-            [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
+            [{ text: isJP ? 'VIP Deskで全価格表を見る ↗' : 'Open Price List (VIP Desk) ↗', url: vipUrl }],
+            [{ text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) }],
             [{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }],
           ],
         },
@@ -373,12 +372,12 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       }];
     });
     const availCount = stats && stats.available ? stats.available : units.length;
-    rows.push([{ text: isJP ? '📋 VIP Deskで全' + availCount + '戸を見る ↗' : '📋 View all ' + availCount + ' units in VIP Desk ↗', url: vipUrl }]);
+    rows.push([{ text: isJP ? 'VIP Deskで全' + availCount + '戸を見る ↗' : 'View all ' + availCount + ' units in VIP Desk ↗', url: vipUrl }]);
     rows.push([{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }]);
     const sampleCode = R.esc(units[0].unitCode);
     const text = isJP
-      ? '🏢 <b>' + R.esc(p.title) + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると間取り・<b>PDFお見積書作成</b>ができます。直接番号（例：<code>' + sampleCode + '</code>）を送っても検索できます。'
-      : '🏢 <b>' + R.esc(p.title) + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view floorplan &amp; <b>VIP Quotation PDF / Image</b>, or type any unit code (e.g. <code>' + sampleCode + '</code>).';
+      ? '<b>' + R.esc(p.title) + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると間取り・<b>PDFお見積書作成</b>ができます。直接番号（例：<code>' + sampleCode + '</code>）を送っても検索できます。'
+      : '<b>' + R.esc(p.title) + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view floorplan and <b>VIP PDF Quotation</b>, or type any unit code (e.g. <code>' + sampleCode + '</code>).';
     return { text, reply_markup: { inline_keyboard: rows } };
   }
   function buildSheetUnitCard(unit, lang, admin, showQuoteFiles) {
@@ -432,12 +431,11 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ Booking: ' + fmtUsd(booking) + '\n'
       + '▫️ SPA (' + downPct + '%): ' + fmtUsd(spaAmt) + '\n'
       + '▫️ Installments: ' + fmtUsd(moAmt) + ' / mo (' + moCount + ' Months)\n'
-      + '▫️ Handover (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>' + feeBlock + '\n\n'
-      + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+      + '▫️ Handover (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>' + feeBlock;
     const shortProj = (uObj.slug || 'project').toUpperCase();
     const kb = [
       [
-        { text: isJP ? '📄 VIP PDF見積書' : '📄 VIP PDF Quotation', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
+        { text: isJP ? 'VIP PDF見積書' : 'Get VIP PDF Quotation', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
         { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
       ],
       [
@@ -470,27 +468,25 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
     const areaStr = [unit.gross > 0 ? unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross') : '', unit.net > 0 ? unit.net + ' sqm ' + (isJP ? '専有面積' : 'net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
     const text = isJP
-      ? '📄 <b>物件お見積り・支払いスケジュール</b>\n'
+      ? '<b>物件お見積り・支払いスケジュール</b>\n'
         + '<b>' + R.esc(projTitle) + ' · ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
         + '▫️ <b>割引後価格 (Net):</b> ' + fmtUsd(net) + '\n'
         + '▫️ <b>① 予約金 (Booking):</b> ' + fmtUsd(booking) + '\n'
         + '▫️ <b>② SPA頭金残額 (10%合計から予約金差引):</b> ' + fmtUsd(spaBalance) + '\n'
         + '▫️ <b>③ 建設中分割 (' + months + 'か月 × 1%):</b> 月々 ' + fmtUsd(monthly) + ' (計 ' + fmtUsd(instTotal) + ')\n'
         + '▫️ <b>④ 引き渡し時残金 (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
-        + '<blockquote>合計：' + fmtUsd(booking + spaBalance + instTotal + handover) + '（無金利分割プラン・銀行審査不要）</blockquote>\n\n'
-        + '<i>' + R.esc(DISCLAIMER.jp) + '</i>'
-      : '📄 <b>UNIT QUOTATION &amp; PAYMENT SCHEDULE</b>\n'
+        + '<blockquote>合計：' + fmtUsd(booking + spaBalance + instTotal + handover) + '（無金利分割プラン・銀行審査不要）</blockquote>'
+      : '<b>UNIT QUOTATION &amp; PAYMENT SCHEDULE</b>\n'
         + '<b>' + R.esc(projTitle) + ' · Unit ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
         + '▫️ <b>Net Price:</b> ' + fmtUsd(net) + '\n'
         + '▫️ <b>① Booking Deposit:</b> ' + fmtUsd(booking) + '\n'
         + '▫️ <b>② SPA Down Payment Balance (10% less deposit):</b> ' + fmtUsd(spaBalance) + '\n'
         + '▫️ <b>③ Monthly Installments (' + months + ' mos @ 1%):</b> ' + fmtUsd(monthly) + '/mo (' + fmtUsd(instTotal) + ')\n'
         + '▫️ <b>④ Handover Balance (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
-        + '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>\n\n'
-        + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+        + '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>';
     const kb = [
       [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
-      [{ text: isJP ? '⬅ 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: isJP ? '物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
       [{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }],
     ];
     return { text, reply_markup: { inline_keyboard: kb } };
@@ -505,28 +501,28 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         : '<b>Explore Properties</b>\n\nChoose how you would like to explore:';
     const kb = isJP
       ? [
-          [{ text: '🎯 予算・間取りから空き部屋を探す', callback_data: 'ex:match' }],
-          [{ text: '🏢 デベロッパー物件一覧', callback_data: 'pj:menu' }],
-          [{ text: '🏠 物件を購入する', callback_data: 'ex:buy' }],
-          [{ text: '🔑 賃貸物件を探す', callback_data: 'ex:rent' }],
-          [{ text: '📋 所有物件を掲載する', callback_data: 'ol:start' }],
+          [{ text: '予算・間取りから空き部屋を探す', callback_data: 'ex:match' }],
+          [{ text: 'デベロッパー物件一覧', callback_data: 'pj:menu' }],
+          [{ text: '物件を購入する', callback_data: 'ex:buy' }],
+          [{ text: '賃貸物件を探す', callback_data: 'ex:rent' }],
+          [{ text: '所有物件を掲載する', callback_data: 'ol:start' }],
           [{ text: 'メインメニュー', callback_data: 'm:menu' }],
         ]
       : isKH
         ? [
-            [{ text: '🎯 ស្វែងរកបន្ទប់តាមថវិកា និងបន្ទប់គេង', callback_data: 'ex:match' }],
-            [{ text: '🏢 គម្រោងអចលនទ្រព្យ', callback_data: 'pj:menu' }],
-            [{ text: '🏠 ទិញអចលនទ្រព្យ', callback_data: 'ex:buy' }],
-            [{ text: '🔑 រកផ្ទះជួល', callback_data: 'ex:rent' }],
-            [{ text: '📋 ដាក់លក់ ឬដាក់ជួល', callback_data: 'ol:start' }],
+            [{ text: 'ស្វែងរកបន្ទប់តាមថវិកា និងបន្ទប់គេង', callback_data: 'ex:match' }],
+            [{ text: 'គម្រោងអចលនទ្រព្យ', callback_data: 'pj:menu' }],
+            [{ text: 'ទិញអចលនទ្រព្យ', callback_data: 'ex:buy' }],
+            [{ text: 'រកផ្ទះជួល', callback_data: 'ex:rent' }],
+            [{ text: 'ដាក់លក់ ឬដាក់ជួល', callback_data: 'ol:start' }],
             [{ text: 'ម៉ឺនុយមេ', callback_data: 'm:menu' }],
           ]
         : [
-            [{ text: '🎯 Match Available Units by Budget', callback_data: 'ex:match' }],
-            [{ text: '🏢 Developer projects', callback_data: 'pj:menu' }],
-            [{ text: '🏠 Find a property to buy', callback_data: 'ex:buy' }],
-            [{ text: '🔑 Find a place to rent', callback_data: 'ex:rent' }],
-            [{ text: '📋 List your property', callback_data: 'ol:start' }],
+            [{ text: 'Match available units by budget', callback_data: 'ex:match' }],
+            [{ text: 'Developer projects', callback_data: 'pj:menu' }],
+            [{ text: 'Find a property to buy', callback_data: 'ex:buy' }],
+            [{ text: 'Find a place to rent', callback_data: 'ex:rent' }],
+            [{ text: 'List your property', callback_data: 'ol:start' }],
             [{ text: 'Main menu', callback_data: 'm:menu' }],
           ];
     return { text, reply_markup: { inline_keyboard: kb } };
@@ -599,10 +595,9 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       callback_data: 'pj:pick:' + m.slug + ':' + m.unitCode,
     }]);
     kb.push([{ text: isJP ? '条件を変える' : 'Change Filters', callback_data: 'ex:match' }, { text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }]);
-    const text = (isJP
-      ? '🎯 <b>条件に合う販売中住戸（' + matches.length + '件中 上位' + top.length + '件）</b>\n\n部屋をタップすると<b>間取り図・PDF見積書・画像見積書</b>を表示します。\n\n'
-      : '🎯 <b>Verified Matching Units (' + top.length + ' of ' + matches.length + ' available)</b>\n\nTap any unit below to view its <b>Floorplan, VIP PDF Quotation &amp; Image Card</b>.\n\n')
-      + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+    const text = isJP
+      ? '<b>条件に合う販売中住戸（' + matches.length + '件中 上位' + top.length + '件）</b>\n\n部屋をタップすると<b>間取り図・VIP PDF見積書</b>を表示します。'
+      : '<b>Verified Matching Units (' + top.length + ' of ' + matches.length + ' available)</b>\n\nTap any unit below to view its <b>Floorplan and VIP PDF Quotation</b>.';
     return { text, reply_markup: { inline_keyboard: kb } };
   }
 
@@ -1171,16 +1166,16 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
           chat_id: chatId,
           parse_mode: 'HTML',
           text: '<b>' + R.esc(p.title) + '</b>\n\n' + (u.lang === 'jp' ? '最新の価格表はVIP Deskでご覧いただけます。' : 'View the latest developer price sheets on VIP Desk.'),
-          reply_markup: { inline_keyboard: [[{ text: u.lang === 'jp' ? '📋 VIP Deskで開く ↗' : '📋 Open VIP Desk ↗', url: vipUrl }], [{ text: u.lang === 'jp' ? '⬅ プロジェクト詳細' : '« Back to Project', callback_data: 'pj:view:' + slug }]] },
+          reply_markup: { inline_keyboard: [[{ text: u.lang === 'jp' ? 'VIP Deskで開く ↗' : 'Open VIP Desk ↗', url: vipUrl }], [{ text: u.lang === 'jp' ? 'プロジェクト詳細' : '« Back to Project', callback_data: 'pj:view:' + slug }]] },
         });
       }
       let lastRes = null;
       for (let i = 0; i < sheets.length; i++) {
         const isLast = i === sheets.length - 1;
-        const cap = '📋 <b>' + R.esc(p.title.split(' · ')[0]) + ' · ' + (u.lang === 'jp' ? '公式価格表' : 'DEVELOPER PRICE SHEET') + (sheets.length > 1 ? ' (' + (i + 1) + '/' + sheets.length + ')' : '') + '</b>';
+        const cap = '<b>' + R.esc(p.title.split(' · ')[0]) + ' · ' + (u.lang === 'jp' ? '公式価格表' : 'DEVELOPER PRICE SHEET') + (sheets.length > 1 ? ' (' + (i + 1) + '/' + sheets.length + ')' : '') + '</b>';
         const payload = { chat_id: chatId, photo: 'local://' + sheets[i], caption: cap, parse_mode: 'HTML' };
         if (isLast) {
-          payload.reply_markup = { inline_keyboard: [[{ text: u.lang === 'jp' ? '⬅ プロジェクト詳細に戻る' : '« Back to Project', callback_data: 'pj:view:' + slug }], [{ text: u.lang === 'jp' ? 'プロジェクト一覧' : 'All Projects', callback_data: 'pj:menu' }]] };
+          payload.reply_markup = { inline_keyboard: [[{ text: u.lang === 'jp' ? 'プロジェクト詳細に戻る' : '« Back to Project', callback_data: 'pj:view:' + slug }], [{ text: u.lang === 'jp' ? 'プロジェクト一覧' : 'All Projects', callback_data: 'pj:menu' }]] };
         }
         lastRes = await api('sendPhoto', payload);
       }
@@ -1251,8 +1246,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
           + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + R.esc(sizeLbl) + '\n'
           + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc(handoverLbl) + '\n'
           + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice) + ' USD\n'
-          + discRow + '\n'
-          + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+          + discRow;
         const projDisplay = ((gen.project && gen.project.name) || projMeta.title.split(' · ')[0]).replace(/\s*\(.*\)/, '');
         const kb = [
           [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],

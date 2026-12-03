@@ -14,10 +14,10 @@ const SLUG_TO_ID = {
 
 const HERO_FILES = {
   ts7: ['time-square-7/hero/TS7_Main.jpg'],
-  ts8: ['time-square-8/hero/TS8_Main.jpg'],
+  ts8: ['time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg'],
   ts9: ['time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg'],
-  ts10: ['time-square-10/hero/TS10_Main.png'],
-  ts11: ['time-square-11/hero/TS11_Main.jpg'],
+  ts10: ['time-square-10/layouts/Crystal_Floorplan.webp'],
+  ts11: ['time-square-11/layouts/Floor_Plate_New_Layout_S1_S5.jpg'],
   mvt2: ['mekong-view-2/layouts/MVT2_Sales_Table.jpg'],
   mvt6: ['mekong-view-6/layouts/MVT6_Sales_Table.jpg'],
 };
@@ -38,7 +38,7 @@ const PRICE_LIST_FILES = {
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
   ],
-  ts10: ['time-square-10/hero/TS10_Main.png'],
+  ts10: ['time-square-10/layouts/Crystal_Floorplan.webp'],
   ts11: [
     'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
     'time-square-11/price-lists/Special_Layout_Price_List.jpg',
