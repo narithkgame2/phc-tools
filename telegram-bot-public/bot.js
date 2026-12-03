@@ -434,30 +434,23 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ Installments: ' + fmtUsd(moAmt) + ' / mo (' + moCount + ' Months)\n'
       + '▫️ Handover (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>' + feeBlock + '\n\n'
       + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
-    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(uObj.slug) + '&unit=' + encodeURIComponent(uObj.unitCode);
     const shortProj = (uObj.slug || 'project').toUpperCase();
-    const kb = [];
-    if (showQuoteFiles !== false) {
-      kb.push([
-        { text: isJP ? '📄 PDF見積書' : '📄 VIP PDF Quote', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
-        { text: isJP ? '🖼️ 画像見積書' : '🖼️ Image Quote', callback_data: 'qtimg:' + uObj.slug + ':' + uObj.unitCode },
-      ]);
-    }
-    kb.push([
-      { text: isJP ? '💰 テキスト明細' : '💰 Text Schedule', callback_data: 'qt:' + uObj.slug + ':' + uObj.unitCode },
-      { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
-    ]);
-    kb.push([
-      { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'g:tour:0' },
-      { text: '« Back to ' + shortProj, callback_data: 'pj:view:' + uObj.slug },
-    ]);
+    const kb = [
+      [
+        { text: isJP ? '📄 VIP PDF見積書' : '📄 VIP PDF Quotation', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
+        { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
+      ],
+      [
+        { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'g:tour:0' },
+        { text: isJP ? '« ' + shortProj + 'に戻る' : '« Back to ' + shortProj, callback_data: 'pj:view:' + uObj.slug },
+      ],
+    ];
     if (admin) {
       kb.push([
         { text: 'Set Available', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Available' },
         { text: 'Set Reserved', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Reserved' },
         { text: 'Set Sold', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Sold' },
       ]);
-      kb.push([{ text: 'VIP Desk ↗', url: vipUrl }, { text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);
     }
     const layoutPhoto = projEngine.getUnitLayoutPhoto(uObj.slug, uObj);
     return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto };
@@ -495,15 +488,9 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         + '▫️ <b>④ Handover Balance (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
         + '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>\n\n'
         + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
-    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(unit.slug) + '&unit=' + encodeURIComponent(unit.unitCode);
     const kb = [
-      [
-        { text: isJP ? '📄 PDF見積書' : '📄 VIP PDF Quotation', callback_data: 'qtpdf:' + unit.slug + ':' + unit.unitCode },
-        { text: isJP ? '🖼️ 画像見積書' : '🖼️ Quotation Image', callback_data: 'qtimg:' + unit.slug + ':' + unit.unitCode },
-      ],
-      [{ text: isJP ? 'VIP Deskで印刷・詳細 ↗' : 'Print / Customize in VIP Desk ↗', url: vipUrl }],
-      [{ text: MSG.nickBtn[lang] || MSG.nickBtn.en, url: contactUrl(lang) }],
-      [{ text: isJP ? '⬅ 物件詳細に戻る' : '⬅ Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
+      [{ text: isJP ? '⬅ 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
       [{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }],
     ];
     return { text, reply_markup: { inline_keyboard: kb } };
@@ -1266,9 +1253,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
           + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice) + ' USD\n'
           + discRow + '\n'
           + '<i>' + R.esc(DISCLAIMER[lang] || DISCLAIMER.en) + '</i>';
+        const projDisplay = ((gen.project && gen.project.name) || projMeta.title.split(' · ')[0]).replace(/\s*\(.*\)/, '');
         const kb = [
           [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
-          [{ text: isJP ? '⬅ 物件詳細に戻る' : '⬅ Back to Unit', callback_data: 'pj:pick:' + slug + ':' + picked.unitCode }, { text: '« Back to ' + slug.toUpperCase(), callback_data: 'pj:view:' + slug }],
+          [{ text: isJP ? '« ' + projDisplay + 'に戻る' : '« Back to ' + projDisplay, callback_data: 'pj:view:' + slug }],
         ];
         if (isPdf) {
           return api('sendDocument', { chat_id: chatId, document: 'local://' + gen.path, caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
