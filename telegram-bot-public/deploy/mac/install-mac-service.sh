@@ -66,6 +66,16 @@ else
 fi
 # the files Nick edits by hand are always taken from the Desktop copy; client data (users, alerts, listing decisions) is never overwritten
 for f in listings.csv mode.json testers.json; do [ -f "$SRC/data/$f" ] && cp "$SRC/data/$f" "$DEST/data/$f"; done
+# Sync project database, VIP quotation template, and project photos/price-lists/floorplans into $DEST (LaunchAgent cannot access ~/Desktop directly)
+PARENT="$(cd "$SRC/.." && pwd)"
+[ -d "$PARENT/data/projects" ] && { mkdir -p "$DEST/data/projects"; rsync -a "$PARENT/data/projects/" "$DEST/data/projects/"; }
+[ -d "$PARENT/templates" ] && { mkdir -p "$DEST/templates"; rsync -a "$PARENT/templates/" "$DEST/templates/"; }
+if [ -d "$PARENT/assets/projects" ]; then
+  mkdir -p "$DEST/assets/projects"
+  rsync -a --exclude='facilities/' --exclude='videos/' "$PARENT/assets/projects/" "$DEST/assets/projects/"
+  # Ensure all project photos in the LaunchAgent copy stay under Telegram's 5MB fast-upload size
+  find "$DEST/assets/projects" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -size +3M -exec sips -Z 1800 {} >/dev/null 2>&1 \; || true
+fi
 make_plist > "$PLIST"
 plutil -lint "$PLIST" >/dev/null
 launchctl bootstrap "gui/$(id -u)" "$PLIST"

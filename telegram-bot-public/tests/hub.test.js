@@ -243,11 +243,11 @@ async function t(name, fn) {
     assert.ok(sent.some((s) => s.body.chat_id === '353195979' && /New Owner Listing Intake/.test(s.body.text || '')));
   });
 
-  await t('/explore, updated Telegram ☰ commands (MENU_V=3), and 1-tap unit quotation schedule work cleanly', async () => {
+  await t('/explore, trimmed 6-item ☰ commands (MENU_V=4), hidden /nick/buy/rent/list/stop, and quotation schedule work cleanly', async () => {
     const { commandList, MENU_V } = require('../bot.js');
-    assert.strictEqual(MENU_V, 3);
-    assert.ok(['projects', 'explore', 'list'].every((c) => commandList('en').some((x) => x.command === c)));
-    assert.ok(['projects', 'explore', 'list'].every((c) => commandList('jp').some((x) => x.command === c)));
+    assert.strictEqual(MENU_V, 4);
+    assert.deepStrictEqual(commandList('en').map((x) => x.command), ['start', 'projects', 'explore', 'tour', 'guide', 'faq']);
+    assert.deepStrictEqual(commandList('jp').map((x) => x.command), ['start', 'projects', 'explore', 'tour', 'guide', 'faq']);
 
     const sent = [], db = {};
     const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
@@ -262,7 +262,33 @@ async function t(name, fn) {
     sent.length = 0;
 
     await bot.handleUpdate({ update_id: 52, message: { message_id: 2, chat: { id: 9201, type: 'private' }, from: en, text: '/explore' } });
-    assert.ok(sent.some((s) => /Your Objective/.test(s.body.text || '')));
+    const exp = sent.find((s) => /Explore Properties/.test(s.body.text || ''));
+    assert.ok(exp && /Find a property to buy/.test(JSON.stringify(exp.body.reply_markup)) && /Find a place to rent/.test(JSON.stringify(exp.body.reply_markup)));
+
+    // Hidden menu commands (/nick, /buy, /rent, /list, /stop) still respond
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 521, message: { message_id: 21, chat: { id: 9201, type: 'private' }, from: en, text: '/nick' } });
+    assert.ok(sent.some((s) => /t\.me\/Nick_REAKH/.test(JSON.stringify(s.body.reply_markup || {}))), '/nick stays working');
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 522, message: { message_id: 22, chat: { id: 9201, type: 'private' }, from: en, text: '/buy' } });
+    assert.ok(sent.some((s) => /budget/i.test(s.body.text || '')), '/buy stays working');
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 523, message: { message_id: 23, chat: { id: 9201, type: 'private' }, from: en, text: '/list' } });
+    assert.ok(sent.some((s) => /LIST/i.test(s.body.text || '')), '/list stays working');
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 524, message: { message_id: 24, chat: { id: 9201, type: 'private' }, from: en, text: '/stop' } });
+    assert.ok(sent.some((s) => /alerts/i.test(s.body.text || '')), '/stop stays working');
+
+    // Smart /explore matcher (ex:match -> ex:bg:50_100 -> ex:bd:50_100:1)
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 525, callback_query: { id: 'em1', from: en, data: 'ex:match', message: { message_id: 25, chat: { id: 9201, type: 'private' } } } });
+    assert.ok(sent.some((s) => /Select Your Budget/.test(s.body.text || '')));
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 526, callback_query: { id: 'em2', from: en, data: 'ex:bg:50_100', message: { message_id: 25, chat: { id: 9201, type: 'private' } } } });
+    assert.ok(sent.some((s) => /Preferred Bedrooms/.test(s.body.text || '')));
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 527, callback_query: { id: 'em3', from: en, data: 'ex:bd:50_100:1', message: { message_id: 25, chat: { id: 9201, type: 'private' } } } });
+    assert.ok(sent.some((s) => /Verified Matching Units/.test(s.body.text || '') && /pj:pick:/.test(JSON.stringify(s.body.reply_markup))));
 
     sent.length = 0;
     await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
@@ -299,26 +325,26 @@ async function t(name, fn) {
     const bot = createBot({ api, store, flow, nickId: '353195979', hub });
     const jpClient = { id: 9001, first_name: 'Yuki', language_code: 'ja' };
 
-    // 1. /projects + project detail card
+    // 1. /projects + project detail card (now sends photo + caption + anchors + price sheets)
     await bot.handleUpdate({ update_id: 30, message: { message_id: 1, chat: { id: 9001, type: 'private' }, from: jpClient, text: '/projects' } });
     assert.ok(sent.some((s) => /開発プロジェクト一覧/.test(s.body.text || '')));
     sent.length = 0;
     await bot.handleUpdate({ update_id: 31, callback_query: { id: 'c1', from: jpClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9001, type: 'private' } } } });
-    const pCard = sent.find((s) => /TIME SQUARE 9/i.test(s.body.text || ''));
-    assert.ok(pCard && /45戸 販売中/.test(pCard.body.text) && pCard.body.reply_markup.inline_keyboard.some((r) => r[0].url === 'https://line.me/ti/p/@615ueovq'));
+    const pCard = sent.find((s) => /TIME SQUARE 9/i.test(s.body.caption || s.body.text || ''));
+    assert.ok(pCard && /45戸 販売中/.test(pCard.body.caption || pCard.body.text) && JSON.stringify(pCard.body.reply_markup).includes('https://line.me/ti/p/@615ueovq'));
 
-    // 2. Client looks up 5X1 -> sees VIP Desk link & LINE link (no admin buttons)
+    // 2. Client looks up 5X1 -> sees Layout Photo/Unit Card, Quotation PDF/Image, & LINE link (no admin buttons)
     sent.length = 0;
     await bot.handleUpdate({ update_id: 32, message: { message_id: 3, chat: { id: 9001, type: 'private' }, from: jpClient, text: '5X1' } });
-    const cUnit = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
+    const cUnit = sent.find((s) => /UNIT 5X1/i.test(s.body.caption || s.body.text || ''));
     assert.ok(cUnit && !JSON.stringify(cUnit.body.reply_markup).includes('hu:ts9'), 'client must not see admin buttons');
-    assert.ok(cUnit.body.reply_markup.inline_keyboard.some((r) => /vip-desk\/\?project=ts9&unit=5X1/.test(r[0].url || '')));
+    assert.ok(JSON.stringify(cUnit.body.reply_markup).includes('qtpdf:ts9:5X1') && JSON.stringify(cUnit.body.reply_markup).includes('qtimg:ts9:5X1'));
 
     // 3. Nick looks up 5X1 + taps Set Sold -> Sheet updated + toast sent
     sent.length = 0;
     const nick = { id: 353195979, first_name: 'Nick' };
     await bot.handleUpdate({ update_id: 33, message: { message_id: 4, chat: { id: 353195979, type: 'private' }, from: nick, text: '5X1' } });
-    const nUnit = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
+    const nUnit = sent.find((s) => /UNIT 5X1/i.test(s.body.caption || s.body.text || ''));
     assert.ok(nUnit && JSON.stringify(nUnit.body.reply_markup).includes('hu:ts9:5X1:Sold'));
     sent.length = 0;
     await bot.handleUpdate({ update_id: 34, callback_query: { id: 'c2', from: nick, data: 'hu:ts9:5X1:Sold', message: { message_id: 5, chat: { id: 353195979, type: 'private' } } } });
@@ -331,62 +357,52 @@ async function t(name, fn) {
     assert.ok(sent.some((s) => /TS9:.*45 available/.test(s.body.text || '')));
   });
 
-  await t('project overview shows Campaign & Price Range, pj:units browses units, pj:pick + qt generates quotation', async () => {
+  await t('project hero photo, price sheets, layout photo, and VIP PDF + Image quotations work end to end', async () => {
+    const { createProjectEngine } = require('../engines/projects.js');
+    const mockProjects = Object.assign(createProjectEngine(), {
+      generateQuotationPdf: async () => ({ path: '/tmp/VIP_Quotation_TS8_45AO.pdf', fileName: 'VIP_Quotation_TS8_45AO.pdf', project: { name: 'Time Square 8' }, calc: { netPrice: 101990, discountAmount: 14665 } }),
+      generateQuotationImage: async () => ({ path: '/tmp/VIP_Quotation_TS8_45AO.png', fileName: 'VIP_Quotation_TS8_45AO.png', project: { name: 'Time Square 8' }, calc: { netPrice: 101990, discountAmount: 14665 } }),
+    });
     const sent = [], db = {};
     const api = async (m, b) => { sent.push({ method: m, body: b }); return { ok: true }; };
     const store = { get: (k) => db[String(k)], set: (k, v) => { db[String(k)] = JSON.parse(JSON.stringify(v)); }, delete: (k) => { delete db[String(k)]; } };
-    const unitRec = { slug: 'ts9', tabName: 'Time Square 9 (TS9)', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, discount: 10, rebate: 0, netPrice: 72000, ppsqm: 2057, status: 'Available' };
-    const hub = {
-      getProjectsSummary: async () => ({
-        ok: true,
-        projects: {
-          ts9: {
-            total: 50,
-            available: 45,
-            reserved: 2,
-            sold: 3,
-            minAvailablePrice: 50058,
-            maxAvailablePrice: 120000,
-            maxDiscount: 15,
-            maxRebate: 3000,
-            topUnits: [unitRec],
-          },
-        },
-      }),
-      lookupUnit: async () => ({ ok: true, matches: [unitRec] }),
-    };
-    const bot = createBot({ api, store, flow, nickId: '353195979', hub });
+    const bot = createBot({ api, store, flow, nickId: '353195979', projects: mockProjects });
     const enClient = { id: 9301, first_name: 'Ben', language_code: 'en' };
     await bot.handleUpdate({ update_id: 60, callback_query: { id: 'c0', from: enClient, data: 'l:en', message: { message_id: 1, chat: { id: 9301, type: 'private' } } } });
 
-    // 1. pj:view:ts9 -> Campaign, Price Range, Available Units button & VIP Desk Price List URL
+    // 1. pj:view:ts8 -> sends Hero Photo + Campaign + Anchors + Price Sheets button
     sent.length = 0;
-    await bot.handleUpdate({ update_id: 61, callback_query: { id: 'c1', from: enClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const ov = sent.find((s) => /Time Square 9/.test(s.body.text || ''));
-    assert.ok(ov, 'project detail card rendered');
-    assert.ok(/Price Range:.*\$50,058 to \$120,000 Net/.test(ov.body.text), 'must show live Price Range');
-    assert.ok(/Campaign:.*Up to 15% discount \+ Up to \$3,000 rebate/.test(ov.body.text), 'must show live Campaign');
+    await bot.handleUpdate({ update_id: 61, callback_query: { id: 'c1', from: enClient, data: 'pj:view:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const ov = sent.find((s) => s.method === 'sendPhoto' && /Time Square 8/i.test(s.body.caption || ''));
+    assert.ok(ov, 'TS8 hero photo + caption dispatched');
+    assert.ok(/TS8_Main\.jpg/.test(ov.body.photo), 'uses verified TS8 hero photo');
     const ovBtns = JSON.stringify(ov.body.reply_markup);
-    assert.ok(ovBtns.includes('pj:units:ts9'), 'must have pj:units:ts9 button');
-    assert.ok(ovBtns.includes('vip-desk/?project=ts9'), 'must have VIP Desk price list link');
+    assert.ok(ovBtns.includes('pj:pick:ts8:45AO') && ovBtns.includes('pj:sheets:ts8') && ovBtns.includes('pj:units:ts8'));
 
-    // 2. pj:units:ts9 -> clickable unit pick button (pj:pick:ts9:5X1)
+    // 2. pj:sheets:ts8 -> sends all 3 Price Sheet photos with Back button on the last
     sent.length = 0;
-    await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:units:ts9', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const br = sent.find((s) => /Available Units/.test(s.body.text || ''));
-    assert.ok(br, 'units browser rendered');
-    assert.ok(JSON.stringify(br.body.reply_markup).includes('pj:pick:ts9:5X1'), 'must include pj:pick button');
+    await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:sheets:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const sheets = sent.filter((s) => s.method === 'sendPhoto' && /DEVELOPER PRICE SHEET/.test(s.body.caption || ''));
+    assert.strictEqual(sheets.length, 3, 'all 3 TS8 price sheet images sent');
+    assert.ok(JSON.stringify(sheets[2].body.reply_markup).includes('pj:view:ts8'));
 
-    // 3. pj:pick:ts9:5X1 -> unit sheet card with qt:ts9:5X1 button -> quote schedule
+    // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + PDF & Image Quotation buttons
     sent.length = 0;
-    await bot.handleUpdate({ update_id: 63, callback_query: { id: 'c3', from: enClient, data: 'pj:pick:ts9:5X1', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const uc = sent.find((s) => /Unit 5X1/.test(s.body.text || ''));
-    assert.ok(uc && JSON.stringify(uc.body.reply_markup).includes('qt:ts9:5X1'), 'unit card must include quotation button');
+    await bot.handleUpdate({ update_id: 63, callback_query: { id: 'c3', from: enClient, data: 'pj:pick:ts8:45AO', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
+    const uc = sent.find((s) => s.method === 'sendPhoto' && /UNIT 45AO/i.test(s.body.caption || ''));
+    assert.ok(uc && /1 Bed Type L,M,N,O,P\.jpg/.test(uc.body.photo), 'TS8 45AO receives exact layout photo');
+    assert.ok(JSON.stringify(uc.body.reply_markup).includes('qtpdf:ts8:45AO') && JSON.stringify(uc.body.reply_markup).includes('qtimg:ts8:45AO'));
+
+    // 4. qtpdf:ts8:45AO -> sends VIP PDF Quotation; qtimg:ts8:45AO -> sends Quotation Image
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qtpdf:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
+    const pdfMsg = sent.find((s) => s.method === 'sendDocument' && /VIP_Quotation_TS8_45AO\.pdf/.test(s.body.document || ''));
+    assert.ok(pdfMsg && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
 
     sent.length = 0;
-    await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
-    const qt = sent.find((s) => /UNIT QUOTATION/.test(s.body.text || ''));
-    assert.ok(qt && /Total Schedule: \$72,000/.test(qt.body.text), 'quotation schedule must show $72,000 net');
+    await bot.handleUpdate({ update_id: 65, callback_query: { id: 'c5', from: enClient, data: 'qtimg:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
+    const imgMsg = sent.find((s) => s.method === 'sendPhoto' && /VIP_Quotation_TS8_45AO\.png/.test(s.body.photo || ''));
+    assert.ok(imgMsg && /\$101,990 USD/.test(imgMsg.body.caption), 'Quotation image card sent');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

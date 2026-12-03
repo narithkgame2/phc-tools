@@ -84,18 +84,24 @@ async function api(method, body) {
     const mediaField = method === 'sendPhoto' ? 'photo' : (method === 'sendDocument' ? 'document' : '');
     const mediaVal = mediaField && body && typeof body[mediaField] === 'string' ? body[mediaField] : '';
     let reqInit = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    let localPath = '';
     if (mediaField && mediaVal.startsWith(MEDIA_BASE)) {
       const rel = mediaVal.slice(MEDIA_BASE.length).split('?')[0].replace(/^\/+/, '');
-      const localPath = path.join(__dirname, 'assets', rel);
-      if (fs.existsSync(localPath)) {
-        const fd = new FormData();
-        Object.keys(body || {}).forEach((k) => {
-          if (k === mediaField || body[k] === undefined || body[k] === null) return;
-          fd.append(k, typeof body[k] === 'object' ? JSON.stringify(body[k]) : String(body[k]));
-        });
-        fd.append(mediaField, new Blob([fs.readFileSync(localPath)]), path.basename(localPath));
-        reqInit = { method: 'POST', body: fd };
-      }
+      localPath = path.join(__dirname, 'assets', rel);
+    } else if (mediaField && mediaVal.startsWith('local://')) {
+      localPath = mediaVal.slice(8);
+    }
+    if (localPath && fs.existsSync(localPath)) {
+      const fd = new FormData();
+      Object.keys(body || {}).forEach((k) => {
+        if (k === mediaField || body[k] === undefined || body[k] === null) return;
+        fd.append(k, typeof body[k] === 'object' ? JSON.stringify(body[k]) : String(body[k]));
+      });
+      const mime = /\.pdf$/i.test(localPath) ? 'application/pdf'
+        : (/\.png$/i.test(localPath) ? 'image/png'
+        : (/\.webp$/i.test(localPath) ? 'image/webp' : 'image/jpeg'));
+      fd.append(mediaField, new Blob([fs.readFileSync(localPath)], { type: mime }), path.basename(localPath));
+      reqInit = { method: 'POST', body: fd };
     }
     const r = await fetch('https://api.telegram.org/bot' + token + '/' + method, reqInit);
     const j = await r.json();
@@ -122,9 +128,11 @@ const crm = createCrm({ url: process.env.CRM_URL, key: process.env.CRM_KEY, onEr
 console.log('PHC CRM link: ' + (crm ? 'on' : 'off (run deploy/crm/setup-crm.sh to switch it on)'));
 // NICK Cambodia Hub link (NICK Cambodia — Master Inventory & Leads Sheet + Google Calendar)
 const { createNickHub } = require('./engines/nick-hub.js');
+const { createProjectEngine } = require('./engines/projects.js');
+const projects = createProjectEngine();
 const hub = createNickHub({ url: process.env.NICK_HUB_URL, key: process.env.NICK_HUB_KEY, inventoryUrl: process.env.NICK_INVENTORY_URL, onError: (e) => console.error(e.message) });
 console.log('NICK Hub (Calendar/Visitors/Sheet): ' + (hub.enabled ? 'on' : 'off') + ' · Inventory sync: ' + (hub.hasInventorySync ? 'on' : 'off'));
-const bot = createBot({ api, translate, crm, hub, guideStore, store, flow, nickId: NICK_ID, listingState, alertStore, testerIds, agentData, channels, places, events: eventStore, botUsername: process.env.BOT_USERNAME || 'Nick_Cambodia_Bot', isPrivate: () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } }, getListings: combine(makeLoader(listingsSource, 300000, places), makeWebsiteLoader(websiteFeed, 300000, { photos: process.env.SHOW_WEBSITE_PHOTOS === '1', places, boundaries })), onError: (e) => console.error('Handler error:', e.message) });
+const bot = createBot({ api, translate, crm, hub, projects, guideStore, store, flow, nickId: NICK_ID, listingState, alertStore, testerIds, agentData, channels, places, events: eventStore, botUsername: process.env.BOT_USERNAME || 'Nick_Cambodia_Bot', isPrivate: () => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'mode.json'), 'utf8')).private === true; } catch (e) { return false; } }, getListings: combine(makeLoader(listingsSource, 300000, places), makeWebsiteLoader(websiteFeed, 300000, { photos: process.env.SHOW_WEBSITE_PHOTOS === '1', places, boundaries })), onError: (e) => console.error('Handler error:', e.message) });
 
 // The backup in Google Apps Script answers clients while this Mac is off (deploy/backup/). Heartbeat every minute.
 const { createBackupLink, backupConfig } = require('./engines/backup.js');

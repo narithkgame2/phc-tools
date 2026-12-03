@@ -6,7 +6,7 @@
 
 ## Summary of Changes
 
-1. **New Engine: [`engines/nick-hub.js`](engines/nick-hub.js)**
+1. **New Engines: [`engines/nick-hub.js`](engines/nick-hub.js) & [`engines/projects.js`](engines/projects.js)**
    - Optional client linking `@Nick_Cambodia_Bot` (Mac Node.js runner) to `@Nick_REAKH_Bot`'s Google Apps Script Web App (`NICK_HUB_URL` + `NICK_HUB_KEY`) and read-only Master Inventory feed (`NICK_INVENTORY_URL` -> `?action=inventory`).
    - Degrades cleanly to no-op/offline fallback when env vars are unset so offline tests and zero-config setups work identically.
    - `applyInventoryStatus()` removes/filters units marked `Sold` or `Reserved` in **`NICK Cambodia — Master Inventory & Leads`** (`ts7..mvt6`).
@@ -20,10 +20,9 @@
    - Wired `hub.filterListings` into `loadListings(viewerId)`.
    - Cleaned legacy `| PHC` / `| Property Hub Cambodia` suffixes from custom `/guide` PDF titles (`bot.js` + `NickBot_Backup.gs`), updated `/guide` captions (`MSG.guideCap` + `MSG.guideAsk`) to the structured 4-bullet `▫️` + `<blockquote>` format, and added the **`Common questions`** (`g:more:0`) button directly on `/guide`.
    - Upgraded **all 15 FAQ PNG cards (`JP`, `EN`, `KH`)** in `assets/faq/`, rebuilt `config/flow.json` fingerprints (`?v=<sha1>`) and `</blockquote>\n\n` blockquote spacing across `build-flow.cjs` and `kh-review.cjs`, and updated `index.js` `api()` to upload local `assets/` files directly via `FormData`+`Blob` so new images serve immediately without waiting on GitHub CDN cache.
-   - Added **`/projects`** (and `Developer projects` button inside `More` when Hub is active) showing all 7 verified developments (`TS7..MVT6`) with live Sheet **Price Range**, **Developer Campaign / Discount & Cash Rebate**, live unit counts, **`🏠 Available Units & Quotations`** (`pj:units:<slug>`) interactive unit picker (lowest net-priced available units), and `📋 Open Price List (VIP Desk) ↗` links.
-   - Added **`/list`** 3-step owner intake wizard (`List Your Property` button in `More` when Hub is active) collecting goal, project/area, and bedroom layout, routing JP to Official LINE and logging to Leads + Nick alerts.
-   - Added **`/explore`** (`Your Objective` Step 1 of 3 -> Developer Projects / Buy / Rent / List) and bumped `MENU_V = 3` so `@Nick_Cambodia_Bot`'s Telegram `☰` command menu automatically updates to show `/projects`, `/explore`, `/list`, etc.
-   - Added **1-tap `💰 Generate Quotation`** (`qt:<slug>:<unit>`) directly on Sheet unit cards, generating a verified payment schedule in chat (Booking deposit, SPA 10% balance, monthly construction installments, handover balance) alongside the `nickcambodia.com/vip-desk/` quotation/print link.
+   - Added **`/projects`** (and `Developer projects` button inside `More` & `/explore`) showing all 7 verified developments (`TS7..MVT6`) with **Project Hero Photos** (`assets/projects/`), live Sheet **Price Range**, **Developer Campaign / Discount & Cash Rebate**, live unit counts, **3 Anchored Picks** (`Entry`, `Best Value`, `Spacious`), **`🖼️ View Price Sheets`** (dispatches verified developer price-sheet images directly in chat), **`🏠 All Units`** (`pj:units:<slug>`), and `📋 VIP Desk ↗` links.
+   - Added **Unit Floorplan Layout photos** (`engines/projects.js` matching column/floor across TS7..MVT6) + **1-tap `📄 VIP PDF Quotation`** (`qtpdf:`), **`🖼️ Quotation Image`** (`qtimg:`), and **`💰 Text Schedule`** (`qt:`), generating `VIP_Quotation_<PROJ>_<UNIT>.pdf` & `.png` live via `templates/buyer-quotation.js` and headless Chrome on the Mac (`index.js` `local://` multipart uploader + `install-mac-service.sh` asset sync).
+   - Added **`/explore`** matching Studio Main Menu wording (`Find a property to buy`, `Find a place to rent`, `List your property`, `Developer projects`) plus **`🎯 Match Available Units by Budget`** (`ex:match` -> `ex:bg:` -> `ex:bd:`) filtering across the verified `data/projects/*.json` inventory, and trimmed the **`☰` command menu (`MENU_V = 4`)** to 6 clean items (`/start`, `/projects`, `/explore`, `/tour`, `/guide`, `/faq`) while keeping `/nick`, `/buy`, `/rent`, `/list`, and `/stop` fully active when typed or clicked in chat.
    - Added direct unit code lookup (`5X1`, `38C1`, `/5X1`, `#5X1`) and Nick-only 1-tap Sheet controls (`Available` / `Reserved` / `Sold` + `/sold`, `/reserve`, `/available`, `/sheetstatus`, `/sheetsync`).
 
 3. **Backup Alert Anti-Spam: [`deploy/backup/NickBot_Backup.gs`](deploy/backup/NickBot_Backup.gs) & [`engines/backup.js`](engines/backup.js)**

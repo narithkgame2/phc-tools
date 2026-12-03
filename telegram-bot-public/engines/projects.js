@@ -1,0 +1,386 @@
+const fs = require('fs');
+const path = require('path');
+const { execFile } = require('child_process');
+
+const SLUG_TO_ID = {
+  ts7: 'time-square-7',
+  ts8: 'time-square-8',
+  ts9: 'time-square-9',
+  ts10: 'time-square-10',
+  ts11: 'time-square-11',
+  mvt2: 'mekong-view-2',
+  mvt6: 'mekong-view-6',
+};
+
+const HERO_FILES = {
+  ts7: ['time-square-7/hero/TS7_Main.jpg'],
+  ts8: ['time-square-8/hero/TS8_Main.jpg'],
+  ts9: ['time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg'],
+  ts10: ['time-square-10/hero/TS10_Main.png'],
+  ts11: ['time-square-11/hero/TS11_Main.jpg'],
+  mvt2: ['mekong-view-2/layouts/MVT2_Sales_Table.jpg'],
+  mvt6: ['mekong-view-6/layouts/MVT6_Sales_Table.jpg'],
+};
+
+const PRICE_LIST_FILES = {
+  ts7: [
+    'time-square-7/price-lists/2026-10-21_TS7_Duplex_Developer_PriceList.jpg',
+    'time-square-7/price-lists/2026-10-21_TS7_Duplex_Payment_Plan.jpg',
+  ],
+  ts8: [
+    'time-square-8/price-lists/2026-11-20_TS8_Standard_Duplex_PriceList.jpg',
+    'time-square-8/price-lists/2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg',
+    'time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg',
+  ],
+  ts9: [
+    'time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
+  ],
+  ts10: ['time-square-10/hero/TS10_Main.png'],
+  ts11: [
+    'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
+    'time-square-11/price-lists/Special_Layout_Price_List.jpg',
+  ],
+  mvt2: ['mekong-view-2/price-lists/Sales_Table_All_Towers.jpg'],
+  mvt6: ['mekong-view-6/price-lists/Sales_Table_All_Towers.jpg'],
+};
+
+const DEFAULT_SCHEDULES = {
+  ts7: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 36 },
+  ts8: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 40 },
+  ts9: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 38 },
+  ts10: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 36 },
+  ts11: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 38 },
+  mvt2: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },
+  mvt6: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },
+};
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function resolveDir(custom, candidates) {
+  if (custom) return custom;
+  for (const dir of candidates) if (fs.existsSync(dir)) return dir;
+  return candidates[0];
+}
+
+function createProjectEngine(opts = {}) {
+  const dataDir = resolveDir(opts.dataDir, [
+    path.join(__dirname, '..', 'data', 'projects'),
+    path.join(__dirname, '..', '..', 'data', 'projects'),
+  ]);
+  const assetsDir = resolveDir(opts.assetsDir, [
+    path.join(__dirname, '..', 'assets', 'projects'),
+    path.join(__dirname, '..', '..', 'assets', 'projects'),
+  ]);
+  const templatesDir = resolveDir(opts.templatesDir, [
+    path.join(__dirname, '..', 'templates'),
+    path.join(__dirname, '..', '..', 'templates'),
+  ]);
+  const chromePath = opts.chromePath || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const tmpDir = opts.tmpDir || '/tmp';
+  const cache = {};
+
+  function existingAsset(rel) {
+    if (!rel) return null;
+    const full = path.join(assetsDir, rel);
+    return fs.existsSync(full) ? full : null;
+  }
+
+  function loadProject(slug) {
+    const key = String(slug || '').toLowerCase();
+    const id = SLUG_TO_ID[key] || key;
+    if (cache[key]) return cache[key];
+    const file = path.join(dataDir, id + '.json');
+    if (!fs.existsSync(file)) return null;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+      cache[key] = parsed;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function listAllUnits(slug) {
+    const proj = loadProject(slug);
+    if (!proj) return [];
+    const out = [];
+    for (const t of proj.unitTypes || []) {
+      for (const u of t.availableUnits || []) {
+        const netPrice = Math.round(Number(u.netPrice || u.price || u.listPrice || 0));
+        const listPrice = Math.round(Number(u.listPrice || netPrice || 0));
+        const grossAreaSqm = Number(u.grossAreaSqm || t.grossAreaSqm || 0);
+        const netAreaSqm = Number(u.netAreaSqm || t.netAreaSqm || 0);
+        const beds = Number(u.bedrooms || t.bedrooms || 1) || 1;
+        out.push({
+          slug: String(slug).toLowerCase(),
+          projectId: proj.projectId,
+          tabName: proj.name,
+          unitCode: String(u.unitCode || '').trim(),
+          column: String(u.column || '').toUpperCase() || String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase(),
+          floor: String(u.floor || ''),
+          floorLabel: u.floorLabel || '',
+          unitType: u.unitType || t.typeName || '',
+          orientation: u.orientation || '',
+          beds,
+          bedrooms: beds,
+          grossAreaSqm,
+          netAreaSqm,
+          gross: grossAreaSqm,
+          net: netAreaSqm,
+          listPrice,
+          netPrice,
+          discount: u.discountPercent !== undefined ? Number(u.discountPercent) : Number((proj.activePromotion && proj.activePromotion.discountPercent) || 0),
+          rebate: u.cashRebateUsd !== undefined ? Number(u.cashRebateUsd) : Number((proj.activePromotion && proj.activePromotion.cashRebateUsd) || 0),
+          status: String(u.status || 'Available'),
+        });
+      }
+    }
+    return out;
+  }
+
+  function calculateSchedule(slug, unit, proj) {
+    const key = String(slug || '').toLowerCase();
+    const def = DEFAULT_SCHEDULES[key] || DEFAULT_SCHEDULES.ts7;
+    const plan = (proj && proj.activePromotion && proj.activePromotion.standardPaymentPlan) || {};
+    const schedule = {
+      bookingDeposit: Number(plan.bookingDepositUsd || def.bookingDeposit),
+      downPaymentPercent: Number(plan.downPaymentPercent || def.downPaymentPercent),
+      monthlyPercent: Number(plan.constructionInstallmentPercentPerMonth || def.monthlyPercent),
+      durationMonths: Number(plan.constructionDurationMonths || def.durationMonths),
+    };
+    const netPrice = Math.round(Number((unit && (unit.netPrice || unit.price || unit.listPrice)) || 0));
+    const listPrice = Math.round(Number((unit && unit.listPrice) || netPrice || 0));
+    const discountAmount = Math.max(0, listPrice - netPrice);
+    const discountPercent = unit && unit.discount ? Number(unit.discount) : (listPrice > 0 && discountAmount > 0 ? Math.round((discountAmount / listPrice) * 100) : 0);
+    return {
+      listPrice,
+      netPrice,
+      discountAmount,
+      discountPercent,
+      cashRebateUsd: Number((unit && unit.rebate) || 0),
+      grossAreaSqm: Number((unit && (unit.grossAreaSqm || unit.gross)) || 0),
+      downPaymentPercent: schedule.downPaymentPercent,
+      schedule,
+    };
+  }
+
+  function findUnit(slug, unitCode, hubMatch) {
+    const key = String(slug || '').toLowerCase();
+    const target = String(unitCode || '').trim().toUpperCase();
+    const proj = loadProject(key);
+    const jsonUnit = listAllUnits(key).find((u) => u.unitCode.toUpperCase() === target) || null;
+    if (!jsonUnit && !hubMatch) return null;
+
+    const merged = Object.assign({}, jsonUnit || {
+      slug: key,
+      projectId: SLUG_TO_ID[key] || key,
+      tabName: (proj && proj.name) || key.toUpperCase(),
+      unitCode: target,
+    });
+
+    if (hubMatch) {
+      if (hubMatch.floor) merged.floor = String(hubMatch.floor);
+      if (hubMatch.beds) { merged.beds = Number(hubMatch.beds) || hubMatch.beds; merged.bedrooms = merged.beds; }
+      if (Number(hubMatch.gross) > 0) { merged.gross = Number(hubMatch.gross); merged.grossAreaSqm = merged.gross; }
+      if (Number(hubMatch.net) > 0) { merged.net = Number(hubMatch.net); merged.netAreaSqm = merged.net; }
+      if (Number(hubMatch.listPrice) > 0) merged.listPrice = Math.round(Number(hubMatch.listPrice));
+      if (Number(hubMatch.netPrice) > 0) merged.netPrice = Math.round(Number(hubMatch.netPrice));
+      if (hubMatch.discount !== undefined) merged.discount = Number(hubMatch.discount);
+      if (hubMatch.rebate !== undefined) merged.rebate = Number(hubMatch.rebate);
+      if (hubMatch.status) merged.status = String(hubMatch.status);
+    }
+
+    const project = proj || {
+      projectId: SLUG_TO_ID[key] || key,
+      name: merged.tabName || key.toUpperCase(),
+      location: { district: 'Phnom Penh' },
+      projectDetails: { handover: 'Q4 2027' },
+    };
+    const calc = calculateSchedule(key, merged, proj);
+    return { project, unit: merged, calc };
+  }
+
+  function getHeroPhoto(slug) {
+    const list = HERO_FILES[String(slug || '').toLowerCase()] || [];
+    for (const rel of list) {
+      const full = existingAsset(rel);
+      if (full) return full;
+    }
+    return null;
+  }
+
+  function getPriceListPhotos(slug) {
+    const list = PRICE_LIST_FILES[String(slug || '').toLowerCase()] || [];
+    return list.map(existingAsset).filter(Boolean);
+  }
+
+  function getUnitLayoutPhoto(slug, unit) {
+    const key = String(slug || '').toLowerCase();
+    const col = String((unit && (unit.column || String(unit.unitCode || '').replace(/[0-9]/g, ''))) || '').toUpperCase();
+    const floor = parseInt((unit && unit.floor) || '0', 10) || 0;
+
+    if (key === 'ts7') {
+      if (floor >= 40) return existingAsset('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp') || getHeroPhoto(key);
+      return existingAsset('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg') || getHeroPhoto(key);
+    }
+    if (key === 'ts8') {
+      if (col === 'A') return existingAsset('time-square-8/layouts/3 Bed Type A.jpg') || getHeroPhoto(key);
+      if (['B', 'C', 'B1', 'B2', 'C1', 'C2'].includes(col)) return existingAsset('time-square-8/layouts/2 Bed Type B, C.jpg') || getHeroPhoto(key);
+      if (['D', 'E', 'F', 'G', 'H', 'I'].includes(col)) return existingAsset('time-square-8/layouts/1 Bed Type D,E,F,G,H,I.jpg') || getHeroPhoto(key);
+      if (col === 'K') return existingAsset('time-square-8/layouts/1 Bed Type K.jpg') || getHeroPhoto(key);
+      if (['L', 'M', 'N', 'O', 'P'].includes(col)) return existingAsset('time-square-8/layouts/1 Bed Type L,M,N,O,P.jpg') || getHeroPhoto(key);
+      if (['Q', 'R'].includes(col)) return existingAsset('time-square-8/layouts/2 Bed Type Q, R.jpg') || getHeroPhoto(key);
+      return getHeroPhoto(key);
+    }
+    if (key === 'ts9') {
+      if (col === 'A') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type A.webp') || getHeroPhoto(key);
+      if (col === 'B') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type B.webp') || getHeroPhoto(key);
+      if (col === 'C') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type C.webp') || getHeroPhoto(key);
+      if (['D', 'E', 'F', 'G', 'H', 'I', 'J'].includes(col)) return existingAsset('time-square-9/layouts/TS9 Unit Layout Type DEFGHIJ.webp') || getHeroPhoto(key);
+      if (col === 'L') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type L.webp') || getHeroPhoto(key);
+      if (['M', 'K', 'M1', 'M2'].includes(col)) {
+        return existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg')
+          || existingAsset('time-square-9/layouts/TS9 Unit Layout Type MK.webp')
+          || getHeroPhoto(key);
+      }
+      if (['N', 'O', 'P', 'Q', 'R', 'S', 'T'].includes(col)) return existingAsset('time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp') || getHeroPhoto(key);
+      if (/^X/.test(col)) return existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg') || getHeroPhoto(key);
+      return getHeroPhoto(key);
+    }
+    if (key === 'ts11') {
+      if (/^A/.test(col)) return existingAsset('time-square-11/layouts/Type_A_2Bed_75sqm.jpg') || getHeroPhoto(key);
+      if (/^B/.test(col)) return existingAsset('time-square-11/layouts/Type_B_1Bed_50sqm.jpg') || getHeroPhoto(key);
+      if (/^C/.test(col)) return existingAsset('time-square-11/layouts/Type_C_1Bed_45sqm.jpg') || getHeroPhoto(key);
+      if (col === 'D') return existingAsset('time-square-11/layouts/Type_D_1Bed_38sqm.jpg') || getHeroPhoto(key);
+      if (col === 'S1' || col === 'S3') return existingAsset('time-square-11/layouts/S1_S3_30sqm.jpg') || getHeroPhoto(key);
+      if (col === 'S2' || col === 'S5') return existingAsset('time-square-11/layouts/S2_S5_40sqm.jpg') || getHeroPhoto(key);
+      return existingAsset('time-square-11/layouts/Floor_Plate_Directions.jpg') || getHeroPhoto(key);
+    }
+    return getHeroPhoto(key);
+  }
+
+  function getAnchorUnits(slug, stats) {
+    const key = String(slug || '').toLowerCase();
+    const jsonAvail = listAllUnits(key).filter((u) => /avail/i.test(u.status || 'Available'));
+    let pool = jsonAvail;
+    if (stats && Array.isArray(stats.topUnits) && stats.topUnits.length > 0 && pool.length === 0) {
+      pool = stats.topUnits.map((u) => Object.assign({ slug: key, beds: Number(u.beds || 1), grossAreaSqm: Number(u.gross || 0) }, u));
+    }
+    if (pool.length === 0) return [];
+    const byPrice = pool.slice().sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999));
+    const entry = byPrice[0];
+    const used = new Set([entry.unitCode]);
+
+    const midCandidates = byPrice.filter((u) => !used.has(u.unitCode));
+    const best = midCandidates.length ? midCandidates[Math.floor(midCandidates.length * 0.45)] : null;
+    if (best) used.add(best.unitCode);
+
+    const bySize = pool.filter((u) => !used.has(u.unitCode)).sort((a, b) => (b.grossAreaSqm || 0) - (a.grossAreaSqm || 0) || (b.netPrice || 0) - (a.netPrice || 0));
+    const spacious = bySize[0] || null;
+
+    const picks = [{ tag: 'Entry', unit: entry }];
+    if (best) picks.push({ tag: 'Best Value', unit: best });
+    if (spacious) picks.push({ tag: 'Spacious', unit: spacious });
+    return picks;
+  }
+
+  function filterExploreUnits({ budget = 'any', beds = 'any', slug } = {}) {
+    const slugs = slug ? [String(slug).toLowerCase()] : Object.keys(SLUG_TO_ID);
+    const out = [];
+    for (const s of slugs) {
+      for (const u of listAllUnits(s)) {
+        if (!/avail/i.test(u.status || 'Available')) continue;
+        const p = u.netPrice || 0;
+        if (budget === 'u50' && !(p > 0 && p < 50000)) continue;
+        if (budget === '50_100' && !(p >= 50000 && p <= 100000)) continue;
+        if (budget === '100_200' && !(p > 100000 && p <= 200000)) continue;
+        if (budget === 'a200' && !(p > 200000)) continue;
+        if (beds === '1' && Number(u.beds) !== 1) continue;
+        if (beds === '2' && Number(u.beds) !== 2) continue;
+        if (beds === '3' && Number(u.beds) < 3) continue;
+        out.push(u);
+      }
+    }
+    return out.sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999));
+  }
+
+  function renderQuotationHtml(slug, unitCode, options = {}) {
+    const found = findUnit(slug, unitCode, options.hubMatch);
+    if (!found) return null;
+    const tplPath = path.join(templatesDir, 'buyer-quotation.js');
+    if (!fs.existsSync(tplPath)) return null;
+    const { renderBuyerQuotationHTML } = require(tplPath);
+    const safeClient = escHtml(options.clientName || (options.lang === 'jp' ? 'お客様' : 'Valued Client'));
+    const langCode = options.lang === 'jp' ? 'ja' : 'en';
+    const html = renderBuyerQuotationHTML(found.project, found.unit, found.calc, Object.assign({}, options, {
+      lang: langCode,
+      clientName: safeClient,
+    }));
+    return { html, project: found.project, unit: found.unit, calc: found.calc };
+  }
+
+  function runChrome(args) {
+    return new Promise((resolve, reject) => {
+      if (!fs.existsSync(chromePath)) return reject(new Error('Google Chrome binary not found'));
+      execFile(chromePath, args, { timeout: 25000 }, (err) => (err ? reject(err) : resolve()));
+    });
+  }
+
+  async function generateQuotationFile(kind, slug, unitCode, options = {}) {
+    const rendered = renderQuotationHtml(slug, unitCode, options);
+    if (!rendered) throw new Error('Unit not found for quotation');
+    const safeSlug = String(slug || 'proj').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    const safeUnit = String(unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const isPdf = kind === 'pdf';
+    const fileName = `VIP_Quotation_${safeSlug}_${safeUnit}.${isPdf ? 'pdf' : 'png'}`;
+    const outPath = path.join(tmpDir, fileName);
+
+    if (isPdf && typeof opts.generatePdf === 'function') {
+      return opts.generatePdf({ rendered, outPath, fileName, slug, unitCode, options });
+    }
+    if (!isPdf && typeof opts.generateImage === 'function') {
+      return opts.generateImage({ rendered, outPath, fileName, slug, unitCode, options });
+    }
+
+    const htmlPath = path.join(tmpDir, `VIP_Quotation_${safeSlug}_${safeUnit}.html`);
+    fs.writeFileSync(htmlPath, rendered.html, 'utf8');
+    const common = [
+      '--headless',
+      '--disable-gpu',
+      '--no-sandbox',
+      '--disable-crashpad',
+      '--disable-features=Crashpad',
+      '--crash-dumps-dir=/tmp',
+      '--user-data-dir=/tmp/c_data_nick',
+    ];
+    if (isPdf) {
+      await runChrome(common.concat(['--no-pdf-header-footer', `--print-to-pdf=${outPath}`, `file://${htmlPath}`]));
+    } else {
+      await runChrome(common.concat(['--hide-scrollbars', '--window-size=860,1240', `--screenshot=${outPath}`, `file://${htmlPath}`]));
+    }
+    return { path: outPath, fileName, project: rendered.project, unit: rendered.unit, calc: rendered.calc };
+  }
+
+  return {
+    SLUG_TO_ID,
+    loadProject,
+    listAllUnits,
+    calculateSchedule,
+    findUnit,
+    getHeroPhoto,
+    getPriceListPhotos,
+    getUnitLayoutPhoto,
+    getAnchorUnits,
+    filterExploreUnits,
+    renderQuotationHtml,
+    generateQuotationPdf: (slug, unitCode, options) => generateQuotationFile('pdf', slug, unitCode, options),
+    generateQuotationImage: (slug, unitCode, options) => generateQuotationFile('image', slug, unitCode, options),
+  };
+}
+
+module.exports = { createProjectEngine, SLUG_TO_ID };
