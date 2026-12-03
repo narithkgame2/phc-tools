@@ -63,6 +63,47 @@
       ],
       "ts9TypeX20FPlusExtraRebateUsd": 1000,
       "limitedTime": true
+    },
+    "specialUnitsOffer": {
+      "title": "Time Square 8 | Final Special Offer",
+      "description": "Exclusive last-price offers on selected Classic & Duplex units.",
+      "flyer": "time-square-8/price-lists/2026-12-03_TS8_Special_Unit_Offer.jpg",
+      "units": {
+        "37D": {
+          "finalPriceUsd": 84000,
+          "floor": "37F",
+          "beds": 1,
+          "grossAreaSqm": 60,
+          "series": "Classic"
+        },
+        "37Q": {
+          "finalPriceUsd": 100000,
+          "floor": "37F",
+          "beds": 2,
+          "grossAreaSqm": 73,
+          "series": "Classic"
+        },
+        "46M": {
+          "finalPriceUsd": 103000,
+          "listPriceUsd": 129476,
+          "totalDiscountUsd": 26476,
+          "totalDiscountPercent": 20.45,
+          "floor": "46F",
+          "beds": 1,
+          "grossAreaSqm": 79,
+          "series": "Duplex"
+        },
+        "43G": {
+          "finalPriceUsd": 130000,
+          "listPriceUsd": 162981,
+          "totalDiscountUsd": 32981,
+          "totalDiscountPercent": 20.24,
+          "floor": "43F",
+          "beds": 2,
+          "grossAreaSqm": 104,
+          "series": "Duplex"
+        }
+      }
     }
   },
   "unitTypes": [
@@ -586,12 +627,14 @@
           "orientation": "Inner Courtyard Atrium",
           "grossAreaSqm": 79,
           "listPrice": 129476,
-          "discountPercent": 10,
-          "cashRebateUsd": 3000,
-          "netPrice": 113528,
-          "pricePerSqmNet": 1437,
+          "discountPercent": 20.45,
+          "cashRebateUsd": 0,
+          "netPrice": 103000,
+          "pricePerSqmNet": 1304,
           "status": "available",
-          "bedrooms": 1
+          "bedrooms": 1,
+          "specialUnitOffer": true,
+          "planNote": "Final Special Unit Offer: $103,000 Net ($26,476 / 20.45% total discount vs $129,476 list price)"
         },
         {
           "unitCode": "45AL",
@@ -688,12 +731,14 @@
           "orientation": "Outer City View",
           "grossAreaSqm": 104,
           "listPrice": 162981,
-          "discountPercent": 10,
-          "cashRebateUsd": 3000,
-          "netPrice": 143683,
-          "pricePerSqmNet": 1382,
+          "discountPercent": 20.24,
+          "cashRebateUsd": 0,
+          "netPrice": 130000,
+          "pricePerSqmNet": 1250,
           "status": "available",
-          "bedrooms": 2
+          "bedrooms": 2,
+          "specialUnitOffer": true,
+          "planNote": "Final Special Unit Offer: $130,000 Net ($32,981 / 20.24% total discount vs $162,981 list price)"
         },
         {
           "unitCode": "46R",
@@ -745,6 +790,55 @@
           "pricePerSqmNet": 1417,
           "status": "available",
           "bedrooms": 4
+        }
+      ]
+    },
+    {
+      "typeName": "Classic Special Offer Units (37F)",
+      "grossAreaSqm": 60,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "description": "Exclusive final special-offer Classic units on Floor 37F (1-Bed 60 sqm & 2-Bed 73 sqm).",
+      "availableUnits": [
+        {
+          "unitCode": "37D",
+          "floor": 37,
+          "floorLabel": "37F",
+          "column": "D",
+          "displayColumn": "D",
+          "unitType": "1 Bed Classic (Type D)",
+          "isOuter": true,
+          "orientation": "South Facing (Street 410)",
+          "grossAreaSqm": 60,
+          "listPrice": 84000,
+          "discountPercent": 0,
+          "cashRebateUsd": 0,
+          "netPrice": 84000,
+          "pricePerSqmNet": 1400,
+          "status": "available",
+          "bedrooms": 1,
+          "specialUnitOffer": true,
+          "planNote": "Final Special Unit Offer: $84,000 Net (TS8 Classic 1-Bed 60 sqm)"
+        },
+        {
+          "unitCode": "37Q",
+          "floor": 37,
+          "floorLabel": "37F",
+          "column": "Q",
+          "displayColumn": "Q",
+          "unitType": "2 Bed Classic (Type Q)",
+          "isOuter": true,
+          "orientation": "North Facing (Mao Tse Toung Blvd)",
+          "grossAreaSqm": 73,
+          "listPrice": 100000,
+          "discountPercent": 0,
+          "cashRebateUsd": 0,
+          "netPrice": 100000,
+          "pricePerSqmNet": 1370,
+          "status": "available",
+          "bedrooms": 2,
+          "specialUnitOffer": true,
+          "planNote": "Final Special Unit Offer: $100,000 Net (TS8 Classic 2-Bed 73 sqm)"
         }
       ]
     }

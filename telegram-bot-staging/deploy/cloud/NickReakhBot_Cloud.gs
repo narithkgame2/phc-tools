@@ -1378,7 +1378,7 @@ function getProjectsMenu(lang) {
 
   const inline_keyboard = [
     [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'menu_ts7' }],
-    [{ text: 'Time Square 8 (TTP) · From $101k', callback_data: 'ts8_menu_main' }],
+    [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'ts8_menu_main' }],
     [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
     [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
     [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'menu_ts11' }],
@@ -1408,8 +1408,8 @@ function getProjectOverviewCard(slug, lang) {
       title: 'TIME SQUARE 8 · TOUL TOMPOUNG',
       loc: 'Toul Tompoung (Russian Market), Phnom Penh',
       handover: 'Q4 2028',
-      price: 'From $101,990 Net ($1,397 / sqm)',
-      campaign: '10% developer discount + $3,000 to $5,000 cash rebate · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
+      price: 'From $84,000 Net ($1,400 / sqm)',
+      campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 40 Months @ 1%/mo\n▫️ Handover: 50% on completion (0% interest)'
     },
     ts9: {
@@ -1467,6 +1467,9 @@ function getProjectOverviewCard(slug, lang) {
     if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
     const maxReb = slug === 'ts9' ? Math.max(4000, Number(sheetStats.maxRebate || 0)) : Number(sheetStats.maxRebate || 0);
     if (maxReb > 0) cParts.push((isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate'));
+    if (slug === 'ts8') {
+      cParts.push(isJP ? '特別価格住戸: 37D $84k · 37Q $100k · 46M $103k · 43G $130k' : 'Special Units: 37D $84k · 37Q $100k · 46M $103k · 43G $130k');
+    }
     if (slug === 'ts9') {
       cParts.push(isJP ? 'クリスマス特典：Type X(20F+) さらに$1,000割引 · 3戸で+3% / 5戸で+5%割引' : 'Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off · Buy 5 extra 5% off');
     } else if (slug === 'ts11') {
@@ -2766,7 +2769,8 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   const areaLine = areaParts.join(' · ') || 'See floor plan';
   const bedPart = u.beds ? (' · ' + u.beds + (isJP ? 'LDK' : ' Bed')) : '';
 
-  const discPct = u.discount > 0 ? (u.discount <= 1 ? Math.round(u.discount * 100) : Math.round(u.discount)) : 0;
+  const rawDiscVal = u.discount > 0 ? (u.discount <= 1 ? u.discount * 100 : u.discount) : (u.listPrice > u.netPrice && u.listPrice > 0 ? ((u.listPrice - u.netPrice) / u.listPrice) * 100 : 0);
+  const discPct = Number(Number(rawDiscVal || 0).toFixed(2));
   let savingsStr = '';
   if (discPct > 0 || u.rebate > 0) {
     const parts = [];

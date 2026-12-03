@@ -10254,6 +10254,14 @@
         mapLaunch(["Q","R"], dpx124);
         mapLaunch(["A"], dpx173);
         mapLaunch(["B","C"], dpx167);
+        ts8.prices.D = ts8.prices.D || {};
+        if (!ts8.prices.D[37]) ts8.prices.D[37] = 84000;
+        ts8.prices.Q = ts8.prices.Q || {};
+        if (!ts8.prices.Q[37]) ts8.prices.Q[37] = 100000;
+        ts8.defaultStatus["37D"] = "available";
+        ts8.defaultStatus["37Q"] = "available";
+        ts8.defaultStatus["46M"] = "available";
+        ts8.defaultStatus["43G"] = "available";
       })();
 
       // Populate TS9 Gatsby Floors 5-39F matrix as Sold for the ALL view
@@ -12912,7 +12920,27 @@
           c.appendChild(d);
         });
       }
+      const SPECIAL_UNIT_OFFERS = {
+        ts8: {
+          "37D": { finalPrice: 84000, label: "Final Special Offer · $84,000 Net" },
+          "37Q": { finalPrice: 100000, label: "Final Special Offer · $100,000 Net" },
+          "46M": { finalPrice: 103000, listPrice: 129476, label: "Final Special Offer · $103,000 Net ($26,476 / 20.45% Off)" },
+          "43G": { finalPrice: 130000, listPrice: 162981, label: "Final Special Offer · $130,000 Net ($32,981 / 20.24% Off)" },
+        },
+      };
       function getProjectPromo(projectId, type, floor = null) {
+        if (projectId && type && floor != null && floor !== "") {
+          const uidKey = `${displayFloorLabel(projectId, parseInt(floor, 10) || floor)}${String(type).toUpperCase()}`;
+          const sp = SPECIAL_UNIT_OFFERS[projectId]?.[uidKey];
+          if (sp) {
+            return {
+              label: sp.label,
+              specialFinalPrice: sp.finalPrice,
+              specialListPrice: sp.listPrice || null,
+              flatDiscount: sp.listPrice ? Math.max(0, sp.listPrice - sp.finalPrice) : 0,
+            };
+          }
+        }
         if (projectId === "ts9" && (type === "M1" || type === "M2")) {
           return {
             types: ["M1", "M2"],
@@ -12987,7 +13015,9 @@
         const project = PROJECTS[projectId];
         const promo = getProjectPromo(projectId, type, floor);
         let discAmt = 0;
-        if (promo?.flatDiscount) discAmt = promo.flatDiscount;
+        if (promo?.specialFinalPrice != null) {
+          discAmt = Math.max(0, price - promo.specialFinalPrice);
+        } else if (promo?.flatDiscount) discAmt = promo.flatDiscount;
         else {
           const discPct = promo
             ? promo.discPct || project.discounts.promo
@@ -13133,6 +13163,10 @@
         const t = String(type || "").toUpperCase();
         if (projectId === "ts11" && /^S[1235]?$/.test(t)) return false;
         if (projectId === "ts9" && /^X/.test(t) && floor != null && parseInt(floor, 10) >= 20) return false;
+        if (projectId && t && floor != null && floor !== "") {
+          const uidKey = `${displayFloorLabel(projectId, parseInt(floor, 10) || floor)}${t}`;
+          if (SPECIAL_UNIT_OFFERS[projectId]?.[uidKey]) return false;
+        }
         return true;
       }
       function updateChristmasPromoUI() {
@@ -13182,7 +13216,9 @@
           $("promoTagText").textContent = promo.label;
           const pct = promo.discPct || proj().discounts.promo;
           const bonusTxt = promo.agentBonus > 0 ? ` · Bonus $${promo.agentBonus}` : "";
-          $("promoText").textContent = promo.flatDiscount
+          $("promoText").textContent = promo.specialFinalPrice != null
+            ? `Unit ${displayFloorLabel(activeProjId, parseInt(floor, 10) || floor)}${type} — ${promo.label}`
+            : promo.flatDiscount
             ? `Type ${type} — Flat −$${promo.flatDiscount.toLocaleString()}${bonusTxt}`
             : `Type ${type} — ${pct}%${promo.extraFlatDiscount ? ` + $${promo.extraFlatDiscount.toLocaleString()}` : ""} Off${bonusTxt}`;
           banner.classList.add("visible");
@@ -13290,6 +13326,13 @@
           discAmt = (orig * discPct) / 100;
           discLabel = `${discPct}% negotiated`;
           isNeg = true;
+        } else if (promo?.specialFinalPrice != null) {
+          const targetFinal = Math.min(orig, promo.specialFinalPrice);
+          discAmt = Math.max(0, orig - targetFinal);
+          discPct = orig > 0 && discAmt > 0 ? Number(((discAmt / orig) * 100).toFixed(2)) : 0;
+          discLabel = discAmt > 0
+            ? `Special Offer · −$${discAmt.toLocaleString()} (${discPct}%)`
+            : "Final Special Offer";
         } else if (promo?.flatDiscount) {
           discAmt = promo.flatDiscount;
           discLabel = `−$${promo.flatDiscount.toLocaleString()}`;

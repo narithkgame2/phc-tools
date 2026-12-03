@@ -378,20 +378,21 @@ async function t(name, fn) {
     assert.ok(/2026-11-20_TS8_Special_Discount_Flyer\.jpg/.test(ov.body.photo), 'uses unwatermarked TS8 promo flyer');
     assert.ok(!/Yields and prices|future income/i.test(ov.body.caption), 'project card must not carry ROI yield disclaimer');
     const ovBtns = JSON.stringify(ov.body.reply_markup);
-    assert.ok(ovBtns.includes('pj:pick:ts8:45AO') && ovBtns.includes('pj:sheets:ts8') && ovBtns.includes('pj:units:ts8'));
+    assert.ok(ovBtns.includes('pj:pick:ts8:37D') && ovBtns.includes('pj:sheets:ts8') && ovBtns.includes('pj:units:ts8'));
     assert.ok(!/[🏠🖼️📋🎯🏢🔑💰📄⬅]/.test(ovBtns), 'project buttons stay free of decorative emojis');
 
     // Clean unwatermarked heroes on TS10 and TS11 (no IPS / realestate.com.kh watermark)
     assert.ok(/Floor_Plate_New_Layout_S1_S5\.jpg/.test(mockProjects.getHeroPhoto('ts11') || ''), 'TS11 must use clean master plan, not IPS TS11_Main');
     assert.ok(/Crystal_Floorplan\.webp/.test(mockProjects.getHeroPhoto('ts10') || ''), 'TS10 must use clean Crystal Floorplan');
 
-    // 2. pj:sheets:ts8 -> sends all 3 Price Sheet photos + Christmas Special promo flyer with Back button on the last
+    // 2. pj:sheets:ts8 -> sends all TS8 Price Sheet photos + Special Unit & Christmas flyers with Back button on the last
     sent.length = 0;
     await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:sheets:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
     const sheets = sent.filter((s) => s.method === 'sendPhoto' && /DEVELOPER PRICE SHEET/.test(s.body.caption || ''));
-    assert.strictEqual(sheets.length, 4, 'all 3 TS8 price sheet images + Christmas flyer sent');
+    assert.strictEqual(sheets.length, 5, 'TS8 Special Unit flyer + 3 price sheets + Christmas flyer sent');
+    assert.ok(sheets.some((s) => /2026-12-03_TS8_Special_Unit_Offer\.jpg/.test(s.body.photo || '')));
     assert.ok(sheets.some((s) => /time-square-christmas-promo\.jpg/.test(s.body.photo || '')));
-    assert.ok(JSON.stringify(sheets[3].body.reply_markup).includes('pj:view:ts8'));
+    assert.ok(JSON.stringify(sheets[4].body.reply_markup).includes('pj:view:ts8'));
 
     // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + Unit Overview card + clean 4-button client layout matching Nick_REAKH_Bot
     sent.length = 0;
@@ -426,6 +427,16 @@ async function t(name, fn) {
     assert.strictEqual(ts9x.typeXExtra, 1000);
     const ts9Unit = mockProjects.findUnit('ts9', '20X2');
     assert.strictEqual(ts9Unit.unit.rebate, 4000);
+
+    // 7. Time Square 8 Final Special Unit Offers: 37D ($84k), 37Q ($100k), 46M ($103k vs $129,476 list), 43G ($130k vs $162,981 list)
+    const u37d = mockProjects.findUnit('ts8', '37D');
+    const u37q = mockProjects.findUnit('ts8', '37Q');
+    const u46m = mockProjects.findUnit('ts8', '46M');
+    const u43g = mockProjects.findUnit('ts8', '43G');
+    assert.ok(u37d && u37d.calc.netPrice === 84000 && u37d.unit.grossAreaSqm === 60);
+    assert.ok(u37q && u37q.calc.netPrice === 100000 && u37q.unit.grossAreaSqm === 73);
+    assert.ok(u46m && u46m.calc.listPrice === 129476 && u46m.calc.netPrice === 103000 && u46m.calc.discountAmount === 26476 && u46m.calc.discountPercent === 20.45);
+    assert.ok(u43g && u43g.calc.listPrice === 162981 && u43g.calc.netPrice === 130000 && u43g.calc.discountAmount === 32981 && u43g.calc.discountPercent === 20.24);
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

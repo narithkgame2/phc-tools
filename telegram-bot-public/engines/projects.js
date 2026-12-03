@@ -29,6 +29,7 @@ const PRICE_LIST_FILES = {
     'time-square-christmas-promo.jpg',
   ],
   ts8: [
+    'time-square-8/price-lists/2026-12-03_TS8_Special_Unit_Offer.jpg',
     'time-square-8/price-lists/2026-11-20_TS8_Standard_Duplex_PriceList.jpg',
     'time-square-8/price-lists/2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg',
     'time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg',
@@ -144,6 +145,8 @@ function createProjectEngine(opts = {}) {
           discount: u.discountPercent !== undefined ? Number(u.discountPercent) : Number((proj.activePromotion && proj.activePromotion.discountPercent) || 0),
           rebate: u.cashRebateUsd !== undefined ? Number(u.cashRebateUsd) : Number((proj.activePromotion && proj.activePromotion.cashRebateUsd) || 0),
           status: String(u.status || 'Available'),
+          specialUnitOffer: Boolean(u.specialUnitOffer),
+          planNote: u.planNote || '',
         });
       }
     }
@@ -163,7 +166,7 @@ function createProjectEngine(opts = {}) {
     const netPrice = Math.round(Number((unit && (unit.netPrice || unit.price || unit.listPrice)) || 0));
     const listPrice = Math.round(Number((unit && unit.listPrice) || netPrice || 0));
     const discountAmount = Math.max(0, listPrice - netPrice);
-    const discountPercent = unit && unit.discount ? Number(unit.discount) : (listPrice > 0 && discountAmount > 0 ? Math.round((discountAmount / listPrice) * 100) : 0);
+    const discountPercent = unit && unit.discount ? Number(unit.discount) : (listPrice > 0 && discountAmount > 0 ? Number(((discountAmount / listPrice) * 100).toFixed(2)) : 0);
     return {
       listPrice,
       netPrice,
