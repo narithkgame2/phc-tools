@@ -1189,7 +1189,9 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       let lastRes = null;
       for (let i = 0; i < sheets.length; i++) {
         const isLast = i === sheets.length - 1;
-        const cap = '<b>' + R.esc(p.title.split(' · ')[0]) + ' · ' + (u.lang === 'jp' ? '公式価格表' : 'DEVELOPER PRICE SHEET') + (sheets.length > 1 ? ' (' + (i + 1) + '/' + sheets.length + ')' : '') + '</b>';
+        const cap = projEngine.getSheetCaption
+          ? projEngine.getSheetCaption(sheets[i], u.lang, p.title, i, sheets.length)
+          : '<b>' + R.esc(p.title.split(' · ')[0]) + ' · ' + (u.lang === 'jp' ? '公式価格表' : 'DEVELOPER PRICE SHEET') + (sheets.length > 1 ? ' (' + (i + 1) + '/' + sheets.length + ')' : '') + '</b>';
         const payload = { chat_id: chatId, photo: 'local://' + sheets[i], caption: cap, parse_mode: 'HTML' };
         if (isLast) {
           payload.reply_markup = { inline_keyboard: [[{ text: u.lang === 'jp' ? 'プロジェクト詳細に戻る' : '« Back to Project', callback_data: 'pj:view:' + slug }], [{ text: u.lang === 'jp' ? 'プロジェクト一覧' : 'All Projects', callback_data: 'pj:menu' }]] };

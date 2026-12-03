@@ -235,6 +235,40 @@ function createProjectEngine(opts = {}) {
     return list.map(existingAsset).filter(Boolean);
   }
 
+  function getSheetCaption(filePath, lang, projTitle, idx, total) {
+    const isJP = lang === 'jp';
+    const base = path.basename(String(filePath || ''));
+    const sheetCounter = total > 1 ? ` (${idx + 1}/${total})` : '';
+
+    if (base === '2026-12-03_TS8_Special_Unit_Offer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 8 · 最終特別オファー</b>\n\n<blockquote>タイムスクエア8の厳選クラシック＆デュプレックス住戸を対象とした限定特別最終価格です。</blockquote>\n\n<b>特別価格住戸（最終販売価格）</b>\n\n▫️ <b>Unit 37D（60㎡）：</b> $84,000\n▫️ <b>Unit 37Q（73㎡）：</b> $100,000\n▫️ <b>Unit 46M（79㎡）：</b> $103,000\n▫️ <b>Unit 43G（104㎡）：</b> $130,000\n\nタイムスクエア8のお好みの住戸を特別条件でご検討いただける貴重な機会です。`
+        : `<b>TIME SQUARE 8 · FINAL SPECIAL OFFER</b>\n\n<blockquote>Take advantage of these exclusive final offer prices on selected Classic and Duplex units at Time Square 8!</blockquote>\n\n<b>SPECIAL UNIT PRICES</b>\n\n▫️ <b>Unit 37D:</b> $84,000\n▫️ <b>Unit 37Q:</b> $100,000\n▫️ <b>Unit 46M:</b> $103,000\n▫️ <b>Unit 43G:</b> $130,000\n\nA great opportunity to secure your preferred unit at an exceptional price in Time Square 8.`;
+    }
+
+    if (base === 'time-square-christmas-promo.jpg') {
+      return isJP
+        ? `<b>🎄 クリスマス特別プロモーション</b>\n\n<blockquote>対象物件：<b>TS7, TS8, TS9, TS10 &amp; TS11</b></blockquote>\n\n▫️ <b>3戸同時購入：</b> さらに3%OFF\n▫️ <b>5戸同時購入：</b> さらに5%OFF\n▫️ <b>TS9 Type X（20階以上）：</b> さらに$1,000OFF\n\nTS11 Sタイプはまとめ買い対象外です。\n\n期間限定のクリスマス特別オファーです。`
+        : `<b>🎄 CHRISTMAS SPECIAL PROMOTION</b>\n\n<blockquote>Applicable to <b>TS7, TS8, TS9, TS10 &amp; TS11</b></blockquote>\n\n▫️ <b>Buy 3 Units:</b> Extra 3% OFF\n▫️ <b>Buy 5 Units:</b> Extra 5% OFF\n▫️ <b>TS9 Type X (20F+):</b> Extra $1,000 OFF\n\nExcludes TS11 S Type.\n\nLimited time Christmas offers.`;
+    }
+
+    if (base === '2026-12-03_TS11_Last_Units_Type_BC.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE B &amp; C）</b>\n\n<blockquote>BKK3エリア最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 32B2（50㎡）：</b> $74,808 → $67,327\n▫️ <b>Unit 34B2（50㎡）：</b> $76,320 → $68,688\n▫️ <b>Unit 37C5（45㎡）：</b> $71,940 → $64,746`
+        : `<b>TIME SQUARE 11 · LAST UNITS (TYPE B &amp; C)</b>\n\n<blockquote>Selected final units in BKK3 with 10% developer discount</blockquote>\n\n▫️ <b>Unit 32B2 (50 sqm):</b> $74,808 → $67,327\n▫️ <b>Unit 34B2 (50 sqm):</b> $76,320 → $68,688\n▫️ <b>Unit 37C5 (45 sqm):</b> $71,940 → $64,746`;
+    }
+
+    if (base === '2026-12-03_TS11_Last_Units_Type_S.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>人気の30㎡コンパクト1LDK最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 29S3（30㎡）：</b> $48,666 → $43,799\n▫️ <b>Unit 24S1（30㎡）：</b> $45,980 → $41,382\n▫️ <b>Unit 13S3（30㎡）：</b> $43,294 → $38,965`
+        : `<b>TIME SQUARE 11 · LAST UNIT TYPE S</b>\n\n<blockquote>Selected compact 30 sqm 1 Bedroom units with 10% developer discount</blockquote>\n\n▫️ <b>Unit 29S3 (30 sqm):</b> $48,666 → $43,799\n▫️ <b>Unit 24S1 (30 sqm):</b> $45,980 → $41,382\n▫️ <b>Unit 13S3 (30 sqm):</b> $43,294 → $38,965`;
+    }
+
+    const head = escHtml(String(projTitle || '').split(' · ')[0]);
+    const label = isJP ? '公式価格表' : 'DEVELOPER PRICE SHEET';
+    return `<b>${head} · ${label}${sheetCounter}</b>`;
+  }
+
   function getUnitLayoutPhoto(slug, unit) {
     const key = String(slug || '').toLowerCase();
     const col = String((unit && (unit.column || String(unit.unitCode || '').replace(/[0-9]/g, ''))) || '').toUpperCase();
@@ -435,6 +469,7 @@ function createProjectEngine(opts = {}) {
     findUnit,
     getHeroPhoto,
     getPriceListPhotos,
+    getSheetCaption,
     getUnitLayoutPhoto,
     getAnchorUnits,
     filterExploreUnits,

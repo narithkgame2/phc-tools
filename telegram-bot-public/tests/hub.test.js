@@ -385,13 +385,15 @@ async function t(name, fn) {
     assert.ok(/Floor_Plate_New_Layout_S1_S5\.jpg/.test(mockProjects.getHeroPhoto('ts11') || ''), 'TS11 must use clean master plan, not IPS TS11_Main');
     assert.ok(/Crystal_Floorplan\.webp/.test(mockProjects.getHeroPhoto('ts10') || ''), 'TS10 must use clean Crystal Floorplan');
 
-    // 2. pj:sheets:ts8 -> sends all TS8 Price Sheet photos + Special Unit & Christmas flyers with Back button on the last
+    // 2. pj:sheets:ts8 -> sends all TS8 Price Sheet photos + Special Unit & Christmas flyers with dedicated campaign captions
     sent.length = 0;
     await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:sheets:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const sheets = sent.filter((s) => s.method === 'sendPhoto' && /DEVELOPER PRICE SHEET/.test(s.body.caption || ''));
+    const sheets = sent.filter((s) => s.method === 'sendPhoto');
     assert.strictEqual(sheets.length, 5, 'TS8 Special Unit flyer + 3 price sheets + Christmas flyer sent');
-    assert.ok(sheets.some((s) => /2026-12-03_TS8_Special_Unit_Offer\.jpg/.test(s.body.photo || '')));
-    assert.ok(sheets.some((s) => /time-square-christmas-promo\.jpg/.test(s.body.photo || '')));
+    const ts8Special = sheets.find((s) => /2026-12-03_TS8_Special_Unit_Offer\.jpg/.test(s.body.photo || ''));
+    const xmasSheet = sheets.find((s) => /time-square-christmas-promo\.jpg/.test(s.body.photo || ''));
+    assert.ok(ts8Special && /FINAL SPECIAL OFFER/.test(ts8Special.body.caption || '') && /Unit 37D:\<\/b\> \$84,000/.test(ts8Special.body.caption || '') && /Unit 43G:\<\/b\> \$130,000/.test(ts8Special.body.caption || ''));
+    assert.ok(xmasSheet && /CHRISTMAS SPECIAL PROMOTION/.test(xmasSheet.body.caption || '') && /Buy 3 Units/.test(xmasSheet.body.caption || '') && /TS9 Type X \(20F\+\)/.test(xmasSheet.body.caption || ''));
     assert.ok(JSON.stringify(sheets[4].body.reply_markup).includes('pj:view:ts8'));
 
     // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + Unit Overview card + clean 4-button client layout matching Nick_REAKH_Bot
