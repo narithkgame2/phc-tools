@@ -468,6 +468,9 @@ async function t(name, fn) {
       assert.ok(hit && hit.unit.status === 'available' && hit.calc.listPrice === listP && hit.calc.netPrice === netP && hit.calc.discountPercent === 10, `TS11 ${code} mismatch`);
     }
     assert.strictEqual(mockProjects.findUnit('ts11', '17S1').unit.status, 'sold');
+    const keepSpecial = mockProjects.findUnit('ts8', '46M', { unitCode: '46M', listPrice: 129476, netPrice: 113528, status: 'Reserved' });
+    assert.strictEqual(keepSpecial.calc.netPrice, 103000, 'special offer price stays protected over stale sheet price');
+    assert.strictEqual(keepSpecial.unit.status, 'Reserved', 'sheet Reserved/Sold status still syncs');
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

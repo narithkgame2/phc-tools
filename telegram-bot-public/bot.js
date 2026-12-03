@@ -350,9 +350,17 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   function buildProjectUnitsBrowserCard(slug, lang, stats) {
     const p = PROJECTS[slug] || PROJECTS.ts9;
     const isJP = lang === 'jp';
-    let units = stats && Array.isArray(stats.topUnits) ? stats.topUnits : [];
+    const jsonSpecial = projEngine.listAllUnits(slug).filter((x) => x.specialUnitOffer && /avail/i.test(x.status));
+    let units = stats && Array.isArray(stats.topUnits) ? stats.topUnits.slice() : [];
     if (units.length === 0) {
       units = projEngine.listAllUnits(slug).filter((x) => /avail/i.test(x.status)).sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999)).slice(0, 8);
+    } else if (jsonSpecial.length > 0) {
+      const byCode = new Map(jsonSpecial.map((u) => [String(u.unitCode || '').toUpperCase(), u]));
+      units.forEach((u) => {
+        const k = String(u.unitCode || '').toUpperCase();
+        if (!byCode.has(k)) byCode.set(k, u);
+      });
+      units = [...byCode.values()].sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999)).slice(0, 8);
     }
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
     if (units.length === 0) {

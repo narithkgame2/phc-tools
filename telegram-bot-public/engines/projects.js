@@ -202,10 +202,12 @@ function createProjectEngine(opts = {}) {
       if (hubMatch.beds) { merged.beds = Number(hubMatch.beds) || hubMatch.beds; merged.bedrooms = merged.beds; }
       if (Number(hubMatch.gross) > 0) { merged.gross = Number(hubMatch.gross); merged.grossAreaSqm = merged.gross; }
       if (Number(hubMatch.net) > 0) { merged.net = Number(hubMatch.net); merged.netAreaSqm = merged.net; }
-      if (Number(hubMatch.listPrice) > 0) merged.listPrice = Math.round(Number(hubMatch.listPrice));
-      if (Number(hubMatch.netPrice) > 0) merged.netPrice = Math.round(Number(hubMatch.netPrice));
-      if (hubMatch.discount !== undefined) merged.discount = Number(hubMatch.discount);
-      if (hubMatch.rebate !== undefined) merged.rebate = Number(hubMatch.rebate);
+      if (!merged.specialUnitOffer) {
+        if (Number(hubMatch.listPrice) > 0) merged.listPrice = Math.round(Number(hubMatch.listPrice));
+        if (Number(hubMatch.netPrice) > 0) merged.netPrice = Math.round(Number(hubMatch.netPrice));
+        if (hubMatch.discount !== undefined) merged.discount = Number(hubMatch.discount);
+        if (hubMatch.rebate !== undefined) merged.rebate = Number(hubMatch.rebate);
+      }
       if (hubMatch.status) merged.status = String(hubMatch.status);
     }
 
