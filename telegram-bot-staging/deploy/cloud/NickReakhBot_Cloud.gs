@@ -1401,7 +1401,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Toul Kork, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $81,315 Net ($1,251 / sqm)',
-      campaign: '0% interest developer installment plan',
+      campaign: '12% + $3,000 duplex promo · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
     },
     ts8: {
@@ -1409,7 +1409,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Toul Tompoung (Russian Market), Phnom Penh',
       handover: 'Q4 2028',
       price: 'From $101,990 Net ($1,397 / sqm)',
-      campaign: '10% developer discount + $3,000 to $5,000 cash rebate',
+      campaign: '10% developer discount + $3,000 to $5,000 cash rebate · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 40 Months @ 1%/mo\n▫️ Handover: 50% on completion (0% interest)'
     },
     ts9: {
@@ -1417,7 +1417,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Street 306, BKK1, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $50,058 Net ($1,726 / sqm)',
-      campaign: '10% to 15% developer discount + up to $3,000 rebate',
+      campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off, Buy 5 extra 5% off (excl. Type X 20F+)',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
     },
     ts10: {
@@ -1425,7 +1425,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'Otres Beachfront, Sihanoukville',
       handover: 'Q4 2027',
       price: 'From $67,738 Net ($1,042 / sqm)',
-      campaign: '14% developer discount',
+      campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
     },
     ts11: {
@@ -1433,7 +1433,7 @@ function getProjectOverviewCard(slug, lang) {
       loc: 'BKK3 / Toul Tompoung, Phnom Penh',
       handover: 'Q4 2027',
       price: 'From $38,245 Net ($1,274 / sqm)',
-      campaign: '10% developer discount',
+      campaign: '10% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off (excl. S Type)',
       plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
     },
     mvt2: {
@@ -1465,8 +1465,16 @@ function getProjectOverviewCard(slug, lang) {
   if (sheetStats && (sheetStats.maxDiscount > 0 || sheetStats.maxRebate > 0)) {
     const cParts = [];
     if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
-    if (sheetStats.maxRebate > 0) cParts.push((isJP ? '最大' + fmtUsd(sheetStats.maxRebate) + 'キャッシュバック' : 'Up to ' + fmtUsd(sheetStats.maxRebate) + ' rebate'));
-    campaignText = cParts.join(' + ');
+    const maxReb = slug === 'ts9' ? Math.max(4000, Number(sheetStats.maxRebate || 0)) : Number(sheetStats.maxRebate || 0);
+    if (maxReb > 0) cParts.push((isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate'));
+    if (slug === 'ts9') {
+      cParts.push(isJP ? 'クリスマス特典：Type X(20F+) さらに$1,000割引 · 3戸で+3% / 5戸で+5%割引' : 'Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off · Buy 5 extra 5% off');
+    } else if (slug === 'ts11') {
+      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引（Sタイプ除く）' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off (excl. S Type)');
+    } else if (['ts7', 'ts8', 'ts10'].indexOf(slug) !== -1) {
+      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off');
+    }
+    campaignText = cParts.join(' · ');
   }
   const availabilityRow = sheetStats && sheetStats.total > 0
     ? '▫️ <b>' + (isJP ? '現在の空き状況' : 'Availability') + ':</b> ' +
@@ -2775,15 +2783,24 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   const noteLine = u.notes
     ? escapeHtml(u.notes)
     : (isJP ? '最新のお支払いプランはVIP DeskまたはNickへご確認ください。' : 'View the full payment schedule on VIP Desk or message Nick below.');
+  const uCol = String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+  const uFl = parseInt(u.floor, 10) || 0;
+  let xmasLine = '';
+  if (['ts7', 'ts8', 'ts9', 'ts10', 'ts11'].indexOf(u.slug) !== -1) {
+    if (u.slug === 'ts9' && /^X/.test(uCol) && uFl >= 20) {
+      xmasLine = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
+    } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(uCol))) {
+      xmasLine = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
+    }
+  }
 
   const text = '<b>' + escapeHtml(projName) + ' · Unit ' + escapeHtml(u.unitCode) + '</b>\n\n' +
     '▫️ <b>' + (isJP ? '状況' : 'Status') + ':</b> ' + statusBadge + '\n' +
     '▫️ <b>' + (isJP ? '間取り・階数' : 'Specs') + ':</b> ' + escapeHtml(u.floor || 'TBD') + bedPart + '\n' +
     '▫️ <b>' + (isJP ? '面積' : 'Area') + ':</b> ' + areaLine + '\n' +
     '▫️ <b>' + (isJP ? '定価' : 'List Price') + ':</b> ' + fmtUsd(u.listPrice) + savingsStr + '\n' +
-    '▫️ <b>' + (isJP ? '割引後価格' : 'Net Price') + ':</b> ' + fmtUsd(u.netPrice) + ppsqmStr + '\n\n' +
-    '<blockquote>' + noteLine + '</blockquote>\n\n' +
-    '<i>' + (isJP ? '※販売・空室状況と価格は参考値であり、お問い合わせ時点で確認します。' : 'Status and pricing are live from the sheet and confirmed when you ask.') + '</i>';
+    '▫️ <b>' + (isJP ? '割引後価格' : 'Net Price') + ':</b> ' + fmtUsd(u.netPrice) + ppsqmStr + xmasLine + '\n\n' +
+    '<blockquote>' + noteLine + '</blockquote>';
 
   const keyboard = [
     [{ text: isJP ? '💰 支払い見積書を作成' : '💰 Generate Quotation', callback_data: 'quote_' + u.slug + '_' + u.unitCode }],

@@ -385,12 +385,13 @@ async function t(name, fn) {
     assert.ok(/Floor_Plate_New_Layout_S1_S5\.jpg/.test(mockProjects.getHeroPhoto('ts11') || ''), 'TS11 must use clean master plan, not IPS TS11_Main');
     assert.ok(/Crystal_Floorplan\.webp/.test(mockProjects.getHeroPhoto('ts10') || ''), 'TS10 must use clean Crystal Floorplan');
 
-    // 2. pj:sheets:ts8 -> sends all 3 Price Sheet photos with Back button on the last
+    // 2. pj:sheets:ts8 -> sends all 3 Price Sheet photos + Christmas Special promo flyer with Back button on the last
     sent.length = 0;
     await bot.handleUpdate({ update_id: 62, callback_query: { id: 'c2', from: enClient, data: 'pj:sheets:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
     const sheets = sent.filter((s) => s.method === 'sendPhoto' && /DEVELOPER PRICE SHEET/.test(s.body.caption || ''));
-    assert.strictEqual(sheets.length, 3, 'all 3 TS8 price sheet images sent');
-    assert.ok(JSON.stringify(sheets[2].body.reply_markup).includes('pj:view:ts8'));
+    assert.strictEqual(sheets.length, 4, 'all 3 TS8 price sheet images + Christmas flyer sent');
+    assert.ok(sheets.some((s) => /time-square-christmas-promo\.jpg/.test(s.body.photo || '')));
+    assert.ok(JSON.stringify(sheets[3].body.reply_markup).includes('pj:view:ts8'));
 
     // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + Unit Overview card + clean 4-button client layout matching Nick_REAKH_Bot
     sent.length = 0;
@@ -416,6 +417,15 @@ async function t(name, fn) {
     const jpHtml = mockProjects.renderQuotationHtml('ts7', '38C1', { lang: 'jp', clientName: 'テスト様' }).html;
     assert.ok(/お見積書 \/ Buyer Quotation/.test(jpHtml) && /最終販売価格 \(Final Price\)/i.test(jpHtml) && /@615ueovq/.test(jpHtml));
     assert.ok(!/future income|将来の収益を保証/.test(jpHtml), 'quotation HTML must not carry ROI yield disclaimer');
+
+    // 6. Christmas Special rules: TS8 eligible bulk, TS11 S-Type excluded, TS9 Type X (20F+) gets $4,000 rebate (+$1,000 extra)
+    assert.strictEqual(mockProjects.getChristmasPromoInfo('ts8', { unitCode: '45AO', floor: 45 }).eligibleBulk, true);
+    assert.strictEqual(mockProjects.getChristmasPromoInfo('ts11', { unitCode: '17S1', floor: 17 }).eligibleBulk, false);
+    const ts9x = mockProjects.getChristmasPromoInfo('ts9', { unitCode: '20X2', floor: 20 });
+    assert.strictEqual(ts9x.eligibleBulk, false);
+    assert.strictEqual(ts9x.typeXExtra, 1000);
+    const ts9Unit = mockProjects.findUnit('ts9', '20X2');
+    assert.strictEqual(ts9Unit.unit.rebate, 4000);
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

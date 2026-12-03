@@ -267,11 +267,11 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
 
   const PROJECTS = {
-    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', campaign: '0% interest developer installment plan', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
-    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $101,990 Net ($1,397 / sqm)', campaign: '10% developer discount + $3,000 to $5,000 cash rebate', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
-    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% developer discount + up to $3,000 rebate', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
-    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
-    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,245 Net ($1,274 / sqm)', campaign: '10% developer discount', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', campaign: '12% + $3,000 duplex promo · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $101,990 Net ($1,397 / sqm)', campaign: '10% developer discount + $3,000 to $5,000 rebate · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off, Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,245 Net ($1,274 / sqm)', campaign: '10% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off (excl. S Type)', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
     mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
     mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
   };
@@ -304,8 +304,11 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (stats && (stats.maxDiscount > 0 || stats.maxRebate > 0)) {
       const cParts = [];
       if (stats.maxDiscount > 0) cParts.push(isJP ? '最大' + stats.maxDiscount + '%割引' : 'Up to ' + stats.maxDiscount + '% discount');
-      if (stats.maxRebate > 0) cParts.push(isJP ? '最大' + fmtUsd(stats.maxRebate) + 'キャッシュバック' : 'Up to ' + fmtUsd(stats.maxRebate) + ' rebate');
-      campaignText = cParts.join(' + ');
+      const maxReb = slug === 'ts9' ? Math.max(4000, Number(stats.maxRebate || 0)) : Number(stats.maxRebate || 0);
+      if (maxReb > 0) cParts.push(isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate');
+      const xmas = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(slug) : null;
+      if (xmas) cParts.push(isJP ? xmas.projJP : xmas.projEN);
+      campaignText = cParts.join(' · ');
     }
     const campRow = campaignText
       ? '\n▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + R.esc(campaignText)
@@ -418,6 +421,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const feeBlock = (uObj.slug === 'mvt2' || uObj.slug === 'mvt6')
       ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
       : '';
+    const xmasUnit = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(uObj.slug, uObj) : null;
+    const xmasRow = xmasUnit && (isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
+      ? '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + R.esc(isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
+      : '';
     const text = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(uObj.unitCode) + soldBadge + '</b>\n\n'
       + '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n'
       + '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + R.esc(layoutVal) + '\n'
@@ -426,7 +433,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + R.esc(sizeVal) + '\n'
       + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + R.esc((projMeta && projMeta.handover) || 'Q4 2027') + '\n'
       + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
-      + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + '\n\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + xmasRow + '\n\n'
       + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
       + '▫️ Booking: ' + fmtUsd(booking) + '\n'
       + '▫️ SPA (' + downPct + '%): ' + fmtUsd(spaAmt) + '\n'

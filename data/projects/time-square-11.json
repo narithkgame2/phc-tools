@@ -42,6 +42,17 @@
       "constructionInstallmentPercentPerMonth": 1,
       "constructionDurationMonths": 40,
       "handoverBalancePercent": 50
+    },
+    "christmasPromotion": {
+      "title": "Christmas Special Promotion",
+      "buy3ExtraDiscountPercent": 3,
+      "buy5ExtraDiscountPercent": 5,
+      "excludedUnitTypes": [
+        "TS11 Type S (S1, S2, S3, S5)",
+        "TS9 Type X (20F+)"
+      ],
+      "ts9TypeX20FPlusExtraRebateUsd": 1000,
+      "limitedTime": true
     }
   },
   "unitTypes": [

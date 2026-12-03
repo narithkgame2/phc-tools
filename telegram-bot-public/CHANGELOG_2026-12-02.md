@@ -32,7 +32,8 @@
 
 4. **Test Fixes & Regression Coverage: [`tests/listings.test.js`](tests/listings.test.js), [`tests/hub.test.js`](tests/hub.test.js), [`package.json`](package.json)**
    - Fixed pre-existing clock drift bug in `tests/listings.test.js` (`now: () => NOW` passed to `createBot` so `A1 Alpha Tower` is evaluated against test fixture date `2026-10-25` rather than wall-clock date).
-   - Added `tests/hub.test.js` (`10` tests) covering `Sold`/`Reserved` Sheet status sync, `appLang`/`source`/`/stats` (with admin guard), `/tour` Calendar slot filtering + conflict prevention + `[Tour - Pending]`, `NickBot_Backup.gs` 60-min cooldown + quiet hours, `/guide` `| PHC` cleanup + `Common questions` button, `/list`, `/explore` + `MENU_V=3`, Project **Campaign** + **Price Range** + `pj:units:` unit browser, and `qt:` 1-tap unit quotation schedule.
+   - Added **Christmas Special Promotion** across `TS7..TS11` (`data/projects/time-square-7..11.json`, `engines/projects.js`, `bot.js`, `NickReakhBot_Cloud.gs`, `Nick_Cambodia_Sales_Desk.html` VIP Desk, and `assets/projects/time-square-christmas-promo.jpg`): Buy 3 Units (+3% extra), Buy 5 Units (+5% extra, excluding TS11 Type S & TS9 Type X 20F+), and TS9 Type X (20F+) extra `$1,000` off (`$4,000` total rebate).
+   - Added `tests/hub.test.js` (`10` tests) covering `Sold`/`Reserved` Sheet status sync, `appLang`/`source`/`/stats` (with admin guard), `/tour` Calendar slot filtering + conflict prevention + `[Tour - Pending]`, `NickBot_Backup.gs` 60-min cooldown + quiet hours, `/guide` `| PHC` cleanup + `Common questions` button, `/list`, `/explore` + `MENU_V=4`, Project **Campaign** + **Price Range** + Hero/Layout/Price-Sheet media, and VIP PDF quotation (`qtpdf:`).
 
 ---
 

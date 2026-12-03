@@ -8014,6 +8014,18 @@
             <span class="promo-tag" id="promoTagText">PROMO</span
             ><span id="promoText"></span>
           </div>
+          <div id="christmasPromoBar" class="promo-banner" style="justify-content:space-between;background:linear-gradient(135deg,rgba(7,54,66,0.04),rgba(158,128,82,0.10));border-color:rgba(158,128,82,0.45)">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="promo-tag" style="background:#14532d">CHRISTMAS SPECIAL</span>
+              <span id="christmasPromoDesc" style="color:var(--navy);font-weight:500">Buy 3 Units: Extra 3% Off · Buy 5 Units: Extra 5% Off · TS9 Type X (20F+): Extra $1,000 Off · Excludes TS11 S-Type</span>
+            </div>
+            <div id="christmasBulkBtns" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="cpill active" data-xmas-tier="0" onclick="setChristmasBulkTier(0)" style="font-size:10.5px;padding:4px 10px">1 Unit</button>
+              <button type="button" class="cpill" data-xmas-tier="3" onclick="setChristmasBulkTier(3)" style="font-size:10.5px;padding:4px 10px">Buy 3 Units (+3%)</button>
+              <button type="button" class="cpill" data-xmas-tier="5" onclick="setChristmasBulkTier(5)" style="font-size:10.5px;padding:4px 10px">Buy 5 Units (+5%)</button>
+            </div>
+            <div id="christmasBulkNote" style="width:100%;font-size:10.5px;color:#7a5c1a;display:none"></div>
+          </div>
 
           <div id="noDataNotice" style="display:none;padding:14px 16px;background:rgba(204,157,77,.08);border:1.5px solid rgba(204,157,77,.3);border-radius:10px;margin-bottom:14px">
             <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px">Price list not yet imported</div>
@@ -8028,7 +8040,7 @@
             </div>
             <div class="field">
               <label>Floor</label
-              ><select id="floor">
+              ><select id="floor" onchange="updatePromoBanner($('unitType')?.value, this.value ? parseInt(this.value, 10) : null); updateChristmasPromoUI();">
                 <option value="">— Select —</option>
               </select>
             </div>
@@ -10479,6 +10491,7 @@
       let activeProjId = "ts9",
         activeCurr = "USD",
         activePlan = "std",
+        christmasBulkTier = 0,
         showOvr = false,
         lastCalc = null;
       let saves = [],
@@ -12466,6 +12479,7 @@
         renderPriceListRef();
         renderROITimeline();
         renderInventory();
+        updateChristmasPromoUI();
         lastCalc = null;
         $("resultCard").classList.remove("visible");
         $("actionBtns").style.display = "none";
@@ -12907,12 +12921,12 @@
           };
         }
         if (projectId === "ts9" && ["X1", "X2", "X3", "X5"].includes(type)) {
-          if (floor != null && Number(floor) >= 20) {
+          if (floor != null && parseInt(floor, 10) >= 20) {
             return {
               types: ["X1", "X2", "X3", "X5"],
-              label: "New Layout (20–38F) · 15% + $3,000 + Free TV/Fridge/Washer",
+              label: "Christmas Special + New Layout (20–38F) · 15% + $4,000 Off + Free TV/Fridge/Washer",
               discPct: 15,
-              extraFlatDiscount: 3000,
+              extraFlatDiscount: 4000,
             };
           }
           return {
@@ -13111,6 +13125,55 @@
         calcROI();
         calcMort();
       }
+      function isChristmasProj(projectId) {
+        return ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(projectId);
+      }
+      function isChristmasBulkEligible(projectId, type, floor = null) {
+        if (!isChristmasProj(projectId)) return false;
+        const t = String(type || "").toUpperCase();
+        if (projectId === "ts11" && /^S[1235]?$/.test(t)) return false;
+        if (projectId === "ts9" && /^X/.test(t) && floor != null && parseInt(floor, 10) >= 20) return false;
+        return true;
+      }
+      function updateChristmasPromoUI() {
+        const bar = $("christmasPromoBar");
+        if (!bar) return;
+        if (!isChristmasProj(activeProjId)) {
+          bar.classList.remove("visible");
+          return;
+        }
+        bar.classList.add("visible");
+        const type = $("unitType")?.value || "";
+        const flVal = $("floor")?.value;
+        const floor = flVal ? parseInt(flVal, 10) : null;
+        const t = type.toUpperCase();
+        const noteEl = $("christmasBulkNote");
+        const btns = document.querySelectorAll("#christmasBulkBtns [data-xmas-tier]");
+        btns.forEach((b) => {
+          const tr = parseInt(b.dataset.xmasTier, 10) || 0;
+          b.classList.toggle("active", tr === christmasBulkTier);
+        });
+        if (!noteEl) return;
+        if (activeProjId === "ts11" && /^S[1235]?$/.test(t)) {
+          noteEl.textContent = "Note: TS11 Type S is excluded from the 3-unit (+3%) and 5-unit (+5%) Christmas bulk promotion.";
+          noteEl.style.display = "block";
+        } else if (activeProjId === "ts9" && /^X/.test(t) && floor != null && floor >= 20) {
+          noteEl.textContent = "TS9 Type X (20F+): Extra $1,000 Off Christmas discount applied ($4,000 total rebate; excluded from 3/5-unit bulk %).";
+          noteEl.style.display = "block";
+        } else if (christmasBulkTier > 0) {
+          noteEl.textContent = `Christmas Bulk Active: Extra +${christmasBulkTier}% discount applied on top of unit pricing.`;
+          noteEl.style.display = "block";
+        } else {
+          noteEl.style.display = "none";
+        }
+      }
+      function setChristmasBulkTier(tier) {
+        christmasBulkTier = Number(tier) || 0;
+        updateChristmasPromoUI();
+        if ($("resultCard")?.classList.contains("visible") || lastCalc || ($("unitType")?.value && $("floor")?.value)) {
+          calculate();
+        }
+      }
       function updatePromoBanner(type, floor = null) {
         const promo = getPromo(type, floor),
           banner = $("promoBanner");
@@ -13133,6 +13196,7 @@
         $("actionBtns").style.display = "none";
         $("docStrip").style.display = "none";
         updatePromoBanner(type, $("floor")?.value ? parseInt($("floor").value, 10) : null);
+        updateChristmasPromoUI();
       }
       function selectPlan(k, el) {
         activePlan = k;
@@ -13197,7 +13261,8 @@
       }
 
       // ── COMPUTE ──
-      function computeCalc(type, floor, discMode, plan, overrides, projectId = null) {
+      function computeCalc(type, floor, discMode, plan, overrides = {}, projectId = null) {
+        overrides = overrides || {};
         const targetProjId = projectId || activeProjId;
         const p = PROJECTS[targetProjId] || proj(),
           tablePx = getEffectiveUnitPrice(targetProjId, type, floor) || p.prices?.[type]?.[floor];
@@ -13236,13 +13301,19 @@
               ? promo.discPct || p.discounts.promo
               : p.discounts.standard;
           }
+          const bulkPct = isChristmasBulkEligible(targetProjId, type, floor) ? christmasBulkTier : 0;
+          const totalPct = discPct + bulkPct;
           const extraFlat = promo?.extraFlatDiscount || 0;
-          discAmt = (orig * discPct) / 100 + extraFlat;
-          discLabel = extraFlat > 0 ? `${discPct}% + $${extraFlat.toLocaleString()}` : `${discPct}%`;
+          discPct = totalPct;
+          discAmt = (orig * totalPct) / 100 + extraFlat;
+          const bulkTag = bulkPct > 0 ? ` + ${bulkPct}% Christmas` : "";
+          discLabel = `${promo ? (promo.discPct || p.discounts.promo) : discPct - bulkPct}%${bulkTag}${extraFlat > 0 ? ` + $${extraFlat.toLocaleString()}` : ""}`;
         } else {
           discPct = parseFloat(discMode);
+          const bulkPct = isChristmasBulkEligible(targetProjId, type, floor) ? christmasBulkTier : 0;
+          discPct += bulkPct;
           discAmt = (orig * discPct) / 100;
-          discLabel = `${discPct}%`;
+          discLabel = bulkPct > 0 ? `${discPct - bulkPct}% + ${bulkPct}% Christmas` : `${discPct}%`;
         }
         const net = Math.max(0, orig - (discAmt || 0));
         let bk = 1000,
@@ -16401,6 +16472,7 @@ tr:nth-child(even) td{background:#faf8f4}
         buildPlanPills();
         buildCompareSelects();
         buildCurrencyPills();
+        updateChristmasPromoUI();
         updSliders();
         updMortSliders();
         const today = new Date();

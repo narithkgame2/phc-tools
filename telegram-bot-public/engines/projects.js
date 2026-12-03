@@ -26,22 +26,29 @@ const PRICE_LIST_FILES = {
   ts7: [
     'time-square-7/price-lists/2026-10-21_TS7_Duplex_Developer_PriceList.jpg',
     'time-square-7/price-lists/2026-10-21_TS7_Duplex_Payment_Plan.jpg',
+    'time-square-christmas-promo.jpg',
   ],
   ts8: [
     'time-square-8/price-lists/2026-11-20_TS8_Standard_Duplex_PriceList.jpg',
     'time-square-8/price-lists/2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg',
     'time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg',
+    'time-square-christmas-promo.jpg',
   ],
   ts9: [
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
+    'time-square-christmas-promo.jpg',
   ],
-  ts10: ['time-square-10/layouts/Crystal_Floorplan.webp'],
+  ts10: [
+    'time-square-10/layouts/Crystal_Floorplan.webp',
+    'time-square-christmas-promo.jpg',
+  ],
   ts11: [
     'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
     'time-square-11/price-lists/Special_Layout_Price_List.jpg',
+    'time-square-christmas-promo.jpg',
   ],
   mvt2: ['mekong-view-2/price-lists/Sales_Table_All_Towers.jpg'],
   mvt6: ['mekong-view-6/price-lists/Sales_Table_All_Towers.jpg'],
@@ -369,6 +376,48 @@ function createProjectEngine(opts = {}) {
     return { path: outPath, fileName, project: rendered.project, unit: rendered.unit, calc: rendered.calc };
   }
 
+  function getChristmasPromoInfo(slug, unit) {
+    const key = String(slug || '').toLowerCase();
+    if (!['ts7', 'ts8', 'ts9', 'ts10', 'ts11'].includes(key)) return null;
+    if (!unit) {
+      if (key === 'ts9') {
+        return {
+          projEN: 'Christmas Special: Buy 3 units extra 3% off · Buy 5 units extra 5% off (excl. Type X 20F+) · Type X (20F+) extra $1,000 off',
+          projJP: 'クリスマス特典：3戸購入でさらに3%割引・5戸でさらに5%割引（20階以上のType X除く）· Type X（20階以上）はさらに$1,000割引',
+        };
+      }
+      if (key === 'ts11') {
+        return {
+          projEN: 'Christmas Special: Buy 3 units extra 3% off · Buy 5 units extra 5% off (excl. S Type)',
+          projJP: 'クリスマス特典：3戸購入でさらに3%割引・5戸購入でさらに5%割引（Sタイプ除く）',
+        };
+      }
+      return {
+        projEN: 'Christmas Special: Buy 3 units extra 3% off · Buy 5 units extra 5% off',
+        projJP: 'クリスマス特典：3戸購入でさらに3%割引・5戸購入でさらに5%割引',
+      };
+    }
+    const col = String(unit.column || String(unit.unitCode || '').replace(/[0-9]/g, '')).toUpperCase();
+    const fl = parseInt(unit.floor, 10) || 0;
+    if (key === 'ts11' && /^S[1235]?$/.test(col)) {
+      return { eligibleBulk: false, typeXExtra: 0, noteEN: '', noteJP: '' };
+    }
+    if (key === 'ts9' && /^X/.test(col) && fl >= 20) {
+      return {
+        eligibleBulk: false,
+        typeXExtra: 1000,
+        noteEN: 'Christmas Special: Extra $1,000 Off (TS9 Type X 20F+)',
+        noteJP: 'クリスマス特典：20階以上 Type X さらに$1,000割引',
+      };
+    }
+    return {
+      eligibleBulk: true,
+      typeXExtra: 0,
+      noteEN: 'Christmas Special: Buy 3 extra 3% off · Buy 5 extra 5% off',
+      noteJP: 'クリスマス特典：3戸購入でさらに3%割引・5戸でさらに5%割引',
+    };
+  }
+
   return {
     SLUG_TO_ID,
     loadProject,
@@ -380,6 +429,7 @@ function createProjectEngine(opts = {}) {
     getUnitLayoutPhoto,
     getAnchorUnits,
     filterExploreUnits,
+    getChristmasPromoInfo,
     renderQuotationHtml,
     generateQuotationPdf: (slug, unitCode, options) => generateQuotationFile('pdf', slug, unitCode, options),
     generateQuotationImage: (slug, unitCode, options) => generateQuotationFile('image', slug, unitCode, options),
