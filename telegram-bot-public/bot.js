@@ -267,7 +267,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
 
   const PROJECTS = {
-    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $81,315 Net ($1,251 / sqm)', campaign: '12% + $3,000 duplex promo · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
     ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 40 Months @ 1%/mo\nHandover: 50% on completion (0% interest)' },
     ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off, Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 38 Months @ 1%/mo\nHandover: 52% on completion (0% interest)' },
     ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%): Within 14 days\nInstallments: 36 Months @ 1%/mo\nHandover: 54% on completion (0% interest)' },
@@ -282,7 +282,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       ? '<b>開発プロジェクト一覧</b>\n\n▫️ <i>デベロッパー直接販売物件（無金利分割プラン対応）</i>\n\n詳細・現在の販売状況を見るプロジェクトをお選びください。'
       : '<b>DEVELOPER PROJECTS</b>\n\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh and Sihanoukville.</i>\n\nSelect a project below to see live sheet availability and pricing.';
     const inline_keyboard = [
-      [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'pj:view:ts7' }],
+      [{ text: 'Time Square 7 (TK) · From $78.5k', callback_data: 'pj:view:ts7' }],
       [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'pj:view:ts8' }],
       [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'pj:view:ts9' }],
       [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'pj:view:ts10' }],
@@ -306,6 +306,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       if (stats.maxDiscount > 0) cParts.push(isJP ? '最大' + stats.maxDiscount + '%割引' : 'Up to ' + stats.maxDiscount + '% discount');
       const maxReb = slug === 'ts9' ? Math.max(4000, Number(stats.maxRebate || 0)) : Number(stats.maxRebate || 0);
       if (maxReb > 0) cParts.push(isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate');
+      if (slug === 'ts7') cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k / 41B1 $79.5k / 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k, 41B1 $79.5k, 41E1 $79.5k');
       if (slug === 'ts8') cParts.push(isJP ? '特別価格住戸: 37D $84k / 37Q $100k / 46M $103k / 43G $130k' : 'Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k');
       const xmas = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(slug) : null;
       if (xmas) cParts.push(isJP ? xmas.projJP : xmas.projEN);

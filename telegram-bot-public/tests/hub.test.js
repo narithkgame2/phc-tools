@@ -473,6 +473,18 @@ async function t(name, fn) {
     const keepSpecial = mockProjects.findUnit('ts8', '46M', { unitCode: '46M', listPrice: 129476, netPrice: 113528, status: 'Reserved' });
     assert.strictEqual(keepSpecial.calc.netPrice, 103000, 'special offer price stays protected over stale sheet price');
     assert.strictEqual(keepSpecial.unit.status, 'Reserved', 'sheet Reserved/Sold status still syncs');
+
+    // 10. Time Square 7 Special Final Prices (40C2 $78.5k, 41B1 $79.5k, 41E1 $79.5k) + campaign captions across TS7/TS8/TS9
+    const ts7Sheets = mockProjects.getPriceListPhotos('ts7');
+    assert.ok(ts7Sheets.some((p) => /2026-12-03_TS7_1BR_Duplex_Special_Offer\.jpg/.test(p)));
+    const ts7Cap = mockProjects.getSheetCaption(ts7Sheets[0], 'en', 'TIME SQUARE 7', 0, ts7Sheets.length);
+    assert.ok(/TIME SQUARE 7 · 1BR DUPLEX/.test(ts7Cap) && /40C2:<\/b> \$78,500/.test(ts7Cap) && /41E1:<\/b> \$79,500/.test(ts7Cap));
+    const u40c2 = mockProjects.findUnit('ts7', '40C2');
+    const u41b1 = mockProjects.findUnit('ts7', '41B1');
+    const u41e1 = mockProjects.findUnit('ts7', '41E1');
+    assert.ok(u40c2 && u40c2.calc.listPrice === 98437 && u40c2.calc.netPrice === 78500 && u40c2.calc.discountPercent === 20.25);
+    assert.ok(u41b1 && u41b1.calc.listPrice === 99750 && u41b1.calc.netPrice === 79500 && u41b1.calc.discountPercent === 20.3);
+    assert.ok(u41e1 && u41e1.calc.listPrice === 99750 && u41e1.calc.netPrice === 79500 && u41e1.calc.discountPercent === 20.3);
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round(passed / total * 100)}%)`);

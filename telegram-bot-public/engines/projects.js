@@ -24,6 +24,7 @@ const HERO_FILES = {
 
 const PRICE_LIST_FILES = {
   ts7: [
+    'time-square-7/price-lists/2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg',
     'time-square-7/price-lists/2026-10-21_TS7_Duplex_Developer_PriceList.jpg',
     'time-square-7/price-lists/2026-10-21_TS7_Duplex_Payment_Plan.jpg',
     'time-square-christmas-promo.jpg',
@@ -240,10 +241,34 @@ function createProjectEngine(opts = {}) {
     const base = path.basename(String(filePath || ''));
     const sheetCounter = total > 1 ? ` (${idx + 1}/${total})` : '';
 
+    if (base === '2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 7 · 1BR デュプレックス特別価格</b>\n\n<blockquote>📍 トゥールコーク（Toul Kork）, プノンペン</blockquote>\n\n<b>住戸詳細（Special Final Prices）</b>\n\n▫️ <b>タイプ：</b> 1ベッドルーム デュプレックス\n▫️ <b>総面積：</b> 65 sqm\n▫️ <b>Unit 40C2：</b> $78,500\n▫️ <b>Unit 41B1：</b> $79,500\n▫️ <b>Unit 41E1：</b> $79,500\n\nタイムスクエア7の開放的な1LDKデュプレックスを限定最終価格でご検討いただける貴重な機会です。`
+        : `<b>TIME SQUARE 7 · 1BR DUPLEX</b>\n\n<blockquote>📍 Toul Kork, Phnom Penh · From $78,500</blockquote>\n\n<b>UNIT DETAILS</b>\n\n▫️ <b>Unit Type:</b> 1 Bedroom Duplex\n▫️ <b>Size:</b> 65 sqm\n▫️ <b>40C2:</b> $78,500\n▫️ <b>41B1:</b> $79,500\n▫️ <b>41E1:</b> $79,500\n\nSpecial Final Prices. A rare opportunity to secure a spacious 1 Bedroom duplex at Time Square 7 with exclusive final pricing. Limited units available.`;
+    }
+
     if (base === '2026-12-03_TS8_Special_Unit_Offer.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 8 · 最終特別オファー</b>\n\n<blockquote>タイムスクエア8の厳選クラシック＆デュプレックス住戸を対象とした限定特別最終価格です。</blockquote>\n\n<b>特別価格住戸（最終販売価格）</b>\n\n▫️ <b>Unit 37D（60㎡）：</b> $84,000\n▫️ <b>Unit 37Q（73㎡）：</b> $100,000\n▫️ <b>Unit 46M（79㎡）：</b> $103,000\n▫️ <b>Unit 43G（104㎡）：</b> $130,000\n\nタイムスクエア8のお好みの住戸を特別条件でご検討いただける貴重な機会です。`
+        ? `<b>TIME SQUARE 8 · 最終特別オファー</b>\n\n<blockquote>タイムスクエア8の厳選クラシック＆デュプレックス住戸を対象とした限定特別最終価格です。</blockquote>\n\n<b>特別価格住戸（最終販売価格）</b>\n\n▫️ <b>Unit 37D（60 sqm）：</b> $84,000\n▫️ <b>Unit 37Q（73 sqm）：</b> $100,000\n▫️ <b>Unit 46M（79 sqm）：</b> $103,000\n▫️ <b>Unit 43G（104 sqm）：</b> $130,000\n\nタイムスクエア8のお好みの住戸を特別条件でご検討いただける貴重な機会です。`
         : `<b>TIME SQUARE 8 · FINAL SPECIAL OFFER</b>\n\n<blockquote>Take advantage of these exclusive final offer prices on selected Classic and Duplex units at Time Square 8!</blockquote>\n\n<b>SPECIAL UNIT PRICES</b>\n\n▫️ <b>Unit 37D:</b> $84,000\n▫️ <b>Unit 37Q:</b> $100,000\n▫️ <b>Unit 46M:</b> $103,000\n▫️ <b>Unit 43G:</b> $130,000\n\nA great opportunity to secure your preferred unit at an exceptional price in Time Square 8.`;
+    }
+
+    if (base === '2026-11-20_TS8_Special_Discount_Flyer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 8 · デュプレックス特別キャンペーン</b>\n\n<blockquote>📍 トゥールトンポン（Toul Tompoung）, プノンペン</blockquote>\n\n▫️ <b>スタンダード デュプレックス（1/2/3LDK）：</b> 10%OFF ＋ $3,000割引\n▫️ <b>プレミアム デュプレックス 1LDK（85 sqm）：</b> 10%OFF ＋ $5,000割引\n▫️ <b>お支払いプラン：</b> 無金利40ヶ月分割対応`
+        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1%/mo (0% interest)`;
+    }
+
+    if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · $50,058〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+    }
+
+    if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階以上：</b> 15%OFF ＋ $4,000割引（クリスマス+$1,000含む）＋ 家電特典付き\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F+:</b> 15% OFF + $4,000 Rebate (incl. Christmas $1,000 extra) + Free Appliances\n▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
     }
 
     if (base === 'time-square-christmas-promo.jpg') {
@@ -254,13 +279,13 @@ function createProjectEngine(opts = {}) {
 
     if (base === '2026-12-03_TS11_Last_Units_Type_BC.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE B &amp; C）</b>\n\n<blockquote>BKK3エリア最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 32B2（50㎡）：</b> $74,808 → $67,327\n▫️ <b>Unit 34B2（50㎡）：</b> $76,320 → $68,688\n▫️ <b>Unit 37C5（45㎡）：</b> $71,940 → $64,746`
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE B &amp; C）</b>\n\n<blockquote>BKK3エリア最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 32B2（50 sqm）：</b> $74,808 → $67,327\n▫️ <b>Unit 34B2（50 sqm）：</b> $76,320 → $68,688\n▫️ <b>Unit 37C5（45 sqm）：</b> $71,940 → $64,746`
         : `<b>TIME SQUARE 11 · LAST UNITS (TYPE B &amp; C)</b>\n\n<blockquote>Selected final units in BKK3 with 10% developer discount</blockquote>\n\n▫️ <b>Unit 32B2 (50 sqm):</b> $74,808 → $67,327\n▫️ <b>Unit 34B2 (50 sqm):</b> $76,320 → $68,688\n▫️ <b>Unit 37C5 (45 sqm):</b> $71,940 → $64,746`;
     }
 
     if (base === '2026-12-03_TS11_Last_Units_Type_S.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>人気の30㎡コンパクト1LDK最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 29S3（30㎡）：</b> $48,666 → $43,799\n▫️ <b>Unit 24S1（30㎡）：</b> $45,980 → $41,382\n▫️ <b>Unit 13S3（30㎡）：</b> $43,294 → $38,965`
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>人気の30 sqmコンパクト1LDK最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 29S3（30 sqm）：</b> $48,666 → $43,799\n▫️ <b>Unit 24S1（30 sqm）：</b> $45,980 → $41,382\n▫️ <b>Unit 13S3（30 sqm）：</b> $43,294 → $38,965`
         : `<b>TIME SQUARE 11 · LAST UNIT TYPE S</b>\n\n<blockquote>Selected compact 30 sqm 1 Bedroom units with 10% developer discount</blockquote>\n\n▫️ <b>Unit 29S3 (30 sqm):</b> $48,666 → $43,799\n▫️ <b>Unit 24S1 (30 sqm):</b> $45,980 → $41,382\n▫️ <b>Unit 13S3 (30 sqm):</b> $43,294 → $38,965`;
     }
 

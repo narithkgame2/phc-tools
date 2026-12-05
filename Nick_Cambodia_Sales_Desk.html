@@ -10185,6 +10185,9 @@
         mapLaunch(["F","G","H","T","U","V"], dpx100);
         mapLaunch(["B","C","D","E"], dpx130);
         mapLaunch(["A","I","Z"], dpx160);
+        ts7.defaultStatus["40C2"] = "available";
+        ts7.defaultStatus["41B1"] = "available";
+        ts7.defaultStatus["41E1"] = "available";
       })();
 
       // Populate TS8 historical launch matrix (8-35F Standard & 40-45F Duplex) as Sold for the ALL view
@@ -12921,6 +12924,11 @@
         });
       }
       const SPECIAL_UNIT_OFFERS = {
+        ts7: {
+          "40C2": { finalPrice: 78500, listPrice: 98437, label: "Special Final Offer · $78,500 Net ($19,937 / 20.25% Off)" },
+          "41B1": { finalPrice: 79500, listPrice: 99750, label: "Special Final Offer · $79,500 Net ($20,250 / 20.3% Off)" },
+          "41E1": { finalPrice: 79500, listPrice: 99750, label: "Special Final Offer · $79,500 Net ($20,250 / 20.3% Off)" },
+        },
         ts8: {
           "37D": { finalPrice: 84000, label: "Final Special Offer · $84,000 Net" },
           "37Q": { finalPrice: 100000, label: "Final Special Offer · $100,000 Net" },

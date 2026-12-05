@@ -6,7 +6,7 @@
     "sourceDocument": "phc-website/Property Listing/Time Square 7/Price List/2026-10-21_TS7_Duplex_Developer_PriceList.jpg",
     "priceListDate": "2026-10-21",
     "verifiedBy": "Nick / PHC Team",
-    "lastUpdated": "2026-10-21"
+    "lastUpdated": "2026-12-03"
   },
   "location": {
     "district": "Toul Kork",
@@ -51,6 +51,33 @@
       ],
       "ts9TypeX20FPlusExtraRebateUsd": 1000,
       "limitedTime": true
+    },
+    "specialUnitsOffer": {
+      "title": "Time Square 7 | 1BR Duplex Special Final Prices",
+      "flyer": "time-square-7/price-lists/2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg",
+      "units": {
+        "40C2": {
+          "finalPriceUsd": 78500,
+          "listPriceUsd": 98437,
+          "totalDiscountUsd": 19937,
+          "totalDiscountPercent": 20.25,
+          "grossAreaSqm": 65
+        },
+        "41B1": {
+          "finalPriceUsd": 79500,
+          "listPriceUsd": 99750,
+          "totalDiscountUsd": 20250,
+          "totalDiscountPercent": 20.3,
+          "grossAreaSqm": 65
+        },
+        "41E1": {
+          "finalPriceUsd": 79500,
+          "listPriceUsd": 99750,
+          "totalDiscountUsd": 20250,
+          "totalDiscountPercent": 20.3,
+          "grossAreaSqm": 65
+        }
+      }
     }
   },
   "unitTypes": [
@@ -353,9 +380,13 @@
           "orientation": "Inner Courtyard Atrium",
           "grossAreaSqm": 65,
           "listPrice": 98437,
-          "netPrice": 83625,
-          "pricePerSqmNet": 1287,
-          "status": "available"
+          "netPrice": 78500,
+          "pricePerSqmNet": 1208,
+          "status": "available",
+          "cashRebateUsd": 0,
+          "discountPercent": 20.25,
+          "specialUnitOffer": true,
+          "planNote": "Special Final Offer: $78,500 Net ($19,937 / 20.25% total discount vs $98,437 list price)"
         },
         {
           "unitCode": "40D1",
@@ -423,9 +454,13 @@
           "orientation": "Outer City View",
           "grossAreaSqm": 65,
           "listPrice": 99750,
-          "netPrice": 84780,
-          "pricePerSqmNet": 1304,
-          "status": "available"
+          "netPrice": 79500,
+          "pricePerSqmNet": 1223,
+          "status": "available",
+          "cashRebateUsd": 0,
+          "discountPercent": 20.3,
+          "specialUnitOffer": true,
+          "planNote": "Special Final Offer: $79,500 Net ($20,250 / 20.3% total discount vs $99,750 list price)"
         },
         {
           "unitCode": "41B2",
@@ -507,9 +542,13 @@
           "orientation": "Outer City View",
           "grossAreaSqm": 65,
           "listPrice": 99750,
-          "netPrice": 84780,
-          "pricePerSqmNet": 1304,
-          "status": "available"
+          "netPrice": 79500,
+          "pricePerSqmNet": 1223,
+          "status": "available",
+          "cashRebateUsd": 0,
+          "discountPercent": 20.3,
+          "specialUnitOffer": true,
+          "planNote": "Special Final Offer: $79,500 Net ($20,250 / 20.3% total discount vs $99,750 list price)"
         },
         {
           "unitCode": "41E2",

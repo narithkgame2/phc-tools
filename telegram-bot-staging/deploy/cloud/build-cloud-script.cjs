@@ -1372,7 +1372,7 @@ function getProjectsMenu(lang) {
     '<b>DEVELOPER PROJECTS</b>\\n\\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh & Sihanoukville.</i>\\n\\nSelect a development below to view pricing and payment terms:';
 
   const inline_keyboard = [
-    [{ text: 'Time Square 7 (TK) · From $81k', callback_data: 'menu_ts7' }],
+    [{ text: 'Time Square 7 (TK) · From $78.5k', callback_data: 'menu_ts7' }],
     [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'ts8_menu_main' }],
     [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
     [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
@@ -1395,8 +1395,8 @@ function getProjectOverviewCard(slug, lang) {
       title: 'TIME SQUARE 7 · TOUL KORK',
       loc: 'Toul Kork, Phnom Penh',
       handover: 'Q4 2027',
-      price: 'From $81,315 Net ($1,251 / sqm)',
-      campaign: '12% + $3,000 duplex promo · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
+      price: 'From $78,500 Net ($1,208 / sqm)',
+      campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%',
       plan: '▫️ Booking: $1,000\\n▫️ SPA (10%): Within 14 days\\n▫️ Installments: 36 Months @ 1%/mo\\n▫️ Handover: 54% on completion (0% interest)'
     },
     ts8: {
@@ -1462,6 +1462,9 @@ function getProjectOverviewCard(slug, lang) {
     if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
     const maxReb = slug === 'ts9' ? Math.max(4000, Number(sheetStats.maxRebate || 0)) : Number(sheetStats.maxRebate || 0);
     if (maxReb > 0) cParts.push((isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate'));
+    if (slug === 'ts7') {
+      cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k');
+    }
     if (slug === 'ts8') {
       cParts.push(isJP ? '特別価格住戸: 37D $84k · 37Q $100k · 46M $103k · 43G $130k' : 'Special Units: 37D $84k · 37Q $100k · 46M $103k · 43G $130k');
     }
