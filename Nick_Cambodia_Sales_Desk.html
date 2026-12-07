@@ -12488,6 +12488,8 @@
         });
       }
       function switchProj(id) {
+        // a new project opens on its own usual plan (TS10 20% SPA, the other Time Square projects 10%)
+        if (id !== activeProjId && (activePlan === "ts_10" || activePlan === "ts_20")) activePlan = tsDefaultPlan(id);
         activeProjId = id;
         try { localStorage.setItem("phc_recent_project", id); } catch(e) {}
         buildProjTabs();
@@ -12634,6 +12636,10 @@
         }
       }
       let tsBookingAmt = 1000;
+      // All Time Square projects share one plan (Nick, 7 Dec 2026): booking $500 or $1,000, SPA 10% or 20%,
+      // 1% a month for 35 or 45 months, and the remaining balance in the final month. TS10 opens on 20% SPA.
+      const TS_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35 };
+      const tsDefaultPlan = (id) => (id === "ts10" ? "ts_20" : "ts_10");
       function setTsBookingAmt(amt) {
         tsBookingAmt = Number(amt) || 1000;
         if ($("cBooking")) $("cBooking").value = tsBookingAmt;
@@ -12645,21 +12651,21 @@
       function buildPlanPills() {
         const c = $("planPills");
         c.innerHTML = "";
-        const isTs35 = ["ts7", "ts8", "ts11"].includes(activeProjId);
+        const isTs35 = !!TS_MONTHS[activeProjId], tsMo = TS_MONTHS[activeProjId] || 35;
         let plans = [
           ["std", "Standard Plan", "20% SPA · 45% (45 mos) · 35% Handover"],
           ["custom", "Custom Plan", "Set custom down payment & instalments"],
         ];
         if (isTs35) {
           plans = [
-            ["ts_10", "Option 1: 10% Down Payment", "Booking $500–$1,000 · 10% SPA · 35 mos (35%) · 55% Final Month"],
-            ["ts_20", "Option 2: 20% Down Payment", "Booking $500–$1,000 · 20% SPA · 35 mos (35%) · 45% Final Month"],
+            ["ts_10", "Option 1: 10% Down Payment", `Booking $500 or $1,000 · 10% SPA · ${tsMo} mos (${tsMo}%) · ${90 - tsMo}% Final Month`],
+            ["ts_20", "Option 2: 20% Down Payment", `Booking $500 or $1,000 · 20% SPA · ${tsMo} mos (${tsMo}%) · ${80 - tsMo}% Final Month`],
             ["custom", "Custom Plan", "Set custom booking ($500–$1,000), down payment & instalments"],
           ];
-          if (!["ts_10", "ts_20", "custom"].includes(activePlan)) activePlan = "ts_10";
+          if (!["ts_10", "ts_20", "custom"].includes(activePlan)) activePlan = tsDefaultPlan(activeProjId);
           if ($("cSPA") && activePlan !== "custom") $("cSPA").value = activePlan === "ts_20" ? 20 : 10;
-          if ($("cMonths") && activePlan !== "custom") $("cMonths").value = 35;
-          if ($("cHO") && activePlan !== "custom") $("cHO").value = activePlan === "ts_20" ? 45 : 55;
+          if ($("cMonths") && activePlan !== "custom") $("cMonths").value = tsMo;
+          if ($("cHO") && activePlan !== "custom") $("cHO").value = (activePlan === "ts_20" ? 80 : 90) - tsMo;
         } else if (activeProjId === "mvt2" || activeProjId === "mvt6") {
           plans = [
             ["mvt_1pct", "Option 1: 1% / Month", "10% SPA · 24 mos @ 1%/mo (24%) · 66% HO · 5% Disc"],
@@ -12670,9 +12676,6 @@
           if (activePlan === "std" || !["mvt_1pct", "mvt_opt1", "mvt_opt2", "custom"].includes(activePlan)) activePlan = "mvt_1pct";
         } else {
           if (["mvt_opt1", "mvt_1pct", "mvt_opt2", "ts_10", "ts_20"].includes(activePlan)) activePlan = "std";
-          // Plans settled by Nick 7 Dec 2026: TS9 10% SPA, TS10 20% SPA, both 45 months, balance in the final month
-          if (activeProjId === "ts9") plans[0] = ["std", "Standard Plan", "Booking $1,000 · 10% SPA · 45 mos (45%) · 45% Final Month"];
-          if (activeProjId === "ts10") plans[0] = ["std", "Standard Plan", "Booking $1,000 · 20% SPA · 45 mos (45%) · 35% Final Month"];
         }
         const bkBar = $("tsBookingBar");
         if (bkBar) bkBar.style.display = (isTs35 && activePlan !== "custom") ? "flex" : "none";
@@ -13284,11 +13287,11 @@
         el.classList.add("active");
         $("customPlanFields").style.display = k === "custom" ? "block" : "none";
         const bkBar = $("tsBookingBar");
-        if (bkBar) bkBar.style.display = (["ts7", "ts8", "ts11"].includes(activeProjId) && k !== "custom") ? "flex" : "none";
-        if (["ts7", "ts8", "ts11"].includes(activeProjId) && (k === "ts_10" || k === "ts_20")) {
+        if (bkBar) bkBar.style.display = (TS_MONTHS[activeProjId] && k !== "custom") ? "flex" : "none";
+        if (TS_MONTHS[activeProjId] && (k === "ts_10" || k === "ts_20")) {
           if ($("cSPA")) $("cSPA").value = k === "ts_20" ? 20 : 10;
-          if ($("cMonths")) $("cMonths").value = 35;
-          if ($("cHO")) $("cHO").value = k === "ts_20" ? 45 : 55;
+          if ($("cMonths")) $("cMonths").value = TS_MONTHS[activeProjId];
+          if ($("cHO")) $("cHO").value = (k === "ts_20" ? 80 : 90) - TS_MONTHS[activeProjId];
         }
         if (activeProjId === "mvt2" || activeProjId === "mvt6") {
           const sel = $("discOvr");
@@ -13419,25 +13422,15 @@
           hoPct = parseFloat($("cHO").value) || 35;
           moPct = 100 - spaPct - hoPct;
           months = parseInt($("cMonths").value) || 45;
-        } else if (plan === "ts_10" || (["ts7", "ts8", "ts11"].includes(targetProjId) && plan === "std")) {
+        } else if (TS_MONTHS[targetProjId] && (plan === "ts_10" || plan === "ts_20" || plan === "std")) {
+          // Time Square (Nick, 7 Dec 2026): booking $500 or $1,000, SPA 10% or 20%, 1% a month, remaining balance in the final month.
+          // "std" is kept for deals saved before this change: TS10 used 20% SPA, the others 10%.
+          const tsSpa = plan === "ts_20" || (plan === "std" && targetProjId === "ts10") ? 20 : 10;
           bk = tsBookingAmt || 1000;
-          spaPct = 10;
-          months = 35;
-          moPct = 35;
-          hoPct = 55;
-        } else if (plan === "ts_20") {
-          bk = tsBookingAmt || 1000;
-          spaPct = 20;
-          months = 35;
-          moPct = 35;
-          hoPct = 45;
-        } else if (targetProjId === "ts9" && plan === "std") {
-          // TS9 Gatsby plan settled by Nick 7 Dec 2026: 10% SPA, 45 months at 1%, 45% in the final month
-          bk = 1000;
-          spaPct = 10;
-          months = 45;
-          moPct = 45;
-          hoPct = 45;
+          spaPct = tsSpa;
+          months = TS_MONTHS[targetProjId];
+          moPct = months;
+          hoPct = 100 - tsSpa - months;
         } else if (plan === "mvt_1pct" || ((targetProjId === "mvt2" || targetProjId === "mvt6") && plan === "std")) {
           bk = 1000;
           spaPct = 10;
@@ -13570,8 +13563,9 @@
           {
             icon: uiIcon("document", "ui-icon sm"),
             label: activePlan === "mvt_opt2" ? "Pay Off (100%)" : `SPA Down Payment (${formatPct(r.spaPct)})`,
-            sub: `Less booking · Net ${fUSD(r.spaNet)}`,
-            amt: r.spaTotal,
+            // the amount due at signing, so the four lines add up to the price (Nick, 7 Dec 2026)
+            sub: `${formatPct(r.spaPct)} is ${fUSD(r.spaTotal)}, less the booking`,
+            amt: r.spaNet,
           },
         ];
         if (activePlan !== "mvt_opt2") {

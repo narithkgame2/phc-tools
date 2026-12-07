@@ -292,8 +292,13 @@ async function t(name, fn) {
 
     sent.length = 0;
     await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
-    const q = sent.find((s) => /UNIT QUOTATION/.test(s.body.text || ''));
-    assert.ok(q && /Total Schedule: \$72,000/.test(q.body.text));
+    // Settled plan (Nick, 7 Dec 2026): TS9 offers 10% or 20% SPA, 45 months at 1%, remaining balance in the final month
+    const q = sent.find((s) => /PAYMENT SCHEDULE/.test(s.body.text || ''));
+    assert.ok(q && /Total \$72,000/.test(q.body.text), 'schedule shows the total');
+    const qt = q.body.text.replace(/<[^>]+>/g, '');
+    assert.ok(/10% SPA plan[\s\S]*Booking: \$1,000[\s\S]*SPA \(10% less booking\): \$6,200[\s\S]*45 × \$720 \/ mo \(\$32,400\)[\s\S]*Remaining Balance \(45%, final month\): \$32,400/.test(qt), '10% plan adds up');
+    assert.ok(/20% SPA plan[\s\S]*SPA \(20% less booking\): \$13,400[\s\S]*Remaining Balance \(35%, final month\): \$25,200/.test(qt), '20% plan adds up');
+    assert.ok(/\$500 or \$1,000/.test(qt) && !/Handover/i.test(qt), 'booking choice shown, no Handover wording');
   });
 
   await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {

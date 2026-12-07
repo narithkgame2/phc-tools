@@ -128,6 +128,21 @@ Object.entries(require('./config/kh-review.cjs').msgs).forEach(([k, v]) => {
   MSG[k].kh = v;
 });
 const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+// Payment plans (Nick, 7 Dec 2026). Every Time Square project: booking $500 or $1,000, SPA 10% or 20%, 1% a month
+// (35 or 45 months), then the remaining balance in the final month. Mekong View: 10% SPA, 24 months, 66% remaining.
+// Same maths as the VIP desk, and every schedule adds up to the price exactly.
+const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
+const isTimeSquare = (slug) => /^ts(7|8|9|10|11)$/.test(slug);
+const defaultSpa = (slug) => (slug === 'ts10' ? 20 : 10);
+const spaOptions = (slug) => (isTimeSquare(slug) ? (slug === 'ts10' ? [20, 10] : [10, 20]) : [10]);
+function paymentPlan(slug, net, spaPct, booking) {
+  const months = PLAN_MONTHS[slug] || 35;
+  const price = Math.max(0, Math.round(Number(net) || 0));
+  const bk = Math.min(booking || 1000, price);
+  const spaTotal = Math.round((price * spaPct) / 100);
+  const instTotal = Math.round((price * months) / 100);
+  return { months, spaPct, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: Math.round(instTotal / months), instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+}
 
 const nk = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // Sizes: Nick's Sheet has a Net size and a Gross size column (a post often states both). The card shows what is known, labelled,
@@ -267,11 +282,11 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
 
   const PROJECTS = {
-    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 to $1,000\nSPA (10%, less booking): Within 14 days\nInstallments: 35 Months @ 1%/mo\nFinal Payment: 55% in the month after the last installment (0% interest)\nOption: 20% SPA, then 45% final payment' },
-    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 to $1,000\nSPA (10%, less booking): Within 14 days\nInstallments: 35 Months @ 1%/mo\nFinal Payment: 55% in the month after the last installment (0% interest)\nOption: 20% SPA, then 45% final payment' },
-    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off, Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (10%, less booking): Within 14 days\nInstallments: 45 Months @ 1%/mo\nFinal Payment: 45% in the month after the last installment (0% interest)' },
-    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $1,000\nSPA (20%, less booking): Within 14 days\nInstallments: 45 Months @ 1%/mo\nFinal Payment: 35% in the month after the last installment (0% interest)' },
-    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)', plan: 'Booking: $500 to $1,000\nSPA (10%, less booking): Within 14 days\nInstallments: 35 Months @ 1%/mo\nFinal Payment: 55% in the month after the last installment (0% interest)\nOption: 20% SPA, then 45% final payment' },
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off, Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $500 or $1,000\nSPA: 20% or 10% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 35% (or 45% with 10% SPA) in the final month' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
     mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
     mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
   };
@@ -420,23 +435,18 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
     const projMeta = PROJECTS[uObj.slug] || PROJECTS[unit.slug];
     const projTitle = ((projMeta && projMeta.title.split(' · ')[0]) || uObj.tabName || unit.tabName || '').replace(/\s*\(.*\)/, '').toUpperCase();
-    const sched = calc.schedule || {};
-    const booking = Math.min(sched.bookingDeposit || 1000, calc.netPrice || 1000);
-    const downPct = sched.downPaymentPercent || 10;
-    const spaAmt = Math.round((calc.netPrice || 0) * (downPct / 100));
-    // Shown at signing: the SPA percentage less the booking already paid, so the card adds up to the price (Nick, 7 Dec 2026)
-    const spaDue = Math.max(0, spaAmt - booking);
-    const moPct = sched.monthlyPercent || 1;
-    const moCount = sched.durationMonths || 36;
-    const moAmt = Math.round((calc.netPrice || 0) * (moPct / 100));
-    const handoverAmt = Math.max(0, (calc.netPrice || 0) - spaAmt - moAmt * moCount);
-    const hoPct = Math.max(0, 100 - downPct - moPct * moCount);
+    const cardSlug = uObj.slug || unit.slug;
+    const pp = paymentPlan(cardSlug, calc.netPrice || uObj.netPrice, defaultSpa(cardSlug));
+    const otherSpa = spaOptions(cardSlug).find((x) => x !== pp.spaPct);
+    const optLine = otherSpa
+      ? '\n▫️ ' + (isJP ? 'SPA ' + otherSpa + '%の場合: 残金 ' + (100 - otherSpa - pp.months) + '%' : 'With ' + otherSpa + '% SPA: ' + (100 - otherSpa - pp.months) + '% remaining')
+      : '';
     const feeBlock = (uObj.slug === 'mvt2' || uObj.slug === 'mvt6')
       ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
       : '';
     const xmasUnit = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(uObj.slug, uObj) : null;
     const xmasRow = xmasUnit && (isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
-      ? '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + R.esc(isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
+      ? '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + R.esc(String(isJP ? xmasUnit.noteJP : xmasUnit.noteEN).replace(/^(クリスマス特典[：:]|Christmas Special:)\s*/, ''))
       : '';
     const text = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(uObj.unitCode) + soldBadge + '</b>\n\n'
       + '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n'
@@ -448,10 +458,16 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
       + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + xmasRow + '\n\n'
       + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
-      + '▫️ Booking: ' + fmtUsd(booking) + '\n'
-      + '▫️ SPA (' + downPct + '% less booking): ' + fmtUsd(spaDue) + '\n'
-      + '▫️ Installments: ' + fmtUsd(moAmt) + ' / mo (' + moCount + ' Months)\n'
-      + '▫️ Final Payment (' + hoPct + '%): ' + fmtUsd(handoverAmt) + '</blockquote>' + feeBlock;
+      + (isJP
+        ? '▫️ 予約金: ' + fmtUsd(pp.booking) + (isTimeSquare(cardSlug) ? '（または$500）' : '') + '\n'
+          + '▫️ SPA（' + pp.spaPct + '%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n'
+          + '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + '（' + pp.months + 'か月）\n'
+          + '▫️ 残金（' + pp.remPct + '%・最終月）: ' + fmtUsd(pp.remaining)
+        : '▫️ Booking: ' + fmtUsd(pp.booking) + (isTimeSquare(cardSlug) ? ' (or $500)' : '') + '\n'
+          + '▫️ SPA (' + pp.spaPct + '% less booking): ' + fmtUsd(pp.spaDue) + '\n'
+          + '▫️ Installments: ' + fmtUsd(pp.monthly) + ' / mo (' + pp.months + ' Months)\n'
+          + '▫️ Remaining Balance (' + pp.remPct + '%, final month): ' + fmtUsd(pp.remaining))
+      + optLine + '</blockquote>' + feeBlock;
     const shortProj = (uObj.slug || 'project').toUpperCase();
     const kb = [
       [
@@ -473,37 +489,35 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const layoutPhoto = projEngine.getUnitLayoutPhoto(uObj.slug, uObj);
     return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto };
   }
-  const PROJECT_MONTHS = { ts7: 36, ts8: 40, ts9: 38, ts10: 36, ts11: 38, mvt2: 24, mvt6: 24 };
+  // The text payment schedule: every SPA option of the project, the same numbers as the VIP desk.
+  // Sent for the qt: button (the REAKH style text quotation), and instead of the PDF if the PDF cannot be made.
   function buildUnitQuotationCard(unit, lang) {
     const isJP = lang === 'jp';
     const net = Math.round(Number(unit.netPrice || unit.listPrice || 0));
-    const booking = Math.min(1000, net);
-    const spaTotal = Math.round(net * 0.10);
-    const spaBalance = Math.max(0, spaTotal - booking);
-    const months = PROJECT_MONTHS[unit.slug] || 36;
-    const monthly = Math.round(net * 0.01);
-    const instTotal = monthly * months;
-    const handover = Math.max(0, net - booking - spaBalance - instTotal);
-    const handoverPct = net > 0 ? Math.round((handover / net) * 100) : 0;
     const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
     const areaStr = [unit.gross > 0 ? unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross') : '', unit.net > 0 ? unit.net + ' sqm ' + (isJP ? '専有面積' : 'net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
-    const text = isJP
-      ? '<b>物件お見積り・支払いスケジュール</b>\n'
-        + '<b>' + R.esc(projTitle) + ' · ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
-        + '▫️ <b>割引後価格 (Net):</b> ' + fmtUsd(net) + '\n'
-        + '▫️ <b>① 予約金 (Booking):</b> ' + fmtUsd(booking) + '\n'
-        + '▫️ <b>② SPA頭金残額 (10%合計から予約金差引):</b> ' + fmtUsd(spaBalance) + '\n'
-        + '▫️ <b>③ 建設中分割 (' + months + 'か月 × 1%):</b> 月々 ' + fmtUsd(monthly) + ' (計 ' + fmtUsd(instTotal) + ')\n'
-        + '▫️ <b>④ 引き渡し時残金 (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
-        + '<blockquote>合計：' + fmtUsd(booking + spaBalance + instTotal + handover) + '（無金利分割プラン・銀行審査不要）</blockquote>'
-      : '<b>UNIT QUOTATION &amp; PAYMENT SCHEDULE</b>\n'
-        + '<b>' + R.esc(projTitle) + ' · Unit ' + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n\n'
-        + '▫️ <b>Net Price:</b> ' + fmtUsd(net) + '\n'
-        + '▫️ <b>① Booking Deposit:</b> ' + fmtUsd(booking) + '\n'
-        + '▫️ <b>② SPA Down Payment Balance (10% less deposit):</b> ' + fmtUsd(spaBalance) + '\n'
-        + '▫️ <b>③ Monthly Installments (' + months + ' mos @ 1%):</b> ' + fmtUsd(monthly) + '/mo (' + fmtUsd(instTotal) + ')\n'
-        + '▫️ <b>④ Handover Balance (' + handoverPct + '%):</b> ' + fmtUsd(handover) + '\n\n'
-        + '<blockquote>Total Schedule: ' + fmtUsd(booking + spaBalance + instTotal + handover) + ' (0% developer financing)</blockquote>';
+    const ts = isTimeSquare(unit.slug);
+    const blocks = spaOptions(unit.slug).map((spa) => {
+      const p = paymentPlan(unit.slug, net, spa);
+      return isJP
+        ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n'
+          + '① 予約金: ' + fmtUsd(p.booking) + '\n'
+          + '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\n'
+          + '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\n'
+          + '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
+        : '<blockquote><b>' + spa + '% SPA plan</b>\n'
+          + '① Booking: ' + fmtUsd(p.booking) + '\n'
+          + '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\n'
+          + '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\n'
+          + '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
+    }).join('\n');
+    const foot = isJP
+      ? (ts ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
+      : (ts ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
+    const text = (isJP ? '<b>お支払いスケジュール</b>\n' : '<b>PAYMENT SCHEDULE</b>\n')
+      + '<b>' + R.esc(projTitle) + ' · ' + (isJP ? '' : 'Unit ') + R.esc(unit.unitCode) + '</b> (' + R.esc(areaStr) + ')\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\n\n'
+      + blocks + '\n<i>' + foot + '</i>';
     const kb = [
       [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
       [{ text: isJP ? '物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],

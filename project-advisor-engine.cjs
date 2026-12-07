@@ -462,7 +462,7 @@ function formatProposalCard(analysis) {
     `▫️ Booking: $${booking}\n` +
     `▫️ SPA (${downPaymentPercent}% less booking): $${downPaymentDue}\n` +
     `▫️ Installments: $${monthly} / mo (${duration} Months)\n` +
-    `▫️ Final Payment (${handoverPercent}%): $${handoverBalance}</blockquote>` +
+    `▫️ Remaining Balance (${handoverPercent}%, final month): $${handoverBalance}</blockquote>` +
     feeSection
   );
 }

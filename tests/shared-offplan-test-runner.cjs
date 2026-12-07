@@ -310,13 +310,13 @@ function runTestSuite(engine) {
         const calc = engine.calculatePaymentPlan(project, unit, { roundingRule: "round_whole" });
         const card = engine.formatProposalCard({ project, calculation: calc, bestUnit: unit });
         const s = calc.schedule;
-        const sum = money(card, "Booking") + money(card, "SPA") + s.monthlyInstallment * s.durationMonths + money(card, "Final Payment");
+        const sum = money(card, "Booking") + money(card, "SPA") + s.monthlyInstallment * s.durationMonths + money(card, "Remaining Balance");
         assert.ok(Math.abs(sum - calc.netPrice) <= 1, `${pid} ${unit.unitCode}: card adds up to ${sum}, price is ${calc.netPrice}`);
       }
     });
 
     // Test 19: Settled plans (7 Dec 2026) and wording
-    runTest("Settled plans: TS7/8/11 10%+35mo+55%, TS9 10%+45mo+45%, TS10 20%+45mo+35%, labelled Final Payment", () => {
+    runTest("Settled plans: TS7/8/11 10%+35mo+55%, TS9 10%+45mo+45%, TS10 20%+45mo+35%, labelled Remaining Balance", () => {
       const expected = {
         "time-square-7": [10, 35, 55], "time-square-8": [10, 35, 55], "time-square-11": [10, 35, 55],
         "time-square-9": [10, 45, 45], "time-square-10": [20, 45, 35],
@@ -328,7 +328,7 @@ function runTestSuite(engine) {
         const calc = engine.calculatePaymentPlan(project, unit);
         assert.deepStrictEqual([calc.schedule.downPaymentPercent, calc.schedule.durationMonths, calc.schedule.handoverPercent], [down, months, last], pid);
         const card = engine.formatProposalCard({ project, calculation: calc, bestUnit: unit });
-        assert.ok(card.includes("Final Payment"), `${pid}: last line must say Final Payment`);
+        assert.ok(card.includes("Remaining Balance"), `${pid}: last line must say Remaining Balance`);
         assert.strictEqual(/Handover (Payment )?\(/.test(card), false, `${pid}: must not call the last payment Handover`);
         assert.ok(card.includes("less booking"), `${pid}: SPA line must be net of the booking`);
       }

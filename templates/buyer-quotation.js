@@ -149,7 +149,7 @@
     // (Nick, 7 Dec 2026). Mekong View keeps its own plan.
     const row4Title = isMvt
       ? (isJa ? `引渡時残金 (${formatPct(handoverPct)})` : `Handover (${formatPct(handoverPct)})`)
-      : (isJa ? `最終残金 (${formatPct(handoverPct)})` : `Final Payment (${formatPct(handoverPct)})`);
+      : (isJa ? `残金 (${formatPct(handoverPct)}・最終月)` : `Remaining Balance (${formatPct(handoverPct)})`);
     const row4Sub = isMvt
       ? (isJa ? '物件完成・鍵の引渡時' : 'Upon key collection')
       : (isJa ? `最終分割払い（${durationMonths}回目）の翌月` : `Final month, after installment ${durationMonths}`);

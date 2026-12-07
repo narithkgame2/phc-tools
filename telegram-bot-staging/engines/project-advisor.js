@@ -485,7 +485,7 @@ function formatProposalCard(analysis) {
     `① Booking : $${booking}\n` +
     `② SPA (${downPaymentPercent}% less booking): $${downPaymentDue}\n` +
     `③ Installments (${monthlyTotalPercent}%): ${duration} months × $${monthly} / mo ($${totalInstallments})\n` +
-    `④ Final Payment (${handoverPercent}%): $${handoverBalance}\n` +
+    `④ Remaining Balance (${handoverPercent}%, final month): $${handoverBalance}\n` +
     `▫️ Total Purchase Price: $${netPrice} (0% Interest)\n` +
     feeSection +
     `\nLink to VIP-Desk:\n${vipUrl}`
