@@ -445,6 +445,45 @@ function createProjectEngine(opts = {}) {
     return { path: outPath, fileName, project: rendered.project, unit: rendered.unit, calc: rendered.calc };
   }
 
+  // The dated month by month schedule as a PDF, the same document as the VIP desk "Payment Schedule" (Nick, 7 Dec 2026)
+  async function generateScheduleFile(slug, unitCode, options = {}) {
+    const found = findUnit(slug, unitCode, options.hubMatch);
+    if (!found) throw new Error('Unit not found for schedule');
+    const tplPath = path.join(templatesDir, 'payment-schedule.js');
+    delete require.cache[require.resolve(tplPath)];
+    const PS = require(tplPath);
+    const key = String(slug || '').toLowerCase();
+    const isJa = options.lang === 'jp';
+    const u = found.unit;
+    const net = Number(found.calc && found.calc.netPrice) || Number(u.netPrice) || 0;
+    const months = Number(options.months) || (DEFAULT_SCHEDULES[key] && DEFAULT_SCHEDULES[key].durationMonths) || 35;
+    const schedule = PS.buildPaymentSchedule({ net, spaPct: options.spaPct || 10, months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
+    const beds = Number(u.beds) || 1;
+    const bedLbl = isJa ? beds + 'LDK' : beds + ' Bed';
+    const type = String(u.column || String(u.unitCode || '').replace(/^\d+/, '') || '').toUpperCase();
+    const gross = Number(u.grossAreaSqm || u.gross) || 0;
+    const fl = String(u.floorLabel || u.floor || '').trim();
+    const detail = [bedLbl, gross > 0 ? gross + ' sqm' : '', fl ? (isJa ? fl.replace(/F$/i, '') + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
+    const projName = ((found.project && found.project.name) || key.toUpperCase()).replace(/\s*\(.*\)/, '');
+    const html = PS.renderPaymentScheduleHtml({ lang: isJa ? 'ja' : 'en', projName, unitCode: u.unitCode, badge: bedLbl + ' · Type ' + type, detail, client: options.clientName, schedule });
+    const safeSlug = key.replace(/[^a-z0-9]/g, '').toUpperCase();
+    const safeUnit = String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const fileName = 'Payment_Schedule_' + safeSlug + '_' + safeUnit + '_SPA' + schedule.spaPct + '.pdf';
+    const outPath = path.join(tmpDir, fileName);
+    if (typeof opts.generatePdf === 'function') {
+      const res = await opts.generatePdf({ rendered: { html }, outPath, fileName, slug, unitCode, options });
+      return Object.assign({ schedule, projName }, res);
+    }
+    const htmlPath = outPath.replace(/\.pdf$/, '.html');
+    fs.writeFileSync(htmlPath, html, 'utf8');
+    await runChrome(['--headless', '--disable-gpu', '--no-sandbox', '--disable-crashpad', '--disable-features=Crashpad', '--crash-dumps-dir=/tmp', '--user-data-dir=/tmp/c_data_nick', '--no-pdf-header-footer', '--print-to-pdf=' + outPath, 'file://' + htmlPath]);
+    return { path: outPath, fileName, schedule, projName, unit: u };
+  }
+
+  function getChristmasPromoPhoto() {
+    return existingAsset('time-square-christmas-promo.jpg');
+  }
+
   function getChristmasPromoInfo(slug, unit) {
     const key = String(slug || '').toLowerCase();
     if (!['ts7', 'ts8', 'ts9', 'ts10', 'ts11'].includes(key)) return null;
@@ -500,6 +539,8 @@ function createProjectEngine(opts = {}) {
     getAnchorUnits,
     filterExploreUnits,
     getChristmasPromoInfo,
+    getChristmasPromoPhoto,
+    generateScheduleFile,
     renderQuotationHtml,
     generateQuotationPdf: (slug, unitCode, options) => generateQuotationFile('pdf', slug, unitCode, options),
     generateQuotationImage: (slug, unitCode, options) => generateQuotationFile('image', slug, unitCode, options),

@@ -255,7 +255,11 @@ async function t(name, fn) {
     const hub = {
       lookupUnit: async () => ({ ok: true, matches: [{ slug: 'ts9', tabName: 'TS9', unitCode: '5X1', floor: '5F', beds: '1', gross: 45, net: 35, listPrice: 80000, netPrice: 72000, status: 'Available' }] }),
     };
-    const bot = createBot({ api, store, flow, nickId: '353195979', hub });
+    // the schedule PDF is rendered by Chrome in real use; here the engine hands the HTML back instead
+    const pdfs = [];
+    const { createProjectEngine } = require('../engines/projects.js');
+    const schedEngine = createProjectEngine({ generatePdf: async ({ rendered, outPath, fileName }) => { pdfs.push(rendered.html); return { path: outPath, fileName }; } });
+    const bot = createBot({ api, store, flow, nickId: '353195979', hub, projects: schedEngine });
     const en = { id: 9201, first_name: 'Alex', language_code: 'en' };
     await bot.handleUpdate({ update_id: 50, message: { message_id: 1, chat: { id: 9201, type: 'private' }, from: en, text: '/start' } });
     await bot.handleUpdate({ update_id: 51, callback_query: { id: 'c0', from: en, data: 'l:en', message: { message_id: 1, chat: { id: 9201, type: 'private' } } } });
@@ -292,20 +296,22 @@ async function t(name, fn) {
 
     sent.length = 0;
     await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
-    // Settled plan (Nick, 7 Dec 2026): every schedule opens on 10% SPA, one button switches to 20%; 45 months at 1% for TS9
-    const q = sent.find((s) => /PAYMENT SCHEDULE/.test(s.body.text || ''));
-    assert.ok(q && /Total \$72,000/.test(q.body.text), 'schedule shows the total');
-    const qt = q.body.text.replace(/<[^>]+>/g, '');
-    assert.ok(/Booking: \$1,000[\s\S]*SPA \(10% less booking\): \$6,200[\s\S]*45 × \$720 \/ mo \(\$32,400\)[\s\S]*Remaining Balance \(45%, final month\): \$32,400/.test(qt), '10% plan adds up');
-    assert.ok(!/20% less booking/.test(qt), 'opens on the 10% plan only');
-    assert.ok(/\$500 or \$1,000/.test(qt) && !/Handover/i.test(qt), 'booking choice shown, no Handover wording');
-    assert.ok(/qt:ts9:5X1:20/.test(JSON.stringify(q.body.reply_markup)), 'button switches to the 20% plan');
+    // Payment Schedule = the dated VIP desk schedule as a PDF (Nick, 7 Dec 2026); opens on 10% SPA, one button for 20%
+    const q = sent.find((s) => s.method === 'sendDocument' && /Payment_Schedule_TS9_5X1_SPA10\.pdf/.test(s.body.document || ''));
+    assert.ok(q, 'schedule PDF sent');
+    const qt = q.body.caption.replace(/<[^>]+>/g, '');
+    assert.ok(/Booking: \$1,000 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)\n▫️ SPA \(10% - booking\): \$6,200 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)\n▫️ Installments: \$720 x 45 Months \(from [A-Z][a-z]+ \d{4}\)\n▫️ Final Payment \(45%\): \$32,400 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)/.test(qt), 'caption has the dated plan');
+    assert.ok(/Total \$72,000/.test(qt) && !/Handover/i.test(qt), 'total shown, no Handover wording');
+    const html = pdfs[0] || '';
+    assert.ok(/PAYMENT SCHEDULE/.test(html) && /Instalment 45\/45/.test(html) && /Remaining Balance \(45% · Final Month\)/.test(html) && /\$72,000\.00/.test(html), 'PDF has every row and the total');
+    assert.ok((html.match(/Instalment \d+\/45/g) || []).length === 45, '45 instalment rows');
+    assert.ok(/qt:ts9:5X1:20/.test(JSON.stringify(q.body.reply_markup)), 'button for the 20% schedule');
     sent.length = 0;
     await bot.handleUpdate({ update_id: 54, callback_query: { id: 'c2', from: en, data: 'qt:ts9:5X1:20', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
-    const q2 = sent.find((s) => s.method === 'editMessageText' && /PAYMENT SCHEDULE/.test(s.body.text || ''));
-    const qt2 = q2 && q2.body.text.replace(/<[^>]+>/g, '');
-    assert.ok(qt2 && /SPA \(20% less booking\): \$13,400[\s\S]*Remaining Balance \(35%, final month\): \$25,200[\s\S]*Total \$72,000/.test(qt2), '20% plan edits in place and adds up');
-    assert.ok(/qt:ts9:5X1:10/.test(JSON.stringify(q2.body.reply_markup)), 'button switches back to 10%');
+    const q2 = sent.find((s) => s.method === 'sendDocument' && /SPA20\.pdf/.test(s.body.document || ''));
+    const qt2 = q2 && q2.body.caption.replace(/<[^>]+>/g, '');
+    assert.ok(qt2 && /SPA \(20% - booking\): \$13,400[\s\S]*Final Payment \(35%\): \$25,200[\s\S]*Total \$72,000/.test(qt2), '20% schedule adds up');
+    assert.ok(/qt:ts9:5X1:10/.test(JSON.stringify(q2.body.reply_markup)), 'button back to 10%');
   });
 
   await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {
@@ -411,13 +417,16 @@ async function t(name, fn) {
     // 3. pj:pick:ts8:45AO -> sends Floorplan Layout Photo + Unit Overview card + clean 4-button client layout matching Nick_REAKH_Bot
     sent.length = 0;
     await bot.handleUpdate({ update_id: 63, callback_query: { id: 'c3', from: enClient, data: 'pj:pick:ts8:45AO', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const uc = sent.find((s) => s.method === 'sendPhoto' && /TIME SQUARE 8 · UNIT 45AO/.test(s.body.caption || ''));
-    assert.ok(uc && /1 Bed Type L,M,N,O,P\.jpg/.test(uc.body.photo), 'TS8 45AO receives exact layout photo');
+    const album = sent.find((s) => s.method === 'sendMediaGroup');
+    assert.ok(album && album.body.media.length === 2 && /1 Bed Type L,M,N,O,P\.jpg/.test(album.body.media[0].media) && /time-square-christmas-promo\.jpg/.test(album.body.media[1].media), 'layout photo and Christmas picture as one album');
+    const ucMsg = sent.find((s) => s.method === 'sendMessage' && /TIME SQUARE 8 · UNIT 45AO/.test(s.body.text || ''));
+    assert.ok(ucMsg && sent.indexOf(ucMsg) > sent.indexOf(album), 'card follows the album');
+    const uc = { body: { caption: ucMsg.body.text, reply_markup: ucMsg.body.reply_markup } };
     assert.ok(/Unit Overview:/.test(uc.body.caption) && /Title:.*Foreign Freehold Strata Title/.test(uc.body.caption));
     assert.ok(!/Yields and prices|future income/i.test(uc.body.caption), 'unit card must not carry ROI yield disclaimer');
     // Payment plan wording Nick set on 7 Dec 2026
     const ucTxt = uc.body.caption.replace(/<[^>]+>/g, '');
-    assert.ok(/Booking: \$1,000\n▫️ SPA \(10% - booking\): \$[\d,]+\n▫️ Installments: \$[\d,]+ x 35 Months\n▫️ Final Payment \(55%\): \$[\d,]+/.test(ucTxt), 'unit card payment plan uses Nick\'s wording');
+    assert.ok(/Booking: \$1,000\n▫️ SPA \(10% - booking\): \$[\d,.]+\n▫️ Installments: \$[\d,.]+ x 35 Months\n▫️ Final Payment \(55%\): \$[\d,.]+/.test(ucTxt), 'unit card payment plan uses Nick\'s wording');
     assert.ok(!/remaining|or \$500/i.test(ucTxt), 'unit card keeps the plan to four lines');
     const ucKb = JSON.stringify(uc.body.reply_markup);
     assert.ok(ucKb.includes('qtpdf:ts8:45AO') && ucKb.includes('Message Nick ↗'));

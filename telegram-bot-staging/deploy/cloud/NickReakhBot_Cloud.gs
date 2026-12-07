@@ -38,6 +38,288 @@ const FAQ_FILE_IDS = {
   }
 };
 
+// Unit layout photos and the Christmas promo, cached as Telegram file_ids of this bot (upload-layout-photos.cjs)
+const LAYOUT_FILE_IDS = {
+  "time-square-7/layouts/2026-10-21_TS7_1Bed_Duplex_Layout.jpg": "AgACAgUAAxkDAAIDomsWbYt0DoSZ1o0wtTPykDyybZf_AAI0FGsbG6S4VMK_Utbdm2PXAQADAgADeQADPQQ",
+  "time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg": "AgACAgUAAxkDAAIDo2sWbY3MF0K3MAHhAaSldhnLpJRwAAI1FGsbG6S4VKh1FzuXNvboAQADAgADeQADPQQ",
+  "time-square-7/hero/TS7_Main.jpg": "AgACAgUAAxkDAAIDpGsWbY8iR7QlptvF9TdOiOMSrsUGAAI2FGsbG6S4VF68Kikq0otQAQADAgADeQADPQQ",
+  "time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp": "AgACAgUAAxkDAAIDpWsWbZD5GahzlCzqtMPpFGErq_DBAAI3FGsbG6S4VBpSmlGM6JjQAQADAgADeQADPQQ",
+  "time-square-8/layouts/3 Bed Type A.jpg": "AgACAgUAAxkDAAIDpmsWbZLorEDKwQShdTuM15RU750-AAI4FGsbG6S4VHCgqNbb6wjKAQADAgADdwADPQQ",
+  "time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg": "AgACAgUAAxkDAAIDp2sWbZOb08m_Qp0Jn-ZH5RkD5JVhAAI5FGsbG6S4VH49X-I3Dvf_AQADAgADeQADPQQ",
+  "time-square-8/layouts/2 Bed Type B, C.jpg": "AgACAgUAAxkDAAIDqGsWbZX4XU-8R2yIKYeiAAF31exApgACOhRrGxukuFQ8QbNg4ofEJQEAAwIAA3cAAz0E",
+  "time-square-8/layouts/1 Bed Type D,E,F,G,H,I.jpg": "AgACAgUAAxkDAAIDqWsWbZZJdoLjRgyAcJwS9_cBkQz2AAI7FGsbG6S4VOPAycfyaGhOAQADAgADdwADPQQ",
+  "time-square-8/layouts/1 Bed Type K.jpg": "AgACAgUAAxkDAAIDqmsWbZeh0VZ80FPPzYOU7tINGfdZAAI8FGsbG6S4VGht0iXXDoeWAQADAgADdwADPQQ",
+  "time-square-8/layouts/1 Bed Type L,M,N,O,P.jpg": "AgACAgUAAxkDAAIDq2sWbZijZjdGNH5G1CsXP9sO8psnAAI9FGsbG6S4VO2tH-LFKubbAQADAgADdwADPQQ",
+  "time-square-8/layouts/2 Bed Type Q, R.jpg": "AgACAgUAAxkDAAIDrGsWbZoWtQQWW7oWOy4JEN3sPx6cAAI-FGsbG6S4VK-SGUVnIaH4AQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type A.webp": "AgACAgUAAxkDAAIDrWsWbZtgDcUy84J2nZin7X2dP2tQAAI_FGsbG6S4VPDE3eMLXXfjAQADAgADdwADPQQ",
+  "time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg": "AgACAgUAAxkDAAIDrmsWbZ50_kbsx5FXX27cShPGcvcBAAJAFGsbG6S4VMzO02hJm-LqAQADAgADeQADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type B.webp": "AgACAgUAAxkDAAIDr2sWbaH7TVODEDz3oo7Zj48Qlju6AAJBFGsbG6S4VFgJjX8CsIuCAQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type C.webp": "AgACAgUAAxkDAAIDsGsWbaMT4o1ZDxpSz0skZ1Dz0N4wAAJCFGsbG6S4VLW6IVzVzPcHAQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type DEFGHIJ.webp": "AgACAgUAAxkDAAIDsWsWbaVAHDvFi3kan4db-A2hmaksAAJDFGsbG6S4VH0MlCeYU_8QAQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type L.webp": "AgACAgUAAxkDAAIDsmsWbadTjGpXI8nYxtKJ6-uf3xIHAAJEFGsbG6S4VOTz-fm8lI0kAQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type MK.webp": "AgACAgUAAxkDAAIDs2sWbaiKe4hAhLzkZsgZwW0cvGHNAAJFFGsbG6S4VHm6LjaddvaHAQADAgADdwADPQQ",
+  "time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp": "AgACAgUAAxkDAAIDtGsWbarlRlFVUtWIuAABjjP0LCFo9AACRhRrGxukuFQUoKp3G5DskgEAAwIAA3cAAz0E",
+  "time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg": "AgACAgUAAxkDAAIDtWsWbazG_7uW-NQ54Ufsus2K3gJrAAJHFGsbG6S4VMNd-12i9wb9AQADAgADeQADPQQ",
+  "time-square-10/layouts/Crystal_Floorplan.webp": "AgACAgUAAxkDAAIDtmsWba2-VDrBcaXDJ4Woo06orMb7AAJIFGsbG6S4VIWn1cDOdfeHAQADAgADeQADPQQ",
+  "time-square-11/layouts/Type_A_2Bed_75sqm.jpg": "AgACAgUAAxkDAAIDt2sWba73_6aCcWgdlwIwk4peuN07AAJJFGsbG6S4VNHH1f2E5SMOAQADAgADdwADPQQ",
+  "time-square-11/layouts/Floor_Plate_New_Layout_S1_S5.jpg": "AgACAgUAAxkDAAIDuGsWbbA85EJtBFOcjL4ewPq8DDQCAAJKFGsbG6S4VEZoNJ-xXHQjAQADAgADeQADPQQ",
+  "time-square-11/layouts/Type_B_1Bed_50sqm.jpg": "AgACAgUAAxkDAAIDuWsWbbHoVxce7fV7CMmnIeW-xrYIAAJLFGsbG6S4VFGqQVbRb9sVAQADAgADdwADPQQ",
+  "time-square-11/layouts/Type_C_1Bed_45sqm.jpg": "AgACAgUAAxkDAAIDumsWbbQxzoS3mVUbFxlr7XXuN7IkAAJMFGsbG6S4VIfpbE3cCAH-AQADAgADdwADPQQ",
+  "time-square-11/layouts/Type_D_1Bed_38sqm.jpg": "AgACAgUAAxkDAAIDu2sWbbZ830wm6RRNwWIMomag4aUFAAJNFGsbG6S4VP3K_c1-IHo2AQADAgADdwADPQQ",
+  "time-square-11/layouts/S1_S3_30sqm.jpg": "AgACAgUAAxkDAAIDvGsWbbeytLMo82_nuwABcah9L_k-7QACThRrGxukuFRI2IhYBPXXaAEAAwIAA3kAAz0E",
+  "time-square-11/layouts/S2_S5_40sqm.jpg": "AgACAgUAAxkDAAIDvWsWbbh8NMd9_r6jeKDWJQU4QBowAAJPFGsbG6S4VOgnNKiOKzdcAQADAgADeQADPQQ",
+  "time-square-11/layouts/Floor_Plate_Directions.jpg": "AgACAgUAAxkDAAIDvmsWbbojPXG8Y99ZxtoQFfjUrqv3AAJQFGsbG6S4VDoJwnGItuqJAQADAgADeQADPQQ",
+  "mekong-view-2/layouts/MVT2_Sales_Table.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ",
+  "mekong-view-6/layouts/MVT6_Sales_Table.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ",
+  "time-square-christmas-promo.jpg": "AgACAgUAAxkDAAIDwWsWbb1waKFMc748LxW3f4HpvpRPAAJSFGsbG6S4VBb2P8R0S36MAQADAgADeQADPQQ"
+};
+const CLOUD_HERO_FILES = {
+  "ts7": "time-square-7/hero/TS7_Main.jpg",
+  "ts8": "time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg",
+  "ts9": "time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg",
+  "ts10": "time-square-10/layouts/Crystal_Floorplan.webp",
+  "ts11": "time-square-11/layouts/Floor_Plate_New_Layout_S1_S5.jpg",
+  "mvt2": "mekong-view-2/layouts/MVT2_Sales_Table.jpg",
+  "mvt6": "mekong-view-6/layouts/MVT6_Sales_Table.jpg"
+};
+const CLOUD_XMAS_PROMO = "time-square-christmas-promo.jpg";
+function cloudUnitType(unitCode, floor) {
+  var code = String(unitCode || '').trim().toUpperCase();
+  var fl = String(floor == null ? '' : floor).trim().toUpperCase();
+  if (fl && code.indexOf(fl) === 0 && code.length > fl.length) return code.slice(fl.length);
+  return code.replace(/^\d+/, '');
+}
+
+function cloudLayoutCandidates(slug, unitCode, floor) {
+  var key = String(slug || '').toLowerCase();
+  var col = cloudUnitType(unitCode, floor);
+  var fl = parseInt(floor, 10) || 0;
+  var hero = CLOUD_HERO_FILES[key] ? [CLOUD_HERO_FILES[key]] : [];
+  function one(p) { return [p].concat(hero); }
+  function inList(list) { return list.indexOf(col) !== -1; }
+  if (key === 'ts7') {
+    var c7 = ['time-square-7/layouts/2026-10-21_TS7_1Bed_Duplex_Layout.jpg'];
+    if (fl >= 40) c7.push('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp');
+    c7.push('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg');
+    return c7.concat(hero);
+  }
+  if (key === 'ts8') {
+    if (col === 'A') return one('time-square-8/layouts/3 Bed Type A.jpg');
+    if (inList(['B', 'C', 'B1', 'B2', 'C1', 'C2'])) return one('time-square-8/layouts/2 Bed Type B, C.jpg');
+    if (inList(['D', 'E', 'F', 'G', 'H', 'I'])) return one('time-square-8/layouts/1 Bed Type D,E,F,G,H,I.jpg');
+    if (col === 'K') return one('time-square-8/layouts/1 Bed Type K.jpg');
+    if (inList(['L', 'M', 'N', 'O', 'P'])) return one('time-square-8/layouts/1 Bed Type L,M,N,O,P.jpg');
+    if (inList(['Q', 'R'])) return one('time-square-8/layouts/2 Bed Type Q, R.jpg');
+    return hero;
+  }
+  if (key === 'ts9') {
+    if (col === 'A') return one('time-square-9/layouts/TS9 Unit Layout Type A.webp');
+    if (col === 'B') return one('time-square-9/layouts/TS9 Unit Layout Type B.webp');
+    if (col === 'C') return one('time-square-9/layouts/TS9 Unit Layout Type C.webp');
+    if (inList(['D', 'E', 'F', 'G', 'H', 'I', 'J'])) return one('time-square-9/layouts/TS9 Unit Layout Type DEFGHIJ.webp');
+    if (col === 'L') return one('time-square-9/layouts/TS9 Unit Layout Type L.webp');
+    if (inList(['M', 'K', 'M1', 'M2'])) return ['time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg', 'time-square-9/layouts/TS9 Unit Layout Type MK.webp'].concat(hero);
+    if (inList(['N', 'O', 'P', 'Q', 'R', 'S', 'T'])) return one('time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp');
+    if (/^X/.test(col)) return one('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg');
+    return hero;
+  }
+  if (key === 'ts11') {
+    if (/^A/.test(col)) return one('time-square-11/layouts/Type_A_2Bed_75sqm.jpg');
+    if (/^B/.test(col)) return one('time-square-11/layouts/Type_B_1Bed_50sqm.jpg');
+    if (/^C/.test(col)) return one('time-square-11/layouts/Type_C_1Bed_45sqm.jpg');
+    if (col === 'D') return one('time-square-11/layouts/Type_D_1Bed_38sqm.jpg');
+    if (col === 'S1' || col === 'S3') return one('time-square-11/layouts/S1_S3_30sqm.jpg');
+    if (col === 'S2' || col === 'S5') return one('time-square-11/layouts/S2_S5_40sqm.jpg');
+    return one('time-square-11/layouts/Floor_Plate_Directions.jpg');
+  }
+  return hero;
+}
+
+// ── VIP desk payment schedule (copied from phc-tools/templates/payment-schedule.js at build time) ──
+const PS_MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const PS_MON_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function psGroup(cents, withCents) {
+    var neg = cents < 0;
+    var c = Math.abs(cents);
+    var whole = String(Math.floor(c / 100));
+    var out = '';
+    while (whole.length > 3) { out = ',' + whole.slice(-3) + out; whole = whole.slice(0, -3); }
+    out = whole + out;
+    if (withCents) { var cc = String(c % 100); out += '.' + (cc.length < 2 ? '0' + cc : cc); }
+    return (neg ? '-$' : '$') + out;
+  }
+
+function psFmtUsd(n) {
+    return psGroup(Math.round((Number(n) || 0) * 100), true);
+  }
+
+function psFmtMoney(n) {
+    var cents = Math.round((Number(n) || 0) * 100);
+    return psGroup(cents, cents % 100 !== 0);
+  }
+
+function psEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+function psPct(p) {
+    var n = Number(p) || 0;
+    return (Math.round(n) === n ? String(n) : n.toFixed(1)) + '%';
+  }
+
+function psToday(offsetHours) {
+    var t = new Date(Date.now() + (offsetHours == null ? 7 : offsetHours) * 3600000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() };
+  }
+
+function psEndOfMonth(y, m) {
+    var t = new Date(Date.UTC(y, m + 1, 0));
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() };
+  }
+
+function psAddDays(ymd, days) {
+    var t = new Date(Date.UTC(ymd.y, ymd.m, ymd.d + days));
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() };
+  }
+
+function psDateLabel(ymd, lang, monthOnly) {
+    var isJa = lang === 'ja' || lang === 'jp';
+    if (isJa) return monthOnly ? ymd.y + '年' + (ymd.m + 1) + '月' : ymd.y + '年' + (ymd.m + 1) + '月' + ymd.d + '日';
+    return monthOnly ? PS_MONTHS_EN[ymd.m] + ' ' + ymd.y : PS_MON_EN[ymd.m] + ' ' + ymd.d + ', ' + ymd.y;
+  }
+
+function buildPaymentSchedule(o) {
+    var lang = o.lang || 'en';
+    var isJa = lang === 'ja' || lang === 'jp';
+    var total = Math.round((Number(o.net) || 0) * 100) / 100;
+    var spaPct = Number(o.spaPct) || 10;
+    var months = Number(o.months) || 35;
+    var bk = Math.min(Number(o.booking) || 1000, total);
+    var isMvt = o.slug === 'mvt2' || o.slug === 'mvt6';
+    var booking = o.bookingYmd || psToday(7);
+    var plus14 = psAddDays(booking, 14);
+    var monthEnd = psEndOfMonth(booking.y, booking.m);
+    var spa = (plus14.y > monthEnd.y || (plus14.y === monthEnd.y && (plus14.m > monthEnd.m || (plus14.m === monthEnd.m && plus14.d > monthEnd.d)))) ? monthEnd : plus14;
+    var spaNet = (total * spaPct) / 100 - bk;
+    var monthly = total / 100;
+    var remPct = 100 - spaPct - months;
+    var finalAmt = (total * remPct) / 100;
+    var rows = [];
+    rows.push({ num: 1, kind: 'booking', date: booking, monthOnly: false, stage: isJa ? '予約金' : 'Booking Fee', amount: bk });
+    rows.push({ num: 2, kind: 'spa', date: spa, monthOnly: false, stage: isJa ? 'SPA頭金 (' + psPct(spaPct) + ')' : 'SPA Down Payment (' + psPct(spaPct) + ')', amount: spaNet });
+    for (var i = 1; i <= months; i++) {
+      rows.push({
+        num: 2 + i,
+        kind: 'installment-' + i,
+        date: psEndOfMonth(spa.y, spa.m + i),
+        monthOnly: true,
+        stage: isJa ? '分割払い ' + i + '/' + months : 'Instalment ' + i + '/' + months + (isMvt ? ' (0% Int)' : ''),
+        amount: monthly
+      });
+    }
+    var finalDate = psEndOfMonth(spa.y, spa.m + months + 1);
+    rows.push({
+      num: rows.length + 1,
+      kind: 'final',
+      date: finalDate,
+      monthOnly: false,
+      stage: isJa ? '残金 (' + psPct(remPct) + (isMvt ? ')' : '・最終月)') : 'Remaining Balance (' + psPct(remPct) + (isMvt ? ')' : ' · Final Month)'),
+      amount: finalAmt
+    });
+    var cumul = 0;
+    for (var r = 0; r < rows.length; r++) {
+      cumul += rows[r].amount;
+      rows[r].cumulative = cumul;
+      rows[r].balance = Math.max(0, total - cumul);
+      rows[r].dateLabel = psDateLabel(rows[r].date, lang, rows[r].monthOnly);
+    }
+    return { total: total, spaPct: spaPct, months: months, booking: bk, bookingDate: booking, spaDate: spa, finalDate: finalDate, spaNet: spaNet, monthly: monthly, remPct: remPct, finalAmt: finalAmt, rows: rows };
+  }
+
+function psLogo() {
+    return '<svg width="40" height="40" viewBox="0 0 1250 1250" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><clipPath id="ps_lc"><circle cx="625" cy="625" r="612"/></clipPath></defs>' +
+      '<g clip-path="url(#ps_lc)"><rect width="1250" height="1250" fill="#073642"/></g>' +
+      '<g transform="translate(0 105)"><g fill="none" stroke="#86BE3F" stroke-width="38">' +
+      '<path d="M 362 652 A 315 315 0 1 1 925 582"/><path d="M 912 636 A 315 315 0 0 1 418 718"/>' +
+      '<path d="M 452 488 L 628 312 L 804 488"/><path d="M 480 505 L 480 648 L 362 648"/><path d="M 776 505 L 776 648 L 912 648"/></g>' +
+      '<g fill="#86BE3F"><path d="M 628 212 L 660 318 L 596 318 Z"/>' +
+      '<path d="M 404 520 Q 402 470 424 438 Q 440 470 452 488 L 470 505 L 418 540 Z"/>' +
+      '<path d="M 846 520 Q 848 470 826 438 Q 810 470 798 488 L 780 505 L 832 540 Z"/></g></g></svg>';
+  }
+
+function renderPaymentScheduleHtml(o) {
+    var lang = o.lang || 'en';
+    var isJa = lang === 'ja' || lang === 'jp';
+    var s = o.schedule;
+    var issue = psDateLabel(o.issueYmd || s.bookingDate, lang, false);
+    var navy = '#073642', gold = '#9E8052', tx2 = '#55686C', tx3 = '#8A9A9D';
+    var font = "'Plus Jakarta Sans','Noto Sans JP','Hiragino Sans',Arial,sans-serif";
+    var serif = "'Shippori Mincho','Noto Serif JP',Georgia,serif";
+    var client = o.client || (isJa ? 'お客様' : 'Valued Client');
+    var head = isJa
+      ? { agency: 'NICK | カンボジア不動産投資', sub: '買う前に、正しく比較しましょう', issue: '発行日', title: 'お支払いスケジュール', overview: '支払い計画書', total: 'ご購入総額', booking: '予約金 (Booking)', spa: '契約頭金 (SPA)', client: 'ご提案先', cols: ['#', '期日', '支払い項目', '金額 (USD)', '累計額', '残金'], tot: 'ご購入総額', foot: 'カンボジア不動産アドバイザー' }
+      : { agency: 'NICK | Cambodia Property Investment', sub: 'Compare with real numbers before you buy', issue: 'ISSUE DATE', title: 'PAYMENT SCHEDULE', overview: 'CLIENT PAYMENT OVERVIEW', total: 'TOTAL PURCHASE PRICE', booking: 'Booking', spa: 'SPA', client: 'Client', cols: ['#', 'DUE DATE', 'STAGE', 'AMOUNT', 'CUMULATIVE', 'BALANCE'], tot: 'TOTAL', foot: 'Cambodia Property Advisor' };
+    var th = 'background:' + navy + ';color:#ffffff;font-size:9px;letter-spacing:0.8px;font-weight:600;padding:7px 8px;';
+    var td = 'font-size:10px;padding:6px 8px;border-bottom:1px solid #E6E1D8;color:' + navy + ';';
+    var body = '';
+    for (var i = 0; i < s.rows.length; i++) {
+      var r = s.rows[i];
+      var last = r.kind === 'final';
+      body += '<tr>' +
+        '<td style="' + td + 'text-align:center;color:' + tx3 + ';">' + r.num + '</td>' +
+        '<td style="' + td + 'white-space:nowrap;">' + psEsc(r.dateLabel) + '</td>' +
+        '<td style="' + td + 'color:' + tx2 + ';' + (last ? 'font-weight:600;color:' + navy + ';' : '') + '">' + psEsc(r.stage) + '</td>' +
+        '<td style="' + td + 'text-align:right;' + (last ? 'font-weight:700;' : '') + '">' + psFmtUsd(r.amount) + '</td>' +
+        '<td style="' + td + 'text-align:right;">' + psFmtUsd(r.cumulative) + '</td>' +
+        '<td style="' + td + 'text-align:right;">' + psFmtUsd(r.balance) + '</td>' +
+        '</tr>';
+    }
+    var tot = 'background:' + navy + ';color:#ffffff;font-size:10px;font-weight:700;padding:8px;';
+    body += '<tr><td colspan="3" style="' + tot + '">' + head.tot + '</td>' +
+      '<td style="' + tot + 'text-align:right;color:#E3C98F;">' + psFmtUsd(s.total) + '</td>' +
+      '<td style="' + tot + 'text-align:right;">' + psFmtUsd(s.total) + '</td>' +
+      '<td style="' + tot + 'text-align:right;">$0.00</td></tr>';
+    var fonts = o.noWebFonts ? '' : '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">';
+    return '<!DOCTYPE html><html lang="' + (isJa ? 'ja' : 'en') + '"><head><meta charset="UTF-8">' + fonts +
+      '<style>@page{size:A4 portrait;margin:12mm 12mm 12mm;}*{box-sizing:border-box;}body{margin:0;font-family:' + font + ';color:' + navy + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}table{border-collapse:collapse;width:100%;}tr{page-break-inside:avoid;}thead{display:table-header-group;}</style>' +
+      '</head><body>' +
+      '<table style="border-bottom:2px solid ' + gold + ';margin-bottom:18px;"><tr>' +
+      '<td style="width:52px;padding:0 0 10px 0;vertical-align:middle;">' + (o.noLogo ? '' : psLogo()) + '</td>' +
+      '<td style="padding:0 0 10px 0;vertical-align:middle;"><div style="font-family:' + serif + ';font-size:16px;font-weight:700;">' + head.agency + '</div>' +
+      '<div style="font-size:9.5px;color:' + tx2 + ';margin-top:2px;">' + head.sub + '</div></td>' +
+      '<td style="padding:0 0 10px 0;text-align:right;vertical-align:top;"><div style="font-size:9px;font-weight:700;letter-spacing:1.5px;">' + head.issue + '</div>' +
+      '<div style="font-size:10.5px;color:' + tx3 + ';margin-top:4px;">' + psEsc(issue) + '</div></td>' +
+      '</tr></table>' +
+      '<div style="font-size:24px;letter-spacing:2px;font-weight:600;">' + head.title + '</div>' +
+      '<div style="font-size:9.5px;letter-spacing:2.5px;color:' + tx3 + ';margin:4px 0 14px;">' + psEsc(String(o.projName || '').toUpperCase()) + ' · ' + head.overview + '</div>' +
+      '<table style="background:#F3EFE8;border-left:4px solid ' + gold + ';margin-bottom:16px;"><tr>' +
+      '<td style="padding:12px 16px;vertical-align:top;">' +
+      '<div style="font-size:22px;color:' + gold + ';font-weight:600;">' + psEsc(o.unitCode) + '</div>' +
+      '<div style="margin:5px 0 4px;"><span style="display:inline-block;background:' + navy + ';color:#FAF8F5;font-size:10.5px;font-weight:700;letter-spacing:0.8px;padding:3px 10px;border-radius:20px;">' + psEsc(o.badge || '') + '</span></div>' +
+      '<div style="font-size:9.5px;color:' + tx2 + ';">' + psEsc(o.detail || '') + '<br>' + head.client + ': <b>' + psEsc(client) + '</b></div></td>' +
+      '<td style="padding:12px 16px;text-align:right;vertical-align:top;">' +
+      '<div style="font-size:18px;font-weight:700;">' + psFmtUsd(s.total) + '</div>' +
+      '<div style="font-size:8px;color:' + tx3 + ';letter-spacing:0.5px;">' + head.total + '</div>' +
+      '<div style="font-size:9px;color:' + tx3 + ';margin-top:5px;">' + head.booking + ': ' + psEsc(psDateLabel(s.bookingDate, lang, false)) + '</div>' +
+      '<div style="font-size:9px;color:' + tx3 + ';margin-top:2px;">' + head.spa + ': ' + psEsc(psDateLabel(s.spaDate, lang, false)) + '</div></td>' +
+      '</tr></table>' +
+      '<table><thead><tr>' +
+      '<th style="' + th + 'width:32px;text-align:center;">' + head.cols[0] + '</th>' +
+      '<th style="' + th + 'text-align:left;">' + head.cols[1] + '</th>' +
+      '<th style="' + th + 'text-align:left;">' + head.cols[2] + '</th>' +
+      '<th style="' + th + 'text-align:right;">' + head.cols[3] + '</th>' +
+      '<th style="' + th + 'text-align:right;">' + head.cols[4] + '</th>' +
+      '<th style="' + th + 'text-align:right;">' + head.cols[5] + '</th>' +
+      '</tr></thead><tbody>' + body + '</tbody></table>' +
+      '<div style="border-top:1px solid #E6E1D8;margin-top:28px;padding-top:18px;text-align:center;">' +
+      '<div style="color:' + gold + ';font-size:9px;">◆</div>' +
+      '<div style="font-family:' + serif + ';font-size:16px;font-weight:700;letter-spacing:3px;">NICK</div>' +
+      '<div style="font-size:9.5px;color:' + gold + ';letter-spacing:0.5px;margin-top:2px;">' + head.foot + '</div></div>' +
+      '</body></html>';
+  }
+
 let CURRENT_MSG_IS_MEDIA = false;
 
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
@@ -357,7 +639,12 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
         show_alert: false
       });
       const card = buildSheetUnitCard(updated, userLang, true);
-      editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+      if (CURRENT_MSG_IS_MEDIA && messageId) {
+        // The card is the caption of the unit photo: update the caption in place
+        sendTelegram('editMessageCaption', token, { chat_id: chatId, message_id: messageId, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
+      } else {
+        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+      }
     } else {
       sendTelegram('answerCallbackQuery', token, {
         callback_query_id: cbId,
@@ -506,16 +793,13 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 10% / 20% SPA switch on the payment schedule: edits the same message
+  // 10% / 20% SPA switch on the payment schedule: sends that version of the PDF
   if (dataStr.startsWith('qspa_')) {
     const qp = dataStr.replace('qspa_', '').split('_');
     const qSlug = (qp[1] || '').toLowerCase();
     const qUnit = qp.slice(2).join('_').toUpperCase();
     const qu = findSheetUnitInTab(qSlug, qUnit);
-    if (qu) {
-      const qCard = buildCloudUnitQuotationCard(qu, userLang, qp[0]);
-      editTelegram(chatId, messageId, token, qCard.text, qCard.reply_markup);
-    }
+    if (qu) sendCloudScheduleFile(chatId, qu, userLang, qp[0], token);
     return;
   }
 
@@ -524,16 +808,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const slug = (parts[0] || '').toLowerCase();
     const unitCode = parts.slice(1).join('_').toUpperCase();
     const u = findSheetUnitInTab(slug, unitCode);
-    if (u) {
-      const card = buildCloudUnitQuotationCard(u, userLang);
-      sendTelegram('sendMessage', token, {
-        chat_id: chatId,
-        text: card.text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: card.reply_markup
-      });
-    }
+    if (u) sendCloudScheduleFile(chatId, u, userLang, 10, token);
     return;
   }
 
@@ -872,8 +1147,8 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       const unitCode = rest.slice(idx + 1);
       const item = findSheetUnitInTab(slug, unitCode);
       if (item) {
-        const card = buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID));
-        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+        // A fresh card with its photos (an album or a photo cannot replace a text message in place)
+        sendSheetUnitCard(chatId, buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID)), token);
       }
     }
     return;
@@ -1565,13 +1840,12 @@ function getProjectUnitsBrowserCard(slug, lang) {
 const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
 function cloudPaymentPlan(slug, net, spaPct) {
   const months = PLAN_MONTHS[slug] || 35;
-  const price = Math.max(0, Math.round(Number(net) || 0));
+  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
   const bk = Math.min(1000, price);
-  const spaTotal = Math.round((price * spaPct) / 100);
-  // 1% a month, rounded to the dollar; the final payment absorbs the rounding so the lines add up to the price exactly
-  const monthly = Math.round(price / 100);
-  const instTotal = monthly * months;
-  return { months: months, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: monthly, instTotal: instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+  // Exact cents like the VIP desk schedule: SPA less booking, 1% a month, then the remaining percentage
+  const monthly = price / 100;
+  const remPct = 100 - spaPct - months;
+  return { months: months, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly: monthly, instTotal: monthly * months, remPct: remPct, remaining: Math.max(0, (price * remPct) / 100) };
 }
 
 // Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
@@ -1586,15 +1860,15 @@ function buildCloudUnitQuotationCard(u, lang, spaPick) {
   const p = cloudPaymentPlan(u.slug, net, spa);
   const block = isJP
     ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n' +
-      '① 予約金: ' + fmtUsd(p.booking) + '\n' +
-      '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\n' +
-      '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\n' +
-      '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
+      '① 予約金: ' + psFmtMoney(p.booking) + '\n' +
+      '② SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(p.spaDue) + '\n' +
+      '③ 分割払い: ' + p.months + 'か月 × 月々' + psFmtMoney(p.monthly) + '（計 ' + psFmtMoney(p.instTotal) + '）\n' +
+      '④ 残金（' + p.remPct + '%・最終月）: ' + psFmtMoney(p.remaining) + '</blockquote>'
     : '<blockquote><b>' + spa + '% SPA plan</b>\n' +
-      '① Booking: ' + fmtUsd(p.booking) + '\n' +
-      '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\n' +
-      '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\n' +
-      '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
+      '① Booking: ' + psFmtMoney(p.booking) + '\n' +
+      '② SPA (' + spa + '% less booking): ' + psFmtMoney(p.spaDue) + '\n' +
+      '③ Installments: ' + p.months + ' × ' + psFmtMoney(p.monthly) + ' / mo (' + psFmtMoney(p.instTotal) + ')\n' +
+      '④ Remaining Balance (' + p.remPct + '%, final month): ' + psFmtMoney(p.remaining) + '</blockquote>';
   const foot = isJP
     ? (isTs ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
     : (isTs ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
@@ -2784,7 +3058,7 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   const soldBadge = stLower.indexOf('sold') !== -1 ? (isJP ? ' (成約済み)' : ' (SOLD)') : (stLower.indexOf('reserv') !== -1 ? (isJP ? ' (商談中)' : ' (RESERVED)') : '');
   const beds = u.beds || 1;
   const layoutVal = isJP ? beds + 'LDK' : beds + ' Bed';
-  const typeCol = String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+  const typeCol = cloudUnitType(u.unitCode, u.floor);
   const rawFl = String(u.floor || 'TBD').trim();
   const floorVal = /^\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
   const areaParts = [];
@@ -2826,14 +3100,14 @@ function buildSheetUnitCard(u, lang, isAdmin) {
     '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\n\n' +
     '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n' +
     (isJP
-      ? '▫️ 予約金: ' + fmtUsd(pp.booking) + '\n' +
-        '▫️ SPA（10%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n' +
-        '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + ' × ' + pp.months + 'か月\n' +
-        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtUsd(pp.remaining)
-      : '▫️ Booking: ' + fmtUsd(pp.booking) + '\n' +
-        '▫️ SPA (10% - booking): ' + fmtUsd(pp.spaDue) + '\n' +
-        '▫️ Installments: ' + fmtUsd(pp.monthly) + ' x ' + pp.months + ' Months\n' +
-        '▫️ Final Payment (' + pp.remPct + '%): ' + fmtUsd(pp.remaining)) +
+      ? '▫️ 予約金: ' + psFmtMoney(pp.booking) + '\n' +
+        '▫️ SPA（10%・予約金差引）: ' + psFmtMoney(pp.spaDue) + '\n' +
+        '▫️ 分割払い: 月々' + psFmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\n' +
+        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + psFmtMoney(pp.remaining)
+      : '▫️ Booking: ' + psFmtMoney(pp.booking) + '\n' +
+        '▫️ SPA (10% - booking): ' + psFmtMoney(pp.spaDue) + '\n' +
+        '▫️ Installments: ' + psFmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\n' +
+        '▫️ Final Payment (' + pp.remPct + '%): ' + psFmtMoney(pp.remaining)) +
     '</blockquote>' + feeBlock;
 
   const c = cloudContact(isJP);
@@ -2855,7 +3129,96 @@ function buildSheetUnitCard(u, lang, isAdmin) {
       { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
     ]);
   }
-  return { text: text, reply_markup: { inline_keyboard: keyboard } };
+  return { text: text, reply_markup: { inline_keyboard: keyboard }, photos: cloudUnitPhotoIds(u, Boolean(xmasRow)) };
+}
+
+// Layout photo of the unit, plus the Christmas picture when the card mentions the offer
+function cloudUnitPhotoIds(u, withPromo) {
+  const ids = [];
+  const cands = cloudLayoutCandidates(u.slug, u.unitCode, u.floor);
+  for (let i = 0; i < cands.length; i++) {
+    if (LAYOUT_FILE_IDS[cands[i]]) { ids.push(LAYOUT_FILE_IDS[cands[i]]); break; }
+  }
+  const promo = LAYOUT_FILE_IDS[CLOUD_XMAS_PROMO];
+  if (withPromo && promo && ids.indexOf(promo) === -1) ids.push(promo);
+  return ids;
+}
+
+// Sends a unit card the way @Nick_Cambodia_Bot does: two photos go first as one album and the card follows
+// (an album cannot carry buttons); one photo carries the card as its caption; no photo sends plain text.
+function sendSheetUnitCard(chatId, card, token) {
+  const photos = card.photos || [];
+  const plainLen = String(card.text || '').replace(/<[^>]+>/g, '').length;
+  if (photos.length >= 2) {
+    const al = sendTelegram('sendMediaGroup', token, {
+      chat_id: chatId,
+      media: photos.map(function(id) { return { type: 'photo', media: id }; })
+    });
+    if (al && al.ok) {
+      return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+    }
+  }
+  if (photos.length >= 1 && plainLen <= 1000) {
+    const pr = sendTelegram('sendPhoto', token, { chat_id: chatId, photo: photos[0], caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
+    if (pr && pr.ok) return pr;
+  }
+  return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+}
+
+// Payment Schedule button: the dated VIP desk schedule as a PDF (Apps Script turns the HTML into the PDF).
+// The 20% (or 10%) button sends that version. If the PDF cannot be made, the text schedule is sent instead.
+function sendCloudScheduleFile(chatId, u, lang, spaPick, token) {
+  const isJP = lang === 'JP';
+  const isTs = cloudIsTimeSquare(u.slug);
+  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
+  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
+  const c = cloudContact(isJP);
+  const kb = [];
+  if (otherSpa) kb.push([{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
+  kb.push([{ text: c.text, url: c.url }]);
+  kb.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
+  try {
+    const psLang = isJP ? 'ja' : 'en';
+    const net = Math.round(Number(u.netPrice || u.listPrice || 0));
+    const sc = buildPaymentSchedule({ net: net, spaPct: spa, months: PLAN_MONTHS[u.slug] || 35, booking: 1000, slug: u.slug, lang: psLang });
+    const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName || String(u.slug || '').toUpperCase();
+    const beds = Number(u.beds) || 1;
+    const bedLbl = isJP ? beds + 'LDK' : beds + ' Bed';
+    const type = cloudUnitType(u.unitCode, u.floor);
+    const fl = String(u.floor || '').trim();
+    const detail = [bedLbl, u.gross > 0 ? u.gross + ' sqm' : '', fl ? (isJP ? fl + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
+    const html = renderPaymentScheduleHtml({ lang: psLang, projName: projName, unitCode: u.unitCode, badge: bedLbl + (type ? ' · Type ' + type : ''), detail: detail, schedule: sc, noLogo: true, noWebFonts: true });
+    const fileName = 'Payment_Schedule_' + String(u.slug || '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + spa + '.pdf';
+    const pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
+    const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
+    const D = function(ymd, monthOnly) { return psDateLabel(ymd, psLang, monthOnly); };
+    const head = '<b>' + escapeHtml(projName.toUpperCase()) + ' · UNIT ' + escapeHtml(u.unitCode) + '</b>\n';
+    const cap = isJP
+      ? head + '<b>お支払いスケジュール（SPA ' + spa + '%）</b>\n\n' +
+        '▫️ 予約金: ' + psFmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\n' +
+        '▫️ SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\n' +
+        '▫️ 分割払い: 月々' + psFmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\n' +
+        '▫️ 最終お支払い（' + sc.remPct + '%）: ' + psFmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\n\n' +
+        '<i>合計 ' + psFmtMoney(sc.total) + (isTs ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
+      : head + '<b>Payment Schedule (' + spa + '% SPA)</b>\n\n' +
+        '▫️ Booking: ' + psFmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\n' +
+        '▫️ SPA (' + spa + '% - booking): ' + psFmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\n' +
+        '▫️ Installments: ' + psFmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\n' +
+        '▫️ Final Payment (' + sc.remPct + '%): ' + psFmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\n\n' +
+        '<i>Total ' + psFmtMoney(sc.total) + (isTs ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
+    const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendDocument', {
+      method: 'post',
+      payload: { chat_id: String(chatId), caption: cap, parse_mode: 'HTML', reply_markup: JSON.stringify({ inline_keyboard: kb }), document: pdf },
+      muteHttpExceptions: true
+    });
+    const out = JSON.parse(res.getContentText());
+    if (!out.ok) throw new Error(out.description || 'sendDocument failed');
+    return out;
+  } catch (e) {
+    Logger.log('Payment schedule PDF failed: ' + e.toString());
+    const card = buildCloudUnitQuotationCard(u, lang, spa);
+    return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+  }
 }
 
 function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
@@ -2874,14 +3237,7 @@ function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
 
   const isAdmin = String(chatId) === String(NICK_CHAT_ID);
   if (matches.length === 1) {
-    const card = buildSheetUnitCard(matches[0], lang, isAdmin);
-    sendTelegram('sendMessage', token, {
-      chat_id: chatId,
-      text: card.text,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-      reply_markup: card.reply_markup
-    });
+    sendSheetUnitCard(chatId, buildSheetUnitCard(matches[0], lang, isAdmin), token);
     return true;
   }
 

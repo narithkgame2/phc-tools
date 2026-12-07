@@ -137,14 +137,19 @@ const isTimeSquare = (slug) => /^ts(7|8|9|10|11)$/.test(slug);
 const defaultSpa = () => 10;
 const spaOptions = (slug) => (isTimeSquare(slug) ? [10, 20] : [10]);
 function paymentPlan(slug, net, spaPct, booking) {
+  // The VIP desk maths, to the cent: SPA = price x SPA% less booking, 1% a month, the rest in the final month
   const months = PLAN_MONTHS[slug] || 35;
-  const price = Math.max(0, Math.round(Number(net) || 0));
+  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
   const bk = Math.min(booking || 1000, price);
-  const spaTotal = Math.round((price * spaPct) / 100);
-  // 1% a month, rounded to the dollar; the final payment absorbs the rounding so "monthly x months" plus the rest equals the price exactly
-  const monthly = Math.round(price / 100);
-  const instTotal = monthly * months;
-  return { months, spaPct, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly, instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+  const monthly = price / 100;
+  const remPct = 100 - spaPct - months;
+  return { months, spaPct, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly, instTotal: monthly * months, remPct, remaining: Math.max(0, (price * remPct) / 100) };
+}
+// Whole dollars when there are no cents, else with cents (same as the VIP desk PDF)
+function fmtMoney(n) {
+  const num = Math.round((Number(n) || 0) * 100) / 100;
+  const whole = Math.abs(num - Math.round(num)) < 0.005;
+  return '$' + num.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
 }
 
 const nk = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -458,14 +463,14 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + xmasRow + '\n\n'
       + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
       + (isJP
-        ? '▫️ 予約金: ' + fmtUsd(pp.booking) + '\n'
-          + '▫️ SPA（' + pp.spaPct + '%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n'
-          + '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + ' × ' + pp.months + 'か月\n'
-          + '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtUsd(pp.remaining)
-        : '▫️ Booking: ' + fmtUsd(pp.booking) + '\n'
-          + '▫️ SPA (' + pp.spaPct + '% - booking): ' + fmtUsd(pp.spaDue) + '\n'
-          + '▫️ Installments: ' + fmtUsd(pp.monthly) + ' x ' + pp.months + ' Months\n'
-          + '▫️ Final Payment (' + pp.remPct + '%): ' + fmtUsd(pp.remaining))
+        ? '▫️ 予約金: ' + fmtMoney(pp.booking) + '\n'
+          + '▫️ SPA（' + pp.spaPct + '%・予約金差引）: ' + fmtMoney(pp.spaDue) + '\n'
+          + '▫️ 分割払い: 月々' + fmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\n'
+          + '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtMoney(pp.remaining)
+        : '▫️ Booking: ' + fmtMoney(pp.booking) + '\n'
+          + '▫️ SPA (' + pp.spaPct + '% - booking): ' + fmtMoney(pp.spaDue) + '\n'
+          + '▫️ Installments: ' + fmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\n'
+          + '▫️ Final Payment (' + pp.remPct + '%): ' + fmtMoney(pp.remaining))
       + '</blockquote>' + feeBlock;
     const shortProj = (uObj.slug || 'project').toUpperCase();
     const kb = [
@@ -486,7 +491,64 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       ]);
     }
     const layoutPhoto = projEngine.getUnitLayoutPhoto(uObj.slug, uObj);
-    return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto };
+    // the card mentions the Christmas offer: its picture goes with the layout (Nick, 7 Dec 2026)
+    const promoPhoto = xmasRow && projEngine.getChristmasPromoPhoto ? projEngine.getChristmasPromoPhoto() : null;
+    return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto, promoPhoto };
+  }
+  // Unit card: layout photo with the card as its caption; when the Christmas offer applies, the layout and the
+  // Christmas picture go first as one album and the card follows as a message (an album cannot carry buttons).
+  async function sendUnitCard(chatId, card) {
+    const plainLen = card.text.replace(/<[^>]+>/g, '').length;
+    const photos = [card.layoutPhoto, card.promoPhoto].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i);
+    if (photos.length >= 2) {
+      const al = await api('sendMediaGroup', { chat_id: chatId, media: photos.map((ph) => ({ type: 'photo', media: 'local://' + ph })) });
+      if (al && al.ok !== false) return api('sendMessage', { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+    }
+    if (photos.length >= 1 && plainLen <= 1000) {
+      const pr = await api('sendPhoto', { chat_id: chatId, photo: 'local://' + photos[0], caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
+      if (pr && pr.ok !== false) return pr;
+    }
+    return api('sendMessage', { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+  }
+  // Payment Schedule: the dated VIP desk schedule as a PDF; the 20% (or 10%) button sends that version
+  async function sendScheduleFile(chatId, unit, lang, spaPick, hubMatch) {
+    const isJP = lang === 'jp';
+    const slug = unit.slug;
+    const spa = spaOptions(slug).includes(Number(spaPick)) ? Number(spaPick) : defaultSpa(slug);
+    const otherSpa = spaOptions(slug).find((x) => x !== spa);
+    const kb = [
+      ...(otherSpa ? [[{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qt:' + slug + ':' + unit.unitCode + ':' + otherSpa }]] : []),
+      [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
+      [{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + slug + ':' + unit.unitCode }],
+    ];
+    try {
+      const gen = await projEngine.generateScheduleFile(slug, unit.unitCode, { lang, spaPct: spa, months: PLAN_MONTHS[slug], hubMatch });
+      const sc = gen.schedule;
+      const D = (ymd, monthOnly) => (isJP
+        ? (monthOnly ? ymd.y + '年' + (ymd.m + 1) + '月' : ymd.y + '年' + (ymd.m + 1) + '月' + ymd.d + '日')
+        : (monthOnly ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][ymd.m] + ' ' + ymd.y
+          : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][ymd.m] + ' ' + ymd.d + ', ' + ymd.y));
+      const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
+      const head = '<b>' + R.esc(String(gen.projName || slug).toUpperCase()) + ' · UNIT ' + R.esc(unit.unitCode) + '</b>\n';
+      const cap = isJP
+        ? head + '<b>お支払いスケジュール（SPA ' + sc.spaPct + '%）</b>\n\n'
+          + '▫️ 予約金: ' + fmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\n'
+          + '▫️ SPA（' + sc.spaPct + '%・予約金差引）: ' + fmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\n'
+          + '▫️ 分割払い: 月々' + fmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\n'
+          + '▫️ 最終お支払い（' + sc.remPct + '%）: ' + fmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\n\n'
+          + '<i>合計 ' + fmtMoney(sc.total) + (isTimeSquare(slug) ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
+        : head + '<b>Payment Schedule (' + sc.spaPct + '% SPA)</b>\n\n'
+          + '▫️ Booking: ' + fmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\n'
+          + '▫️ SPA (' + sc.spaPct + '% - booking): ' + fmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\n'
+          + '▫️ Installments: ' + fmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\n'
+          + '▫️ Final Payment (' + sc.remPct + '%): ' + fmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\n\n'
+          + '<i>Total ' + fmtMoney(sc.total) + (isTimeSquare(slug) ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
+      return api('sendDocument', { chat_id: chatId, document: 'local://' + gen.path, caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
+    } catch (e) {
+      if (onError) onError(e);
+      const card = buildUnitQuotationCard(unit, lang, spa);
+      return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+    }
   }
   // The text payment schedule: every SPA option of the project, the same numbers as the VIP desk.
   // Sent for the qt: button (the REAKH style text quotation), and instead of the PDF if the PDF cannot be made.
@@ -502,15 +564,15 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       const p = paymentPlan(unit.slug, net, spa);
       return isJP
         ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n'
-          + '① 予約金: ' + fmtUsd(p.booking) + '\n'
-          + '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\n'
-          + '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\n'
-          + '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
+          + '① 予約金: ' + fmtMoney(p.booking) + '\n'
+          + '② SPA（' + spa + '%・予約金差引）: ' + fmtMoney(p.spaDue) + '\n'
+          + '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtMoney(p.monthly) + '（計 ' + fmtMoney(p.instTotal) + '）\n'
+          + '④ 残金（' + p.remPct + '%・最終月）: ' + fmtMoney(p.remaining) + '</blockquote>'
         : '<blockquote><b>' + spa + '% SPA plan</b>\n'
-          + '① Booking: ' + fmtUsd(p.booking) + '\n'
-          + '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\n'
-          + '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\n'
-          + '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
+          + '① Booking: ' + fmtMoney(p.booking) + '\n'
+          + '② SPA (' + spa + '% less booking): ' + fmtMoney(p.spaDue) + '\n'
+          + '③ Installments: ' + p.months + ' × ' + fmtMoney(p.monthly) + ' / mo (' + fmtMoney(p.instTotal) + ')\n'
+          + '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtMoney(p.remaining) + '</blockquote>';
     }).join('\n');
     const foot = isJP
       ? (ts ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
@@ -1245,12 +1307,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       if (picked) {
         const card = buildSheetUnitCard(picked, u.lang, isNick(from.id), true);
         hubTrack(u, from, 'Unit: ' + slug + ' ' + unitCode);
-        const plainLen = card.text.replace(/<[^>]+>/g, '').length;
-        if (card.layoutPhoto && plainLen <= 1000) {
-          const pr = await api('sendPhoto', { chat_id: chatId, photo: 'local://' + card.layoutPhoto, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
-          if (pr && pr.ok !== false) return pr;
-        }
-        return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, { text: card.text, reply_markup: card.reply_markup }));
+        return sendUnitCard(chatId, card);
       }
       return;
     }
@@ -1304,16 +1361,10 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (data.startsWith('qt:')) {
       const [, slug, unitCode, spaPick] = data.split(':');
       if (!u.lang) u.lang = 'jp';
-      const { unit: picked } = await resolveUnit(slug, unitCode);
+      const { hubMatch, unit: picked } = await resolveUnit(slug, unitCode);
       if (picked) {
-        hubTrack(u, from, 'Quotation: ' + slug + ' ' + unitCode);
-        const card = buildUnitQuotationCard(picked, u.lang, spaPick);
-        // switching between 10% and 20% SPA changes the schedule in place
-        if (spaPick) {
-          const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
-          if (r && r.ok) return r;
-        }
-        return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+        hubTrack(u, from, 'Payment schedule: ' + slug + ' ' + unitCode + (spaPick ? ' ' + spaPick + '%' : ''));
+        return sendScheduleFile(chatId, Object.assign({ slug }, picked), u.lang, spaPick, hubMatch);
       }
       return;
     }
@@ -1638,12 +1689,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         if (!isNick(from.id)) hubTrack(u, from, 'Unit lookup: ' + text.toUpperCase());
         if (matches.length === 1) {
           const card = buildSheetUnitCard(matches[0], u.lang || 'jp', isNick(from.id), true);
-          const plainLen = card.text.replace(/<[^>]+>/g, '').length;
-          if (card.layoutPhoto && plainLen <= 1000) {
-            const pr = await api('sendPhoto', { chat_id: chatId, photo: 'local://' + card.layoutPhoto, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
-            if (pr && pr.ok !== false) return pr;
-          }
-          return api('sendMessage', { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+          return sendUnitCard(chatId, card);
         }
         const rows = matches.map((x) => [{ text: x.tabName + ' · ' + x.unitCode + ' (' + x.status + ')', callback_data: 'pj:pick:' + x.slug + ':' + x.unitCode }]);
         rows.push([{ text: MSG.menuBtn[u.lang] || MSG.menuBtn.en, callback_data: 'm:menu' }]);

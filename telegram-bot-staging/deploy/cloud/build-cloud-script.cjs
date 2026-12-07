@@ -14,6 +14,16 @@ const OUTPUT_PATH = path.join(__dirname, 'NickReakhBot_Cloud.gs');
 
 const inventory = JSON.parse(fs.readFileSync(INVENTORY_PATH, 'utf8'));
 const faqFileIds = JSON.parse(fs.readFileSync(FAQ_IDS_PATH, 'utf8'));
+// Unit photos: cached Telegram file_ids (upload-layout-photos.cjs) and the same photo choice as @Nick_Cambodia_Bot
+const LAYOUT_IDS_PATH = path.join(__dirname, 'layout-file-ids.json');
+const layoutFileIds = fs.existsSync(LAYOUT_IDS_PATH) ? JSON.parse(fs.readFileSync(LAYOUT_IDS_PATH, 'utf8')) : {};
+const layoutMap = require('./cloud-layout-map.cjs');
+// The VIP desk payment schedule (same file @Nick_Cambodia_Bot uses), copied in as plain functions
+const PS = require('../../../templates/payment-schedule.js');
+const PS_FUNCS = ['psGroup', 'psFmtUsd', 'psFmtMoney', 'psEsc', 'psPct', 'psToday', 'psEndOfMonth', 'psAddDays', 'psDateLabel', 'buildPaymentSchedule', 'psLogo', 'renderPaymentScheduleHtml'];
+const psSource = 'const PS_MONTHS_EN = ' + JSON.stringify(PS.PS_MONTHS_EN) + ';\n' +
+  'const PS_MON_EN = ' + JSON.stringify(PS.PS_MON_EN) + ';\n\n' +
+  PS_FUNCS.map(function (n) { return PS[n].toString(); }).join('\n\n');
 
 const code = `// ═══════════════════════════════════════════════════════════════
 //  @Nick_REAKH_Bot Cloud Engine (Google Apps Script Webhook)
@@ -32,6 +42,17 @@ const GUIDE_FILE_IDS = {
 };
 
 const FAQ_FILE_IDS = ${JSON.stringify(faqFileIds, null, 2)};
+
+// Unit layout photos and the Christmas promo, cached as Telegram file_ids of this bot (upload-layout-photos.cjs)
+const LAYOUT_FILE_IDS = ${JSON.stringify(layoutFileIds, null, 2)};
+const CLOUD_HERO_FILES = ${JSON.stringify(layoutMap.CLOUD_HERO_FILES, null, 2)};
+const CLOUD_XMAS_PROMO = ${JSON.stringify(layoutMap.CLOUD_XMAS_PROMO)};
+${layoutMap.cloudUnitType.toString()}
+
+${layoutMap.cloudLayoutCandidates.toString()}
+
+// ── VIP desk payment schedule (copied from phc-tools/templates/payment-schedule.js at build time) ──
+${psSource}
 
 let CURRENT_MSG_IS_MEDIA = false;
 
@@ -352,7 +373,12 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
         show_alert: false
       });
       const card = buildSheetUnitCard(updated, userLang, true);
-      editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+      if (CURRENT_MSG_IS_MEDIA && messageId) {
+        // The card is the caption of the unit photo: update the caption in place
+        sendTelegram('editMessageCaption', token, { chat_id: chatId, message_id: messageId, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
+      } else {
+        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+      }
     } else {
       sendTelegram('answerCallbackQuery', token, {
         callback_query_id: cbId,
@@ -501,16 +527,13 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 10% / 20% SPA switch on the payment schedule: edits the same message
+  // 10% / 20% SPA switch on the payment schedule: sends that version of the PDF
   if (dataStr.startsWith('qspa_')) {
     const qp = dataStr.replace('qspa_', '').split('_');
     const qSlug = (qp[1] || '').toLowerCase();
     const qUnit = qp.slice(2).join('_').toUpperCase();
     const qu = findSheetUnitInTab(qSlug, qUnit);
-    if (qu) {
-      const qCard = buildCloudUnitQuotationCard(qu, userLang, qp[0]);
-      editTelegram(chatId, messageId, token, qCard.text, qCard.reply_markup);
-    }
+    if (qu) sendCloudScheduleFile(chatId, qu, userLang, qp[0], token);
     return;
   }
 
@@ -519,16 +542,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const slug = (parts[0] || '').toLowerCase();
     const unitCode = parts.slice(1).join('_').toUpperCase();
     const u = findSheetUnitInTab(slug, unitCode);
-    if (u) {
-      const card = buildCloudUnitQuotationCard(u, userLang);
-      sendTelegram('sendMessage', token, {
-        chat_id: chatId,
-        text: card.text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: card.reply_markup
-      });
-    }
+    if (u) sendCloudScheduleFile(chatId, u, userLang, 10, token);
     return;
   }
 
@@ -867,8 +881,8 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       const unitCode = rest.slice(idx + 1);
       const item = findSheetUnitInTab(slug, unitCode);
       if (item) {
-        const card = buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID));
-        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
+        // A fresh card with its photos (an album or a photo cannot replace a text message in place)
+        sendSheetUnitCard(chatId, buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID)), token);
       }
     }
     return;
@@ -1560,13 +1574,12 @@ function getProjectUnitsBrowserCard(slug, lang) {
 const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
 function cloudPaymentPlan(slug, net, spaPct) {
   const months = PLAN_MONTHS[slug] || 35;
-  const price = Math.max(0, Math.round(Number(net) || 0));
+  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
   const bk = Math.min(1000, price);
-  const spaTotal = Math.round((price * spaPct) / 100);
-  // 1% a month, rounded to the dollar; the final payment absorbs the rounding so the lines add up to the price exactly
-  const monthly = Math.round(price / 100);
-  const instTotal = monthly * months;
-  return { months: months, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: monthly, instTotal: instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+  // Exact cents like the VIP desk schedule: SPA less booking, 1% a month, then the remaining percentage
+  const monthly = price / 100;
+  const remPct = 100 - spaPct - months;
+  return { months: months, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly: monthly, instTotal: monthly * months, remPct: remPct, remaining: Math.max(0, (price * remPct) / 100) };
 }
 
 // Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
@@ -1581,15 +1594,15 @@ function buildCloudUnitQuotationCard(u, lang, spaPick) {
   const p = cloudPaymentPlan(u.slug, net, spa);
   const block = isJP
     ? '<blockquote><b>SPA ' + spa + '%プラン</b>\\n' +
-      '① 予約金: ' + fmtUsd(p.booking) + '\\n' +
-      '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\\n' +
-      '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\\n' +
-      '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
+      '① 予約金: ' + psFmtMoney(p.booking) + '\\n' +
+      '② SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(p.spaDue) + '\\n' +
+      '③ 分割払い: ' + p.months + 'か月 × 月々' + psFmtMoney(p.monthly) + '（計 ' + psFmtMoney(p.instTotal) + '）\\n' +
+      '④ 残金（' + p.remPct + '%・最終月）: ' + psFmtMoney(p.remaining) + '</blockquote>'
     : '<blockquote><b>' + spa + '% SPA plan</b>\\n' +
-      '① Booking: ' + fmtUsd(p.booking) + '\\n' +
-      '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\\n' +
-      '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\\n' +
-      '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
+      '① Booking: ' + psFmtMoney(p.booking) + '\\n' +
+      '② SPA (' + spa + '% less booking): ' + psFmtMoney(p.spaDue) + '\\n' +
+      '③ Installments: ' + p.months + ' × ' + psFmtMoney(p.monthly) + ' / mo (' + psFmtMoney(p.instTotal) + ')\\n' +
+      '④ Remaining Balance (' + p.remPct + '%, final month): ' + psFmtMoney(p.remaining) + '</blockquote>';
   const foot = isJP
     ? (isTs ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
     : (isTs ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
@@ -2779,7 +2792,7 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   const soldBadge = stLower.indexOf('sold') !== -1 ? (isJP ? ' (成約済み)' : ' (SOLD)') : (stLower.indexOf('reserv') !== -1 ? (isJP ? ' (商談中)' : ' (RESERVED)') : '');
   const beds = u.beds || 1;
   const layoutVal = isJP ? beds + 'LDK' : beds + ' Bed';
-  const typeCol = String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+  const typeCol = cloudUnitType(u.unitCode, u.floor);
   const rawFl = String(u.floor || 'TBD').trim();
   const floorVal = /^\\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
   const areaParts = [];
@@ -2821,14 +2834,14 @@ function buildSheetUnitCard(u, lang, isAdmin) {
     '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\\n\\n' +
     '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\\n' +
     (isJP
-      ? '▫️ 予約金: ' + fmtUsd(pp.booking) + '\\n' +
-        '▫️ SPA（10%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\\n' +
-        '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + ' × ' + pp.months + 'か月\\n' +
-        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtUsd(pp.remaining)
-      : '▫️ Booking: ' + fmtUsd(pp.booking) + '\\n' +
-        '▫️ SPA (10% - booking): ' + fmtUsd(pp.spaDue) + '\\n' +
-        '▫️ Installments: ' + fmtUsd(pp.monthly) + ' x ' + pp.months + ' Months\\n' +
-        '▫️ Final Payment (' + pp.remPct + '%): ' + fmtUsd(pp.remaining)) +
+      ? '▫️ 予約金: ' + psFmtMoney(pp.booking) + '\\n' +
+        '▫️ SPA（10%・予約金差引）: ' + psFmtMoney(pp.spaDue) + '\\n' +
+        '▫️ 分割払い: 月々' + psFmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\\n' +
+        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + psFmtMoney(pp.remaining)
+      : '▫️ Booking: ' + psFmtMoney(pp.booking) + '\\n' +
+        '▫️ SPA (10% - booking): ' + psFmtMoney(pp.spaDue) + '\\n' +
+        '▫️ Installments: ' + psFmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\\n' +
+        '▫️ Final Payment (' + pp.remPct + '%): ' + psFmtMoney(pp.remaining)) +
     '</blockquote>' + feeBlock;
 
   const c = cloudContact(isJP);
@@ -2850,7 +2863,96 @@ function buildSheetUnitCard(u, lang, isAdmin) {
       { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
     ]);
   }
-  return { text: text, reply_markup: { inline_keyboard: keyboard } };
+  return { text: text, reply_markup: { inline_keyboard: keyboard }, photos: cloudUnitPhotoIds(u, Boolean(xmasRow)) };
+}
+
+// Layout photo of the unit, plus the Christmas picture when the card mentions the offer
+function cloudUnitPhotoIds(u, withPromo) {
+  const ids = [];
+  const cands = cloudLayoutCandidates(u.slug, u.unitCode, u.floor);
+  for (let i = 0; i < cands.length; i++) {
+    if (LAYOUT_FILE_IDS[cands[i]]) { ids.push(LAYOUT_FILE_IDS[cands[i]]); break; }
+  }
+  const promo = LAYOUT_FILE_IDS[CLOUD_XMAS_PROMO];
+  if (withPromo && promo && ids.indexOf(promo) === -1) ids.push(promo);
+  return ids;
+}
+
+// Sends a unit card the way @Nick_Cambodia_Bot does: two photos go first as one album and the card follows
+// (an album cannot carry buttons); one photo carries the card as its caption; no photo sends plain text.
+function sendSheetUnitCard(chatId, card, token) {
+  const photos = card.photos || [];
+  const plainLen = String(card.text || '').replace(/<[^>]+>/g, '').length;
+  if (photos.length >= 2) {
+    const al = sendTelegram('sendMediaGroup', token, {
+      chat_id: chatId,
+      media: photos.map(function(id) { return { type: 'photo', media: id }; })
+    });
+    if (al && al.ok) {
+      return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+    }
+  }
+  if (photos.length >= 1 && plainLen <= 1000) {
+    const pr = sendTelegram('sendPhoto', token, { chat_id: chatId, photo: photos[0], caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
+    if (pr && pr.ok) return pr;
+  }
+  return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+}
+
+// Payment Schedule button: the dated VIP desk schedule as a PDF (Apps Script turns the HTML into the PDF).
+// The 20% (or 10%) button sends that version. If the PDF cannot be made, the text schedule is sent instead.
+function sendCloudScheduleFile(chatId, u, lang, spaPick, token) {
+  const isJP = lang === 'JP';
+  const isTs = cloudIsTimeSquare(u.slug);
+  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
+  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
+  const c = cloudContact(isJP);
+  const kb = [];
+  if (otherSpa) kb.push([{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
+  kb.push([{ text: c.text, url: c.url }]);
+  kb.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
+  try {
+    const psLang = isJP ? 'ja' : 'en';
+    const net = Math.round(Number(u.netPrice || u.listPrice || 0));
+    const sc = buildPaymentSchedule({ net: net, spaPct: spa, months: PLAN_MONTHS[u.slug] || 35, booking: 1000, slug: u.slug, lang: psLang });
+    const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName || String(u.slug || '').toUpperCase();
+    const beds = Number(u.beds) || 1;
+    const bedLbl = isJP ? beds + 'LDK' : beds + ' Bed';
+    const type = cloudUnitType(u.unitCode, u.floor);
+    const fl = String(u.floor || '').trim();
+    const detail = [bedLbl, u.gross > 0 ? u.gross + ' sqm' : '', fl ? (isJP ? fl + '階' : 'Floor ' + (/^\\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
+    const html = renderPaymentScheduleHtml({ lang: psLang, projName: projName, unitCode: u.unitCode, badge: bedLbl + (type ? ' · Type ' + type : ''), detail: detail, schedule: sc, noLogo: true, noWebFonts: true });
+    const fileName = 'Payment_Schedule_' + String(u.slug || '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + spa + '.pdf';
+    const pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
+    const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
+    const D = function(ymd, monthOnly) { return psDateLabel(ymd, psLang, monthOnly); };
+    const head = '<b>' + escapeHtml(projName.toUpperCase()) + ' · UNIT ' + escapeHtml(u.unitCode) + '</b>\\n';
+    const cap = isJP
+      ? head + '<b>お支払いスケジュール（SPA ' + spa + '%）</b>\\n\\n' +
+        '▫️ 予約金: ' + psFmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\\n' +
+        '▫️ SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\\n' +
+        '▫️ 分割払い: 月々' + psFmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\\n' +
+        '▫️ 最終お支払い（' + sc.remPct + '%）: ' + psFmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\\n\\n' +
+        '<i>合計 ' + psFmtMoney(sc.total) + (isTs ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
+      : head + '<b>Payment Schedule (' + spa + '% SPA)</b>\\n\\n' +
+        '▫️ Booking: ' + psFmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\\n' +
+        '▫️ SPA (' + spa + '% - booking): ' + psFmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\\n' +
+        '▫️ Installments: ' + psFmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\\n' +
+        '▫️ Final Payment (' + sc.remPct + '%): ' + psFmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\\n\\n' +
+        '<i>Total ' + psFmtMoney(sc.total) + (isTs ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
+    const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendDocument', {
+      method: 'post',
+      payload: { chat_id: String(chatId), caption: cap, parse_mode: 'HTML', reply_markup: JSON.stringify({ inline_keyboard: kb }), document: pdf },
+      muteHttpExceptions: true
+    });
+    const out = JSON.parse(res.getContentText());
+    if (!out.ok) throw new Error(out.description || 'sendDocument failed');
+    return out;
+  } catch (e) {
+    Logger.log('Payment schedule PDF failed: ' + e.toString());
+    const card = buildCloudUnitQuotationCard(u, lang, spa);
+    return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+  }
 }
 
 function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
@@ -2869,14 +2971,7 @@ function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
 
   const isAdmin = String(chatId) === String(NICK_CHAT_ID);
   if (matches.length === 1) {
-    const card = buildSheetUnitCard(matches[0], lang, isAdmin);
-    sendTelegram('sendMessage', token, {
-      chat_id: chatId,
-      text: card.text,
-      parse_mode: 'HTML',
-      disable_web_page_preview: true,
-      reply_markup: card.reply_markup
-    });
+    sendSheetUnitCard(chatId, buildSheetUnitCard(matches[0], lang, isAdmin), token);
     return true;
   }
 

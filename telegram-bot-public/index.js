@@ -91,7 +91,21 @@ async function api(method, body) {
     } else if (mediaField && mediaVal.startsWith('local://')) {
       localPath = mediaVal.slice(8);
     }
-    if (localPath && fs.existsSync(localPath)) {
+    // An album of local photos (unit layout + Christmas offer): each file goes up as attach://fN
+    if (method === 'sendMediaGroup' && body && Array.isArray(body.media) && body.media.some((m) => typeof m.media === 'string' && m.media.startsWith('local://'))) {
+      const fd = new FormData();
+      const media = body.media.map((m, i) => {
+        if (typeof m.media !== 'string' || !m.media.startsWith('local://')) return m;
+        const p = m.media.slice(8);
+        if (!fs.existsSync(p)) return m;
+        const mime = /\.png$/i.test(p) ? 'image/png' : (/\.webp$/i.test(p) ? 'image/webp' : 'image/jpeg');
+        fd.append('f' + i, new Blob([fs.readFileSync(p)], { type: mime }), path.basename(p));
+        return Object.assign({}, m, { media: 'attach://f' + i });
+      });
+      Object.keys(body).forEach((k) => { if (k !== 'media' && body[k] != null) fd.append(k, typeof body[k] === 'object' ? JSON.stringify(body[k]) : String(body[k])); });
+      fd.append('media', JSON.stringify(media));
+      reqInit = { method: 'POST', body: fd };
+    } else if (localPath && fs.existsSync(localPath)) {
       const fd = new FormData();
       Object.keys(body || {}).forEach((k) => {
         if (k === mediaField || body[k] === undefined || body[k] === null) return;
