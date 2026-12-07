@@ -1402,7 +1402,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2027',
       price: 'From $78,500 Net ($1,208 / sqm)',
       campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
+      plan: '▫️ Booking: $500 to $1,000\n▫️ SPA (10%, less booking): Within 14 days\n▫️ Installments: 35 Months @ 1%/mo\n▫️ Final Payment: 55% in the month after the last installment (0% interest)\n▫️ Option: 20% SPA, then 45% final payment'
     },
     ts8: {
       title: 'TIME SQUARE 8 · TOUL TOMPOUNG',
@@ -1410,7 +1410,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2028',
       price: 'From $84,000 Net ($1,400 / sqm)',
       campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 40 Months @ 1%/mo\n▫️ Handover: 50% on completion (0% interest)'
+      plan: '▫️ Booking: $500 to $1,000\n▫️ SPA (10%, less booking): Within 14 days\n▫️ Installments: 35 Months @ 1%/mo\n▫️ Final Payment: 55% in the month after the last installment (0% interest)\n▫️ Option: 20% SPA, then 45% final payment'
     },
     ts9: {
       title: 'TIME SQUARE 9 · BKK1',
@@ -1418,7 +1418,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2027',
       price: 'From $50,058 Net ($1,726 / sqm)',
       campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off, Buy 5 extra 5% off (excl. Type X 20F+)',
-      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
+      plan: '▫️ Booking: $1,000\n▫️ SPA (10%, less booking): Within 14 days\n▫️ Installments: 45 Months @ 1%/mo\n▫️ Final Payment: 45% in the month after the last installment (0% interest)'
     },
     ts10: {
       title: 'TIME SQUARE 10 · BEACHFRONT',
@@ -1426,7 +1426,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2027',
       price: 'From $67,738 Net ($1,042 / sqm)',
       campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
-      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 36 Months @ 1%/mo\n▫️ Handover: 54% on completion (0% interest)'
+      plan: '▫️ Booking: $1,000\n▫️ SPA (20%, less booking): Within 14 days\n▫️ Installments: 45 Months @ 1%/mo\n▫️ Final Payment: 35% in the month after the last installment (0% interest)'
     },
     ts11: {
       title: 'TIME SQUARE 11 · BKK3',
@@ -1434,7 +1434,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2027',
       price: 'From $38,965 Net ($1,299 / sqm)',
       campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)',
-      plan: '▫️ Booking: $1,000\n▫️ SPA (10%): Within 14 days\n▫️ Installments: 38 Months @ 1%/mo\n▫️ Handover: 52% on completion (0% interest)'
+      plan: '▫️ Booking: $500 to $1,000\n▫️ SPA (10%, less booking): Within 14 days\n▫️ Installments: 35 Months @ 1%/mo\n▫️ Final Payment: 55% in the month after the last installment (0% interest)\n▫️ Option: 20% SPA, then 45% final payment'
     },
     mvt2: {
       title: 'MEKONG VIEW 2 · CHROY CHANGVAR',

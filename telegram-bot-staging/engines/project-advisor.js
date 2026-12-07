@@ -438,7 +438,8 @@ function formatProposalCard(analysis) {
 
   const booking = s.bookingDeposit.toLocaleString();
   const downPaymentPercent = s.downPaymentPercent || 10;
-  const downPaymentTotal = s.downPaymentTotal.toLocaleString();
+  // SPA line: due at signing, less the booking already paid, so the schedule adds up to the price (Nick, 7 Dec 2026)
+  const downPaymentDue = s.downPaymentDue.toLocaleString();
   const monthly = s.monthlyInstallment.toLocaleString();
   const duration = s.durationMonths;
   const totalInstallments = s.totalInstallments.toLocaleString();
@@ -482,9 +483,9 @@ function formatProposalCard(analysis) {
     `▫️ Final Price: $${netPrice} ($${pricePerSqm} / sqm)\n\n` +
     `<b>PAYMENT SCHEDULE</b>\n\n` +
     `① Booking : $${booking}\n` +
-    `② SPA (${downPaymentPercent}%): $${downPaymentTotal}\n` +
+    `② SPA (${downPaymentPercent}% less booking): $${downPaymentDue}\n` +
     `③ Installments (${monthlyTotalPercent}%): ${duration} months × $${monthly} / mo ($${totalInstallments})\n` +
-    `④ Handover Payment (${handoverPercent}%): $${handoverBalance}\n` +
+    `④ Final Payment (${handoverPercent}%): $${handoverBalance}\n` +
     `▫️ Total Purchase Price: $${netPrice} (0% Interest)\n` +
     feeSection +
     `\nLink to VIP-Desk:\n${vipUrl}`

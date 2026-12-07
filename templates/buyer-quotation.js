@@ -145,8 +145,14 @@
       ? (isMvt ? '月々分割払い (0%金利 · 24ヶ月)' : `月々分割払い (${formatPct(monthlyPct)})`)
       : (isMvt ? 'Monthly Instalments (0% Interest)' : `Installments (${formatPct(monthlyPct)})`);
     const row3Sub = isJa ? `${durationMonths}ヶ月 × ${fUSD(monthlyInstallment)} / 月` : `${durationMonths} months x ${fUSD(monthlyInstallment)} / month`;
-    const row4Title = isJa ? `引渡時残金 (${formatPct(handoverPct)})` : `Handover (${formatPct(handoverPct)})`;
-    const row4Sub = isJa ? '物件完成・鍵の引渡時' : 'Upon key collection';
+    // Time Square projects: the balance is due in the final month right after the last installment, not at handover
+    // (Nick, 7 Dec 2026). Mekong View keeps its own plan.
+    const row4Title = isMvt
+      ? (isJa ? `引渡時残金 (${formatPct(handoverPct)})` : `Handover (${formatPct(handoverPct)})`)
+      : (isJa ? `最終残金 (${formatPct(handoverPct)})` : `Final Payment (${formatPct(handoverPct)})`);
+    const row4Sub = isMvt
+      ? (isJa ? '物件完成・鍵の引渡時' : 'Upon key collection')
+      : (isJa ? `最終分割払い（${durationMonths}回目）の翌月` : `Final month, after installment ${durationMonths}`);
     const totTitle = isJa ? 'ご購入総額 (Total Purchase Price)' : 'Total Purchase Price';
     const totSub = isJa ? '100% 物件取得総額' : '100% full acquisition price';
 

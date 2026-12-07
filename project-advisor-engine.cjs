@@ -426,7 +426,9 @@ function formatProposalCard(analysis) {
 
   const booking = s.bookingDeposit.toLocaleString();
   const downPaymentPercent = s.downPaymentPercent || 10;
-  const downPaymentTotal = s.downPaymentTotal.toLocaleString();
+  // The SPA line shows what is due at signing (the SPA percentage less the booking already paid), so the lines add up to
+  // the price exactly. The last payment is due in the final month after the installments, not at handover (Nick, 7 Dec 2026).
+  const downPaymentDue = s.downPaymentDue.toLocaleString();
   const monthly = s.monthlyInstallment.toLocaleString();
   const duration = s.durationMonths;
   const handoverPercent = s.handoverPercent;
@@ -458,9 +460,9 @@ function formatProposalCard(analysis) {
     (discAmt !== '0' ? `▫️ <b>Discount:</b> $${discAmt} Saved (${discountLabel})\n` : '') +
     `\n<blockquote><b>Payment Plan:</b>\n` +
     `▫️ Booking: $${booking}\n` +
-    `▫️ SPA (${downPaymentPercent}%): $${downPaymentTotal}\n` +
+    `▫️ SPA (${downPaymentPercent}% less booking): $${downPaymentDue}\n` +
     `▫️ Installments: $${monthly} / mo (${duration} Months)\n` +
-    `▫️ Handover (${handoverPercent}%): $${handoverBalance}</blockquote>` +
+    `▫️ Final Payment (${handoverPercent}%): $${handoverBalance}</blockquote>` +
     feeSection
   );
 }

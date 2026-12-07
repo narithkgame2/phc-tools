@@ -40,8 +40,8 @@
       "bookingDepositUsd": 1000,
       "downPaymentPercent": 10,
       "constructionInstallmentPercentPerMonth": 1,
-      "constructionDurationMonths": 40,
-      "handoverBalancePercent": 50
+      "constructionDurationMonths": 45,
+      "handoverBalancePercent": 45
     },
     "christmasPromotion": {
       "title": "Christmas Special Promotion",

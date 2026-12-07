@@ -38,10 +38,10 @@
     "validUntil": "2026-11-30",
     "standardPaymentPlan": {
       "bookingDepositUsd": 1000,
-      "downPaymentPercent": 10,
+      "downPaymentPercent": 20,
       "constructionInstallmentPercentPerMonth": 1,
-      "constructionDurationMonths": 40,
-      "handoverBalancePercent": 50
+      "constructionDurationMonths": 45,
+      "handoverBalancePercent": 35
     },
     "christmasPromotion": {
       "title": "Christmas Special Promotion",

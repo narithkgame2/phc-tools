@@ -7169,7 +7169,7 @@
         <div id="phc-gate-err" style="display:none;color:#d63031;font-size:12px;margin-top:12px;">パスワードが正しくありません。もう一度お試しください。</div>
       </div>
     </div>
-<script>(function(){var g=document.getElementById('phc-gate');if(sessionStorage.getItem('phc_agent_auth')==='1'||sessionStorage.getItem('phc_ceo_auth')==='1'||window.location.search.indexOf('auth=nick2026')!==-1){g.style.display='none';}else{g.style.display='flex';setTimeout(function(){document.getElementById('phc-gate-pw').focus();},50);}window.phcCheck=function(){var v=(document.getElementById('phc-gate-pw').value||'').trim();var vl=v.toLowerCase();if(vl==='nick2026'||vl==='nickcambodia'||vl==='nickcambodia2026'||v==='PHC2026'||v==='Nick@PHC2026'||v==='Nick@2026'){sessionStorage.setItem('phc_agent_auth','1');sessionStorage.setItem('phc_ceo_auth','1');g.style.display='none';}else{document.getElementById('phc-gate-err').style.display='block';document.getElementById('phc-gate-pw').value='';document.getElementById('phc-gate-pw').focus();}};})();</script>
+<script>(function(){var g=document.getElementById('phc-gate');if(sessionStorage.getItem('phc_agent_auth')==='1'||sessionStorage.getItem('phc_ceo_auth')==='1'){g.style.display='none';}else{g.style.display='flex';setTimeout(function(){document.getElementById('phc-gate-pw').focus();},50);}window.phcCheck=function(){var v=(document.getElementById('phc-gate-pw').value||'').trim();var vl=v.toLowerCase();if(vl==='nick2026'||vl==='nickcambodia'||vl==='nickcambodia2026'||v==='Nick@2026'){sessionStorage.setItem('phc_agent_auth','1');sessionStorage.setItem('phc_ceo_auth','1');g.style.display='none';}else{document.getElementById('phc-gate-err').style.display='block';document.getElementById('phc-gate-pw').value='';document.getElementById('phc-gate-pw').focus();}};})();</script>
     <!-- WA MODAL (quick share) -->
     <div class="modal-bg" id="waModal">
       <div class="modal">
@@ -12422,7 +12422,7 @@
           ),
         });
         const isMvtProj = r.proj === "mvt2" || r.proj === "mvt6";
-        const isFinalMonthProj = ["ts7", "ts8", "ts11"].includes(r.proj);
+        const isFinalMonthProj = ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(r.proj);
         for (let i = 1; i <= r.months; i++) {
           const d = endOfMonth(new Date(spa.getFullYear(), spa.getMonth() + i, 1));
           rows.push({
@@ -12670,6 +12670,9 @@
           if (activePlan === "std" || !["mvt_1pct", "mvt_opt1", "mvt_opt2", "custom"].includes(activePlan)) activePlan = "mvt_1pct";
         } else {
           if (["mvt_opt1", "mvt_1pct", "mvt_opt2", "ts_10", "ts_20"].includes(activePlan)) activePlan = "std";
+          // Plans settled by Nick 7 Dec 2026: TS9 10% SPA, TS10 20% SPA, both 45 months, balance in the final month
+          if (activeProjId === "ts9") plans[0] = ["std", "Standard Plan", "Booking $1,000 · 10% SPA · 45 mos (45%) · 45% Final Month"];
+          if (activeProjId === "ts10") plans[0] = ["std", "Standard Plan", "Booking $1,000 · 20% SPA · 45 mos (45%) · 35% Final Month"];
         }
         const bkBar = $("tsBookingBar");
         if (bkBar) bkBar.style.display = (isTs35 && activePlan !== "custom") ? "flex" : "none";
@@ -13428,6 +13431,13 @@
           months = 35;
           moPct = 35;
           hoPct = 45;
+        } else if (targetProjId === "ts9" && plan === "std") {
+          // TS9 Gatsby plan settled by Nick 7 Dec 2026: 10% SPA, 45 months at 1%, 45% in the final month
+          bk = 1000;
+          spaPct = 10;
+          months = 45;
+          moPct = 45;
+          hoPct = 45;
         } else if (plan === "mvt_1pct" || ((targetProjId === "mvt2" || targetProjId === "mvt6") && plan === "std")) {
           bk = 1000;
           spaPct = 10;
@@ -13546,7 +13556,7 @@
         $("rFinalC").textContent =
           activeCurr !== "USD" ? formatFx(activeCurr, r.net) : "Final price";
         const isMvt = r.proj === "mvt2" || r.proj === "mvt6";
-        const isFinalMonth = ["ts7", "ts8", "ts11"].includes(r.proj);
+        const isFinalMonth = ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(r.proj);
         if ($("mvtFeeCard")) {
           $("mvtFeeCard").style.display = isMvt ? "block" : "none";
         }
@@ -14648,7 +14658,7 @@
         const colAmt = isJa ? "金額 (Amount USD)" : "Amount (USD)";
 
         const isMvt = r.proj === "mvt2" || r.proj === "mvt6";
-        const isFinalMonth = ["ts7", "ts8", "ts11"].includes(r.proj);
+        const isFinalMonth = ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(r.proj);
         const isPayOff = r.spaPct === 100 || (r.moPct === 0 && r.hoPct === 0);
 
         const row1Title = isJa ? "予約金 (Booking Fee)" : "Booking Fee";
