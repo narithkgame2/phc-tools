@@ -8117,6 +8117,13 @@
             Payment Plan <span style="font-size:11px;font-weight:500;color:var(--tx3);text-transform:none;letter-spacing:0;margin-left:6px">Step 2 of 3</span>
           </div>
           <div class="plan-pills" id="planPills"></div>
+          <div id="tsBookingBar" style="display:none;margin-top:8px;padding:8px 12px;background:#FAF8F5;border:1px solid #E2DDD2;border-radius:8px;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span style="font-size:10.5px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.6px">Booking Deposit ($500–$1,000)</span>
+            <div style="display:flex;gap:6px" id="tsBookingBtns">
+              <button type="button" data-bk="1000" onclick="setTsBookingAmt(1000)" class="xmas-btn active">$1,000</button>
+              <button type="button" data-bk="500" onclick="setTsBookingAmt(500)" class="xmas-btn">$500</button>
+            </div>
+          </div>
           <div id="customPlanFields" class="custom-fields" style="display:none;background:#FAF8F5;border:1px solid #E2DDD2;border-radius:8px;padding:14px;margin-top:10px">
             <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--goldd);margin-bottom:10px">
               Custom Schedule Breakdown
@@ -12415,6 +12422,7 @@
           ),
         });
         const isMvtProj = r.proj === "mvt2" || r.proj === "mvt6";
+        const isFinalMonthProj = ["ts7", "ts8", "ts11"].includes(r.proj);
         for (let i = 1; i <= r.months; i++) {
           const d = endOfMonth(new Date(spa.getFullYear(), spa.getMonth() + i, 1));
           rows.push({
@@ -12430,12 +12438,13 @@
             ),
           });
         }
-        const hoDate = handoverDate || addMonths(spa, r.months + 1);
+        const finalMonthDate = endOfMonth(new Date(spa.getFullYear(), spa.getMonth() + r.months + 1, 1));
+        const hoDate = isFinalMonthProj ? finalMonthDate : (handoverDate && handoverDate > finalMonthDate ? handoverDate : finalMonthDate);
         rows.push({
           num: rows.length + 1,
           kind: "handover",
           date: hoDate,
-          stage: isMvtProj ? `Remaining Balance (${formatPct(r.hoPct)})` : "Handover Payment",
+          stage: isMvtProj ? `Remaining Balance (${formatPct(r.hoPct)})` : isFinalMonthProj ? `Remaining Balance (${formatPct(r.hoPct)} · Final Month)` : "Handover Payment",
           amount: r.hoTotal,
           status: defaultRowStatus(
             existingByKind.get("handover") || existingByKind.get("Handover Payment") || existingByKind.get("Remaining Balance"),
@@ -12624,14 +12633,34 @@
           sel.appendChild(o);
         }
       }
+      let tsBookingAmt = 1000;
+      function setTsBookingAmt(amt) {
+        tsBookingAmt = Number(amt) || 1000;
+        if ($("cBooking")) $("cBooking").value = tsBookingAmt;
+        document.querySelectorAll("#tsBookingBtns [data-bk]").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.bk) === tsBookingAmt);
+        });
+        if ($("resultCard")?.classList.contains("visible") || lastCalc) calculate();
+      }
       function buildPlanPills() {
         const c = $("planPills");
         c.innerHTML = "";
+        const isTs35 = ["ts7", "ts8", "ts11"].includes(activeProjId);
         let plans = [
           ["std", "Standard Plan", "20% SPA · 45% (45 mos) · 35% Handover"],
           ["custom", "Custom Plan", "Set custom down payment & instalments"],
         ];
-        if (activeProjId === "mvt2" || activeProjId === "mvt6") {
+        if (isTs35) {
+          plans = [
+            ["ts_10", "Option 1: 10% Down Payment", "Booking $500–$1,000 · 10% SPA · 35 mos (35%) · 55% Final Month"],
+            ["ts_20", "Option 2: 20% Down Payment", "Booking $500–$1,000 · 20% SPA · 35 mos (35%) · 45% Final Month"],
+            ["custom", "Custom Plan", "Set custom booking ($500–$1,000), down payment & instalments"],
+          ];
+          if (!["ts_10", "ts_20", "custom"].includes(activePlan)) activePlan = "ts_10";
+          if ($("cSPA") && activePlan !== "custom") $("cSPA").value = activePlan === "ts_20" ? 20 : 10;
+          if ($("cMonths") && activePlan !== "custom") $("cMonths").value = 35;
+          if ($("cHO") && activePlan !== "custom") $("cHO").value = activePlan === "ts_20" ? 45 : 55;
+        } else if (activeProjId === "mvt2" || activeProjId === "mvt6") {
           plans = [
             ["mvt_1pct", "Option 1: 1% / Month", "10% SPA · 24 mos @ 1%/mo (24%) · 66% HO · 5% Disc"],
             ["mvt_opt1", "Option 1B: ~$580/mo (Flexible)", "10% SPA · 24 mos (13.42%) · 76.58% HO · 5% Disc"],
@@ -12640,8 +12669,10 @@
           ];
           if (activePlan === "std" || !["mvt_1pct", "mvt_opt1", "mvt_opt2", "custom"].includes(activePlan)) activePlan = "mvt_1pct";
         } else {
-          if (activePlan === "mvt_opt1" || activePlan === "mvt_1pct" || activePlan === "mvt_opt2") activePlan = "std";
+          if (["mvt_opt1", "mvt_1pct", "mvt_opt2", "ts_10", "ts_20"].includes(activePlan)) activePlan = "std";
         }
+        const bkBar = $("tsBookingBar");
+        if (bkBar) bkBar.style.display = (isTs35 && activePlan !== "custom") ? "flex" : "none";
         plans.forEach(([k, lbl, sub]) => {
           const d = document.createElement("div");
           d.className = "plan-pill" + (k === activePlan ? " active" : "");
@@ -13249,6 +13280,13 @@
           .forEach((p) => p.classList.remove("active"));
         el.classList.add("active");
         $("customPlanFields").style.display = k === "custom" ? "block" : "none";
+        const bkBar = $("tsBookingBar");
+        if (bkBar) bkBar.style.display = (["ts7", "ts8", "ts11"].includes(activeProjId) && k !== "custom") ? "flex" : "none";
+        if (["ts7", "ts8", "ts11"].includes(activeProjId) && (k === "ts_10" || k === "ts_20")) {
+          if ($("cSPA")) $("cSPA").value = k === "ts_20" ? 20 : 10;
+          if ($("cMonths")) $("cMonths").value = 35;
+          if ($("cHO")) $("cHO").value = k === "ts_20" ? 45 : 55;
+        }
         if (activeProjId === "mvt2" || activeProjId === "mvt6") {
           const sel = $("discOvr");
           if (sel) {
@@ -13378,6 +13416,18 @@
           hoPct = parseFloat($("cHO").value) || 35;
           moPct = 100 - spaPct - hoPct;
           months = parseInt($("cMonths").value) || 45;
+        } else if (plan === "ts_10" || (["ts7", "ts8", "ts11"].includes(targetProjId) && plan === "std")) {
+          bk = tsBookingAmt || 1000;
+          spaPct = 10;
+          months = 35;
+          moPct = 35;
+          hoPct = 55;
+        } else if (plan === "ts_20") {
+          bk = tsBookingAmt || 1000;
+          spaPct = 20;
+          months = 35;
+          moPct = 35;
+          hoPct = 45;
         } else if (plan === "mvt_1pct" || ((targetProjId === "mvt2" || targetProjId === "mvt6") && plan === "std")) {
           bk = 1000;
           spaPct = 10;
@@ -13496,6 +13546,7 @@
         $("rFinalC").textContent =
           activeCurr !== "USD" ? formatFx(activeCurr, r.net) : "Final price";
         const isMvt = r.proj === "mvt2" || r.proj === "mvt6";
+        const isFinalMonth = ["ts7", "ts8", "ts11"].includes(r.proj);
         if ($("mvtFeeCard")) {
           $("mvtFeeCard").style.display = isMvt ? "block" : "none";
         }
@@ -13524,8 +13575,8 @@
           });
           sched.push({
             icon: uiIcon("building", "ui-icon sm"),
-            label: isMvt ? `Remaining Balance (${formatPct(r.hoPct)})` : `Handover Payment (${formatPct(r.hoPct)})`,
-            sub: isMvt ? "After 24 months instalment" : "Upon key collection",
+            label: (isMvt || isFinalMonth) ? `Remaining Balance (${formatPct(r.hoPct)})` : `Handover Payment (${formatPct(r.hoPct)})`,
+            sub: isMvt ? "After 24 months instalment" : isFinalMonth ? `Paid in final month (after ${r.months} mos)` : "Upon key collection",
             amt: r.hoTotal,
           });
         }
@@ -14597,6 +14648,7 @@
         const colAmt = isJa ? "金額 (Amount USD)" : "Amount (USD)";
 
         const isMvt = r.proj === "mvt2" || r.proj === "mvt6";
+        const isFinalMonth = ["ts7", "ts8", "ts11"].includes(r.proj);
         const isPayOff = r.spaPct === 100 || (r.moPct === 0 && r.hoPct === 0);
 
         const row1Title = isJa ? "予約金 (Booking Fee)" : "Booking Fee";
@@ -14614,10 +14666,14 @@
 
         const row4Title = isMvt
           ? (isJa ? "引渡時残金 (Remaining Balance)" : "Remaining Balance (Handover)")
-          : (isJa ? "引渡時残金 (Handover Payment)" : "Handover Payment");
+          : isFinalMonth
+            ? (isJa ? "最終月残金 (Remaining Balance)" : "Remaining Balance (Final Month)")
+            : (isJa ? "引渡時残金 (Handover Payment)" : "Handover Payment");
         const row4Sub = isMvt
           ? (isJa ? "24ヶ月分割支払い完了後・物件引渡時" : "After 24 months instalment · Key collection")
-          : (isJa ? "物件完成・鍵の引渡時" : "Upon key collection");
+          : isFinalMonth
+            ? (isJa ? `${r.months}ヶ月分割後の最終月にお支払い` : `Paid in final month (after ${r.months} months)`)
+            : (isJa ? "物件完成・鍵の引渡時" : "Upon key collection");
 
         const totTitle = isJa ? "ご購入総額 (Total Purchase Price)" : "Total Purchase Price";
         const totSub = isJa ? "物件取得総額" : "100% full acquisition price";
