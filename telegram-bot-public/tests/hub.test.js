@@ -415,6 +415,10 @@ async function t(name, fn) {
     assert.ok(uc && /1 Bed Type L,M,N,O,P\.jpg/.test(uc.body.photo), 'TS8 45AO receives exact layout photo');
     assert.ok(/Unit Overview:/.test(uc.body.caption) && /Title:.*Foreign Freehold Strata Title/.test(uc.body.caption));
     assert.ok(!/Yields and prices|future income/i.test(uc.body.caption), 'unit card must not carry ROI yield disclaimer');
+    // Payment plan wording Nick set on 7 Dec 2026
+    const ucTxt = uc.body.caption.replace(/<[^>]+>/g, '');
+    assert.ok(/Booking: \$1,000\n▫️ SPA \(10% - booking\): \$[\d,]+\n▫️ Installments: \$[\d,]+ x 35 Months\n▫️ Final Payment \(55%\): \$[\d,]+/.test(ucTxt), 'unit card payment plan uses Nick\'s wording');
+    assert.ok(!/remaining|or \$500/i.test(ucTxt), 'unit card keeps the plan to four lines');
     const ucKb = JSON.stringify(uc.body.reply_markup);
     assert.ok(ucKb.includes('qtpdf:ts8:45AO') && ucKb.includes('Message Nick ↗'));
     assert.ok(!ucKb.includes('qtimg:') && !ucKb.includes('qt:ts8:') && !ucKb.includes('Print / Customize') && !/[🏠🖼️📋🎯🏢🔑💰📄⬅]/.test(ucKb), 'no extra clutter buttons or emojis');
@@ -426,6 +430,7 @@ async function t(name, fn) {
     assert.ok(pdfMsg && /Official Quotation File:/.test(pdfMsg.body.caption) && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
     assert.ok(!/Yields and prices|future income/i.test(pdfMsg.body.caption), 'PDF caption must not carry ROI yield disclaimer');
     assert.ok(JSON.stringify(pdfMsg.body.reply_markup).includes('« Back to Time Square 8'));
+    assert.ok(JSON.stringify(pdfMsg.body.reply_markup).includes('"Payment Schedule","callback_data":"qt:ts8:45AO"'), 'Payment Schedule button under the PDF');
 
     // 5. TS7 38C1 uses actual Duplex Layout + clean Japanese VIP Desk quotation HTML (no ROI yield disclaimer)
     assert.ok(/2026-10-21_TS7_1Bed_Duplex_Layout\.jpg/.test(mockProjects.getUnitLayoutPhoto('ts7', { unitCode: '38C1', floor: 38 }) || ''));

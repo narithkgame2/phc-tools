@@ -141,8 +141,10 @@ function paymentPlan(slug, net, spaPct, booking) {
   const price = Math.max(0, Math.round(Number(net) || 0));
   const bk = Math.min(booking || 1000, price);
   const spaTotal = Math.round((price * spaPct) / 100);
-  const instTotal = Math.round((price * months) / 100);
-  return { months, spaPct, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: Math.round(instTotal / months), instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+  // 1% a month, rounded to the dollar; the final payment absorbs the rounding so "monthly x months" plus the rest equals the price exactly
+  const monthly = Math.round(price / 100);
+  const instTotal = monthly * months;
+  return { months, spaPct, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly, instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
 }
 
 const nk = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -438,16 +440,12 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     const projTitle = ((projMeta && projMeta.title.split(' · ')[0]) || uObj.tabName || unit.tabName || '').replace(/\s*\(.*\)/, '').toUpperCase();
     const cardSlug = uObj.slug || unit.slug;
     const pp = paymentPlan(cardSlug, calc.netPrice || uObj.netPrice, defaultSpa(cardSlug));
-    const otherSpa = spaOptions(cardSlug).find((x) => x !== pp.spaPct);
-    const optLine = otherSpa
-      ? '\n▫️ ' + (isJP ? 'SPA ' + otherSpa + '%の場合: 残金 ' + (100 - otherSpa - pp.months) + '%' : 'With ' + otherSpa + '% SPA: ' + (100 - otherSpa - pp.months) + '% remaining')
-      : '';
     const feeBlock = (uObj.slug === 'mvt2' || uObj.slug === 'mvt6')
       ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
       : '';
     const xmasUnit = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(uObj.slug, uObj) : null;
     const xmasRow = xmasUnit && (isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
-      ? '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + R.esc(String(isJP ? xmasUnit.noteJP : xmasUnit.noteEN).replace(/^(クリスマス特典[：:]|Christmas Special:)\s*/, ''))
+      ? '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + R.esc(String(isJP ? xmasUnit.noteJP : xmasUnit.noteEN).replace(/^(クリスマス特典[：:]|Christmas Special:)\s*/, ''))
       : '';
     const text = '<b>' + R.esc(projTitle) + ' · UNIT ' + R.esc(uObj.unitCode) + soldBadge + '</b>\n\n'
       + '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n'
@@ -460,15 +458,15 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + xmasRow + '\n\n'
       + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
       + (isJP
-        ? '▫️ 予約金: ' + fmtUsd(pp.booking) + (isTimeSquare(cardSlug) ? '（または$500）' : '') + '\n'
+        ? '▫️ 予約金: ' + fmtUsd(pp.booking) + '\n'
           + '▫️ SPA（' + pp.spaPct + '%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n'
-          + '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + '（' + pp.months + 'か月）\n'
-          + '▫️ 残金（' + pp.remPct + '%・最終月）: ' + fmtUsd(pp.remaining)
-        : '▫️ Booking: ' + fmtUsd(pp.booking) + (isTimeSquare(cardSlug) ? ' (or $500)' : '') + '\n'
-          + '▫️ SPA (' + pp.spaPct + '% less booking): ' + fmtUsd(pp.spaDue) + '\n'
-          + '▫️ Installments: ' + fmtUsd(pp.monthly) + ' / mo (' + pp.months + ' Months)\n'
-          + '▫️ Remaining Balance (' + pp.remPct + '%, final month): ' + fmtUsd(pp.remaining))
-      + optLine + '</blockquote>' + feeBlock;
+          + '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + ' × ' + pp.months + 'か月\n'
+          + '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtUsd(pp.remaining)
+        : '▫️ Booking: ' + fmtUsd(pp.booking) + '\n'
+          + '▫️ SPA (' + pp.spaPct + '% - booking): ' + fmtUsd(pp.spaDue) + '\n'
+          + '▫️ Installments: ' + fmtUsd(pp.monthly) + ' x ' + pp.months + ' Months\n'
+          + '▫️ Final Payment (' + pp.remPct + '%): ' + fmtUsd(pp.remaining))
+      + '</blockquote>' + feeBlock;
     const shortProj = (uObj.slug || 'project').toUpperCase();
     const kb = [
       [
@@ -1291,6 +1289,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         const kb = [
           [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
           [{ text: isJP ? '« ' + projDisplay + 'に戻る' : '« Back to ' + projDisplay, callback_data: 'pj:view:' + slug }],
+          [{ text: isJP ? 'お支払いスケジュール' : 'Payment Schedule', callback_data: 'qt:' + slug + ':' + picked.unitCode }],
         ];
         if (isPdf) {
           return api('sendDocument', { chat_id: chatId, document: 'local://' + gen.path, caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });

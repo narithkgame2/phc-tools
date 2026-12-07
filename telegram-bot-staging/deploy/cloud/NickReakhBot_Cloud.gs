@@ -1568,8 +1568,10 @@ function cloudPaymentPlan(slug, net, spaPct) {
   const price = Math.max(0, Math.round(Number(net) || 0));
   const bk = Math.min(1000, price);
   const spaTotal = Math.round((price * spaPct) / 100);
-  const instTotal = Math.round((price * months) / 100);
-  return { months: months, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: Math.round(instTotal / months), instTotal: instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
+  // 1% a month, rounded to the dollar; the final payment absorbs the rounding so the lines add up to the price exactly
+  const monthly = Math.round(price / 100);
+  const instTotal = monthly * months;
+  return { months: months, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: monthly, instTotal: instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
 }
 
 // Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
@@ -2803,16 +2805,13 @@ function buildSheetUnitCard(u, lang, isAdmin) {
   let xmasRow = '';
   if (cloudIsTimeSquare(u.slug)) {
     if (u.slug === 'ts9' && /^X/.test(typeCol) && uFl >= 20) {
-      xmasRow = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
+      xmasRow = '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
     } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(typeCol))) {
-      xmasRow = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
+      xmasRow = '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
     }
   }
   const isTs = cloudIsTimeSquare(u.slug);
   const pp = cloudPaymentPlan(u.slug, net, 10);
-  const optLine = isTs
-    ? '\n▫️ ' + (isJP ? 'SPA 20%の場合: 残金 ' + (100 - 20 - pp.months) + '%' : 'With 20% SPA: ' + (100 - 20 - pp.months) + '% remaining')
-    : '';
   const feeBlock = (u.slug === 'mvt2' || u.slug === 'mvt6')
     ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
     : '';
@@ -2827,15 +2826,15 @@ function buildSheetUnitCard(u, lang, isAdmin) {
     '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\n\n' +
     '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n' +
     (isJP
-      ? '▫️ 予約金: ' + fmtUsd(pp.booking) + (isTs ? '（または$500）' : '') + '\n' +
+      ? '▫️ 予約金: ' + fmtUsd(pp.booking) + '\n' +
         '▫️ SPA（10%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n' +
-        '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + '（' + pp.months + 'か月）\n' +
-        '▫️ 残金（' + pp.remPct + '%・最終月）: ' + fmtUsd(pp.remaining)
-      : '▫️ Booking: ' + fmtUsd(pp.booking) + (isTs ? ' (or $500)' : '') + '\n' +
-        '▫️ SPA (10% less booking): ' + fmtUsd(pp.spaDue) + '\n' +
-        '▫️ Installments: ' + fmtUsd(pp.monthly) + ' / mo (' + pp.months + ' Months)\n' +
-        '▫️ Remaining Balance (' + pp.remPct + '%, final month): ' + fmtUsd(pp.remaining)) +
-    optLine + '</blockquote>' + feeBlock;
+        '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + ' × ' + pp.months + 'か月\n' +
+        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtUsd(pp.remaining)
+      : '▫️ Booking: ' + fmtUsd(pp.booking) + '\n' +
+        '▫️ SPA (10% - booking): ' + fmtUsd(pp.spaDue) + '\n' +
+        '▫️ Installments: ' + fmtUsd(pp.monthly) + ' x ' + pp.months + ' Months\n' +
+        '▫️ Final Payment (' + pp.remPct + '%): ' + fmtUsd(pp.remaining)) +
+    '</blockquote>' + feeBlock;
 
   const c = cloudContact(isJP);
   const shortProj = String(u.slug || 'project').toUpperCase();
