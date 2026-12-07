@@ -71,69 +71,24 @@ const LAYOUT_FILE_IDS = {
   "time-square-11/layouts/Floor_Plate_Directions.jpg": "AgACAgUAAxkDAAIDvmsWbbojPXG8Y99ZxtoQFfjUrqv3AAJQFGsbG6S4VDoJwnGItuqJAQADAgADeQADPQQ",
   "mekong-view-2/layouts/MVT2_Sales_Table.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ",
   "mekong-view-6/layouts/MVT6_Sales_Table.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ",
-  "time-square-christmas-promo.jpg": "AgACAgUAAxkDAAIDwWsWbb1waKFMc748LxW3f4HpvpRPAAJSFGsbG6S4VBb2P8R0S36MAQADAgADeQADPQQ"
+  "time-square-christmas-promo.jpg": "AgACAgUAAxkDAAIDwWsWbb1waKFMc748LxW3f4HpvpRPAAJSFGsbG6S4VBb2P8R0S36MAQADAgADeQADPQQ",
+  "time-square-7/price-lists/2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg": "AgACAgUAAxkDAAID0msWfOTf_aN9SgXuwG9Imbz1INyBAAKPFGsbG6S4VO37Dt2U_X0MAQADAgADeQADPQQ",
+  "time-square-7/price-lists/2026-10-21_TS7_Duplex_Developer_PriceList.jpg": "AgACAgUAAxkDAAIDo2sWbY3MF0K3MAHhAaSldhnLpJRwAAI1FGsbG6S4VKh1FzuXNvboAQADAgADeQADPQQ",
+  "time-square-7/price-lists/2026-10-21_TS7_Duplex_Payment_Plan.jpg": "AgACAgUAAxkDAAID1GsWfOc0bWU3ns66rAcaLwNt0ti-AAKQFGsbG6S4VFTq726Z89hyAQADAgADeQADPQQ",
+  "time-square-8/price-lists/2026-12-03_TS8_Special_Unit_Offer.jpg": "AgACAgUAAxkDAAID1WsWfOlTi3MPLjn4M0xZ5Ho_Wx6CAAKRFGsbG6S4VC61o05KJSfPAQADAgADeQADPQQ",
+  "time-square-8/price-lists/2026-11-20_TS8_Standard_Duplex_PriceList.jpg": "AgACAgUAAxkDAAID1msWfOtHS98YUZlYz-V5PghyHkoVAAKSFGsbG6S4VA3sNyGxrR1-AQADAgADeQADPQQ",
+  "time-square-8/price-lists/2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg": "AgACAgUAAxkDAAID12sWfOx5mW_f5KKDkD84STEOzWKBAAKTFGsbG6S4VB5tWGRaVn_MAQADAgADeQADPQQ",
+  "time-square-9/price-lists/2026-12-03_TS9_Gatsby_5F_24F_PriceList.jpg": "AgACAgUAAxkDAAID2GsWfO0KpbGP4THaSY18YFUqe81SAAKVFGsbG6S4VJQSLxR3IyE2AQADAgADeQADPQQ",
+  "time-square-9/price-lists/2026-12-03_TS9_Gatsby_25F_39F_PriceList.jpg": "AgACAgUAAxkDAAID2WsWfO6qmM4sQ2rrv-0TDnWkiiO-AAKWFGsbG6S4VKWLnEfRq0-bAQADAgADeQADPQQ",
+  "time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg": "AgACAgUAAxkDAAID2msWfPBapW1dpj6_BrC7o2IpqDZZAAKXFGsbG6S4VI6r1DgKQERKAQADAgADeQADPQQ",
+  "time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg": "AgACAgUAAxkDAAID22sWfPFzhAqRMewaMVsML0ZIXGYqAAKYFGsbG6S4VGEE1xEJ1OlfAQADAgADeQADPQQ",
+  "time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_BC.jpg": "AgACAgUAAxkDAAID3GsWfPKC8yuemRNIf4vkqXqnfSHLAAKZFGsbG6S4VB7KGJS8l00WAQADAgADeQADPQQ",
+  "time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_S.jpg": "AgACAgUAAxkDAAID3WsWfPP5iqmZMPD5imCXRXhFi0v9AAKaFGsbG6S4VKCz_WYn43stAQADAgADeQADPQQ",
+  "time-square-11/price-lists/Master_Price_List_7F_39F.jpg": "AgACAgUAAxkDAAID3msWfPalAyyZqaPM4J4dd3zQ2NrwAAKbFGsbG6S4VIaFCOeVO4-wAQADAgADeQADPQQ",
+  "time-square-11/price-lists/Special_Layout_Price_List.jpg": "AgACAgUAAxkDAAID32sWfPeJ2pv1LvTTX0tVKSf5rTqPAAKdFGsbG6S4VD9Hj_T5bUGZAQADAgADeQADPQQ",
+  "mekong-view-2/price-lists/Sales_Table_All_Towers.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ",
+  "mekong-view-6/price-lists/Sales_Table_All_Towers.jpg": "AgACAgUAAxkDAAIDv2sWbbtG_3a9Jl3_aj4-SH7qWfYhAAJRFGsbG6S4VJYaFohu75ToAQADAgADeQADPQQ"
 };
-const CLOUD_HERO_FILES = {
-  "ts7": "time-square-7/hero/TS7_Main.jpg",
-  "ts8": "time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg",
-  "ts9": "time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg",
-  "ts10": "time-square-10/layouts/Crystal_Floorplan.webp",
-  "ts11": "time-square-11/layouts/Floor_Plate_New_Layout_S1_S5.jpg",
-  "mvt2": "mekong-view-2/layouts/MVT2_Sales_Table.jpg",
-  "mvt6": "mekong-view-6/layouts/MVT6_Sales_Table.jpg"
-};
-const CLOUD_XMAS_PROMO = "time-square-christmas-promo.jpg";
-function cloudUnitType(unitCode, floor) {
-  var code = String(unitCode || '').trim().toUpperCase();
-  var fl = String(floor == null ? '' : floor).trim().toUpperCase();
-  if (fl && code.indexOf(fl) === 0 && code.length > fl.length) return code.slice(fl.length);
-  return code.replace(/^\d+/, '');
-}
-
-function cloudLayoutCandidates(slug, unitCode, floor) {
-  var key = String(slug || '').toLowerCase();
-  var col = cloudUnitType(unitCode, floor);
-  var fl = parseInt(floor, 10) || 0;
-  var hero = CLOUD_HERO_FILES[key] ? [CLOUD_HERO_FILES[key]] : [];
-  function one(p) { return [p].concat(hero); }
-  function inList(list) { return list.indexOf(col) !== -1; }
-  if (key === 'ts7') {
-    var c7 = ['time-square-7/layouts/2026-10-21_TS7_1Bed_Duplex_Layout.jpg'];
-    if (fl >= 40) c7.push('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp');
-    c7.push('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg');
-    return c7.concat(hero);
-  }
-  if (key === 'ts8') {
-    if (col === 'A') return one('time-square-8/layouts/3 Bed Type A.jpg');
-    if (inList(['B', 'C', 'B1', 'B2', 'C1', 'C2'])) return one('time-square-8/layouts/2 Bed Type B, C.jpg');
-    if (inList(['D', 'E', 'F', 'G', 'H', 'I'])) return one('time-square-8/layouts/1 Bed Type D,E,F,G,H,I.jpg');
-    if (col === 'K') return one('time-square-8/layouts/1 Bed Type K.jpg');
-    if (inList(['L', 'M', 'N', 'O', 'P'])) return one('time-square-8/layouts/1 Bed Type L,M,N,O,P.jpg');
-    if (inList(['Q', 'R'])) return one('time-square-8/layouts/2 Bed Type Q, R.jpg');
-    return hero;
-  }
-  if (key === 'ts9') {
-    if (col === 'A') return one('time-square-9/layouts/TS9 Unit Layout Type A.webp');
-    if (col === 'B') return one('time-square-9/layouts/TS9 Unit Layout Type B.webp');
-    if (col === 'C') return one('time-square-9/layouts/TS9 Unit Layout Type C.webp');
-    if (inList(['D', 'E', 'F', 'G', 'H', 'I', 'J'])) return one('time-square-9/layouts/TS9 Unit Layout Type DEFGHIJ.webp');
-    if (col === 'L') return one('time-square-9/layouts/TS9 Unit Layout Type L.webp');
-    if (inList(['M', 'K', 'M1', 'M2'])) return ['time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg', 'time-square-9/layouts/TS9 Unit Layout Type MK.webp'].concat(hero);
-    if (inList(['N', 'O', 'P', 'Q', 'R', 'S', 'T'])) return one('time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp');
-    if (/^X/.test(col)) return one('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg');
-    return hero;
-  }
-  if (key === 'ts11') {
-    if (/^A/.test(col)) return one('time-square-11/layouts/Type_A_2Bed_75sqm.jpg');
-    if (/^B/.test(col)) return one('time-square-11/layouts/Type_B_1Bed_50sqm.jpg');
-    if (/^C/.test(col)) return one('time-square-11/layouts/Type_C_1Bed_45sqm.jpg');
-    if (col === 'D') return one('time-square-11/layouts/Type_D_1Bed_38sqm.jpg');
-    if (col === 'S1' || col === 'S3') return one('time-square-11/layouts/S1_S3_30sqm.jpg');
-    if (col === 'S2' || col === 'S5') return one('time-square-11/layouts/S2_S5_40sqm.jpg');
-    return one('time-square-11/layouts/Floor_Plate_Directions.jpg');
-  }
-  return hero;
-}
 
 // ── VIP desk payment schedule (copied from phc-tools/templates/payment-schedule.js at build time) ──
 const PS_MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -320,6 +275,1782 @@ function renderPaymentScheduleHtml(o) {
       '</body></html>';
   }
 
+// ── Shared with @Nick_Cambodia_Bot (copied at build time; edit the originals, then rebuild) ──
+const NB_PROMO = (function () {
+  var module = { exports: {} };
+// Promotions with an end date (Nick, 7 Dec 2026).
+// One source for @Nick_Cambodia_Bot, @Nick_REAKH_Bot (copied into the Apps Script at build time) and the tests.
+// Prices in the project files and in the Google Sheet are the normal prices WITHOUT the Christmas extra.
+// While a promotion runs, the bots take the extra off on top; after its last day (Phnom Penh time) it stops by itself.
+//
+// Christmas Special Promotion (flyer, Nick 7 Dec 2026), valid until 31 Dec 2026:
+//   TS7, TS8, TS9, TS10 and TS11: Buy 3 units extra 3% off, Buy 5 units extra 5% off.
+//   TS9 Type X on 20F and above: extra $1,000 off.
+//   Excludes TS11 S Type.
+// TS9 New Layout promotion (flyer), no end date: Type X1, X2, X3, X5. 20F to 38F: 15% + $3,000 bonus + free TV,
+// refrigerator and washing machine. 5F to 19F: 15% only.
+
+var PROMO_CHRISTMAS_LAST_DAY = '2026-12-31';
+var PROMO_TS_SLUGS = ['ts7', 'ts8', 'ts9', 'ts10', 'ts11'];
+
+// The first moment after the last day, Phnom Penh time (UTC+7, no daylight saving).
+function promoEndMs(lastDay) {
+  var p = String(lastDay).split('-');
+  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + 1, 0, 0, 0) - 7 * 3600 * 1000;
+}
+
+function promoChristmasActive(nowMs) {
+  var now = nowMs === undefined || nowMs === null ? Date.now() : Number(nowMs);
+  return now < promoEndMs(PROMO_CHRISTMAS_LAST_DAY);
+}
+
+function promoValidUntil(isJP) {
+  return isJP ? '2026年12月31日' : '31 Dec 2026';
+}
+
+function promoUnitCol(unit) {
+  if (!unit) return '';
+  var c = String(unit.column || unit.displayColumn || '').toUpperCase();
+  if (c) return c;
+  return String(unit.unitCode || '').replace(/^\d+[A-Z]?(?=[A-Z])/i, '').replace(/[0-9]/g, '').toUpperCase() || String(unit.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+}
+
+function promoUnitFloor(unit) {
+  return parseInt(unit && (unit.floor || unit.floorLabel), 10) || 0;
+}
+
+function promoIsTs9TypeX(slug, unit) {
+  return String(slug || '').toLowerCase() === 'ts9' && /^X/.test(promoUnitCol(unit));
+}
+
+function promoIsTs11SType(slug, unit) {
+  return String(slug || '').toLowerCase() === 'ts11' && /^S[0-9]*$/.test(promoUnitCol(unit));
+}
+
+// The Christmas $1,000 for one unit (0 when it does not apply or the promotion has ended).
+function promoChristmasExtra(slug, unit, nowMs) {
+  if (!promoChristmasActive(nowMs)) return 0;
+  if (unit && unit.specialUnitOffer) return 0;
+  return promoIsTs9TypeX(slug, unit) && promoUnitFloor(unit) >= 20 ? 1000 : 0;
+}
+
+// The free appliances of the TS9 New Layout promotion (no end date).
+function promoFreeItems(slug, unit, isJP) {
+  var fl = promoUnitFloor(unit);
+  if (!promoIsTs9TypeX(slug, unit) || fl < 20 || fl > 38) return '';
+  return isJP ? 'テレビ・冷蔵庫・洗濯機' : 'TV, Refrigerator & Washing Machine';
+}
+
+// What the flyer calls the fixed amount off: Bonus for TS9 Type X, Rebate everywhere else.
+function promoRebateLabel(slug, unit, isJP) {
+  if (isJP) return promoIsTs9TypeX(slug, unit) ? 'ボーナス' : 'キャッシュバック';
+  return promoIsTs9TypeX(slug, unit) ? 'Bonus' : 'Rebate';
+}
+
+// The Christmas line on a unit card ('' when it does not apply or has ended).
+function promoChristmasUnitNote(slug, unit, isJP, nowMs) {
+  var key = String(slug || '').toLowerCase();
+  if (!promoChristmasActive(nowMs)) return '';
+  if (PROMO_TS_SLUGS.indexOf(key) < 0) return '';
+  if (promoIsTs11SType(key, unit)) return '';
+  if (promoChristmasExtra(key, unit, nowMs) > 0) {
+    return isJP
+      ? 'TS9 Type X（20階以上）さらに$1,000OFF、上記価格に反映済み。' + promoValidUntil(true) + 'まで。'
+      : 'Extra $1,000 Off (TS9 Type X 20F+), included in the price above. Valid until ' + promoValidUntil(false) + '.';
+  }
+  return isJP
+    ? '3戸購入でさらに3%OFF・5戸購入でさらに5%OFF。' + promoValidUntil(true) + 'まで。'
+    : 'Buy 3 extra 3% off · Buy 5 extra 5% off. Valid until ' + promoValidUntil(false) + '.';
+}
+
+// The Christmas part of a project card ('' when the project has none or it has ended).
+function promoChristmasProjectNote(slug, isJP, nowMs) {
+  var key = String(slug || '').toLowerCase();
+  if (!promoChristmasActive(nowMs)) return '';
+  if (PROMO_TS_SLUGS.indexOf(key) < 0) return '';
+  var until = promoValidUntil(isJP);
+  if (key === 'ts9') {
+    return isJP
+      ? 'クリスマス特典（' + until + 'まで）：Type X（20階以上）さらに$1,000OFF・3戸購入でさらに3%OFF・5戸購入でさらに5%OFF'
+      : 'Christmas until ' + until + ': Type X (20F+) extra $1,000 off · Buy 3 units extra 3% off · Buy 5 units extra 5% off';
+  }
+  if (key === 'ts11') {
+    return isJP
+      ? 'クリスマス特典（' + until + 'まで、Sタイプは対象外）：3戸購入でさらに3%OFF・5戸購入でさらに5%OFF'
+      : 'Christmas until ' + until + ' (not for S Type): Buy 3 units extra 3% off · Buy 5 units extra 5% off';
+  }
+  return isJP
+    ? 'クリスマス特典（' + until + 'まで）：3戸購入でさらに3%OFF・5戸購入でさらに5%OFF'
+    : 'Christmas until ' + until + ': Buy 3 units extra 3% off · Buy 5 units extra 5% off';
+}
+
+// A copy of the unit with today's promotions applied: the price drops by the Christmas extra while it runs.
+// unit.netPrice must be the normal price (without the Christmas extra).
+function promoApplyUnit(slug, unit, nowMs) {
+  var out = {};
+  for (var k in unit) if (Object.prototype.hasOwnProperty.call(unit, k)) out[k] = unit[k];
+  var extra = promoChristmasExtra(slug, unit, nowMs);
+  out.christmasExtra = extra;
+  if (extra > 0 && Number(out.netPrice) > 0) out.netPrice = Math.round(Number(out.netPrice)) - extra;
+  return out;
+}
+
+// "15% Off + $3,000 Bonus + $1,000 Christmas" (EN) or "15%OFF ＋ ボーナス$3,000 ＋ クリスマス$1,000" (JP).
+function promoDiscountParts(slug, unit, discPct, rebate, christmasExtra, isJP) {
+  var fmt = function (n) { return '$' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var parts = [];
+  var pct = Number(Number(discPct || 0).toFixed(2));
+  if (pct > 0) parts.push(isJP ? pct + '%OFF' : pct + '% Off');
+  if (Number(rebate) > 0) parts.push(isJP ? promoRebateLabel(slug, unit, true) + fmt(rebate) : fmt(rebate) + ' ' + promoRebateLabel(slug, unit, false));
+  if (Number(christmasExtra) > 0) parts.push(isJP ? 'クリスマス' + fmt(christmasExtra) : fmt(christmasExtra) + ' Christmas');
+  return parts.join(isJP ? ' ＋ ' : ' + ');
+}
+
+var PROMO_FUNCS = ['promoEndMs', 'promoChristmasActive', 'promoValidUntil', 'promoUnitCol', 'promoUnitFloor', 'promoIsTs9TypeX', 'promoIsTs11SType', 'promoChristmasExtra', 'promoFreeItems', 'promoRebateLabel', 'promoChristmasUnitNote', 'promoChristmasProjectNote', 'promoApplyUnit', 'promoDiscountParts'];
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    PROMO_CHRISTMAS_LAST_DAY: PROMO_CHRISTMAS_LAST_DAY,
+    PROMO_TS_SLUGS: PROMO_TS_SLUGS,
+    PROMO_FUNCS: PROMO_FUNCS,
+    promoEndMs: promoEndMs,
+    promoChristmasActive: promoChristmasActive,
+    promoValidUntil: promoValidUntil,
+    promoUnitCol: promoUnitCol,
+    promoUnitFloor: promoUnitFloor,
+    promoIsTs9TypeX: promoIsTs9TypeX,
+    promoIsTs11SType: promoIsTs11SType,
+    promoChristmasExtra: promoChristmasExtra,
+    promoFreeItems: promoFreeItems,
+    promoRebateLabel: promoRebateLabel,
+    promoChristmasUnitNote: promoChristmasUnitNote,
+    promoChristmasProjectNote: promoChristmasProjectNote,
+    promoApplyUnit: promoApplyUnit,
+    promoDiscountParts: promoDiscountParts,
+  };
+}
+
+  return module.exports;
+})();
+
+const NB_CORE_LIB = (function () {
+  var module = { exports: {} };
+// The developer project data and pricing rules shared by @Nick_Cambodia_Bot (engines/projects.js) and
+// @Nick_REAKH_Bot (copied into the Apps Script at build time by build-cloud-script.cjs). No Node modules here:
+// the caller gives loadProject (the project file), existingAsset (a picture, or null), PR (templates/promotions.js)
+// and nowMs (the clock). Same data in, same screens out, on both bots (Nick, 7 Dec 2026).
+const SLUG_TO_ID = {
+  ts7: 'time-square-7',
+  ts8: 'time-square-8',
+  ts9: 'time-square-9',
+  ts10: 'time-square-10',
+  ts11: 'time-square-11',
+  mvt2: 'mekong-view-2',
+  mvt6: 'mekong-view-6',
+};
+
+const HERO_FILES = {
+  ts7: ['time-square-7/hero/TS7_Main.jpg'],
+  ts8: ['time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg'],
+  ts9: ['time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg'],
+  ts10: ['time-square-10/layouts/Crystal_Floorplan.webp'],
+  ts11: ['time-square-11/layouts/Floor_Plate_New_Layout_S1_S5.jpg'],
+  mvt2: ['mekong-view-2/layouts/MVT2_Sales_Table.jpg'],
+  mvt6: ['mekong-view-6/layouts/MVT6_Sales_Table.jpg'],
+};
+
+const PRICE_LIST_FILES = {
+  ts7: [
+    'time-square-7/price-lists/2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg',
+    'time-square-7/price-lists/2026-10-21_TS7_Duplex_Developer_PriceList.jpg',
+    'time-square-7/price-lists/2026-10-21_TS7_Duplex_Payment_Plan.jpg',
+    'time-square-christmas-promo.jpg',
+  ],
+  ts8: [
+    'time-square-8/price-lists/2026-12-03_TS8_Special_Unit_Offer.jpg',
+    'time-square-8/price-lists/2026-11-20_TS8_Standard_Duplex_PriceList.jpg',
+    'time-square-8/price-lists/2026-11-20_TS8_Premium_Duplex_1Bed_PriceList.jpg',
+    'time-square-8/price-lists/2026-11-20_TS8_Special_Discount_Flyer.jpg',
+    'time-square-christmas-promo.jpg',
+  ],
+  ts9: [
+    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_5F_24F_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_25F_39F_PriceList.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
+    'time-square-christmas-promo.jpg',
+  ],
+  ts10: [
+    'time-square-10/layouts/Crystal_Floorplan.webp',
+    'time-square-christmas-promo.jpg',
+  ],
+  ts11: [
+    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_BC.jpg',
+    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_S.jpg',
+    'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
+    'time-square-11/price-lists/Special_Layout_Price_List.jpg',
+    'time-square-christmas-promo.jpg',
+  ],
+  mvt2: ['mekong-view-2/price-lists/Sales_Table_All_Towers.jpg'],
+  mvt6: ['mekong-view-6/price-lists/Sales_Table_All_Towers.jpg'],
+};
+
+const DEFAULT_SCHEDULES = {
+  // used only when a project file has no plan; the settled plans (Nick, 7 Dec 2026)
+  ts7: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
+  ts8: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
+  ts9: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 45 },
+  ts10: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 45 },
+  ts11: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
+  mvt2: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },
+  mvt6: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },
+};
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function createProjectCore(deps) {
+  const loadProject = deps.loadProject;
+  const existingAsset = deps.existingAsset;
+  const PR = deps.PR;
+  const nowMs = deps.nowMs;
+
+  // Units with the normal prices from the project file (no Christmas extra)
+  function listBaseUnits(slug) {
+    const proj = loadProject(slug);
+    if (!proj) return [];
+    const out = [];
+    for (const t of proj.unitTypes || []) {
+      for (const u of t.availableUnits || []) {
+        const netPrice = Math.round(Number(u.netPrice || u.price || u.listPrice || 0));
+        const listPrice = Math.round(Number(u.listPrice || netPrice || 0));
+        const grossAreaSqm = Number(u.grossAreaSqm || t.grossAreaSqm || 0);
+        const netAreaSqm = Number(u.netAreaSqm || t.netAreaSqm || 0);
+        const beds = Number(u.bedrooms || t.bedrooms || 1) || 1;
+        out.push({
+          slug: String(slug).toLowerCase(),
+          projectId: proj.projectId,
+          tabName: proj.name,
+          unitCode: String(u.unitCode || '').trim(),
+          column: String(u.column || '').toUpperCase() || String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase(),
+          floor: String(u.floor || ''),
+          floorLabel: u.floorLabel || '',
+          unitType: u.unitType || t.typeName || '',
+          orientation: u.orientation || '',
+          beds,
+          bedrooms: beds,
+          grossAreaSqm,
+          netAreaSqm,
+          gross: grossAreaSqm,
+          net: netAreaSqm,
+          listPrice,
+          netPrice,
+          discount: u.discountPercent !== undefined ? Number(u.discountPercent) : Number((proj.activePromotion && proj.activePromotion.discountPercent) || 0),
+          rebate: u.cashRebateUsd !== undefined ? Number(u.cashRebateUsd) : Number((proj.activePromotion && proj.activePromotion.cashRebateUsd) || 0),
+          status: String(u.status || 'Available'),
+          specialUnitOffer: Boolean(u.specialUnitOffer),
+          planNote: u.planNote || '',
+        });
+      }
+    }
+    return out;
+  }
+
+  // Units as clients see them today: running promotions taken off the price
+  function listAllUnits(slug) {
+    const key = String(slug || '').toLowerCase();
+    return listBaseUnits(key).map((u) => PR.promoApplyUnit(key, u, nowMs()));
+  }
+  function applyPromos(slug, unit) {
+    return PR.promoApplyUnit(String(slug || '').toLowerCase(), unit, nowMs());
+  }
+
+  function calculateSchedule(slug, unit, proj) {
+    const key = String(slug || '').toLowerCase();
+    const def = DEFAULT_SCHEDULES[key] || DEFAULT_SCHEDULES.ts7;
+    const plan = (proj && proj.activePromotion && proj.activePromotion.standardPaymentPlan) || {};
+    const schedule = {
+      bookingDeposit: Number(plan.bookingDepositUsd || def.bookingDeposit),
+      downPaymentPercent: Number(plan.downPaymentPercent || def.downPaymentPercent),
+      monthlyPercent: Number(plan.constructionInstallmentPercentPerMonth || def.monthlyPercent),
+      durationMonths: Number(plan.constructionDurationMonths || def.durationMonths),
+    };
+    const netPrice = Math.round(Number((unit && (unit.netPrice || unit.price || unit.listPrice)) || 0));
+    const listPrice = Math.round(Number((unit && unit.listPrice) || netPrice || 0));
+    const discountAmount = Math.max(0, listPrice - netPrice);
+    const discountPercent = unit && unit.discount ? Number(unit.discount) : (listPrice > 0 && discountAmount > 0 ? Number(((discountAmount / listPrice) * 100).toFixed(2)) : 0);
+    return {
+      listPrice,
+      netPrice,
+      discountAmount,
+      discountPercent,
+      cashRebateUsd: Number((unit && unit.rebate) || 0),
+      christmasExtra: Number((unit && unit.christmasExtra) || 0),
+      rebateLabel: PR.promoRebateLabel(key, unit, false),
+      rebateLabelJP: PR.promoRebateLabel(key, unit, true),
+      promoValidUntil: Number((unit && unit.christmasExtra) || 0) > 0 ? PR.promoValidUntil(false) : '',
+      promoValidUntilJP: Number((unit && unit.christmasExtra) || 0) > 0 ? PR.promoValidUntil(true) : '',
+      grossAreaSqm: Number((unit && (unit.grossAreaSqm || unit.gross)) || 0),
+      downPaymentPercent: schedule.downPaymentPercent,
+      schedule,
+    };
+  }
+
+  function findUnit(slug, unitCode, hubMatch) {
+    const key = String(slug || '').toLowerCase();
+    const target = String(unitCode || '').trim().toUpperCase();
+    const proj = loadProject(key);
+    const jsonUnit = listBaseUnits(key).find((u) => u.unitCode.toUpperCase() === target) || null;
+    if (!jsonUnit && !hubMatch) return null;
+
+    const merged = Object.assign({}, jsonUnit || {
+      slug: key,
+      projectId: SLUG_TO_ID[key] || key,
+      tabName: (proj && proj.name) || key.toUpperCase(),
+      unitCode: target,
+    });
+
+    if (hubMatch) {
+      if (hubMatch.floor) merged.floor = String(hubMatch.floor);
+      if (hubMatch.beds) { merged.beds = Number(hubMatch.beds) || hubMatch.beds; merged.bedrooms = merged.beds; }
+      if (Number(hubMatch.gross) > 0) { merged.gross = Number(hubMatch.gross); merged.grossAreaSqm = merged.gross; }
+      if (Number(hubMatch.net) > 0) { merged.net = Number(hubMatch.net); merged.netAreaSqm = merged.net; }
+      if (!merged.specialUnitOffer) {
+        if (Number(hubMatch.listPrice) > 0) merged.listPrice = Math.round(Number(hubMatch.listPrice));
+        // a unit that was already priced today carries christmasExtra: add it back so the extra comes off only once
+        if (Number(hubMatch.netPrice) > 0) merged.netPrice = Math.round(Number(hubMatch.netPrice)) + Number(hubMatch.christmasExtra || 0);
+        // the Sheet keeps the discount as a fraction (0.15); the cards and quotations use a percentage (15)
+        if (hubMatch.discount !== undefined) {
+          const d = Number(hubMatch.discount) || 0;
+          merged.discount = d > 0 && d <= 1 ? Math.round(d * 10000) / 100 : d;
+        }
+        if (hubMatch.rebate !== undefined) merged.rebate = Number(hubMatch.rebate);
+      }
+      if (hubMatch.status) merged.status = String(hubMatch.status);
+    }
+
+    // the Sheet and the project file both hold the normal price; today's promotions come off here, once
+    const priced = PR.promoApplyUnit(key, merged, nowMs());
+    Object.keys(priced).forEach((k) => { merged[k] = priced[k]; });
+
+    const project = proj || {
+      projectId: SLUG_TO_ID[key] || key,
+      name: merged.tabName || key.toUpperCase(),
+      location: { district: 'Phnom Penh' },
+      projectDetails: { handover: 'Q4 2027' },
+    };
+    const calc = calculateSchedule(key, merged, proj);
+    return { project, unit: merged, calc };
+  }
+
+  function getHeroPhoto(slug) {
+    const list = HERO_FILES[String(slug || '').toLowerCase()] || [];
+    for (const rel of list) {
+      const full = existingAsset(rel);
+      if (full) return full;
+    }
+    return null;
+  }
+
+  function getPriceListPhotos(slug) {
+    const xmasOn = PR.promoChristmasActive(nowMs());
+    const list = (PRICE_LIST_FILES[String(slug || '').toLowerCase()] || []).filter((rel) => xmasOn || rel !== 'time-square-christmas-promo.jpg');
+    return list.map(existingAsset).filter(Boolean);
+  }
+
+  function getSheetCaption(filePath, lang, projTitle, idx, total) {
+    const isJP = lang === 'jp';
+    const base = String(filePath || '').split('/').pop();
+    const sheetCounter = total > 1 ? ` (${idx + 1}/${total})` : '';
+
+    if (base === '2026-12-03_TS7_1BR_Duplex_Special_Offer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 7 · 1BR デュプレックス特別価格</b>\n\n<blockquote>📍 トゥールコーク（Toul Kork）, プノンペン</blockquote>\n\n<b>住戸詳細（Special Final Prices）</b>\n\n▫️ <b>タイプ：</b> 1ベッドルーム デュプレックス\n▫️ <b>総面積：</b> 65 sqm\n▫️ <b>Unit 40C2：</b> $78,500\n▫️ <b>Unit 41B1：</b> $79,500\n▫️ <b>Unit 41E1：</b> $79,500\n\nタイムスクエア7の開放的な1LDKデュプレックスを限定最終価格でご検討いただける貴重な機会です。`
+        : `<b>TIME SQUARE 7 · 1BR DUPLEX</b>\n\n<blockquote>📍 Toul Kork, Phnom Penh · From $78,500</blockquote>\n\n<b>UNIT DETAILS</b>\n\n▫️ <b>Unit Type:</b> 1 Bedroom Duplex\n▫️ <b>Size:</b> 65 sqm\n▫️ <b>40C2:</b> $78,500\n▫️ <b>41B1:</b> $79,500\n▫️ <b>41E1:</b> $79,500\n\nSpecial Final Prices. A rare opportunity to secure a spacious 1 Bedroom duplex at Time Square 7 with exclusive final pricing. Limited units available.`;
+    }
+
+    if (base === '2026-12-03_TS8_Special_Unit_Offer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 8 · 最終特別オファー</b>\n\n<blockquote>タイムスクエア8の厳選クラシック＆デュプレックス住戸を対象とした限定特別最終価格です。</blockquote>\n\n<b>特別価格住戸（最終販売価格）</b>\n\n▫️ <b>Unit 37D（60 sqm）：</b> $84,000\n▫️ <b>Unit 37Q（73 sqm）：</b> $100,000\n▫️ <b>Unit 46M（79 sqm）：</b> $103,000\n▫️ <b>Unit 43G（104 sqm）：</b> $130,000\n\nタイムスクエア8のお好みの住戸を特別条件でご検討いただける貴重な機会です。`
+        : `<b>TIME SQUARE 8 · FINAL SPECIAL OFFER</b>\n\n<blockquote>Take advantage of these exclusive final offer prices on selected Classic and Duplex units at Time Square 8!</blockquote>\n\n<b>SPECIAL UNIT PRICES</b>\n\n▫️ <b>Unit 37D:</b> $84,000\n▫️ <b>Unit 37Q:</b> $100,000\n▫️ <b>Unit 46M:</b> $103,000\n▫️ <b>Unit 43G:</b> $130,000\n\nA great opportunity to secure your preferred unit at an exceptional price in Time Square 8.`;
+    }
+
+    if (base === '2026-11-20_TS8_Special_Discount_Flyer.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 8 · デュプレックス特別キャンペーン</b>\n\n<blockquote>📍 トゥールトンポン（Toul Tompoung）, プノンペン</blockquote>\n\n▫️ <b>スタンダード デュプレックス（1/2/3LDK）：</b> 10%OFF ＋ $3,000割引\n▫️ <b>プレミアム デュプレックス 1LDK（85 sqm）：</b> 10%OFF ＋ $5,000割引\n▫️ <b>お支払いプラン：</b> 無金利40ヶ月分割対応`
+        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1%/mo (0% interest)`;
+    }
+
+    if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · $50,058〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+    }
+
+    if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階〜38階：</b> 15%OFF ＋ ボーナス$3,000 ＋ テレビ・冷蔵庫・洗濯機\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>クリスマス特典：</b> 20階以上 さらに$1,000OFF（' + PR.promoValidUntil(true) + 'まで）\n' : ''}▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+    }
+
+    if (base === 'time-square-christmas-promo.jpg') {
+      return isJP
+        ? `<b>🎄 クリスマス特別プロモーション</b>\n\n<blockquote>対象物件：<b>TS7, TS8, TS9, TS10 &amp; TS11</b></blockquote>\n\n▫️ <b>3戸同時購入：</b> さらに3%OFF\n▫️ <b>5戸同時購入：</b> さらに5%OFF\n▫️ <b>TS9 Type X（20階以上）：</b> さらに$1,000OFF\n\nTS11 Sタイプは対象外です。\n\n${PR.promoValidUntil(true)}までのクリスマス特別オファーです。`
+        : `<b>🎄 CHRISTMAS SPECIAL PROMOTION</b>\n\n<blockquote>Applicable to <b>TS7, TS8, TS9, TS10 &amp; TS11</b></blockquote>\n\n▫️ <b>Buy 3 Units:</b> Extra 3% OFF\n▫️ <b>Buy 5 Units:</b> Extra 5% OFF\n▫️ <b>TS9 Type X (20F+):</b> Extra $1,000 OFF\n\nExcludes TS11 S Type.\n\nChristmas offers until ${PR.promoValidUntil(false)}.`;
+    }
+
+    if (base === '2026-12-03_TS11_Last_Units_Type_BC.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE B &amp; C）</b>\n\n<blockquote>BKK3エリア最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 32B2（50 sqm）：</b> $74,808 → $67,327\n▫️ <b>Unit 34B2（50 sqm）：</b> $76,320 → $68,688\n▫️ <b>Unit 37C5（45 sqm）：</b> $71,940 → $64,746`
+        : `<b>TIME SQUARE 11 · LAST UNITS (TYPE B &amp; C)</b>\n\n<blockquote>Selected final units in BKK3 with 10% developer discount</blockquote>\n\n▫️ <b>Unit 32B2 (50 sqm):</b> $74,808 → $67,327\n▫️ <b>Unit 34B2 (50 sqm):</b> $76,320 → $68,688\n▫️ <b>Unit 37C5 (45 sqm):</b> $71,940 → $64,746`;
+    }
+
+    if (base === '2026-12-03_TS11_Last_Units_Type_S.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>人気の30 sqmコンパクト1LDK最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 29S3（30 sqm）：</b> $48,666 → $43,799\n▫️ <b>Unit 24S1（30 sqm）：</b> $45,980 → $41,382\n▫️ <b>Unit 13S3（30 sqm）：</b> $43,294 → $38,965`
+        : `<b>TIME SQUARE 11 · LAST UNIT TYPE S</b>\n\n<blockquote>Selected compact 30 sqm 1 Bedroom units with 10% developer discount</blockquote>\n\n▫️ <b>Unit 29S3 (30 sqm):</b> $48,666 → $43,799\n▫️ <b>Unit 24S1 (30 sqm):</b> $45,980 → $41,382\n▫️ <b>Unit 13S3 (30 sqm):</b> $43,294 → $38,965`;
+    }
+
+    const head = escHtml(String(projTitle || '').split(' · ')[0]);
+    const label = isJP ? '公式価格表' : 'DEVELOPER PRICE SHEET';
+    return `<b>${head} · ${label}${sheetCounter}</b>`;
+  }
+
+  function getUnitLayoutPhoto(slug, unit) {
+    const key = String(slug || '').toLowerCase();
+    const col = String((unit && (unit.column || String(unit.unitCode || '').replace(/[0-9]/g, ''))) || '').toUpperCase();
+    const floor = parseInt((unit && unit.floor) || '0', 10) || 0;
+
+    if (key === 'ts7') {
+      return existingAsset('time-square-7/layouts/2026-10-21_TS7_1Bed_Duplex_Layout.jpg')
+        || (floor >= 40 ? existingAsset('time-square-7/layouts/TS7 Duplex Layout (1st Level)_wm.webp') : null)
+        || existingAsset('time-square-7/layouts/2026-10-21_TS7_FloorPlate_KeyPlan.jpg')
+        || getHeroPhoto(key);
+    }
+    if (key === 'ts8') {
+      if (col === 'A') return existingAsset('time-square-8/layouts/3 Bed Type A.jpg') || getHeroPhoto(key);
+      if (['B', 'C', 'B1', 'B2', 'C1', 'C2'].includes(col)) return existingAsset('time-square-8/layouts/2 Bed Type B, C.jpg') || getHeroPhoto(key);
+      if (['D', 'E', 'F', 'G', 'H', 'I'].includes(col)) return existingAsset('time-square-8/layouts/1 Bed Type D,E,F,G,H,I.jpg') || getHeroPhoto(key);
+      if (col === 'K') return existingAsset('time-square-8/layouts/1 Bed Type K.jpg') || getHeroPhoto(key);
+      if (['L', 'M', 'N', 'O', 'P'].includes(col)) return existingAsset('time-square-8/layouts/1 Bed Type L,M,N,O,P.jpg') || getHeroPhoto(key);
+      if (['Q', 'R'].includes(col)) return existingAsset('time-square-8/layouts/2 Bed Type Q, R.jpg') || getHeroPhoto(key);
+      return getHeroPhoto(key);
+    }
+    if (key === 'ts9') {
+      if (col === 'A') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type A.webp') || getHeroPhoto(key);
+      if (col === 'B') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type B.webp') || getHeroPhoto(key);
+      if (col === 'C') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type C.webp') || getHeroPhoto(key);
+      if (['D', 'E', 'F', 'G', 'H', 'I', 'J'].includes(col)) return existingAsset('time-square-9/layouts/TS9 Unit Layout Type DEFGHIJ.webp') || getHeroPhoto(key);
+      if (col === 'L') return existingAsset('time-square-9/layouts/TS9 Unit Layout Type L.webp') || getHeroPhoto(key);
+      if (['M', 'K', 'M1', 'M2'].includes(col)) {
+        return existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg')
+          || existingAsset('time-square-9/layouts/TS9 Unit Layout Type MK.webp')
+          || getHeroPhoto(key);
+      }
+      if (['N', 'O', 'P', 'Q', 'R', 'S', 'T'].includes(col)) return existingAsset('time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp') || getHeroPhoto(key);
+      if (/^X/.test(col)) return existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg') || getHeroPhoto(key);
+      return getHeroPhoto(key);
+    }
+    if (key === 'ts11') {
+      if (/^A/.test(col)) return existingAsset('time-square-11/layouts/Type_A_2Bed_75sqm.jpg') || getHeroPhoto(key);
+      if (/^B/.test(col)) return existingAsset('time-square-11/layouts/Type_B_1Bed_50sqm.jpg') || getHeroPhoto(key);
+      if (/^C/.test(col)) return existingAsset('time-square-11/layouts/Type_C_1Bed_45sqm.jpg') || getHeroPhoto(key);
+      if (col === 'D') return existingAsset('time-square-11/layouts/Type_D_1Bed_38sqm.jpg') || getHeroPhoto(key);
+      if (col === 'S1' || col === 'S3') return existingAsset('time-square-11/layouts/S1_S3_30sqm.jpg') || getHeroPhoto(key);
+      if (col === 'S2' || col === 'S5') return existingAsset('time-square-11/layouts/S2_S5_40sqm.jpg') || getHeroPhoto(key);
+      return existingAsset('time-square-11/layouts/Floor_Plate_Directions.jpg') || getHeroPhoto(key);
+    }
+    return getHeroPhoto(key);
+  }
+
+  function getAnchorUnits(slug, stats) {
+    const key = String(slug || '').toLowerCase();
+    const jsonAvail = listAllUnits(key).filter((u) => /avail/i.test(u.status || 'Available'));
+    let pool = jsonAvail;
+    if (stats && Array.isArray(stats.topUnits) && stats.topUnits.length > 0 && pool.length === 0) {
+      pool = stats.topUnits.map((u) => applyPromos(key, Object.assign({ slug: key, beds: Number(u.beds || 1), grossAreaSqm: Number(u.gross || 0) }, u)));
+    }
+    if (pool.length === 0) return [];
+    const byPrice = pool.slice().sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999));
+    const entry = byPrice[0];
+    const used = new Set([entry.unitCode]);
+
+    const midCandidates = byPrice.filter((u) => !used.has(u.unitCode));
+    const best = midCandidates.length ? midCandidates[Math.floor(midCandidates.length * 0.45)] : null;
+    if (best) used.add(best.unitCode);
+
+    const bySize = pool.filter((u) => !used.has(u.unitCode)).sort((a, b) => (b.grossAreaSqm || 0) - (a.grossAreaSqm || 0) || (b.netPrice || 0) - (a.netPrice || 0));
+    const spacious = bySize[0] || null;
+
+    const picks = [{ tag: 'Entry', unit: entry }];
+    if (best) picks.push({ tag: 'Best Value', unit: best });
+    if (spacious) picks.push({ tag: 'Spacious', unit: spacious });
+    return picks;
+  }
+
+  function filterExploreUnits({ budget = 'any', beds = 'any', slug } = {}) {
+    const slugs = slug ? [String(slug).toLowerCase()] : Object.keys(SLUG_TO_ID);
+    const out = [];
+    for (const s of slugs) {
+      for (const u of listAllUnits(s)) {
+        if (!/avail/i.test(u.status || 'Available')) continue;
+        const p = u.netPrice || 0;
+        if (budget === 'u50' && !(p > 0 && p < 50000)) continue;
+        if (budget === '50_100' && !(p >= 50000 && p <= 100000)) continue;
+        if (budget === '100_200' && !(p > 100000 && p <= 200000)) continue;
+        if (budget === 'a200' && !(p > 200000)) continue;
+        if (beds === '1' && Number(u.beds) !== 1) continue;
+        if (beds === '2' && Number(u.beds) !== 2) continue;
+        if (beds === '3' && Number(u.beds) < 3) continue;
+        out.push(u);
+      }
+    }
+    return out.sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999));
+  }
+
+  function getChristmasPromoPhoto() {
+    return PR.promoChristmasActive(nowMs()) ? existingAsset('time-square-christmas-promo.jpg') : null;
+  }
+
+  // Christmas wording from templates/promotions.js (flyer, Nick 7 Dec 2026); null after 31 Dec 2026
+  function getChristmasPromoInfo(slug, unit) {
+    const key = String(slug || '').toLowerCase();
+    if (!PR.promoChristmasActive(nowMs()) || !PR.PROMO_TS_SLUGS.includes(key)) return null;
+    if (!unit) {
+      return { projEN: PR.promoChristmasProjectNote(key, false, nowMs()), projJP: PR.promoChristmasProjectNote(key, true, nowMs()) };
+    }
+    return {
+      eligibleBulk: !PR.promoIsTs11SType(key, unit),
+      typeXExtra: PR.promoChristmasExtra(key, unit, nowMs()),
+      noteEN: PR.promoChristmasUnitNote(key, unit, false, nowMs()),
+      noteJP: PR.promoChristmasUnitNote(key, unit, true, nowMs()),
+    };
+  }
+
+  return {
+    loadProject,
+    listBaseUnits,
+    listAllUnits,
+    applyPromos,
+    calculateSchedule,
+    findUnit,
+    getHeroPhoto,
+    getPriceListPhotos,
+    getSheetCaption,
+    getUnitLayoutPhoto,
+    getAnchorUnits,
+    filterExploreUnits,
+    getChristmasPromoInfo,
+    getChristmasPromoPhoto,
+    promo: PR,
+    nowMs,
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { createProjectCore, SLUG_TO_ID, HERO_FILES, PRICE_LIST_FILES, DEFAULT_SCHEDULES, escHtml };
+}
+
+  return module.exports;
+})();
+
+const NB_CARDS_LIB = (function () {
+  var module = { exports: {} };
+// The developer project screens shared by @Nick_Cambodia_Bot (bot.js) and @Nick_REAKH_Bot (copied into the Apps
+// Script at build time by build-cloud-script.cjs). REAKH must show exactly these screens (Nick, 7 Dec 2026), so both
+// bots build the text and buttons here. No Node modules: the caller passes the project engine (engines/project-core.js),
+// esc, contactUrl, nickBtn and menuBtn, and may pass fmtMoney (Apps Script uses its own without locale formatting).
+
+const fmtUsdDefault = (n) => '$' + Math.round(n).toLocaleString('en-US');
+// Payment plans (Nick, 7 Dec 2026). Every Time Square project: booking $500 or $1,000, SPA 10% or 20%, 1% a month
+// (35 or 45 months), then the remaining balance in the final month. Mekong View: 10% SPA, 24 months, 66% remaining.
+// Same maths as the VIP desk, and every schedule adds up to the price exactly.
+const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
+const isTimeSquare = (slug) => /^ts(7|8|9|10|11)$/.test(slug);
+// Every schedule starts on 10% SPA (Nick, 7 Dec 2026); Time Square clients can switch to 20%.
+const defaultSpa = () => 10;
+const spaOptions = (slug) => (isTimeSquare(slug) ? [10, 20] : [10]);
+function paymentPlan(slug, net, spaPct, booking) {
+  // The VIP desk maths, to the cent: SPA = price x SPA% less booking, 1% a month, the rest in the final month
+  const months = PLAN_MONTHS[slug] || 35;
+  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
+  const bk = Math.min(booking || 1000, price);
+  const monthly = price / 100;
+  const remPct = 100 - spaPct - months;
+  return { months, spaPct, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly, instTotal: monthly * months, remPct, remaining: Math.max(0, (price * remPct) / 100) };
+}
+// Whole dollars when there are no cents, else with cents (same as the VIP desk PDF)
+function fmtMoneyDefault(n) {
+  const num = Math.round((Number(n) || 0) * 100) / 100;
+  const whole = Math.abs(num - Math.round(num)) < 0.005;
+  return '$' + num.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+}
+
+function createProjectCards(deps) {
+  const projEngine = deps.projEngine;
+  const esc = deps.esc;
+  const contactUrl = deps.contactUrl;
+  const nickBtn = deps.nickBtn;
+  const menuBtn = deps.menuBtn;
+  const fmtUsd = deps.fmtUsd || fmtUsdDefault;
+  const fmtMoney = deps.fmtMoney || fmtMoneyDefault;
+
+  const PROJECTS = {
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $3,000 bonus', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+  };
+  function buildProjectsMenuCard(lang) {
+    const isJP = lang === 'jp';
+    const text = isJP
+      ? '<b>開発プロジェクト一覧</b>\n\n▫️ <i>デベロッパー直接販売物件（無金利分割プラン対応）</i>\n\n詳細・現在の販売状況を見るプロジェクトをお選びください。'
+      : '<b>DEVELOPER PROJECTS</b>\n\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh and Sihanoukville.</i>\n\nSelect a project below to see live sheet availability and pricing.';
+    const inline_keyboard = [
+      [{ text: 'Time Square 7 (TK) · From $78.5k', callback_data: 'pj:view:ts7' }],
+      [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'pj:view:ts8' }],
+      [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'pj:view:ts9' }],
+      [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'pj:view:ts10' }],
+      [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'pj:view:ts11' }],
+      [{ text: 'Mekong View 2 · From $87k', callback_data: 'pj:view:mvt2' }, { text: 'Mekong View 6 · From $94k', callback_data: 'pj:view:mvt6' }],
+      [{ text: menuBtn(lang), callback_data: 'm:menu' }],
+    ];
+    return { text, reply_markup: { inline_keyboard } };
+  }
+  function buildProjectDetailCard(slug, lang, stats) {
+    const p = PROJECTS[slug] || PROJECTS.ts9;
+    const isJP = lang === 'jp';
+    const priceLine = stats && stats.minAvailablePrice
+      ? (stats.maxAvailablePrice && stats.maxAvailablePrice > stats.minAvailablePrice
+          ? fmtUsd(stats.minAvailablePrice) + ' to ' + fmtUsd(stats.maxAvailablePrice) + ' Net'
+          : 'From ' + fmtUsd(stats.minAvailablePrice) + ' Net')
+      : p.price;
+    // Christmas comes from templates/promotions.js and disappears by itself after 31 Dec 2026
+    const xmas = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(slug) : null;
+    let campaignText = [p.campaign || '', xmas ? (isJP ? xmas.projJP : xmas.projEN) : ''].filter(Boolean).join(' · ');
+    if (stats && (stats.maxDiscount > 0 || stats.maxRebate > 0)) {
+      const cParts = [];
+      if (stats.maxDiscount > 0) cParts.push(isJP ? '最大' + stats.maxDiscount + '%割引' : 'Up to ' + stats.maxDiscount + '% discount');
+      const maxReb = Number(stats.maxRebate || 0);
+      if (maxReb > 0) cParts.push(isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate');
+      if (slug === 'ts7') cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k / 41B1 $79.5k / 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k, 41B1 $79.5k, 41E1 $79.5k');
+      if (slug === 'ts8') cParts.push(isJP ? '特別価格住戸: 37D $84k / 37Q $100k / 46M $103k / 43G $130k' : 'Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k');
+      if (xmas) cParts.push(isJP ? xmas.projJP : xmas.projEN);
+      campaignText = cParts.join(' · ');
+    }
+    const campRow = campaignText
+      ? '\n▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + esc(campaignText)
+      : '';
+    const availRow = stats && stats.total > 0
+      ? '\n▫️ <b>' + (isJP ? '現在の空室状況' : 'Availability') + ':</b> ' + (isJP ? stats.available + '戸 販売中 / ' + stats.reserved + '戸 商談中 / ' + stats.sold + '戸 成約済み' : stats.available + ' available · ' + stats.reserved + ' reserved · ' + stats.sold + ' sold')
+      : '';
+    const text = '<b>' + esc(p.title) + '</b>\n\n'
+      + '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + esc(p.loc) + '\n'
+      + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + esc(p.handover) + '\n'
+      + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
+      + '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + esc(priceLine) + campRow + availRow + '\n\n'
+      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + esc(p.plan) + '</blockquote>';
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+    const anchors = projEngine.getAnchorUnits(slug, stats);
+    const inline_keyboard = [];
+    anchors.forEach((a) => {
+      const uItem = a.unit;
+      const sqmTxt = uItem.grossAreaSqm > 0 ? ' · ' + uItem.grossAreaSqm + ' sqm' : '';
+      inline_keyboard.push([{
+        text: 'Unit ' + uItem.unitCode + sqmTxt + ' · ' + fmtUsd(uItem.netPrice) + ' (' + a.tag + ')',
+        callback_data: 'pj:pick:' + slug + ':' + uItem.unitCode,
+      }]);
+    });
+    inline_keyboard.push([
+      { text: isJP ? '価格表画像を見る' : 'View Price Sheets', callback_data: 'pj:sheets:' + slug },
+      { text: isJP ? '空室一覧' : 'All Units', callback_data: 'pj:units:' + slug },
+    ]);
+    inline_keyboard.push([
+      { text: 'VIP Desk ↗', url: vipUrl },
+      { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
+    ]);
+    inline_keyboard.push([{ text: isJP ? 'プロジェクト一覧に戻る' : 'Back to projects', callback_data: 'pj:menu' }]);
+    const heroPhoto = projEngine.getHeroPhoto(slug);
+    return { text, reply_markup: { inline_keyboard }, heroPhoto };
+  }
+
+  function buildProjectUnitsBrowserCard(slug, lang, stats) {
+    const p = PROJECTS[slug] || PROJECTS.ts9;
+    const isJP = lang === 'jp';
+    const jsonSpecial = projEngine.listAllUnits(slug).filter((x) => x.specialUnitOffer && /avail/i.test(x.status));
+    let units = stats && Array.isArray(stats.topUnits) ? stats.topUnits.map((x) => (projEngine.applyPromos ? projEngine.applyPromos(slug, x) : x)) : [];
+    if (units.length === 0) {
+      units = projEngine.listAllUnits(slug).filter((x) => /avail/i.test(x.status)).sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999)).slice(0, 8);
+    } else if (jsonSpecial.length > 0) {
+      const byCode = new Map(jsonSpecial.map((u) => [String(u.unitCode || '').toUpperCase(), u]));
+      units.forEach((u) => {
+        const k = String(u.unitCode || '').toUpperCase();
+        if (!byCode.has(k)) byCode.set(k, u);
+      });
+      units = [...byCode.values()].sort((a, b) => (a.netPrice || 9999999) - (b.netPrice || 9999999)).slice(0, 8);
+    }
+    const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+    if (units.length === 0) {
+      return {
+        text: '<b>' + esc(p.title) + '</b>\n\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: isJP ? 'VIP Deskで全価格表を見る ↗' : 'Open Price List (VIP Desk) ↗', url: vipUrl }],
+            [{ text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) }],
+            [{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }],
+          ],
+        },
+      };
+    }
+    const rows = units.map((unit) => {
+      const areaPart = unit.gross > 0 ? ' · ' + unit.gross + ' sqm' : (unit.net > 0 ? ' · ' + unit.net + ' sqm' : '');
+      const bedPart = unit.beds ? ' · ' + unit.beds + 'BR' : '';
+      return [{
+        text: 'Unit ' + unit.unitCode + ' · ' + fmtUsd(unit.netPrice) + bedPart + areaPart,
+        callback_data: 'pj:pick:' + slug + ':' + unit.unitCode,
+      }];
+    });
+    const availCount = stats && stats.available ? stats.available : units.length;
+    rows.push([{ text: isJP ? 'VIP Deskで全' + availCount + '戸を見る ↗' : 'View all ' + availCount + ' units in VIP Desk ↗', url: vipUrl }]);
+    rows.push([{ text: isJP ? 'プロジェクト詳細へ戻る' : 'Back to project', callback_data: 'pj:view:' + slug }]);
+    const sampleCode = esc(units[0].unitCode);
+    const text = isJP
+      ? '<b>' + esc(p.title) + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると間取り・<b>PDFお見積書作成</b>ができます。直接番号（例：<code>' + sampleCode + '</code>）を送っても検索できます。'
+      : '<b>' + esc(p.title) + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view floorplan and <b>VIP PDF Quotation</b>, or type any unit code (e.g. <code>' + sampleCode + '</code>).';
+    return { text, reply_markup: { inline_keyboard: rows } };
+  }
+  function buildSheetUnitCard(unit, lang, admin, showQuoteFiles) {
+    const isJP = lang === 'jp';
+    const rich = projEngine.findUnit(unit.slug, unit.unitCode, unit);
+    const uObj = (rich && rich.unit) || unit;
+    const calc = (rich && rich.calc) || projEngine.calculateSchedule(unit.slug, uObj, null);
+    const stLower = String(uObj.status || 'Available').toLowerCase();
+    const soldBadge = stLower.includes('sold') ? (isJP ? ' (成約済み)' : ' (SOLD)') : stLower.includes('reserv') ? (isJP ? ' (商談中)' : ' (RESERVED)') : '';
+    const bedCount = uObj.beds || 1;
+    const layoutVal = isJP ? bedCount + 'LDK' : bedCount + ' Bed';
+    const typeCol = uObj.column || String(uObj.unitCode || '').replace(/[0-9]/g, '');
+    const rawFl = String(uObj.floorLabel || uObj.floor || 'TBD').trim();
+    const floorVal = /^\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
+    const areaParts = [];
+    if (uObj.gross > 0) areaParts.push(uObj.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')');
+    if (uObj.net > 0) areaParts.push(uObj.net + ' sqm (' + (isJP ? '専有面積' : 'Net') + ')');
+    const sizeVal = areaParts.join(' · ') || 'See floor plan';
+    const rawDisc = uObj.discount > 0 ? (uObj.discount <= 1 ? uObj.discount * 100 : uObj.discount) : calc.discountPercent;
+    const discPct = Number(Number(rawDisc || 0).toFixed(2));
+    const savedAmt = Math.max(0, (calc.listPrice || 0) - (calc.netPrice || 0));
+    const PR = projEngine.promo;
+    const cardSlugKey = uObj.slug || unit.slug;
+    const discParts = PR
+      ? PR.promoDiscountParts(cardSlugKey, uObj, discPct, uObj.rebate, uObj.christmasExtra, isJP)
+      : [discPct > 0 ? discPct + '% Off' : '', uObj.rebate > 0 ? fmtUsd(uObj.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
+    const freeItems = PR ? PR.promoFreeItems(cardSlugKey, uObj, isJP) : '';
+    const freeRow = freeItems ? '\n▫️ <b>' + (isJP ? '家電特典' : 'Free') + ':</b> ' + esc(freeItems) : '';
+    const discRow = (savedAmt > 0 || discParts)
+      ? '\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + (savedAmt > 0 ? fmtUsd(savedAmt) + (isJP ? ' 割引' : ' Saved') : '') + (discParts ? (savedAmt > 0 ? ' (' + discParts + ')' : discParts) : '')
+      : (uObj.specialUnitOffer ? '\n▫️ <b>' + (isJP ? '特別価格' : 'Special Offer') + ':</b> ' + (isJP ? '最終特別価格（限定住戸）' : 'Final Special Unit Price') : '');
+    const ppsqmVal = uObj.ppsqm > 0 ? uObj.ppsqm : (uObj.gross > 0 && calc.netPrice > 0 ? Math.round(calc.netPrice / uObj.gross) : 0);
+    const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
+    const projMeta = PROJECTS[uObj.slug] || PROJECTS[unit.slug];
+    const projTitle = ((projMeta && projMeta.title.split(' · ')[0]) || uObj.tabName || unit.tabName || '').replace(/\s*\(.*\)/, '').toUpperCase();
+    const cardSlug = uObj.slug || unit.slug;
+    const pp = paymentPlan(cardSlug, calc.netPrice || uObj.netPrice, defaultSpa(cardSlug));
+    const feeBlock = (uObj.slug === 'mvt2' || uObj.slug === 'mvt6')
+      ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
+      : '';
+    const xmasUnit = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(uObj.slug, uObj) : null;
+    const xmasRow = xmasUnit && (isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
+      ? '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + esc(isJP ? xmasUnit.noteJP : xmasUnit.noteEN)
+      : '';
+    const text = '<b>' + esc(projTitle) + ' · UNIT ' + esc(uObj.unitCode) + soldBadge + '</b>\n\n'
+      + '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n'
+      + '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + esc(layoutVal) + '\n'
+      + (typeCol ? '▫️ <b>' + (isJP ? 'タイプ' : 'Type') + ':</b> ' + esc(typeCol) + '\n' : '')
+      + '▫️ <b>' + (isJP ? '階数' : 'Floor') + ':</b> ' + esc(floorVal) + '\n'
+      + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + esc(sizeVal) + '\n'
+      + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + esc((projMeta && projMeta.handover) || 'Q4 2027') + '\n'
+      + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice || uObj.netPrice) + ' Net' + ppsqm + discRow + freeRow + xmasRow + '\n\n'
+      + '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n'
+      + (isJP
+        ? '▫️ 予約金: ' + fmtMoney(pp.booking) + '\n'
+          + '▫️ SPA（' + pp.spaPct + '%・予約金差引）: ' + fmtMoney(pp.spaDue) + '\n'
+          + '▫️ 分割払い: 月々' + fmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\n'
+          + '▫️ 最終お支払い（' + pp.remPct + '%）: ' + fmtMoney(pp.remaining)
+        : '▫️ Booking: ' + fmtMoney(pp.booking) + '\n'
+          + '▫️ SPA (' + pp.spaPct + '% - booking): ' + fmtMoney(pp.spaDue) + '\n'
+          + '▫️ Installments: ' + fmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\n'
+          + '▫️ Final Payment (' + pp.remPct + '%): ' + fmtMoney(pp.remaining))
+      + '</blockquote>' + feeBlock;
+    const shortProj = (uObj.slug || 'project').toUpperCase();
+    const kb = [
+      [
+        { text: isJP ? 'VIP PDF見積書' : 'Get VIP PDF Quotation', callback_data: 'qtpdf:' + uObj.slug + ':' + uObj.unitCode },
+        { text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗', url: contactUrl(lang) },
+      ],
+      [
+        { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'g:tour:0' },
+        { text: isJP ? '« ' + shortProj + 'に戻る' : '« Back to ' + shortProj, callback_data: 'pj:view:' + uObj.slug },
+      ],
+    ];
+    if (admin) {
+      kb.push([
+        { text: 'Set Available', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Available' },
+        { text: 'Set Reserved', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Reserved' },
+        { text: 'Set Sold', callback_data: 'hu:' + uObj.slug + ':' + uObj.unitCode + ':Sold' },
+      ]);
+    }
+    const layoutPhoto = projEngine.getUnitLayoutPhoto(uObj.slug, uObj);
+    // the card mentions the Christmas offer: its picture goes with the layout (Nick, 7 Dec 2026)
+    const promoPhoto = xmasRow && projEngine.getChristmasPromoPhoto ? projEngine.getChristmasPromoPhoto() : null;
+    return { text, reply_markup: { inline_keyboard: kb }, layoutPhoto, promoPhoto };
+  }
+  // The text payment schedule: every SPA option of the project, the same numbers as the VIP desk.
+  // Sent for the qt: button (the REAKH style text quotation), and instead of the PDF if the PDF cannot be made.
+  function buildUnitQuotationCard(unit, lang, spaPick) {
+    const isJP = lang === 'jp';
+    const spa = spaOptions(unit.slug).includes(Number(spaPick)) ? Number(spaPick) : defaultSpa(unit.slug);
+    const otherSpa = spaOptions(unit.slug).find((x) => x !== spa);
+    const net = Math.round(Number(unit.netPrice || unit.listPrice || 0));
+    const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
+    const areaStr = [unit.gross > 0 ? unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross') : '', unit.net > 0 ? unit.net + ' sqm ' + (isJP ? '専有面積' : 'net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
+    const ts = isTimeSquare(unit.slug);
+    const blocks = [spa].map(() => {
+      const p = paymentPlan(unit.slug, net, spa);
+      return isJP
+        ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n'
+          + '① 予約金: ' + fmtMoney(p.booking) + '\n'
+          + '② SPA（' + spa + '%・予約金差引）: ' + fmtMoney(p.spaDue) + '\n'
+          + '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtMoney(p.monthly) + '（計 ' + fmtMoney(p.instTotal) + '）\n'
+          + '④ 残金（' + p.remPct + '%・最終月）: ' + fmtMoney(p.remaining) + '</blockquote>'
+        : '<blockquote><b>' + spa + '% SPA plan</b>\n'
+          + '① Booking: ' + fmtMoney(p.booking) + '\n'
+          + '② SPA (' + spa + '% less booking): ' + fmtMoney(p.spaDue) + '\n'
+          + '③ Installments: ' + p.months + ' × ' + fmtMoney(p.monthly) + ' / mo (' + fmtMoney(p.instTotal) + ')\n'
+          + '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtMoney(p.remaining) + '</blockquote>';
+    }).join('\n');
+    const foot = isJP
+      ? (ts ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
+      : (ts ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
+    const text = (isJP ? '<b>お支払いスケジュール</b>\n' : '<b>PAYMENT SCHEDULE</b>\n')
+      + '<b>' + esc(projTitle) + ' · ' + (isJP ? '' : 'Unit ') + esc(unit.unitCode) + '</b> (' + esc(areaStr) + ')\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\n\n'
+      + blocks + '\n<i>' + foot + '</i>';
+    const kb = [
+      ...(otherSpa ? [[{ text: isJP ? 'SPA ' + otherSpa + '%プランを見る' : 'View ' + otherSpa + '% SPA plan', callback_data: 'qt:' + unit.slug + ':' + unit.unitCode + ':' + otherSpa }]] : []),
+      [{ text: nickBtn(lang) + ' ↗', url: contactUrl(lang) }],
+      [{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: menuBtn(lang), callback_data: 'm:menu' }],
+    ];
+    return { text, reply_markup: { inline_keyboard: kb } };
+  }
+  const projBtnLabel = (l) => (l === 'jp' ? '開発プロジェクト一覧' : l === 'kh' ? 'គម្រោងអភិវឌ្ឍន៍' : 'Developer projects');
+
+  // Price sheets: the developer pictures one by one with their captions; the buttons sit under the last one
+  function buildSheetsMessages(slug, lang) {
+    const p = PROJECTS[slug] || PROJECTS.ts9;
+    const sheets = projEngine.getPriceListPhotos(slug);
+    if (sheets.length === 0) {
+      const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
+      return {
+        photos: [],
+        text: '<b>' + esc(p.title) + '</b>\n\n' + (lang === 'jp' ? '最新の価格表はVIP Deskでご覧いただけます。' : 'View the latest developer price sheets on VIP Desk.'),
+        reply_markup: { inline_keyboard: [[{ text: lang === 'jp' ? 'VIP Deskで開く ↗' : 'Open VIP Desk ↗', url: vipUrl }], [{ text: lang === 'jp' ? 'プロジェクト詳細' : '« Back to Project', callback_data: 'pj:view:' + slug }]] },
+      };
+    }
+    return {
+      photos: sheets.map((file, i) => {
+        const cap = projEngine.getSheetCaption
+          ? projEngine.getSheetCaption(file, lang, p.title, i, sheets.length)
+          : '<b>' + esc(p.title.split(' · ')[0]) + ' · ' + (lang === 'jp' ? '公式価格表' : 'DEVELOPER PRICE SHEET') + (sheets.length > 1 ? ' (' + (i + 1) + '/' + sheets.length + ')' : '') + '</b>';
+        const m = { photo: file, caption: cap };
+        if (i === sheets.length - 1) {
+          m.reply_markup = { inline_keyboard: [[{ text: lang === 'jp' ? 'プロジェクト詳細に戻る' : '« Back to Project', callback_data: 'pj:view:' + slug }], [{ text: lang === 'jp' ? 'プロジェクト一覧' : 'All Projects', callback_data: 'pj:menu' }]] };
+        }
+        return m;
+      }),
+    };
+  }
+
+  // The caption and buttons under the VIP PDF quotation; Payment Schedule is offered only here (Nick, 7 Dec 2026)
+  function buildQuotationReply(slug, picked, gen, lang) {
+    const isJP = lang === 'jp';
+    const projMeta = PROJECTS[slug] || PROJECTS.ts9;
+    const projTitle = ((gen.project && gen.project.name) || projMeta.title.split(' · ')[0]).replace(/\s*\(.*\)/, '').toUpperCase();
+    const calc = gen.calc || projEngine.calculateSchedule(slug, picked, gen.project);
+    const bedLbl = isJP ? (picked.beds || 1) + 'LDK' : (picked.beds || 1) + ' Bed';
+    const sizeLbl = picked.gross > 0 ? picked.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')' : 'See floor plan';
+    const handoverLbl = (projMeta && projMeta.handover) || 'Q4 2027';
+    const PRq = projEngine.promo;
+    const qUnit = (gen && gen.unit) || picked;
+    const discParts = PRq
+      ? PRq.promoDiscountParts(slug, qUnit, calc.discountPercent, calc.cashRebateUsd, calc.christmasExtra, isJP)
+      : [calc.discountPercent > 0 ? calc.discountPercent + '% Off' : '', picked.rebate > 0 ? fmtUsd(picked.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
+    const discRow = calc.discountAmount > 0
+      ? '▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + fmtUsd(calc.discountAmount) + (isJP ? ' 割引' : ' Saved') + (discParts ? ' (' + discParts + ')' : '') + '\n'
+      : '';
+    const untilRow = Number(calc.christmasExtra) > 0 && PRq
+      ? '▫️ <b>' + (isJP ? 'クリスマス価格の期限' : 'Christmas price valid until') + ':</b> ' + PRq.promoValidUntil(isJP) + '\n'
+      : '';
+    const cap = '<b>' + esc(projTitle) + ' · UNIT ' + esc(picked.unitCode) + '</b>\n\n'
+      + '<b>' + (isJP ? '公式お見積書ファイル:' : 'Official Quotation File:') + '</b>\n'
+      + '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + esc(bedLbl) + '\n'
+      + '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + esc(sizeLbl) + '\n'
+      + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + esc(handoverLbl) + '\n'
+      + '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(calc.netPrice) + ' USD\n'
+      + discRow + untilRow;
+    const projDisplay = ((gen.project && gen.project.name) || projMeta.title.split(' · ')[0]).replace(/\s*\(.*\)/, '');
+    const kb = [
+      [{ text: nickBtn(lang) + ' ↗', url: contactUrl(lang) }],
+      [{ text: isJP ? '« ' + projDisplay + 'に戻る' : '« Back to ' + projDisplay, callback_data: 'pj:view:' + slug }],
+      [{ text: isJP ? 'お支払いスケジュール' : 'Payment Schedule', callback_data: 'qt:' + slug + ':' + picked.unitCode }],
+    ];
+    return { caption: cap, reply_markup: { inline_keyboard: kb } };
+  }
+
+  // The buttons under the payment schedule PDF (and its text fallback)
+  function buildScheduleKeyboard(slug, unitCode, lang, spa) {
+    const isJP = lang === 'jp';
+    const otherSpa = spaOptions(slug).find((x) => x !== spa);
+    return [
+      ...(otherSpa ? [[{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qt:' + slug + ':' + unitCode + ':' + otherSpa }]] : []),
+      [{ text: nickBtn(lang) + ' ↗', url: contactUrl(lang) }],
+      [{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + slug + ':' + unitCode }],
+    ];
+  }
+
+  // The caption under the dated payment schedule PDF (gen = generateScheduleFile result)
+  function buildScheduleCaption(gen, slug, unitCode, lang) {
+    const isJP = lang === 'jp';
+    const sc = gen.schedule;
+    const D = (ymd, monthOnly) => (isJP
+      ? (monthOnly ? ymd.y + '年' + (ymd.m + 1) + '月' : ymd.y + '年' + (ymd.m + 1) + '月' + ymd.d + '日')
+      : (monthOnly ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][ymd.m] + ' ' + ymd.y
+        : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][ymd.m] + ' ' + ymd.d + ', ' + ymd.y));
+    const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
+    const head = '<b>' + esc(String(gen.projName || slug).toUpperCase()) + ' · UNIT ' + esc(unitCode) + '</b>\n';
+    return isJP
+      ? head + '<b>お支払いスケジュール（SPA ' + sc.spaPct + '%）</b>\n\n'
+        + '▫️ 予約金: ' + fmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\n'
+        + '▫️ SPA（' + sc.spaPct + '%・予約金差引）: ' + fmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\n'
+        + '▫️ 分割払い: 月々' + fmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\n'
+        + '▫️ 最終お支払い（' + sc.remPct + '%）: ' + fmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\n\n'
+        + '<i>合計 ' + fmtMoney(sc.total) + (isTimeSquare(slug) ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
+      : head + '<b>Payment Schedule (' + sc.spaPct + '% SPA)</b>\n\n'
+        + '▫️ Booking: ' + fmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\n'
+        + '▫️ SPA (' + sc.spaPct + '% - booking): ' + fmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\n'
+        + '▫️ Installments: ' + fmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\n'
+        + '▫️ Final Payment (' + sc.remPct + '%): ' + fmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\n\n'
+        + '<i>Total ' + fmtMoney(sc.total) + (isTimeSquare(slug) ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
+  }
+
+  return {
+    PROJECTS,
+    projBtnLabel,
+    buildProjectsMenuCard,
+    buildProjectDetailCard,
+    buildProjectUnitsBrowserCard,
+    buildSheetUnitCard,
+    buildUnitQuotationCard,
+    buildSheetsMessages,
+    buildQuotationReply,
+    buildScheduleKeyboard,
+    buildScheduleCaption,
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { createProjectCards, fmtUsd: fmtUsdDefault, fmtMoney: fmtMoneyDefault, paymentPlan, PLAN_MONTHS, isTimeSquare, defaultSpa, spaOptions };
+}
+
+  return module.exports;
+})();
+
+const NB_QUOTE_LIB = (function () {
+  var module = { exports: {} };
+/**
+ * NICK CAMBODIA · VIP BUYER QUOTATION TEMPLATE
+ * Exact visual match to Nick Cambodia VIP Sales Desk (nickcambodia.com/vip-desk)
+ * Brand Fonts: Shippori Mincho + Plus Jakarta Sans + Noto Sans JP
+ * Single Source of Truth for both Web Sales Desk and Telegram PDF / Image Quotations.
+ */
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.renderBuyerQuotationHTML = factory().renderBuyerQuotationHTML;
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
+
+  // Grouped by hand (no locale), so Apps Script prints the same text as Node: $73,928.00
+  function fUSD(n) {
+    const cents = Math.round((Number(n) || 0) * 100);
+    const neg = cents < 0;
+    const abs = Math.abs(cents);
+    const whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + whole + '.' + String(abs % 100).padStart(2, '0');
+  }
+
+  // Whole dollars grouped by hand ("3,000"), the same text toLocaleString('en-US') gives in Node
+  function fGrp(n) {
+    const v = Number(n) || 0;
+    if (Math.round(v) !== v) return v.toLocaleString('en-US');
+    return (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatPct(p) {
+    const n = Number(p) || 0;
+    return Number.isInteger(n) ? `${n}%` : `${n.toFixed(1)}%`;
+  }
+
+  function roundelSvg(isJa) {
+    const textTag = isJa
+      ? `<text x="625" y="1112" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" font-weight="700" font-size="215" fill="#fff" letter-spacing="14">日本語</text>`
+      : '';
+    return `<div style="width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;"><svg viewBox="0 0 1250 1250" xmlns="http://www.w3.org/2000/svg">
+      <defs><clipPath id="lc_vip"><circle cx="625" cy="625" r="612"/></clipPath></defs>
+      <g clip-path="url(#lc_vip)"><rect width="1250" height="1250" fill="#073642"/></g>
+      <g transform="translate(0 105)">
+        <g fill="none" stroke="#86BE3F" stroke-width="38" stroke-linecap="butt" stroke-linejoin="miter">
+          <path d="M 362 652 A 315 315 0 1 1 925 582"/>
+          <path d="M 912 636 A 315 315 0 0 1 418 718"/>
+          <path d="M 452 488 L 628 312 L 804 488"/>
+          <path d="M 480 505 L 480 648 L 362 648"/>
+          <path d="M 776 505 L 776 648 L 912 648"/>
+        </g>
+        <g fill="#86BE3F">
+          <path d="M 628 212 L 660 318 L 596 318 Z"/>
+          <path d="M 404 520 Q 402 470 424 438 Q 440 470 452 488 L 470 505 L 418 540 Z"/>
+          <path d="M 846 520 Q 848 470 826 438 Q 810 470 798 488 L 780 505 L 832 540 Z"/>
+        </g>
+      </g>${textTag}
+    </svg></div>`;
+  }
+
+  function renderBuyerQuotationHTML(project, unit, calculation, options = {}) {
+    const lang = options.lang || 'en';
+    const isJa = lang === 'ja' || lang === 'jp';
+    const forImage = Boolean(options.forImage);
+    const clientName = escHtml(options.clientName || (isJa ? 'お客様' : 'Valued Client'));
+
+    // Project metadata
+    const rawProjId = String(project.projectId || project.id || '').toLowerCase();
+    const isTS9 = rawProjId === 'ts9' || rawProjId === 'time-square-9' || (project.name && project.name.includes('9'));
+    const isTS10 = rawProjId === 'ts10' || rawProjId === 'time-square-10' || (project.name && project.name.includes('10'));
+    const isMvt = rawProjId.startsWith('mvt') || rawProjId.startsWith('mekong-view');
+    const projName = escHtml((project.name || project.projectName || (isTS9 ? 'Time Square 9' : 'Time Square')).replace(/\s*\(.*\)/, '').toUpperCase());
+    const cityLabel = isTS10 ? 'SIHANOUKVILLE' : 'PHNOM PENH';
+    const distRaw = (project.location && project.location.district) ? project.location.district.toUpperCase() : (isTS9 ? 'BKK1' : 'CHAMKARMON');
+    const projLoc = escHtml(distRaw.includes(cityLabel) ? distRaw : `${cityLabel}, ${distRaw}`);
+
+    // Unit specifications
+    const unitCode = escHtml(unit.unitCode || '39A');
+    const grossVal = Number(unit.grossAreaSqm || unit.gross || calculation.grossAreaSqm || (unit.grossSize ? parseInt(unit.grossSize, 10) : 65));
+    const netVal = Number(unit.netAreaSqm || unit.net || (unit.netSize ? parseInt(unit.netSize, 10) : 0));
+
+    let bedLabel = unit.bedrooms ? `${unit.bedrooms} Bed` : (grossVal >= 120 ? '3 Bed' : '1 Bed');
+    if (typeof unit.bedrooms === 'string' && unit.bedrooms.includes('Bed')) bedLabel = unit.bedrooms;
+    if (isJa) bedLabel = bedLabel.replace(' Bed', 'LDK').replace(' Beds', 'LDK');
+
+    const rawCol = unit.column || (unit.unitCode ? String(unit.unitCode).replace(/[0-9]/g, '') : 'A');
+    const typeLabel = escHtml(unit.unitType && !/residences/i.test(unit.unitType) ? unit.unitType : `Type ${rawCol || 'A'}`);
+    const floorNum = parseInt(unit.floor, 10) || 0;
+    const floorLabel = unit.floor ? `Floor ${escHtml(String(unit.floor).replace(/F$/i, ''))}F` : '';
+    const zoneLabel = floorNum >= 35 ? (isJa ? '高層階' : 'High Zone') : (floorNum >= 20 ? (isJa ? '中層階' : 'Mid Zone') : '');
+
+    let oriLabel = unit.orientation || '';
+    if (!oriLabel && isTS9) {
+      if (rawCol === 'A') oriLabel = 'South-East (Street 51)';
+      else if (rawCol === 'B') oriLabel = 'East Facing (Street 51)';
+      else if (rawCol === 'C') oriLabel = 'North-East (Street 278 & 51)';
+    }
+
+    const grossText = grossVal > 0 ? (isJa ? `総面積: ${grossVal} sqm` : `Gross Size: ${grossVal} sqm`) : '';
+    const netText = netVal > 0 ? (isJa ? `専有面積: ${netVal} sqm` : `Net Size: ${netVal} sqm`) : '';
+    const metaBits = [floorLabel, zoneLabel, escHtml(oriLabel), grossText, netText].filter(Boolean).join(' · ');
+
+    // Pricing
+    const netPrice = Math.round(Number(calculation.netPrice || unit.netPrice || unit.price || unit.listPrice || 0));
+    const listPrice = Math.round(Number(unit.listPrice || calculation.listPrice || netPrice));
+    const discountAmt = Math.max(0, Number(calculation.discountAmount !== undefined ? calculation.discountAmount : (listPrice - netPrice)));
+
+    // Payment schedule aligned with VIP Desk
+    const sched = calculation.schedule || {};
+    const bookingDeposit = Number(sched.bookingDeposit || 1000);
+    const downPaymentPct = Number(calculation.downPaymentPercent || sched.downPaymentPercent || 10);
+    const downPaymentTotal = Math.round(netPrice * (downPaymentPct / 100));
+    const downPaymentDue = Math.max(0, downPaymentTotal - bookingDeposit);
+
+    const durationMonths = Number(sched.durationMonths || (isMvt ? 24 : 38));
+    const monthlyPct = Number(sched.monthlyPercent ? (sched.monthlyPercent * durationMonths) : durationMonths);
+    const totalInstallments = Math.round(netPrice * (monthlyPct / 100));
+    const monthlyInstallment = Math.round(totalInstallments / durationMonths);
+
+    const handoverPct = Math.max(0, 100 - downPaymentPct - monthlyPct);
+    const handoverBalance = Math.max(0, netPrice - downPaymentTotal - totalInstallments);
+
+    const today = escHtml(options.issueDate || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+
+    // VIP Desk localized labels
+    const agencyName = isJa ? 'NICK | カンボジア不動産投資' : 'NICK | Cambodia Property Investment';
+    const agencyTagline = isJa ? '買う前に、正しく比較しましょう' : 'Compare with real numbers before you buy';
+    const issueLabel = isJa ? '発行日 / Issue Date' : 'ISSUE DATE';
+    const docTitle = isJa ? 'お見積書 / Buyer Quotation' : 'Buyer Quotation';
+    const prepForLabel = isJa ? 'ご提案先 / PREPARED FOR' : 'PREPARED FOR';
+
+    const listLbl = isJa ? '定価 (List Price)' : 'LIST PRICE';
+    const saveLbl = isJa ? '割引額 (You Save)' : 'YOU SAVE';
+    const finalLbl = isJa ? '最終販売価格 (Final Price)' : 'FINAL PRICE';
+    const discPct = Number(calculation.discountPercent || 0);
+    const rebateUsd = Number(calculation.cashRebateUsd || 0);
+    // Bonus or Rebate as on the developer flyer, plus a running promotion with its last day (templates/promotions.js)
+    const xmasUsd = Number(calculation.christmasExtra || 0);
+    const rebateWord = (isJa ? calculation.rebateLabelJP : calculation.rebateLabel) || (isJa ? 'キャッシュバック' : 'Rebate');
+    const saveTags = [
+      discPct > 0 ? (isJa ? `${discPct}%OFF` : `${discPct}% Off`) : '',
+      rebateUsd > 0 ? (isJa ? `${rebateWord}$${fGrp(rebateUsd)}` : `$${fGrp(rebateUsd)} ${rebateWord}`) : '',
+      xmasUsd > 0 ? (isJa ? `クリスマス$${fGrp(xmasUsd)}` : `$${fGrp(xmasUsd)} Christmas`) : '',
+    ].filter(Boolean).join(isJa ? ' ＋ ' : ' + ');
+    const promoUntil = xmasUsd > 0 ? (isJa ? calculation.promoValidUntilJP : calculation.promoValidUntil) : '';
+
+    const schHeading = isJa ? 'お支払いスケジュール / PAYMENT SCHEDULE' : 'PAYMENT SCHEDULE';
+    const colStage = isJa ? '支払い項目 (STAGE)' : 'STAGE';
+    const colAmt = isJa ? '金額 (USD)' : 'AMOUNT (USD)';
+
+    const row1Title = isJa ? '予約金 (Booking Fee)' : 'Booking Fee';
+    const row1Sub = isJa ? '予約時にお支払い' : 'Upon reservation';
+    const row2Title = isJa ? `契約頭金 SPA (${formatPct(downPaymentPct)})` : `SPA (${formatPct(downPaymentPct)})`;
+    const row2Sub = isJa ? `予約金を充当 · 差引支払額 ${fUSD(downPaymentDue)}` : `Less booking: Net ${fUSD(downPaymentDue)}`;
+    const row3Title = isJa
+      ? (isMvt ? '月々分割払い (0%金利 · 24ヶ月)' : `月々分割払い (${formatPct(monthlyPct)})`)
+      : (isMvt ? 'Monthly Instalments (0% Interest)' : `Installments (${formatPct(monthlyPct)})`);
+    const row3Sub = isJa ? `${durationMonths}ヶ月 × ${fUSD(monthlyInstallment)} / 月` : `${durationMonths} months x ${fUSD(monthlyInstallment)} / month`;
+    // Time Square projects: the balance is due in the final month right after the last installment, not at handover
+    // (Nick, 7 Dec 2026). Mekong View keeps its own plan.
+    const row4Title = isMvt
+      ? (isJa ? `引渡時残金 (${formatPct(handoverPct)})` : `Handover (${formatPct(handoverPct)})`)
+      : (isJa ? `残金 (${formatPct(handoverPct)}・最終月)` : `Remaining Balance (${formatPct(handoverPct)})`);
+    const row4Sub = isMvt
+      ? (isJa ? '物件完成・鍵の引渡時' : 'Upon key collection')
+      : (isJa ? `最終分割払い（${durationMonths}回目）の翌月` : `Final month, after installment ${durationMonths}`);
+    const totTitle = isJa ? 'ご購入総額 (Total Purchase Price)' : 'Total Purchase Price';
+    const totSub = isJa ? '100% 物件取得総額' : '100% full acquisition price';
+
+    const promoBanner = saveTags
+      ? `<div class="promo-strip"><span style="font-weight:700;color:#073642;">${escHtml(saveTags)}</span><span style="color:#8A9A9D;">·</span><span>${isJa ? 'デベロッパー承認条件に基づきます' : 'Subject to developer confirmation'}</span>${promoUntil ? `<span style="color:#8A9A9D;">·</span><span>${isJa ? 'クリスマス価格は' + escHtml(promoUntil) + 'まで' : 'Christmas price valid until ' + escHtml(promoUntil)}</span>` : ''}</div>`
+      : '';
+    const footerName = isJa ? 'Nick' : 'N I C K';
+    const footerSubline = isJa ? 'カンボジア不動産アドバイザー · 公式LINE: @615ueovq' : 'Cambodia Property Advisor';
+
+    // @Nick_REAKH_Bot (Apps Script) turns this HTML into a PDF with Google's converter, which ignores flex, grid,
+    // CSS variables, web fonts and inline SVG. options.pdfConverter gives the same document as plain tables with the
+    // same numbers and words (Nick, 7 Dec 2026). The default layout above is unchanged.
+    if (options.pdfConverter) {
+      const navy = '#073642', gold = '#9E8052', tx2 = '#55686C', tx3 = '#8A9A9D', grn = '#15803d', cream = '#FAF8F5', line = '#E2DDD2';
+      const font = "'Plus Jakarta Sans','Noto Sans JP','Hiragino Sans',Arial,sans-serif";
+      const serif = "'Shippori Mincho','Noto Serif JP',Georgia,serif";
+      const cell = 'font-size:10.5px;padding:7px 10px;border-bottom:1px solid ' + line + ';color:' + navy + ';vertical-align:middle;';
+      const row = (num, title, sub, pct, amt, bold) => '<tr>'
+        + '<td style="' + cell + 'text-align:center;font-weight:700;width:36px;">' + num + '</td>'
+        + '<td style="' + cell + '"><div style="font-size:11px;font-weight:600;">' + title + '</div><div style="font-size:9px;color:' + tx3 + ';margin-top:1px;">' + sub + '</div></td>'
+        + '<td style="' + cell + 'text-align:center;width:68px;' + (pct === '—' ? 'color:' + tx3 + ';' : 'font-weight:600;') + '">' + pct + '</td>'
+        + '<td style="' + cell + 'text-align:right;width:132px;font-size:11.5px;font-weight:' + (bold ? '700' : '600') + ';">' + amt + '</td></tr>';
+      const th = 'background:' + navy + ';color:#ffffff;font-size:9px;font-weight:600;letter-spacing:0.9px;padding:7px 10px;';
+      const promoT = saveTags
+        ? '<div style="padding:7px 12px;background:#F6F1E8;border:1px solid #DCCDB3;font-size:9.5px;color:#7a5c1a;margin-bottom:10px;">'
+          + '<b style="color:' + navy + ';">' + escHtml(saveTags) + '</b> · ' + (isJa ? 'デベロッパー承認条件に基づきます' : 'Subject to developer confirmation')
+          + (promoUntil ? ' · ' + (isJa ? 'クリスマス価格は' + escHtml(promoUntil) + 'まで' : 'Christmas price valid until ' + escHtml(promoUntil)) : '')
+          + '</div>'
+        : '';
+      return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:10mm 12mm 10mm;}'
+        + 'body{margin:0;font-family:' + font + ';color:' + navy + ';}table{border-collapse:collapse;width:100%;}</style></head><body>'
+        + '<table style="border-bottom:2px solid ' + gold + ';margin-bottom:15px;"><tr>'
+        + '<td style="padding:0 0 10px 0;vertical-align:middle;"><div style="font-family:' + serif + ';font-size:15.5px;font-weight:700;">' + agencyName + '</div>'
+        + '<div style="font-size:9.5px;color:' + tx2 + ';margin-top:2px;">' + agencyTagline + '</div></td>'
+        + '<td style="padding:0 0 10px 0;text-align:right;vertical-align:top;"><div style="font-size:8px;letter-spacing:1.4px;color:' + tx3 + ';font-weight:700;">' + issueLabel + '</div>'
+        + '<div style="font-size:11px;font-weight:600;margin-top:2px;">' + today + '</div></td></tr></table>'
+        + '<table style="margin-bottom:18px;"><tr><td style="background:' + navy + ';color:#ffffff;text-align:center;padding:34px 10px;font-size:24px;font-weight:600;font-style:italic;">' + docTitle + '</td></tr></table>'
+        + '<div style="font-family:' + serif + ';font-size:22px;font-weight:700;letter-spacing:1.8px;">' + projName + '</div>'
+        + '<div style="font-size:10px;letter-spacing:2.2px;color:' + tx3 + ';margin-bottom:12px;">' + projLoc + '</div>'
+        + '<table style="background:' + cream + ';border:1px solid ' + line + ';border-left:3px solid ' + gold + ';margin-bottom:12px;"><tr>'
+        + '<td style="padding:11px 16px;vertical-align:middle;"><div style="font-size:25px;font-weight:800;">' + unitCode + '</div>'
+        + '<div style="margin:4px 0 3px;"><span style="background:' + navy + ';color:' + cream + ';font-size:10.5px;font-weight:700;padding:3px 10px;">' + escHtml(bedLabel) + ' · ' + typeLabel + '</span></div>'
+        + (metaBits ? '<div style="font-size:9.5px;color:' + tx2 + ';margin-top:3px;">' + metaBits + '</div>' : '') + '</td>'
+        + '<td style="padding:11px 16px;text-align:right;vertical-align:middle;"><div style="font-size:8px;letter-spacing:1.4px;color:' + tx3 + ';margin-bottom:2px;">' + prepForLabel + '</div>'
+        + '<div style="font-weight:700;font-size:15.5px;">' + clientName + '</div></td></tr></table>'
+        + '<table style="margin:12px 0 14px;"><tr>'
+        + '<td style="width:33%;background:' + cream + ';border:1px solid ' + line + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:' + tx3 + ';font-weight:600;margin-bottom:5px;">' + listLbl + '</div>'
+        + '<div style="font-size:16.5px;font-weight:700;color:' + tx2 + ';text-decoration:line-through;">' + fUSD(listPrice) + '</div></td>'
+        + '<td style="width:4px;"></td>'
+        + '<td style="width:33%;background:' + cream + ';border:1px solid ' + line + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:' + tx3 + ';font-weight:600;margin-bottom:5px;">' + saveLbl + '</div>'
+        + '<div style="font-size:16.5px;font-weight:700;color:' + grn + ';">' + fUSD(discountAmt) + '</div></td>'
+        + '<td style="width:4px;"></td>'
+        + '<td style="width:33%;background:' + navy + ';border:1px solid ' + navy + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:#DCD8D0;font-weight:600;margin-bottom:5px;">' + finalLbl + '</div>'
+        + '<div style="font-size:18px;font-weight:800;color:' + cream + ';">' + fUSD(netPrice) + '</div></td></tr></table>'
+        + '<div style="font-size:9.5px;letter-spacing:1.8px;color:' + gold + ';font-weight:700;margin:12px 0 8px;border-bottom:1px solid ' + line + ';padding-bottom:4px;">' + schHeading + '</div>'
+        + '<table style="border:1px solid ' + line + ';margin-bottom:10px;"><tr>'
+        + '<th style="' + th + 'width:36px;text-align:center;">#</th><th style="' + th + 'text-align:left;">' + colStage + '</th>'
+        + '<th style="' + th + 'width:68px;text-align:center;">%</th><th style="' + th + 'width:132px;text-align:right;">' + colAmt + '</th></tr>'
+        + row(1, row1Title, row1Sub, '—', fUSD(bookingDeposit), false)
+        + row(2, row2Title, row2Sub, formatPct(downPaymentPct), fUSD(downPaymentTotal), false)
+        + row(3, row3Title, row3Sub, formatPct(monthlyPct), fUSD(totalInstallments), true)
+        + row(4, row4Title, row4Sub, formatPct(handoverPct), fUSD(handoverBalance), false)
+        + '<tr style="background:' + cream + ';border-top:1.5px solid ' + gold + ';"><td style="' + cell + '"></td>'
+        + '<td style="' + cell + '"><div style="font-size:11.5px;font-weight:700;">' + totTitle + '</div><div style="font-size:9px;color:' + tx3 + ';margin-top:1px;">' + totSub + '</div></td>'
+        + '<td style="' + cell + 'text-align:center;font-weight:700;">100%</td>'
+        + '<td style="' + cell + 'text-align:right;font-size:13px;font-weight:800;">' + fUSD(netPrice) + '</td></tr></table>'
+        + promoT
+        + '<div style="text-align:center;margin-top:16px;"><div style="color:' + gold + ';font-size:9px;margin-bottom:5px;">———  ◆  ———</div>'
+        + '<div style="font-family:' + serif + ';font-size:15px;font-weight:700;letter-spacing:3px;">' + footerName + '</div>'
+        + '<div style="font-size:9px;color:' + tx2 + ';margin-top:2px;">' + footerSubline + '</div></div>'
+        + '</body></html>';
+    }
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 10mm 12mm 10mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --navy:#073642; --gold:#9E8052; --tx2:#55686C; --tx3:#8A9A9D; --grn:#15803d; }
+body {
+  background: #ffffff;
+  color: var(--navy);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  ${forImage ? 'width: 820px; padding: 24px 30px 20px;' : 'padding: 6px 4px;'}
+}
+.lh { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid var(--gold); padding-bottom:10px; margin-bottom:${forImage ? '12px' : '15px'}; }
+.agency-name { font-family:'Shippori Mincho','Noto Sans JP',Georgia,serif; font-size:15.5px; font-weight:700; color:var(--navy); letter-spacing:0.03em; line-height:1.3; }
+.agency-sub { font-size:9.5px; color:var(--tx2); letter-spacing:0.04em; margin-top:2px; }
+.banner {
+  width:100%; height:${forImage ? '78px' : '110px'};
+  background:linear-gradient(135deg,#04232B,#073642);
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  margin-bottom:${forImage ? '14px' : '18px'}; position:relative; overflow:hidden;
+}
+.banner::before {
+  content:''; position:absolute; inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(200,164,90,0.07) 0,rgba(200,164,90,0.07) 1px,transparent 0,transparent 36px);
+}
+.banner-txt { font-family:'Plus Jakarta Sans','Noto Sans JP',sans-serif; font-size:${forImage ? '22px' : '24px'}; font-weight:600; color:#ffffff; font-style:italic; position:relative; z-index:2; letter-spacing:0.5px; }
+.proj-title { font-family:'Shippori Mincho',Georgia,serif; font-size:22px; font-weight:700; color:var(--navy); letter-spacing:1.8px; text-transform:uppercase; margin-bottom:2px; }
+.proj-sub { font-size:10px; letter-spacing:2.2px; color:var(--tx3); text-transform:uppercase; margin-bottom:12px; }
+.badge-box {
+  background:#FAF8F5; border:1px solid #E2DDD2; border-left:3px solid var(--gold); border-radius:6px;
+  padding:11px 16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;
+}
+.unit-id { font-size:25px; font-weight:800; color:var(--navy); line-height:1.1; }
+.pill { display:inline-block; background:var(--navy); color:#FAF8F5; font-size:10.5px; font-weight:700; letter-spacing:0.5px; padding:3px 10px; border-radius:20px; margin:4px 0 3px; }
+.unit-specs { font-size:9.5px; color:var(--tx2); margin-top:3px; line-height:1.45; }
+.prep-lbl { font-size:8px; letter-spacing:1.4px; color:var(--tx3); text-transform:uppercase; margin-bottom:2px; }
+.prep-val { font-weight:700; color:var(--navy); font-size:15.5px; line-height:1.25; }
+.price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0 14px; }
+.price-box { background:#FAF8F5; border:1px solid #E2DDD2; border-radius:8px; padding:12px 10px; text-align:center; }
+.price-box-navy { background:var(--navy); border:1px solid var(--navy); border-radius:8px; padding:12px 10px; text-align:center; }
+.price-lbl { font-size:8.5px; letter-spacing:1.2px; text-transform:uppercase; color:var(--tx3); font-weight:600; margin-bottom:5px; }
+.price-lbl-gold { font-size:8.5px; letter-spacing:1.2px; text-transform:uppercase; color:rgba(250,248,245,0.78); font-weight:600; margin-bottom:5px; }
+.price-val-list { font-family:'Inter',sans-serif; font-size:16.5px; font-weight:700; color:var(--tx2); text-decoration:line-through; text-decoration-color:rgba(14,30,53,0.35); }
+.price-val-save { font-family:'Inter',sans-serif; font-size:16.5px; font-weight:700; color:var(--grn); }
+.price-val-final { font-family:'Inter',sans-serif; font-size:18px; font-weight:800; color:#FAF8F5; }
+.sec-hdr { font-size:9.5px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold); font-weight:700; margin:12px 0 8px; display:flex; align-items:center; gap:10px; }
+.sec-line { flex:1; height:1px; background:#E2DDD2; }
+.tbl { width:100%; border-collapse:collapse; border:1px solid #E2DDD2; border-radius:8px; overflow:hidden; margin-bottom:10px; }
+.tbl th { background:var(--navy); color:#FAF8F5; font-size:9px; font-weight:600; letter-spacing:0.9px; text-transform:uppercase; padding:7px 10px; }
+.tbl td { padding:7px 10px; border-bottom:1px solid #E2DDD2; vertical-align:middle; }
+.row-tot { background:#FAF8F5; border-top:1.5px solid var(--gold); }
+.promo-strip { display:flex; align-items:center; gap:6px; padding:7px 12px; background:rgba(158,128,82,0.08); border:1px solid rgba(158,128,82,0.28); border-radius:6px; font-size:9.5px; color:#7a5c1a; margin-bottom:10px; }
+.ftr { text-align:center; margin-top:${forImage ? '10px' : '16px'}; }
+.disc { font-size:8.5px; color:var(--tx3); margin-bottom:8px; }
+</style>
+</head>
+<body>
+  <div class="lh">
+    <div style="display:flex;align-items:center;gap:12px;">
+      ${roundelSvg(isJa)}
+      <div>
+        <div class="agency-name">${agencyName}</div>
+        <div class="agency-sub">${agencyTagline}</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:8px;letter-spacing:1.4px;color:#8A9A9D;font-weight:700;text-transform:uppercase;">${issueLabel}</div>
+      <div style="font-size:11px;color:#073642;font-weight:600;margin-top:2px;">${today}</div>
+    </div>
+  </div>
+
+  <div class="banner"><div class="banner-txt">${docTitle}</div></div>
+
+  <div class="proj-title">${projName}</div>
+  <div class="proj-sub">${projLoc}</div>
+
+  <div class="badge-box">
+    <div>
+      <div class="unit-id">${unitCode}</div>
+      <div><span class="pill">${escHtml(bedLabel)} · ${typeLabel}</span></div>
+      ${metaBits ? `<div class="unit-specs">${metaBits}</div>` : ''}
+    </div>
+    <div style="text-align:right;">
+      <div class="prep-lbl">${prepForLabel}</div>
+      <div class="prep-val">${clientName}</div>
+    </div>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-box">
+      <div class="price-lbl">${listLbl}</div>
+      <div class="price-val-list">${fUSD(listPrice)}</div>
+    </div>
+    <div class="price-box">
+      <div class="price-lbl">${saveLbl}</div>
+      <div class="price-val-save">${fUSD(discountAmt)}</div>
+    </div>
+    <div class="price-box-navy">
+      <div class="price-lbl-gold">${finalLbl}</div>
+      <div class="price-val-final">${fUSD(netPrice)}</div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><span>${schHeading}</span><span class="sec-line"></span></div>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th style="width:36px;text-align:center;">#</th>
+        <th style="text-align:left;">${colStage}</th>
+        <th style="width:68px;text-align:center;">%</th>
+        <th style="width:132px;text-align:right;">${colAmt}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">1</td>
+        <td><div style="font-size:11px;font-weight:600;color:#073642;">${row1Title}</div><div style="font-size:9px;color:#8A9A9D;margin-top:1px;">${row1Sub}</div></td>
+        <td style="text-align:center;color:#8A9A9D;font-size:10.5px;">—</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:600;color:#073642;">${fUSD(bookingDeposit)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">2</td>
+        <td><div style="font-size:11px;font-weight:600;color:#073642;">${row2Title}</div><div style="font-size:9px;color:#8A9A9D;margin-top:1px;">${row2Sub}</div></td>
+        <td style="text-align:center;font-weight:600;color:#073642;font-size:10.5px;">${formatPct(downPaymentPct)}</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:600;color:#073642;">${fUSD(downPaymentTotal)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">3</td>
+        <td><div style="font-size:11px;font-weight:600;color:#073642;">${row3Title}</div><div style="font-size:9px;color:#8A9A9D;margin-top:1px;">${row3Sub}</div></td>
+        <td style="text-align:center;font-weight:600;color:#073642;font-size:10.5px;">${formatPct(monthlyPct)}</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:700;color:#073642;">${fUSD(totalInstallments)}</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:10.5px;">4</td>
+        <td><div style="font-size:11px;font-weight:600;color:#073642;">${row4Title}</div><div style="font-size:9px;color:#8A9A9D;margin-top:1px;">${row4Sub}</div></td>
+        <td style="text-align:center;font-weight:600;color:#073642;font-size:10.5px;">${formatPct(handoverPct)}</td>
+        <td style="text-align:right;font-size:11.5px;font-weight:600;color:#073642;">${fUSD(handoverBalance)}</td>
+      </tr>
+      <tr class="row-tot">
+        <td></td>
+        <td><div style="font-size:11.5px;font-weight:700;color:#073642;">${totTitle}</div><div style="font-size:9px;color:#8A9A9D;margin-top:1px;">${totSub}</div></td>
+        <td style="text-align:center;font-weight:700;color:#073642;font-size:11px;">100%</td>
+        <td style="text-align:right;font-size:13px;font-weight:800;color:#073642;">${fUSD(netPrice)}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  ${promoBanner}
+
+  <div class="ftr">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:5px;">
+      <span style="height:1px;width:32px;background:#9E8052;"></span>
+      <span style="color:#9E8052;font-size:9px;">◆</span>
+      <span style="height:1px;width:32px;background:#9E8052;"></span>
+    </div>
+    <div style="font-family:'Shippori Mincho','Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;letter-spacing:3px;color:#073642;">${footerName}</div>
+    <div style="font-size:9px;color:#55686C;letter-spacing:0.4px;margin-top:2px;">${footerSubline}</div>
+  </div>
+</body>
+</html>`;
+  }
+
+  return { renderBuyerQuotationHTML, fUSD };
+}));
+
+  return module.exports;
+})();
+
+const NB_CONTACT = {"line":"https://line.me/ti/p/@615ueovq","telegram":"https://t.me/Nick_REAKH"};
+const NB_MSG = {"nickBtn":{"jp":"LINEでNickに相談","en":"Message Nick on Telegram","kh":"និយាយជាមួយ Nick តាម Telegram"},"menuBtn":{"jp":"メインメニュー","en":"Main menu","kh":"ម៉ឺនុយ"}};
+const NB_UNIT_KEYS = ["unitCode","column","floor","floorLabel","unitType","orientation","bedrooms","grossAreaSqm","netAreaSqm","listPrice","netPrice","price","discountPercent","cashRebateUsd","status","specialUnitOffer","planNote"];
+const NB_PROJECT_DATA = {"ts7":{"p":{"projectId":"time-square-7","name":"Time Square 7","location":{"district":"Toul Kork"},"projectDetails":{"handover":"Q3 2028"},"activePromotion":{"discountPercent":12,"cashRebateUsd":3000,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":35,"handoverBalancePercent":55}}},"t":[{"h":{"typeName":"1-Bedroom Duplex Loft","bedrooms":1,"grossAreaSqm":65},"u":[["38B1","B1",38,"38F",null,"Outer City View",null,65,null,95813,81315,null,null,null,"sold",null,null],["38B2","B2",38,"38F",null,"Inner Courtyard Atrium",null,65,null,95813,81315,null,null,null,"sold",null,null],["38C1","C1",38,"38F",null,"Outer City View",null,65,null,95813,81315,null,null,null,"available",null,null],["38C2","C2",38,"38F",null,"Inner Courtyard Atrium",null,65,null,95813,81315,null,null,null,"available",null,null],["38D1","D1",38,"38F",null,"Outer City View",null,65,null,95813,81315,null,null,null,"available",null,null],["38D2","D2",38,"38F",null,"Inner Courtyard Atrium",null,65,null,95813,81315,null,null,null,"sold",null,null],["38E1","E1",38,"38F",null,"Outer City View",null,65,null,95813,81315,null,null,null,"available",null,null],["38E2","E2",38,"38F",null,"Inner Courtyard Atrium",null,65,null,95813,81315,null,null,null,"sold",null,null],["39B1","B1",39,"39F",null,"Outer City View",null,65,null,97125,82470,null,null,null,"available",null,null],["39B2","B2",39,"39F",null,"Inner Courtyard Atrium",null,65,null,97125,82470,null,null,null,"available",null,null],["39C1","C1",39,"39F",null,"Outer City View",null,65,null,97125,82470,null,null,null,"available",null,null],["39C2","C2",39,"39F",null,"Inner Courtyard Atrium",null,65,null,97125,82470,null,null,null,"available",null,null],["39D1","D1",39,"39F",null,"Outer City View",null,65,null,97125,82470,null,null,null,"available",null,null],["39D2","D2",39,"39F",null,"Inner Courtyard Atrium",null,65,null,97125,82470,null,null,null,"available",null,null],["39E1","E1",39,"39F",null,"Outer City View",null,65,null,97125,82470,null,null,null,"available",null,null],["39E2","E2",39,"39F",null,"Inner Courtyard Atrium",null,65,null,97125,82470,null,null,null,"sold",null,null],["40B1","B1",40,"40F",null,"Outer City View",null,65,null,98437,83625,null,null,null,"available",null,null],["40B2","B2",40,"40F",null,"Inner Courtyard Atrium",null,65,null,98437,83625,null,null,null,"sold",null,null],["40C1","C1",40,"40F",null,"Outer City View",null,65,null,98437,83625,null,null,null,"available",null,null],["40C2","C2",40,"40F",null,"Inner Courtyard Atrium",null,65,null,98437,78500,null,20.25,0,"available",true,"Special Final Offer: $78,500 Net ($19,937 / 20.25% total discount vs $98,437 list price)"],["40D1","D1",40,"40F",null,"Outer City View",null,65,null,98437,83625,null,null,null,"sold",null,null],["40D2","D2",40,"40F",null,"Inner Courtyard Atrium",null,65,null,98437,83625,null,null,null,"available",null,null],["40E1","E1",40,"40F",null,"Outer City View",null,65,null,98437,83625,null,null,null,"available",null,null],["40E2","E2",40,"40F",null,"Inner Courtyard Atrium",null,65,null,98437,83625,null,null,null,"available",null,null],["41B1","B1",41,"41F",null,"Outer City View",null,65,null,99750,79500,null,20.3,0,"available",true,"Special Final Offer: $79,500 Net ($20,250 / 20.3% total discount vs $99,750 list price)"],["41B2","B2",41,"41F",null,"Inner Courtyard Atrium",null,65,null,99750,84780,null,null,null,"available",null,null],["41C1","C1",41,"41F",null,"Outer City View",null,65,null,99750,84780,null,null,null,"sold",null,null],["41C2","C2",41,"41F",null,"Inner Courtyard Atrium",null,65,null,99750,84780,null,null,null,"sold",null,null],["41D1","D1",41,"41F",null,"Outer City View",null,65,null,99750,84780,null,null,null,"available",null,null],["41D2","D2",41,"41F",null,"Inner Courtyard Atrium",null,65,null,99750,84780,null,null,null,"available",null,null],["41E1","E1",41,"41F",null,"Outer City View",null,65,null,99750,79500,null,20.3,0,"available",true,"Special Final Offer: $79,500 Net ($20,250 / 20.3% total discount vs $99,750 list price)"],["41E2","E2",41,"41F",null,"Inner Courtyard Atrium",null,65,null,99750,84780,null,null,null,"available",null,null],["42B1","B1",42,"42F",null,"Outer City View",null,65,null,101062,85935,null,null,null,"sold",null,null],["42B2","B2",42,"42F",null,"Inner Courtyard Atrium",null,65,null,101062,85935,null,null,null,"sold",null,null],["42C1","C1",42,"42F",null,"Outer City View",null,65,null,101062,85935,null,null,null,"available",null,null],["42C2","C2",42,"42F",null,"Inner Courtyard Atrium",null,65,null,101062,85935,null,null,null,"available",null,null],["42D1","D1",42,"42F",null,"Outer City View",null,65,null,101062,85935,null,null,null,"available",null,null],["42D2","D2",42,"42F",null,"Inner Courtyard Atrium",null,65,null,101062,85935,null,null,null,"available",null,null],["42E1","E1",42,"42F",null,"Outer City View",null,65,null,101062,85935,null,null,null,"sold",null,null],["42E2","E2",42,"42F",null,"Inner Courtyard Atrium",null,65,null,101062,85935,null,null,null,"available",null,null],["45AB1","B1",45,"45AF",null,"Outer City View",null,65,null,103688,88245,null,null,null,"sold",null,null],["45AB2","B2",45,"45AF",null,"Inner Courtyard Atrium",null,65,null,103688,88245,null,null,null,"sold",null,null],["45AC1","C1",45,"45AF",null,"Outer City View",null,65,null,103688,88245,null,null,null,"available",null,null],["45AC2","C2",45,"45AF",null,"Inner Courtyard Atrium",null,65,null,103688,88245,null,null,null,"available",null,null],["45D1","D1",45,"45AF",null,"Outer City View",null,65,null,103688,88245,null,null,null,"sold",null,null],["45D2","D2",45,"45AF",null,"Inner Courtyard Atrium",null,65,null,103688,88245,null,null,null,"sold",null,null],["45AE1","E1",45,"45AF",null,"Outer City View",null,65,null,103688,88245,null,null,null,"available",null,null],["45AE2","E2",45,"45AF",null,"Inner Courtyard Atrium",null,65,null,103688,88245,null,null,null,"sold",null,null]]}]},"ts8":{"p":{"projectId":"time-square-8","name":"Time Square 8","location":{"district":"Chamkar Mon / Toul Tom Poung"},"projectDetails":{"handover":"Q4 2028"},"activePromotion":{"discountPercent":10,"cashRebateUsd":5000,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":35,"handoverBalancePercent":55}}},"t":[{"h":{"typeName":"Premium Duplex 1-Bedroom","bedrooms":1,"grossAreaSqm":85},"u":[["47B1","B1",47,"47F",null,"Outer City View",null,85,null,141094,121985,null,10,5000,"available",null,null],["47B2","B2",47,"47F",null,"Inner Courtyard Atrium",null,85,null,141094,121985,null,10,5000,"sold",null,null],["47C1","C1",47,"47F",null,"Outer City View",null,85,null,141094,121985,null,10,5000,"available",null,null],["47C2","C2",47,"47F",null,"Inner Courtyard Atrium",null,85,null,141094,121985,null,10,5000,"available",null,null],["46B1","B1",46,"46F",null,"Outer City View",null,85,null,137157,118441,null,10,5000,"sold",null,null],["46B2","B2",46,"46F",null,"Inner Courtyard Atrium",null,85,null,137157,118441,null,10,5000,"available",null,null],["46C1","C1",46,"46F",null,"Outer City View",null,85,null,137157,118441,null,10,5000,"available",null,null],["46C2","C2",46,"46F",null,"Inner Courtyard Atrium",null,85,null,137157,118441,null,10,5000,"available",null,null],["45B1","B1",45,"45F",null,"Outer City View",null,85,null,134532,116079,null,10,5000,"available",null,null],["45B2","B2",45,"45F",null,"Inner Courtyard Atrium",null,85,null,134532,116079,null,10,5000,"available",null,null],["45C1","C1",45,"45F",null,"Outer City View",null,85,null,134532,116079,null,10,5000,"available",null,null],["45C2","C2",45,"45F",null,"Inner Courtyard Atrium",null,85,null,134532,116079,null,10,5000,"available",null,null],["45AB1","B1",44,"45AF",null,"Outer City View",null,85,null,132563,114307,null,10,5000,"sold",null,null],["45AB2","B2",44,"45AF",null,"Inner Courtyard Atrium",null,85,null,132563,114307,null,10,5000,"available",null,null],["45AC1","C1",44,"45AF",null,"Outer City View",null,85,null,132563,114307,null,10,5000,"available",null,null],["45AC2","C2",44,"45AF",null,"Inner Courtyard Atrium",null,85,null,132563,114307,null,10,5000,"sold",null,null],["43B1","B1",43,"43F",null,"Outer City View",null,85,null,130594,112535,null,10,5000,"available",null,null],["43B2","B2",43,"43F",null,"Inner Courtyard Atrium",null,85,null,130594,112535,null,10,5000,"sold",null,null],["43C1","C1",43,"43F",null,"Outer City View",null,85,null,130594,112535,null,10,5000,"sold",null,null],["43C2","C2",43,"43F",null,"Inner Courtyard Atrium",null,85,null,130594,112535,null,10,5000,"available",null,null],["42B1","B1",42,"42F",null,"Outer City View",null,85,null,128625,110762,null,10,5000,"available",null,null],["42B2","B2",42,"42F",null,"Inner Courtyard Atrium",null,85,null,128625,110762,null,10,5000,"available",null,null],["42C1","C1",42,"42F",null,"Outer City View",null,85,null,128625,110762,null,10,5000,"available",null,null],["42C2","C2",42,"42F",null,"Inner Courtyard Atrium",null,85,null,128625,110762,null,10,5000,"available",null,null],["41B1","B1",41,"41F",null,"Outer City View",null,85,null,126657,108991,null,10,5000,"sold",null,null],["41B2","B2",41,"41F",null,"Inner Courtyard Atrium",null,85,null,126657,108991,null,10,5000,"sold",null,null],["41C1","C1",41,"41F",null,"Outer City View",null,85,null,126657,108991,null,10,5000,"sold",null,null],["41C2","C2",41,"41F",null,"Inner Courtyard Atrium",null,85,null,126657,108991,null,10,5000,"available",null,null]]},{"h":{"typeName":"Standard Duplex (Mixed Stacks)","bedrooms":1,"grossAreaSqm":79},"u":[["47L","L",47,"47F",null,"Outer City View",1,79,null,133193,116874,null,10,3000,"available",null,null],["46L","L",46,"46F",null,"Outer City View",1,79,null,129476,113528,null,10,3000,"available",null,null],["46M","M",46,"46F",null,"Inner Courtyard Atrium",1,79,null,129476,103000,null,20.45,0,"available",true,"Final Special Unit Offer: $103,000 Net ($26,476 / 20.45% total discount vs $129,476 list price)"],["45AL","L",44,"45AF",null,"Outer City View",1,79,null,119180,104262,null,10,3000,"available",null,null],["45AO","O",44,"45AF",null,"Inner Courtyard Atrium",1,73,null,116655,101990,null,10,3000,"available",null,null],["45D","D",45,"45F",null,"Outer City View",2,112,null,180810,159729,null,10,3000,"available",null,null],["42D","D",42,"42F",null,"Outer City View",2,112,null,172872,152585,null,10,3000,"available",null,null],["45AH","H",44,"45AF",null,"Inner Courtyard Atrium",2,104,null,165438,145894,null,10,3000,"available",null,null],["43G","G",43,"43F",null,"Outer City View",2,104,null,162981,130000,null,20.24,0,"available",true,"Final Special Unit Offer: $130,000 Net ($32,981 / 20.24% total discount vs $162,981 list price)"],["46R","R",46,"46F",null,"Outer City View",3,124,null,204089,180680,null,10,3000,"available",null,null],["45Q","Q",45,"45F",null,"Inner Courtyard Atrium",3,124,null,200183,177165,null,10,3000,"available",null,null],["45AA","A",44,"45AF",null,"Outer City View",4,173,null,275730,245157,null,10,3000,"available",null,null]]},{"h":{"typeName":"Classic Special Offer Units (37F)","bedrooms":1,"grossAreaSqm":60},"u":[["37D","D",37,"37F","1 Bed Classic (Type D)","South Facing (Street 410)",1,60,null,84000,84000,null,0,0,"available",true,"Final Special Unit Offer: $84,000 Net (TS8 Classic 1-Bed 60 sqm)"],["37Q","Q",37,"37F","2 Bed Classic (Type Q)","North Facing (Mao Tse Toung Blvd)",2,73,null,100000,100000,null,0,0,"available",true,"Final Special Unit Offer: $100,000 Net (TS8 Classic 2-Bed 73 sqm)"]]}]},"ts9":{"p":{"projectId":"time-square-9","name":"Time Square 9","location":{"district":"Boeung Keng Kang 1 (BKK1)"},"projectDetails":{"handover":"Q4 2027"},"activePromotion":{"discountPercent":10,"cashRebateUsd":0,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":45,"handoverBalancePercent":45}}},"t":[{"h":{"typeName":"Time Square 9 BKK1 Residences","bedrooms":1,"grossAreaSqm":60},"u":[["5X1","X1",5,"5F",null,null,1,43,null,73320,62322,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["5X2","X2",5,"5F",null,null,1,43,null,73320,62322,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["5X3","X3",5,"5F",null,null,1,43,null,73320,62322,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["5X5","X5",5,"5F",null,null,1,43,null,73320,62322,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["7X1","X1",7,"7F",null,null,1,43,null,75000,63750,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["7X2","X2",7,"7F",null,null,1,43,null,75000,63750,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["7X3","X3",7,"7F",null,null,1,43,null,75000,63750,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["7X5","X5",7,"7F",null,null,1,43,null,75000,63750,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["8X1","X1",8,"8F",null,null,1,43,null,75840,64464,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["8X2","X2",8,"8F",null,null,1,43,null,75840,64464,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["8X3","X3",8,"8F",null,null,1,43,null,75840,64464,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["8X5","X5",8,"8F",null,null,1,43,null,75840,64464,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["10X1","X1",10,"10F",null,null,1,43,null,77490,65866,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["10X2","X2",10,"10F",null,null,1,43,null,77490,65866,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["10X3","X3",10,"10F",null,null,1,43,null,77490,65866,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["10X5","X5",10,"10F",null,null,1,43,null,77490,65866,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["11X1","X1",11,"11F",null,null,1,43,null,78330,66580,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["11X2","X2",11,"11F",null,null,1,43,null,78330,66580,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["11X3","X3",11,"11F",null,null,1,43,null,78330,66580,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["11X5","X5",11,"11F",null,null,1,43,null,78330,66580,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["12X1","X1",12,"12F",null,null,1,43,null,78990,67141,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["12X2","X2",12,"12F",null,null,1,43,null,78990,67141,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["12X3","X3",12,"12F",null,null,1,43,null,78990,67141,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["12X5","X5",12,"12F",null,null,1,43,null,78990,67141,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["13X1","X1",13,"13F",null,null,1,43,null,79680,67728,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["13X2","X2",13,"13F",null,null,1,43,null,79680,67728,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["13X3","X3",13,"13F",null,null,1,43,null,79680,67728,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["13X5","X5",13,"13F",null,null,1,43,null,79680,67728,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["14X1","X1",14,"14F",null,null,1,43,null,80340,68289,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["14X2","X2",14,"14F",null,null,1,43,null,80340,68289,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["14X3","X3",14,"14F",null,null,1,43,null,80340,68289,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["14X5","X5",14,"14F",null,null,1,43,null,80340,68289,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["17X1","X1",17,"17F",null,null,1,43,null,82320,69972,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["17X2","X2",17,"17F",null,null,1,43,null,82320,69972,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["17X3","X3",17,"17F",null,null,1,43,null,82320,69972,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["17X5","X5",17,"17F",null,null,1,43,null,82320,69972,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["18X1","X1",18,"18F",null,null,1,43,null,83010,70558,null,15,0,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["18X2","X2",18,"18F",null,null,1,43,null,83010,70558,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["18X3","X3",18,"18F",null,null,1,43,null,83010,70558,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["18X5","X5",18,"18F",null,null,1,43,null,83010,70558,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["19X1","X1",19,"19F",null,null,1,43,null,83670,71119,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["19X2","X2",19,"19F",null,null,1,43,null,83670,71119,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["19X3","X3",19,"19F",null,null,1,43,null,83670,71119,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["19X5","X5",19,"19F",null,null,1,43,null,83670,71119,null,15,0,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount."],["20X1","X1",20,"20F",null,null,1,43,null,84330,68681,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["20X2","X2",20,"20F",null,null,1,43,null,84330,68681,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["20X3","X3",20,"20F",null,null,1,43,null,84330,68681,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["20X5","X5",20,"20F",null,null,1,43,null,84330,68681,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["21X1","X1",21,"21F",null,null,1,43,null,84990,69242,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["21X2","X2",21,"21F",null,null,1,43,null,84990,69242,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["21X3","X3",21,"21F",null,null,1,43,null,84990,69242,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["21X5","X5",21,"21F",null,null,1,43,null,84990,69242,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["22X1","X1",22,"22F",null,null,1,43,null,85830,69956,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["22X2","X2",22,"22F",null,null,1,43,null,85830,69956,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["22X3","X3",22,"22F",null,null,1,43,null,85830,69956,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["22X5","X5",22,"22F",null,null,1,43,null,85830,69956,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["23X1","X1",23,"23F",null,null,1,43,null,86670,70670,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["23X2","X2",23,"23F",null,null,1,43,null,86670,70670,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["23X3","X3",23,"23F",null,null,1,43,null,86670,70670,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["23X5","X5",23,"23F",null,null,1,43,null,86670,70670,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["28X1","X1",28,"28F",null,null,1,43,null,90890,74257,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["28X2","X2",28,"28F",null,null,1,43,null,90890,74257,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["28X3","X3",28,"28F",null,null,1,43,null,90890,74257,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["28X5","X5",28,"28F",null,null,1,43,null,90890,74257,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["29X1","X1",29,"29F",null,null,1,43,null,91680,74928,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["29X2","X2",29,"29F",null,null,1,43,null,91680,74928,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["29X3","X3",29,"29F",null,null,1,43,null,91680,74928,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["29X5","X5",29,"29F",null,null,1,43,null,91680,74928,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["30X1","X1",30,"30F",null,null,1,43,null,92400,75540,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["30X2","X2",30,"30F",null,null,1,43,null,92400,75540,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["30X3","X3",30,"30F",null,null,1,43,null,92400,75540,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["30X5","X5",30,"30F",null,null,1,43,null,92400,75540,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["31X1","X1",31,"31F",null,null,1,43,null,93510,76484,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["31X2","X2",31,"31F",null,null,1,43,null,93510,76484,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["31X3","X3",31,"31F",null,null,1,43,null,93510,76484,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["31X5","X5",31,"31F",null,null,1,43,null,93510,76484,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["32X1","X1",32,"32F",null,null,1,43,null,94500,77325,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["32X2","X2",32,"32F",null,null,1,43,null,94500,77325,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["32X3","X3",32,"32F",null,null,1,43,null,94500,77325,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["32X5","X5",32,"32F",null,null,1,43,null,94500,77325,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["33X1","X1",33,"33F",null,null,1,43,null,95490,78167,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["33X2","X2",33,"33F",null,null,1,43,null,95490,78167,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["33X3","X3",33,"33F",null,null,1,43,null,95490,78167,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["33X5","X5",33,"33F",null,null,1,43,null,95490,78167,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["34X1","X1",34,"34F",null,null,1,43,null,96510,79034,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["34X2","X2",34,"34F",null,null,1,43,null,96510,79034,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["34X3","X3",34,"34F",null,null,1,43,null,96510,79034,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["34X5","X5",34,"34F",null,null,1,43,null,96510,79034,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["35X1","X1",35,"35F",null,null,1,43,null,97500,79875,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["35X2","X2",35,"35F",null,null,1,43,null,97500,79875,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["35X3","X3",35,"35F",null,null,1,43,null,97500,79875,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["35X5","X5",35,"35F",null,null,1,43,null,97500,79875,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["36X1","X1",36,"36F",null,null,1,43,null,98490,80717,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["36X2","X2",36,"36F",null,null,1,43,null,98490,80717,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["36X3","X3",36,"36F",null,null,1,43,null,98490,80717,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["36X5","X5",36,"36F",null,null,1,43,null,98490,80717,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["38X1","X1",38,"38F",null,null,1,43,null,101670,83420,null,15,3000,"sold",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["38X2","X2",38,"38F",null,null,1,43,null,101670,83420,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["38X3","X3",38,"38F",null,null,1,43,null,101670,83420,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["38X5","X5",38,"38F",null,null,1,43,null,101670,83420,null,15,3000,"available",null,"Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js)."],["15M1","M1",15,"15F",null,null,1,50,null,100440,85374,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["15M2","M2",15,"15F",null,null,1,29,null,61560,52326,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["14M1","M1",14,"14F",null,null,1,50,null,99622,84679,null,15,0,"sold",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["14M2","M2",14,"14F",null,null,1,29,null,61058,51899,null,15,0,"available",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["13M1","M1",13,"13F",null,null,1,50,null,98803,83983,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["13M2","M2",13,"13F",null,null,1,29,null,60557,51473,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["12M1","M1",12,"12F",null,null,1,50,null,97948,83256,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["12M2","M2",12,"12F",null,null,1,29,null,60032,51027,null,15,0,"available",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["11M1","M1",11,"11F",null,null,1,50,null,97129,82560,null,15,0,"sold",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["11M2","M2",11,"11F",null,null,1,29,null,59531,50601,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["10M1","M1",10,"10F",null,null,1,50,null,96088,81675,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["10M2","M2",10,"10F",null,null,1,29,null,58892,50058,null,15,0,"available",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["9M1","M1",9,"9F",null,null,1,50,null,95083,80821,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["9M2","M2",9,"9F",null,null,1,29,null,58277,49535,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["8M1","M1",8,"8F",null,null,1,50,null,94042,79936,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["8M2","M2",8,"8F",null,null,1,29,null,57638,48992,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["7M1","M1",7,"7F",null,null,1,50,null,93000,79050,null,15,0,"sold",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["7M2","M2",7,"7F",null,null,1,29,null,57000,48450,null,15,0,"reserved",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["6M1","M1",6,"6F",null,null,1,50,null,91958,78164,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["6M2","M2",6,"6F",null,null,1,29,null,56362,47908,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["5M1","M1",5,"5F",null,null,1,50,null,90917,77279,null,15,0,"available",null,"Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign."],["5M2","M2",5,"5F",null,null,1,29,null,55723,47365,null,15,0,"sold",null,"Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k."],["5B","B",5,"5F",null,null,1,80,null,134420,120978,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7B","B",7,"7F",null,null,1,80,null,137500,123750,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10B","B",10,"10F",null,null,1,80,null,142065,127858,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15B","B",15,"15F",null,null,1,80,null,148500,133650,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20B","B",20,"20F",null,null,1,80,null,154600,139140,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25B","B",25,"25F",null,null,1,80,null,161280,145152,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30B","B",30,"30F",null,null,1,80,null,169800,152820,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35B","B",35,"35F",null,null,1,80,null,178750,160875,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39B","B",39,"39F",null,null,1,80,null,192500,173250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5D","D",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7D","D",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10D","D",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15D","D",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20D","D",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25D","D",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30D","D",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35D","D",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39D","D",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5E","E",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7E","E",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10E","E",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15E","E",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20E","E",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25E","E",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30E","E",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35E","E",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39E","E",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5F","F",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7F","F",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10F","F",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15F","F",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20F","F",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25F","F",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30F","F",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35F","F",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39F","F",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5G","G",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7G","G",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10G","G",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15G","G",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20G","G",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25G","G",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30G","G",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35G","G",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39G","G",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5H","H",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7H","H",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10H","H",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15H","H",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20H","H",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25H","H",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30H","H",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35H","H",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39H","H",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5I","I",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7I","I",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10I","I",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15I","I",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20I","I",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25I","I",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30I","I",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35I","I",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39I","I",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5J","J",5,"5F",null,null,1,75,null,122200,109980,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7J","J",7,"7F",null,null,1,75,null,125000,112500,null,10,0,"available",null,"Perimeter unit facing outward per floor plan."],["10J","J",10,"10F",null,null,1,75,null,129150,116235,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15J","J",15,"15F",null,null,1,75,null,135000,121500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20J","J",20,"20F",null,null,1,75,null,140550,126495,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25J","J",25,"25F",null,null,1,75,null,147200,132480,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30J","J",30,"30F",null,null,1,75,null,154000,138600,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35J","J",35,"35F",null,null,1,75,null,162500,146250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39J","J",39,"39F",null,null,1,75,null,175000,157500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5L","L",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7L","L",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10L","L",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15L","L",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20L","L",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25L","L",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30L","L",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35L","L",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39L","L",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5N","N",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7N","N",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10N","N",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15N","N",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20N","N",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25N","N",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30N","N",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35N","N",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39N","N",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5O","O",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7O","O",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10O","O",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15O","O",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20O","O",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25O","O",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30O","O",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35O","O",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39O","O",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5P","P",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7P","P",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10P","P",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15P","P",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20P","P",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25P","P",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30P","P",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35P","P",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39P","P",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5Q","Q",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7Q","Q",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10Q","Q",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15Q","Q",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20Q","Q",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25Q","Q",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30Q","Q",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35Q","Q",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39Q","Q",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5R","R",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7R","R",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10R","R",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15R","R",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20R","R",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["25R","R",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30R","R",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35R","R",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["39R","R",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5S","S",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["7S","S",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["10S","S",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["15S","S",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["20S","S",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"available",null,"Faces internal lightwell courtyard per floor plan."],["25S","S",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["30S","S",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["35S","S",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"available",null,"Faces internal lightwell courtyard per floor plan."],["39S","S",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Faces internal lightwell courtyard per floor plan."],["5T","T",5,"5F",null,null,1,60,null,97760,87984,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7T","T",7,"7F",null,null,1,60,null,100000,90000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10T","T",10,"10F",null,null,1,60,null,103320,92988,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15T","T",15,"15F",null,null,1,60,null,108000,97200,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20T","T",20,"20F",null,null,1,60,null,112440,101196,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25T","T",25,"25F",null,null,1,60,null,117760,105984,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30T","T",30,"30F",null,null,1,60,null,123200,110880,null,10,0,"available",null,"Perimeter unit facing outward per floor plan."],["35T","T",35,"35F",null,null,1,60,null,130000,117000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39T","T",39,"39F",null,null,1,60,null,140000,126000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5K","K",5,"5F",null,null,2,95,null,158860,142974,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7K","K",7,"7F",null,null,2,95,null,162500,146250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10K","K",10,"10F",null,null,2,95,null,167895,151105,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15K","K",15,"15F",null,null,2,95,null,175500,157950,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20K","K",20,"20F",null,null,2,95,null,182715,164443,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25K","K",25,"25F",null,null,2,95,null,191480,172332,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30K","K",30,"30F",null,null,2,95,null,200300,180270,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35K","K",35,"35F",null,null,2,95,null,211350,190215,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39K","K",39,"39F",null,null,2,95,null,227500,204750,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20M","M",20,"20F",null,null,2,90,null,168660,151794,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25M","M",25,"25F",null,null,2,90,null,176640,158976,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30M","M",30,"30F",null,null,2,90,null,184800,166320,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35M","M",35,"35F",null,null,2,90,null,195000,175500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39M","M",39,"39F",null,null,2,90,null,210000,189000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5A","A",5,"5F",null,null,3,130,null,219960,197964,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7A","A",7,"7F",null,null,3,130,null,225000,202500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10A","A",10,"10F",null,null,3,130,null,232470,209223,null,10,0,"available",null,"Perimeter unit facing outward per floor plan."],["15A","A",15,"15F",null,null,3,130,null,243000,218700,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20A","A",20,"20F",null,null,3,130,null,252990,227691,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25A","A",25,"25F",null,null,3,130,null,265200,238680,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30A","A",30,"30F",null,null,3,130,null,277200,249480,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35A","A",35,"35F",null,null,3,130,null,292500,263250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39A","A",39,"39F",null,null,3,130,null,315000,283500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["5C","C",5,"5F",null,null,4,190,null,312720,281448,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["7C","C",7,"7F",null,null,4,190,null,325000,292500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["10C","C",10,"10F",null,null,4,190,null,335730,302157,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["15C","C",15,"15F",null,null,4,190,null,351000,315900,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["20C","C",20,"20F",null,null,4,190,null,365430,328887,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["25C","C",25,"25F",null,null,4,190,null,376080,338472,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["30C","C",30,"30F",null,null,4,190,null,400000,360000,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["35C","C",35,"35F",null,null,4,190,null,422500,380250,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["39C","C",39,"39F",null,null,4,190,null,455000,409500,null,10,0,"sold",null,"Perimeter unit facing outward per floor plan."],["11H","H",11,"11F","Gatsby Type H","North Facing (Street 278)",1,75,50,130550,117495,null,10,0,"available",null,null],["11I","I",11,"11F","Gatsby Type I","North Facing (Street 278)",1,75,50,130550,117495,null,10,0,"available",null,null],["13H","H",13,"13F","Gatsby Type H","North Facing (Street 278)",1,75,50,132800,119520,null,10,0,"available",null,null],["13J","J",13,"13F","Gatsby Type J","North Facing (Street 278)",1,75,50,132800,119520,null,10,0,"available",null,null],["16I","I",16,"16F","Gatsby Type I","North Facing (Street 278)",1,75,50,136100,122490,null,10,0,"available",null,null],["27J","J",27,"27F","Gatsby Type J","North Facing (Street 278)",1,75,50,150000,135000,null,10,0,"available",null,null],["32J","J",32,"32F","Gatsby Type J","North Facing (Street 278)",1,75,50,157500,141750,null,10,0,"available",null,null],["36J","J",36,"36F","Gatsby Type J","North Facing (Street 278)",1,75,50,164150,147735,null,10,0,"available",null,null],["8S","S",8,"8F","Gatsby Type S","South Facing (City View)",1,60,40,101120,91008,null,10,0,"available",null,null],["12R","R",12,"12F","Gatsby Type R","South Facing (City View)",1,60,40,105320,94788,null,10,0,"available",null,null],["13S","S",13,"13F","Gatsby Type S","South Facing (City View)",1,60,40,106240,95616,null,10,0,"available",null,null],["21R","R",21,"21F","Gatsby Type R","South Facing (City View)",1,60,40,113320,101988,null,10,0,"available",null,null],["22S","S",22,"22F","Gatsby Type S","South Facing (City View)",1,60,40,114440,102996,null,10,0,"available",null,null],["27S","S",27,"27F","Gatsby Type S","South Facing (City View)",1,60,40,120000,108000,null,10,0,"available",null,null],["6A","A",6,"6F","Gatsby Type A","South-East (Street 51)",3,130,90,222480,200232,null,10,0,"available",null,null],["9A","A",9,"9F","Gatsby Type A","South-East (Street 51)",3,130,90,230040,207036,null,10,0,"available",null,null],["14A","A",14,"14F","Gatsby Type A","South-East (Street 51)",3,130,90,241020,216918,null,10,0,"available",null,null],["32C","C",32,"32F","Gatsby Type C","North-East (Street 278 & 51)",4,190,130,409500,368550,null,10,0,"available",null,null],["34C","C",34,"34F","Gatsby Type C","North-East (Street 278 & 51)",4,190,130,418210,376389,null,10,0,"available",null,null]]}]},"ts10":{"p":{"projectId":"time-square-10","name":"Time Square 10","location":{"district":"Otres Beach / Mittapheap"},"projectDetails":{"handover":"Q4 2027"},"activePromotion":{"discountPercent":14,"cashRebateUsd":0,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":45,"handoverBalancePercent":45}}},"t":[{"h":{"typeName":"Ocean Diamond & Gold Residences","bedrooms":3,"grossAreaSqm":140},"u":[["7B1","B1",7,"7F",null,"Ocean View (Otres Beach)",3,140,105,169013,145351,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["8B1","B1",8,"8F",null,"Ocean View (Otres Beach)",3,140,105,171549,147532,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["10B1","B1",10,"10F",null,"Ocean View (Otres Beach)",3,140,105,176400,151704,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["6B2","B2",6,"6F",null,"Ocean View (Otres Beach)",3,140,105,166587,143265,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["7B2","B2",7,"7F",null,"Ocean View (Otres Beach)",3,140,105,169013,145351,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["10B2","B2",10,"10F",null,"Ocean View (Otres Beach)",3,140,105,176400,151704,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["11B2","B2",11,"11F",null,"Ocean View (Otres Beach)",3,140,105,178825,153790,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["16B2","B2",16,"16F",null,"Ocean View (Otres Beach)",3,140,105,191063,164314,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["20B2","B2",20,"20F",null,"Ocean View (Otres Beach)",3,140,105,198450,170667,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["25B2","B2",25,"25F",null,"Ocean View (Otres Beach)",3,140,105,204624,175977,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["7B3","B3",7,"7F",null,"Ocean View (Otres Beach)",3,140,105,169013,145351,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["9B3","B3",9,"9F",null,"Ocean View (Otres Beach)",3,140,105,173974,149618,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["11B3","B3",11,"11F",null,"Ocean View (Otres Beach)",3,140,105,178825,153790,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["16B3","B3",16,"16F",null,"Ocean View (Otres Beach)",3,140,105,191063,164314,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["21B3","B3",21,"21F",null,"Ocean View (Otres Beach)",3,140,105,199662,171709,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["25B3","B3",25,"25F",null,"Ocean View (Otres Beach)",3,140,105,204624,175977,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (140 sqm)."],["17C2","C2",17,"17F",null,"Ocean View (Otres Beach)",2,100,75,138285,118925,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (100 sqm)."],["6C5","C5",6,"6F",null,"Ocean View (Otres Beach)",2,100,75,118991,102332,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (100 sqm)."],["7C5","C5",7,"7F",null,"Ocean View (Otres Beach)",2,100,75,120723,103822,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (100 sqm)."],["9C5","C5",9,"9F",null,"Ocean View (Otres Beach)",2,100,75,124267,106870,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (100 sqm)."],["15C5","C5",15,"15F",null,"Ocean View (Otres Beach)",2,100,75,134741,115877,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (100 sqm)."],["26L2","L2",26,"26F",null,"Mountain & Park View",2,78,58,112032,96348,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (78 sqm)."],["6K1","K1",6,"6F",null,"Mountain & Park View",2,90,67,108929,93679,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (90 sqm)."],["17K1","K1",17,"17F",null,"Mountain & Park View",2,90,67,122047,104960,null,14,0,"available",null,"Time Square 10 2-Bed Oceanfront residence (90 sqm)."],["6J1","J1",6,"6F",null,"Mountain & Park View",3,113,85,131911,113443,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["8J1","J1",8,"8F",null,"Mountain & Park View",3,113,85,133875,115133,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["11J1","J1",11,"11F",null,"Mountain & Park View",3,113,85,139854,120274,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["15J1","J1",15,"15F",null,"Mountain & Park View",3,113,85,145745,125341,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["20J1","J1",20,"20F",null,"Mountain & Park View",3,113,85,150743,129639,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["27J1","J1",27,"27F",null,"Mountain & Park View",3,113,85,157704,135625,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["29J1","J1",29,"29F",null,"Mountain & Park View",3,113,85,160650,138159,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["15J2","J2",15,"15F",null,"Mountain & Park View",3,113,85,145745,125341,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["16J2","J2",16,"16F",null,"Mountain & Park View",3,113,85,146727,126185,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["20J2","J2",20,"20F",null,"Mountain & Park View",3,113,85,150743,129639,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["25J2","J2",25,"25F",null,"Mountain & Park View",3,113,85,155652,133861,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."],["27J2","J2",27,"27F",null,"Mountain & Park View",3,113,85,157704,135625,null,14,0,"available",null,"Time Square 10 3-Bed Oceanfront residence (113 sqm)."]]}]},"ts11":{"p":{"projectId":"time-square-11","name":"Time Square 11 (Time Castle XI)","location":{"district":"Boeung Keng Kang 3 (BKK3)"},"projectDetails":{"handover":"Q4 2027"},"activePromotion":{"discountPercent":10,"cashRebateUsd":0,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":35,"handoverBalancePercent":55}}},"t":[{"h":{"typeName":"Time Castle XI Residences","bedrooms":1,"grossAreaSqm":45},"u":[["7A1","A1",7,"7F",null,"North-West Corner (St 113)",2,75,56,96580,86922,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["7A2","A2",7,"7F",null,"South-West Corner (St 113)",2,75,56,96580,86922,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["7A3","A3",7,"7F",null,"South-East Corner (St 390)",2,75,56,96580,86922,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["7A5","A5",7,"7F",null,"North-East Corner",2,75,56,96580,86922,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["7B1","B1",7,"7F",null,"West Facing (Street 113)",1,50,36,63216,56894,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["7B2","B2",7,"7F",null,"West Facing (Street 113)",1,50,36,63216,56894,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["7B3","B3",7,"7F",null,"West Facing (Street 113)",1,50,36,63216,56894,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["7C1","C1",7,"7F",null,"South Facing (Street 390)",1,45,33,57948,52153,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["7C2","C2",7,"7F",null,"East Facing",1,45,33,57948,52153,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["7C3","C3",7,"7F",null,"East Facing",1,45,33,57948,52153,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["7C5","C5",7,"7F",null,"North Facing",1,45,33,57948,52153,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["7D","D",7,"7F",null,"East Facing",1,38,28,49168,44251,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["8A1","A1",8,"8F",null,"North-West Corner (St 113)",2,75,56,96855,87170,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["8A2","A2",8,"8F",null,"South-West Corner (St 113)",2,75,56,96855,87170,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["8A3","A3",8,"8F",null,"South-East Corner (St 390)",2,75,56,96855,87170,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["8A5","A5",8,"8F",null,"North-East Corner",2,75,56,96855,87170,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["8B1","B1",8,"8F",null,"West Facing (Street 113)",1,50,36,63396,57056,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["8B2","B2",8,"8F",null,"West Facing (Street 113)",1,50,36,63396,57056,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["8B3","B3",8,"8F",null,"West Facing (Street 113)",1,50,36,63396,57056,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["8C1","C1",8,"8F",null,"South Facing (Street 390)",1,45,33,58113,52302,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["8C2","C2",8,"8F",null,"East Facing",1,45,33,58113,52302,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["8C3","C3",8,"8F",null,"East Facing",1,45,33,58113,52302,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["8C5","C5",8,"8F",null,"North Facing",1,45,33,58113,52302,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["8D","D",8,"8F",null,"East Facing",1,38,28,49308,44377,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["9A1","A1",9,"9F",null,"North-West Corner (St 113)",2,75,56,97185,87467,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["9A2","A2",9,"9F",null,"South-West Corner (St 113)",2,75,56,97185,87467,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["9A3","A3",9,"9F",null,"South-East Corner (St 390)",2,75,56,97185,87467,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["9A5","A5",9,"9F",null,"North-East Corner",2,75,56,97185,87467,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["9B1","B1",9,"9F",null,"West Facing (Street 113)",1,50,36,63612,57251,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["9B2","B2",9,"9F",null,"West Facing (Street 113)",1,50,36,63612,57251,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["9B3","B3",9,"9F",null,"West Facing (Street 113)",1,50,36,63612,57251,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["9C1","C1",9,"9F",null,"South Facing (Street 390)",1,45,33,58311,52480,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["9C2","C2",9,"9F",null,"East Facing",1,45,33,58311,52480,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["9C3","C3",9,"9F",null,"East Facing",1,45,33,58311,52480,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["9C5","C5",9,"9F",null,"North Facing",1,45,33,58311,52480,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["9D","D",9,"9F",null,"East Facing",1,38,28,49476,44528,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["10A1","A1",10,"10F",null,"North-West Corner (St 113)",2,75,56,97460,87714,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["10A2","A2",10,"10F",null,"South-West Corner (St 113)",2,75,56,97460,87714,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["10A3","A3",10,"10F",null,"South-East Corner (St 390)",2,75,56,97460,87714,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["10A5","A5",10,"10F",null,"North-East Corner",2,75,56,97460,87714,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["10B1","B1",10,"10F",null,"West Facing (Street 113)",1,50,36,63792,57413,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["10B2","B2",10,"10F",null,"West Facing (Street 113)",1,50,36,63792,57413,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["10B3","B3",10,"10F",null,"West Facing (Street 113)",1,50,36,63792,57413,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["10C1","C1",10,"10F",null,"South Facing (Street 390)",1,45,33,58476,52628,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["10C2","C2",10,"10F",null,"East Facing",1,45,33,58476,52628,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["10C3","C3",10,"10F",null,"East Facing",1,45,33,58476,52628,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["10C5","C5",10,"10F",null,"North Facing",1,45,33,58476,52628,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["10D","D",10,"10F",null,"East Facing",1,38,28,49616,44654,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["11A1","A1",11,"11F",null,"North-West Corner (St 113)",2,75,56,97790,88011,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["11A2","A2",11,"11F",null,"South-West Corner (St 113)",2,75,56,97790,88011,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["11A3","A3",11,"11F",null,"South-East Corner (St 390)",2,75,56,97790,88011,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["11A5","A5",11,"11F",null,"North-East Corner",2,75,56,97790,88011,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["11B1","B1",11,"11F",null,"West Facing (Street 113)",1,50,36,64008,57607,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["11B2","B2",11,"11F",null,"West Facing (Street 113)",1,50,36,64008,57607,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["11B3","B3",11,"11F",null,"West Facing (Street 113)",1,50,36,64008,57607,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["11C1","C1",11,"11F",null,"South Facing (Street 390)",1,45,33,58674,52807,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["11C2","C2",11,"11F",null,"East Facing",1,45,33,58674,52807,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["11C3","C3",11,"11F",null,"East Facing",1,45,33,58674,52807,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["11C5","C5",11,"11F",null,"North Facing",1,45,33,58674,52807,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["11D","D",11,"11F",null,"East Facing",1,38,28,49784,44806,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["12A1","A1",12,"12F",null,"North-West Corner (St 113)",2,75,56,98065,88259,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["12A2","A2",12,"12F",null,"South-West Corner (St 113)",2,75,56,98065,88259,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["12A3","A3",12,"12F",null,"South-East Corner (St 390)",2,75,56,98065,88259,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["12A5","A5",12,"12F",null,"North-East Corner",2,75,56,98065,88259,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["12B1","B1",12,"12F",null,"West Facing (Street 113)",1,50,36,64188,57769,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["12B2","B2",12,"12F",null,"West Facing (Street 113)",1,50,36,64188,57769,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["12B3","B3",12,"12F",null,"West Facing (Street 113)",1,50,36,64188,57769,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["12C1","C1",12,"12F",null,"South Facing (Street 390)",1,45,33,58839,52955,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["12C2","C2",12,"12F",null,"East Facing",1,45,33,58839,52955,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["12C3","C3",12,"12F",null,"East Facing",1,45,33,58839,52955,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["12C5","C5",12,"12F",null,"North Facing",1,45,33,58839,52955,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["12D","D",12,"12F",null,"East Facing",1,38,28,49924,44932,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["13A1","A1",13,"13F",null,"North-West Corner (St 113)",2,75,56,98395,88556,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["13A2","A2",13,"13F",null,"South-West Corner (St 113)",2,75,56,98395,88556,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["13A3","A3",13,"13F",null,"South-East Corner (St 390)",2,75,56,98395,88556,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["13A5","A5",13,"13F",null,"North-East Corner",2,75,56,98395,88556,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["13B1","B1",13,"13F",null,"West Facing (Street 113)",1,50,36,64404,57964,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["13B2","B2",13,"13F",null,"West Facing (Street 113)",1,50,36,64404,57964,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["13B3","B3",13,"13F",null,"West Facing (Street 113)",1,50,36,64404,57964,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["13C1","C1",13,"13F",null,"South Facing (Street 390)",1,45,33,59037,53133,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["13C2","C2",13,"13F",null,"East Facing",1,45,33,59037,53133,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["13C3","C3",13,"13F",null,"East Facing",1,45,33,59037,53133,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["13C5","C5",13,"13F",null,"North Facing",1,45,33,59037,53133,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["13D","D",13,"13F",null,"East Facing",1,38,28,50092,45083,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["14A1","A1",14,"14F",null,"North-West Corner (St 113)",2,75,56,98670,88803,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["14A2","A2",14,"14F",null,"South-West Corner (St 113)",2,75,56,98670,88803,null,10,0,"sold",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["14A3","A3",14,"14F",null,"South-East Corner (St 390)",2,75,56,98670,88803,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["14A5","A5",14,"14F",null,"North-East Corner",2,75,56,98670,88803,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["14B1","B1",14,"14F",null,"West Facing (Street 113)",1,50,36,64584,58126,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["14B2","B2",14,"14F",null,"West Facing (Street 113)",1,50,36,64584,58126,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["14B3","B3",14,"14F",null,"West Facing (Street 113)",1,50,36,64584,58126,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["14C1","C1",14,"14F",null,"South Facing (Street 390)",1,45,33,59202,53282,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["14C2","C2",14,"14F",null,"East Facing",1,45,33,59202,53282,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["14C3","C3",14,"14F",null,"East Facing",1,45,33,59202,53282,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["14C5","C5",14,"14F",null,"North Facing",1,45,33,59202,53282,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["14D","D",14,"14F",null,"East Facing",1,38,28,50232,45209,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["15A1","A1",15,"15F",null,"North-West Corner (St 113)",2,75,56,99000,89100,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["15A2","A2",15,"15F",null,"South-West Corner (St 113)",2,75,56,99000,89100,null,10,0,"sold",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["15A3","A3",15,"15F",null,"South-East Corner (St 390)",2,75,56,99000,89100,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["15A5","A5",15,"15F",null,"North-East Corner",2,75,56,99000,89100,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["15B1","B1",15,"15F",null,"West Facing (Street 113)",1,50,36,64800,58320,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["15B2","B2",15,"15F",null,"West Facing (Street 113)",1,50,36,64800,58320,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["15B3","B3",15,"15F",null,"West Facing (Street 113)",1,50,36,64800,58320,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["15C1","C1",15,"15F",null,"South Facing (Street 390)",1,45,33,59400,53460,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["15C2","C2",15,"15F",null,"East Facing",1,45,33,59400,53460,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["15C3","C3",15,"15F",null,"East Facing",1,45,33,59400,53460,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["15C5","C5",15,"15F",null,"North Facing",1,45,33,59400,53460,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["15D","D",15,"15F",null,"East Facing",1,38,28,50400,45360,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["16A1","A1",16,"16F",null,"North-West Corner (St 113)",2,75,56,99330,89397,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["16A2","A2",16,"16F",null,"South-West Corner (St 113)",2,75,56,99330,89397,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["16A3","A3",16,"16F",null,"South-East Corner (St 390)",2,75,56,99330,89397,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["16A5","A5",16,"16F",null,"North-East Corner",2,75,56,99330,89397,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["16B1","B1",16,"16F",null,"West Facing (Street 113)",1,50,36,65016,58514,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["16B2","B2",16,"16F",null,"West Facing (Street 113)",1,50,36,65016,58514,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["16B3","B3",16,"16F",null,"West Facing (Street 113)",1,50,36,65016,58514,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["16C1","C1",16,"16F",null,"South Facing (Street 390)",1,45,33,59598,53638,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["16C2","C2",16,"16F",null,"East Facing",1,45,33,59598,53638,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["16C3","C3",16,"16F",null,"East Facing",1,45,33,59598,53638,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["16C5","C5",16,"16F",null,"North Facing",1,45,33,59598,53638,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["16D","D",16,"16F",null,"East Facing",1,38,28,50568,45511,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["17A1","A1",17,"17F",null,"North-West Corner (St 113)",2,75,56,99605,89645,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["17A2","A2",17,"17F",null,"South-West Corner (St 113)",2,75,56,99605,89645,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["17A3","A3",17,"17F",null,"South-East Corner (St 390)",2,75,56,99605,89645,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["17A5","A5",17,"17F",null,"North-East Corner",2,75,56,99605,89645,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["17B1","B1",17,"17F",null,"West Facing (Street 113)",1,50,36,65196,58676,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["17B2","B2",17,"17F",null,"West Facing (Street 113)",1,50,36,65196,58676,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["17B3","B3",17,"17F",null,"West Facing (Street 113)",1,50,36,65196,58676,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["17C1","C1",17,"17F",null,"South Facing (Street 390)",1,45,33,59763,53787,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["17C2","C2",17,"17F",null,"East Facing",1,45,33,59763,53787,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["17C3","C3",17,"17F",null,"East Facing",1,45,33,59763,53787,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["17C5","C5",17,"17F",null,"North Facing",1,45,33,59763,53787,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["17D","D",17,"17F",null,"East Facing",1,38,28,50708,45637,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["18A1","A1",18,"18F",null,"North-West Corner (St 113)",2,75,56,99935,89942,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["18A2","A2",18,"18F",null,"South-West Corner (St 113)",2,75,56,99935,89942,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["18A3","A3",18,"18F",null,"South-East Corner (St 390)",2,75,56,99935,89942,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["18A5","A5",18,"18F",null,"North-East Corner",2,75,56,99935,89942,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["18B1","B1",18,"18F",null,"West Facing (Street 113)",1,50,36,65412,58871,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["18B2","B2",18,"18F",null,"West Facing (Street 113)",1,50,36,65412,58871,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["18B3","B3",18,"18F",null,"West Facing (Street 113)",1,50,36,65412,58871,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["18C1","C1",18,"18F",null,"South Facing (Street 390)",1,45,33,59961,53965,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["18C2","C2",18,"18F",null,"East Facing",1,45,33,59961,53965,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["18C3","C3",18,"18F",null,"East Facing",1,45,33,59961,53965,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["18C5","C5",18,"18F",null,"North Facing",1,45,33,59961,53965,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["18D","D",18,"18F",null,"East Facing",1,38,28,50876,45788,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["19A1","A1",19,"19F",null,"North-West Corner (St 113)",2,75,56,100210,90189,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["19A2","A2",19,"19F",null,"South-West Corner (St 113)",2,75,56,100210,90189,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["19A3","A3",19,"19F",null,"South-East Corner (St 390)",2,75,56,100210,90189,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["19A5","A5",19,"19F",null,"North-East Corner",2,75,56,100210,90189,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["19B1","B1",19,"19F",null,"West Facing (Street 113)",1,50,36,65592,59033,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["19B2","B2",19,"19F",null,"West Facing (Street 113)",1,50,36,65592,59033,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["19B3","B3",19,"19F",null,"West Facing (Street 113)",1,50,36,65592,59033,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["19C1","C1",19,"19F",null,"South Facing (Street 390)",1,45,33,60126,54113,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["19C2","C2",19,"19F",null,"East Facing",1,45,33,60126,54113,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["19C3","C3",19,"19F",null,"East Facing",1,45,33,60126,54113,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["19C5","C5",19,"19F",null,"North Facing",1,45,33,60126,54113,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["19D","D",19,"19F",null,"East Facing",1,38,28,51016,45914,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["20A1","A1",20,"20F",null,"North-West Corner (St 113)",2,75,56,100540,90486,null,10,0,"sold",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["20A2","A2",20,"20F",null,"South-West Corner (St 113)",2,75,56,100540,90486,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["20A3","A3",20,"20F",null,"South-East Corner (St 390)",2,75,56,100540,90486,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["20A5","A5",20,"20F",null,"North-East Corner",2,75,56,100540,90486,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["20B1","B1",20,"20F",null,"West Facing (Street 113)",1,50,36,65808,59227,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["20B2","B2",20,"20F",null,"West Facing (Street 113)",1,50,36,65808,59227,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["20B3","B3",20,"20F",null,"West Facing (Street 113)",1,50,36,65808,59227,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["20C1","C1",20,"20F",null,"South Facing (Street 390)",1,45,33,60324,54292,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["20C2","C2",20,"20F",null,"East Facing",1,45,33,60324,54292,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["20C3","C3",20,"20F",null,"East Facing",1,45,33,60324,54292,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["20C5","C5",20,"20F",null,"North Facing",1,45,33,60324,54292,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["20D","D",20,"20F",null,"East Facing",1,38,28,51184,46066,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["21A1","A1",21,"21F",null,"North-West Corner (St 113)",2,75,56,100815,90734,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["21A2","A2",21,"21F",null,"South-West Corner (St 113)",2,75,56,100815,90734,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["21A3","A3",21,"21F",null,"South-East Corner (St 390)",2,75,56,100815,90734,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["21A5","A5",21,"21F",null,"North-East Corner",2,75,56,100815,90734,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["21B1","B1",21,"21F",null,"West Facing (Street 113)",1,50,36,65988,59389,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["21B2","B2",21,"21F",null,"West Facing (Street 113)",1,50,36,65988,59389,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["21B3","B3",21,"21F",null,"West Facing (Street 113)",1,50,36,65988,59389,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["21C1","C1",21,"21F",null,"South Facing (Street 390)",1,45,33,60489,54440,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["21C2","C2",21,"21F",null,"East Facing",1,45,33,60489,54440,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["21C3","C3",21,"21F",null,"East Facing",1,45,33,60489,54440,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["21C5","C5",21,"21F",null,"North Facing",1,45,33,60489,54440,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["21D","D",21,"21F",null,"East Facing",1,38,28,51324,46192,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["22A1","A1",22,"22F",null,"North-West Corner (St 113)",2,75,56,102080,91872,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["22A2","A2",22,"22F",null,"South-West Corner (St 113)",2,75,56,102080,91872,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["22A3","A3",22,"22F",null,"South-East Corner (St 390)",2,75,56,102080,91872,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["22A5","A5",22,"22F",null,"North-East Corner",2,75,56,102080,91872,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["22B1","B1",22,"22F",null,"West Facing (Street 113)",1,50,36,66816,60134,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["22B2","B2",22,"22F",null,"West Facing (Street 113)",1,50,36,66816,60134,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["22B3","B3",22,"22F",null,"West Facing (Street 113)",1,50,36,66816,60134,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["22C1","C1",22,"22F",null,"South Facing (Street 390)",1,45,33,61248,55123,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["22C2","C2",22,"22F",null,"East Facing",1,45,33,61248,55123,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["22C3","C3",22,"22F",null,"East Facing",1,45,33,61248,55123,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["22C5","C5",22,"22F",null,"North Facing",1,45,33,61248,55123,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["22D","D",22,"22F",null,"East Facing",1,38,28,51968,46771,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["23A1","A1",23,"23F",null,"North-West Corner (St 113)",2,75,56,103290,92961,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["23A2","A2",23,"23F",null,"South-West Corner (St 113)",2,75,56,103290,92961,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["23A3","A3",23,"23F",null,"South-East Corner (St 390)",2,75,56,103290,92961,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["23A5","A5",23,"23F",null,"North-East Corner",2,75,56,103290,92961,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["23B1","B1",23,"23F",null,"West Facing (Street 113)",1,50,36,67608,60847,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["23B2","B2",23,"23F",null,"West Facing (Street 113)",1,50,36,67608,60847,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["23B3","B3",23,"23F",null,"West Facing (Street 113)",1,50,36,67608,60847,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["23C1","C1",23,"23F",null,"South Facing (Street 390)",1,45,33,61974,55777,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["23C2","C2",23,"23F",null,"East Facing",1,45,33,61974,55777,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["23C3","C3",23,"23F",null,"East Facing",1,45,33,61974,55777,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["23C5","C5",23,"23F",null,"North Facing",1,45,33,61974,55777,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["23D","D",23,"23F",null,"East Facing",1,38,28,52584,47326,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["24A1","A1",24,"24F",null,"North-West Corner (St 113)",2,75,56,104500,94050,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["24A2","A2",24,"24F",null,"South-West Corner (St 113)",2,75,56,104500,94050,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["24A3","A3",24,"24F",null,"South-East Corner (St 390)",2,75,56,104500,94050,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["24A5","A5",24,"24F",null,"North-East Corner",2,75,56,104500,94050,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["24B1","B1",24,"24F",null,"West Facing (Street 113)",1,50,36,68400,61560,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["24B2","B2",24,"24F",null,"West Facing (Street 113)",1,50,36,68400,61560,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["24B3","B3",24,"24F",null,"West Facing (Street 113)",1,50,36,68400,61560,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["24C1","C1",24,"24F",null,"South Facing (Street 390)",1,45,33,62700,56430,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["24C2","C2",24,"24F",null,"East Facing",1,45,33,62700,56430,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["24C3","C3",24,"24F",null,"East Facing",1,45,33,62700,56430,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["24C5","C5",24,"24F",null,"North Facing",1,45,33,62700,56430,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["24D","D",24,"24F",null,"East Facing",1,38,28,53200,47880,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["25A1","A1",25,"25F",null,"North-West Corner (St 113)",2,75,56,105710,95139,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["25A2","A2",25,"25F",null,"South-West Corner (St 113)",2,75,56,105710,95139,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["25A3","A3",25,"25F",null,"South-East Corner (St 390)",2,75,56,105710,95139,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["25A5","A5",25,"25F",null,"North-East Corner",2,75,56,105710,95139,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["25B1","B1",25,"25F",null,"West Facing (Street 113)",1,50,36,69192,62273,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["25B2","B2",25,"25F",null,"West Facing (Street 113)",1,50,36,69192,62273,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["25B3","B3",25,"25F",null,"West Facing (Street 113)",1,50,36,69192,62273,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["25C1","C1",25,"25F",null,"South Facing (Street 390)",1,45,33,63426,57083,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["25C2","C2",25,"25F",null,"East Facing",1,45,33,63426,57083,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["25C3","C3",25,"25F",null,"East Facing",1,45,33,63426,57083,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["25C5","C5",25,"25F",null,"North Facing",1,45,33,63426,57083,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["25D","D",25,"25F",null,"East Facing",1,38,28,53816,48434,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["26A1","A1",26,"26F",null,"North-West Corner (St 113)",2,75,56,106920,96228,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["26A2","A2",26,"26F",null,"South-West Corner (St 113)",2,75,56,106920,96228,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["26A3","A3",26,"26F",null,"South-East Corner (St 390)",2,75,56,106920,96228,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["26A5","A5",26,"26F",null,"North-East Corner",2,75,56,106920,96228,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["26B1","B1",26,"26F",null,"West Facing (Street 113)",1,50,36,69984,62986,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["26B2","B2",26,"26F",null,"West Facing (Street 113)",1,50,36,69984,62986,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["26B3","B3",26,"26F",null,"West Facing (Street 113)",1,50,36,69984,62986,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["26C1","C1",26,"26F",null,"South Facing (Street 390)",1,45,33,64152,57737,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["26C2","C2",26,"26F",null,"East Facing",1,45,33,64152,57737,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["26C3","C3",26,"26F",null,"East Facing",1,45,33,64152,57737,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["26C5","C5",26,"26F",null,"North Facing",1,45,33,64152,57737,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["26D","D",26,"26F",null,"East Facing",1,38,28,52892,47603,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["27A1","A1",27,"27F",null,"North-West Corner (St 113)",2,75,56,108185,97367,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["27A2","A2",27,"27F",null,"South-West Corner (St 113)",2,75,56,108185,97367,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["27A3","A3",27,"27F",null,"South-East Corner (St 390)",2,75,56,108185,97367,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["27A5","A5",27,"27F",null,"North-East Corner",2,75,56,108185,97367,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["27B1","B1",27,"27F",null,"West Facing (Street 113)",1,50,36,70812,63731,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["27B2","B2",27,"27F",null,"West Facing (Street 113)",1,50,36,70812,63731,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["27B3","B3",27,"27F",null,"West Facing (Street 113)",1,50,36,70812,63731,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["27C1","C1",27,"27F",null,"South Facing (Street 390)",1,45,33,64911,58420,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["27C2","C2",27,"27F",null,"East Facing",1,45,33,64911,58420,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["27C3","C3",27,"27F",null,"East Facing",1,45,33,64911,58420,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["27C5","C5",27,"27F",null,"North Facing",1,45,33,64911,58420,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["27D","D",27,"27F",null,"East Facing",1,38,28,53508,48157,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["28A1","A1",28,"28F",null,"North-West Corner (St 113)",2,75,56,109395,98456,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["28A2","A2",28,"28F",null,"South-West Corner (St 113)",2,75,56,109395,98456,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["28A3","A3",28,"28F",null,"South-East Corner (St 390)",2,75,56,109395,98456,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["28A5","A5",28,"28F",null,"North-East Corner",2,75,56,109395,98456,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["28B1","B1",28,"28F",null,"West Facing (Street 113)",1,50,36,71604,64444,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["28B2","B2",28,"28F",null,"West Facing (Street 113)",1,50,36,71604,64444,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["28B3","B3",28,"28F",null,"West Facing (Street 113)",1,50,36,71604,64444,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["28C1","C1",28,"28F",null,"South Facing (Street 390)",1,45,33,65637,59073,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["28C2","C2",28,"28F",null,"East Facing",1,45,33,65637,59073,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["28C3","C3",28,"28F",null,"East Facing",1,45,33,65637,59073,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["28C5","C5",28,"28F",null,"North Facing",1,45,33,65637,59073,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["28D","D",28,"28F",null,"East Facing",1,38,28,54124,48712,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["29A1","A1",29,"29F",null,"North-West Corner (St 113)",2,75,56,110605,99545,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["29A2","A2",29,"29F",null,"South-West Corner (St 113)",2,75,56,110605,99545,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["29A3","A3",29,"29F",null,"South-East Corner (St 390)",2,75,56,110605,99545,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["29A5","A5",29,"29F",null,"North-East Corner",2,75,56,110605,99545,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["29B1","B1",29,"29F",null,"West Facing (Street 113)",1,50,36,72396,65156,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["29B2","B2",29,"29F",null,"West Facing (Street 113)",1,50,36,72396,65156,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["29B3","B3",29,"29F",null,"West Facing (Street 113)",1,50,36,72396,65156,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["29C1","C1",29,"29F",null,"South Facing (Street 390)",1,45,33,66363,59727,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["29C2","C2",29,"29F",null,"East Facing",1,45,33,66363,59727,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["29C3","C3",29,"29F",null,"East Facing",1,45,33,66363,59727,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["29C5","C5",29,"29F",null,"North Facing",1,45,33,66363,59727,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["29D","D",29,"29F",null,"East Facing",1,38,28,54768,49291,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["30A1","A1",30,"30F",null,"North-West Corner (St 113)",2,75,56,111815,100634,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["30A2","A2",30,"30F",null,"South-West Corner (St 113)",2,75,56,111815,100634,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["30A3","A3",30,"30F",null,"South-East Corner (St 390)",2,75,56,111815,100634,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["30A5","A5",30,"30F",null,"North-East Corner",2,75,56,111815,100634,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["30B1","B1",30,"30F",null,"West Facing (Street 113)",1,50,36,73188,65869,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["30B2","B2",30,"30F",null,"West Facing (Street 113)",1,50,36,73188,65869,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["30B3","B3",30,"30F",null,"West Facing (Street 113)",1,50,36,73188,65869,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["30C1","C1",30,"30F",null,"South Facing (Street 390)",1,45,33,67089,60380,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["30C2","C2",30,"30F",null,"East Facing",1,45,33,67089,60380,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["30C3","C3",30,"30F",null,"East Facing",1,45,33,67089,60380,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["30C5","C5",30,"30F",null,"North Facing",1,45,33,67089,60380,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["30D","D",30,"30F",null,"East Facing",1,38,28,55384,49846,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["31A1","A1",31,"31F",null,"North-West Corner (St 113)",2,75,56,113080,101772,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["31A2","A2",31,"31F",null,"South-West Corner (St 113)",2,75,56,113080,101772,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["31A3","A3",31,"31F",null,"South-East Corner (St 390)",2,75,56,113080,101772,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["31A5","A5",31,"31F",null,"North-East Corner",2,75,56,113080,101772,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["31B1","B1",31,"31F",null,"West Facing (Street 113)",1,50,36,74016,66614,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["31B2","B2",31,"31F",null,"West Facing (Street 113)",1,50,36,74016,66614,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["31B3","B3",31,"31F",null,"West Facing (Street 113)",1,50,36,74016,66614,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["31C1","C1",31,"31F",null,"South Facing (Street 390)",1,45,33,67848,61063,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["31C2","C2",31,"31F",null,"East Facing",1,45,33,67848,61063,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["31C3","C3",31,"31F",null,"East Facing",1,45,33,67848,61063,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["31C5","C5",31,"31F",null,"North Facing",1,45,33,67848,61063,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["31D","D",31,"31F",null,"East Facing",1,38,28,55692,50123,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["32A1","A1",32,"32F",null,"North-West Corner (St 113)",2,75,56,114290,102861,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["32A2","A2",32,"32F",null,"South-West Corner (St 113)",2,75,56,114290,102861,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["32A3","A3",32,"32F",null,"South-East Corner (St 390)",2,75,56,114290,102861,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["32A5","A5",32,"32F",null,"North-East Corner",2,75,56,114290,102861,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["32B1","B1",32,"32F",null,"West Facing (Street 113)",1,50,36,74808,67327,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["32B2","B2",32,"32F",null,"West Facing (Street 113)",1,50,36,74808,67327,null,10,0,"available",null,"Last Units Special Release: $74,808 -> $67,327 Net (10% Off)"],["32B3","B3",32,"32F",null,"West Facing (Street 113)",1,50,36,74808,67327,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["32C1","C1",32,"32F",null,"South Facing (Street 390)",1,45,33,68574,61717,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["32C2","C2",32,"32F",null,"East Facing",1,45,33,68574,61717,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["32C3","C3",32,"32F",null,"East Facing",1,45,33,68574,61717,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["32C5","C5",32,"32F",null,"North Facing",1,45,33,68574,61717,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["32D","D",32,"32F",null,"East Facing",1,38,28,56000,50400,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["33A1","A1",33,"33F",null,"North-West Corner (St 113)",2,75,56,115500,103950,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["33A2","A2",33,"33F",null,"South-West Corner (St 113)",2,75,56,115500,103950,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["33A3","A3",33,"33F",null,"South-East Corner (St 390)",2,75,56,115500,103950,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["33A5","A5",33,"33F",null,"North-East Corner",2,75,56,115500,103950,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["33B1","B1",33,"33F",null,"West Facing (Street 113)",1,50,36,75600,68040,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["33B2","B2",33,"33F",null,"West Facing (Street 113)",1,50,36,75600,68040,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["33B3","B3",33,"33F",null,"West Facing (Street 113)",1,50,36,75600,68040,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["33C1","C1",33,"33F",null,"South Facing (Street 390)",1,45,33,69300,62370,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["33C2","C2",33,"33F",null,"East Facing",1,45,33,69300,62370,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["33C3","C3",33,"33F",null,"East Facing",1,45,33,69300,62370,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["33C5","C5",33,"33F",null,"North Facing",1,45,33,69300,62370,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["33D","D",33,"33F",null,"East Facing",1,38,28,56308,50677,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["34A1","A1",34,"34F",null,"North-West Corner (St 113)",2,75,56,116600,104940,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["34A2","A2",34,"34F",null,"South-West Corner (St 113)",2,75,56,116600,104940,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["34A3","A3",34,"34F",null,"South-East Corner (St 390)",2,75,56,116600,104940,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["34A5","A5",34,"34F",null,"North-East Corner",2,75,56,116600,104940,null,10,0,"available",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["34B1","B1",34,"34F",null,"West Facing (Street 113)",1,50,36,76320,68688,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["34B2","B2",34,"34F",null,"West Facing (Street 113)",1,50,36,76320,68688,null,10,0,"available",null,"Last Units Special Release: $76,320 -> $68,688 Net (10% Off)"],["34B3","B3",34,"34F",null,"West Facing (Street 113)",1,50,36,76320,68688,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["34C1","C1",34,"34F",null,"South Facing (Street 390)",1,45,33,69960,62964,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["34C2","C2",34,"34F",null,"East Facing",1,45,33,69960,62964,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["34C3","C3",34,"34F",null,"East Facing",1,45,33,69960,62964,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["34C5","C5",34,"34F",null,"North Facing",1,45,33,69960,62964,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["34D","D",34,"34F",null,"East Facing",1,38,28,56616,50954,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["35A1","A1",35,"35F",null,"North-West Corner (St 113)",2,75,56,117700,105930,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["35A2","A2",35,"35F",null,"South-West Corner (St 113)",2,75,56,117700,105930,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["35A3","A3",35,"35F",null,"South-East Corner (St 390)",2,75,56,117700,105930,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["35A5","A5",35,"35F",null,"North-East Corner",2,75,56,117700,105930,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["35B1","B1",35,"35F",null,"West Facing (Street 113)",1,50,36,77040,69336,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["35B2","B2",35,"35F",null,"West Facing (Street 113)",1,50,36,77040,69336,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["35B3","B3",35,"35F",null,"West Facing (Street 113)",1,50,36,77040,69336,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["35C1","C1",35,"35F",null,"South Facing (Street 390)",1,45,33,70620,63558,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["35C2","C2",35,"35F",null,"East Facing",1,45,33,70620,63558,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["35C3","C3",35,"35F",null,"East Facing",1,45,33,70620,63558,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["35C5","C5",35,"35F",null,"North Facing",1,45,33,70620,63558,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["35D","D",35,"35F",null,"East Facing",1,38,28,56924,51232,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["36A1","A1",36,"36F",null,"North-West Corner (St 113)",2,75,56,118800,106920,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["36A2","A2",36,"36F",null,"South-West Corner (St 113)",2,75,56,118800,106920,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["36A3","A3",36,"36F",null,"South-East Corner (St 390)",2,75,56,118800,106920,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["36A5","A5",36,"36F",null,"North-East Corner",2,75,56,118800,106920,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["36B1","B1",36,"36F",null,"West Facing (Street 113)",1,50,36,77760,69984,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["36B2","B2",36,"36F",null,"West Facing (Street 113)",1,50,36,77760,69984,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["36B3","B3",36,"36F",null,"West Facing (Street 113)",1,50,36,77760,69984,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["36C1","C1",36,"36F",null,"South Facing (Street 390)",1,45,33,71280,64152,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["36C2","C2",36,"36F",null,"East Facing",1,45,33,71280,64152,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["36C3","C3",36,"36F",null,"East Facing",1,45,33,71280,64152,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["36C5","C5",36,"36F",null,"North Facing",1,45,33,71280,64152,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["36D","D",36,"36F",null,"East Facing",1,38,28,57292,51563,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["37A1","A1",37,"37F",null,"North-West Corner (St 113)",2,75,56,119900,107910,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["37A2","A2",37,"37F",null,"South-West Corner (St 113)",2,75,56,119900,107910,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["37A3","A3",37,"37F",null,"South-East Corner (St 390)",2,75,56,119900,107910,null,10,0,"sold",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["37A5","A5",37,"37F",null,"North-East Corner",2,75,56,119900,107910,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["37B1","B1",37,"37F",null,"West Facing (Street 113)",1,50,36,78480,70632,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["37B2","B2",37,"37F",null,"West Facing (Street 113)",1,50,36,78480,70632,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["37B3","B3",37,"37F",null,"West Facing (Street 113)",1,50,36,78480,70632,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["37C1","C1",37,"37F",null,"South Facing (Street 390)",1,45,33,71940,64746,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["37C2","C2",37,"37F",null,"East Facing",1,45,33,71940,64746,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["37C3","C3",37,"37F",null,"East Facing",1,45,33,71940,64746,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["37C5","C5",37,"37F",null,"North Facing",1,45,33,71940,64746,null,10,0,"available",null,"Last Units Special Release: $71,940 -> $64,746 Net (10% Off)"],["37D","D",37,"37F",null,"East Facing",1,38,28,57568,51811,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["38A1","A1",38,"38F",null,"North-West Corner (St 113)",2,75,56,121000,108900,null,10,0,"available",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["38A2","A2",38,"38F",null,"South-West Corner (St 113)",2,75,56,121000,108900,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["38A3","A3",38,"38F",null,"South-East Corner (St 390)",2,75,56,121000,108900,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["38A5","A5",38,"38F",null,"North-East Corner",2,75,56,121000,108900,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["38B1","B1",38,"38F",null,"West Facing (Street 113)",1,50,36,79200,71280,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["38B2","B2",38,"38F",null,"West Facing (Street 113)",1,50,36,79200,71280,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["38B3","B3",38,"38F",null,"West Facing (Street 113)",1,50,36,79200,71280,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["38C1","C1",38,"38F",null,"South Facing (Street 390)",1,45,33,72600,65340,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["38C2","C2",38,"38F",null,"East Facing",1,45,33,72600,65340,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["38C3","C3",38,"38F",null,"East Facing",1,45,33,72600,65340,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["38C5","C5",38,"38F",null,"North Facing",1,45,33,72600,65340,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["38D","D",38,"38F",null,"East Facing",1,38,28,57876,52088,null,10,0,"sold",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["39A1","A1",39,"39F",null,"North-West Corner (St 113)",2,75,56,122650,110385,null,10,0,"sold",null,"Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113))."],["39A2","A2",39,"39F",null,"South-West Corner (St 113)",2,75,56,122650,110385,null,10,0,"available",null,"Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113))."],["39A3","A3",39,"39F",null,"South-East Corner (St 390)",2,75,56,122650,110385,null,10,0,"available",null,"Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390))."],["39A5","A5",39,"39F",null,"North-East Corner",2,75,56,122650,110385,null,10,0,"sold",null,"Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner)."],["39B1","B1",39,"39F",null,"West Facing (Street 113)",1,50,36,80280,72252,null,10,0,"sold",null,"Time Castle XI 1-Bed B1 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["39B2","B2",39,"39F",null,"West Facing (Street 113)",1,50,36,80280,72252,null,10,0,"sold",null,"Time Castle XI 1-Bed B2 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["39B3","B3",39,"39F",null,"West Facing (Street 113)",1,50,36,80280,72252,null,10,0,"sold",null,"Time Castle XI 1-Bed B3 (50㎡ G / 36㎡ N · West Facing (Street 113))."],["39C1","C1",39,"39F",null,"South Facing (Street 390)",1,45,33,73590,66231,null,10,0,"sold",null,"Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390))."],["39C2","C2",39,"39F",null,"East Facing",1,45,33,73590,66231,null,10,0,"sold",null,"Time Castle XI 1-Bed C2 (45㎡ G / 33㎡ N · East Facing)."],["39C3","C3",39,"39F",null,"East Facing",1,45,33,73590,66231,null,10,0,"sold",null,"Time Castle XI 1-Bed C3 (45㎡ G / 33㎡ N · East Facing)."],["39C5","C5",39,"39F",null,"North Facing",1,45,33,73590,66231,null,10,0,"sold",null,"Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing)."],["39D","D",39,"39F",null,"East Facing",1,38,28,62440,56196,null,10,0,"available",null,"Time Castle XI 1-Bed D (38㎡ G / 28㎡ N · East Facing)."],["17S1","S1",17,"17F",null,"North Facing (New Layout)",1,30,23,43826,39443,null,10,0,"sold",null,"Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout))."],["30S1","S1",30,"30F",null,"North Facing (New Layout)",1,30,23,49199,44279,null,10,0,"sold",null,"Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout))."],["31S1","S1",31,"31F",null,"North Facing (New Layout)",1,30,23,49755,44780,null,10,0,"sold",null,"Time Castle XI Special Layout Type S1 (30㎡ G / 23㎡ N · North Facing (New Layout))."],["9S2","S2",9,"9F",null,"West Facing (Street 113)",1,40,30,54424,48982,null,10,0,"sold",null,"Time Castle XI Special Layout Type S2 (40㎡ G / 30㎡ N · West Facing (Street 113))."],["29S3","S3",29,"29F",null,"South Facing (New Layout)",1,30,23,48666,43799,null,10,0,"available",null,"Last Units Special Release: $48,666 -> $43,799 Net (10% Off)"],["31S3","S3",31,"31F",null,"South Facing (New Layout)",1,30,23,49755,44780,null,10,0,"sold",null,"Time Castle XI Special Layout Type S3 (30㎡ G / 23㎡ N · South Facing (New Layout))."],["32S3","S3",32,"32F",null,"South Facing (New Layout)",1,30,23,50288,45259,null,10,0,"sold",null,"Time Castle XI Special Layout Type S3 (30㎡ G / 23㎡ N · South Facing (New Layout))."],["24S5","S5",24,"24F",null,"South-West Corner (St 113 & 390)",1,40,30,58520,52668,null,10,0,"sold",null,"Time Castle XI Special Layout Type S5 (40㎡ G / 30㎡ N · South-West Corner (St 113 & 390))."],["24S1","S1",24,"24F","1 Bed Type S1 (Special Layout)","North Facing",1,30,23,45980,41382,null,10,0,"available",null,"Last Units Special Release: $45,980 -> $41,382 Net (10% Off)"],["13S3","S3",13,"13F","1 Bed Type S3 (Special Layout)","South Facing",1,30,23,43294,38965,null,10,0,"available",null,"Last Units Special Release: $43,294 -> $38,965 Net (10% Off)"]]}]},"mvt2":{"p":{"projectId":"mekong-view-2","name":"Mekong View Tower 2 (MVT2)","location":{"district":"Chroy Changvar"},"projectDetails":{"handover":"Completed / Ready to Move In"},"activePromotion":{"discountPercent":5,"cashRebateUsd":0,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":24,"handoverBalancePercent":66}}},"t":[{"h":{"typeName":"Mekong View 2 Residences","bedrooms":1,"grossAreaSqm":79.63},"u":[["A608","A08",6,"6F",null,"West Facing",1,79.63,63.7,91539,86962,null,5,0,"available",null,"MVT2 1-Bed A608 (79.63㎡ G / 63.7㎡ N · West Facing). Free Decor included."],["A708","A08",7,"7F",null,"West Facing",1,79.63,63.7,92484,87860,null,5,0,"available",null,"MVT2 1-Bed A708 (79.63㎡ G / 63.7㎡ N · West Facing). Free Decor included."],["A808","A08",8,"8F",null,"West Facing",1,79.63,63.7,93429,88758,null,5,0,"available",null,"MVT2 1-Bed A808 (79.63㎡ G / 63.7㎡ N · West Facing). Free Decor included."],["A1008","A08",10,"10F",null,"West Facing",1,79.63,63.7,95319,90553,null,5,0,"available",null,"MVT2 1-Bed A1008 (79.63㎡ G / 63.7㎡ N · West Facing). Free Decor included."],["A1206","A06",12,"12F",null,"West Facing (Rental Attached)",1,79.63,63.7,95666,90883,null,5,0,"available",null,"MVT2 1-Bed A1206 (79.63㎡ G / 63.7㎡ N · West Facing (Rental Attached)) · Active Rental Contract. Free Decor included."],["A1507","A07",15,"15F",null,"West Facing",1,78.45,62.76,96596,91766,null,5,0,"available",null,"MVT2 1-Bed A1507 (78.45㎡ G / 62.76㎡ N · West Facing). Free Decor included."],["A1707","A07",17,"17F",null,"West Facing",1,78.45,62.76,98456,93533,null,5,0,"available",null,"MVT2 1-Bed A1707 (78.45㎡ G / 62.76㎡ N · West Facing). Free Decor included."],["B302","B02",3,"3F",null,"East Facing (Rental Attached)",2,85.46,68.37,96764,91926,null,5,0,"available",null,"MVT2 2-Bed B302 (85.46㎡ G / 68.37㎡ N · East Facing (Rental Attached)) · Active Rental Contract. Free Decor included."],["B303","B03",3,"3F",null,"East Facing",2,89.83,71.86,101033,95981,null,5,0,"available",null,"MVT2 2-Bed B303 (89.83㎡ G / 71.86㎡ N · East Facing). Free Decor included."],["B503","B03",5,"5F",null,"East Facing",2,89.83,71.86,102098,96993,null,5,0,"available",null,"MVT2 2-Bed B503 (89.83㎡ G / 71.86㎡ N · East Facing). Free Decor included."]]}]},"mvt6":{"p":{"projectId":"mekong-view-6","name":"Mekong View Tower 6 (MVT6)","location":{"district":"Chroy Changvar"},"projectDetails":{"handover":"Completed / Ready to Move In"},"activePromotion":{"discountPercent":5,"cashRebateUsd":0,"standardPaymentPlan":{"bookingDepositUsd":1000,"downPaymentPercent":10,"constructionInstallmentPercentPerMonth":1,"constructionDurationMonths":24,"handoverBalancePercent":66}}},"t":[{"h":{"typeName":"Mekong View 6 Residences","bedrooms":2,"grossAreaSqm":81.25},"u":[["1111","11",11,"11F",null,"North-West Facing",2,138.75,111,189705,180220,null,5,0,"available",null,"MVT6 2-Bed Unit 1111 (138.75㎡ G / 111㎡ N · North-West Facing). Free Decor included."],["1211","11",12,"12F",null,"North-West Facing",2,138.75,111,192030,182429,null,5,0,"available",null,"MVT6 2-Bed Unit 1211 (138.75㎡ G / 111㎡ N · North-West Facing). Free Decor included."],["2011","11",20,"20F",null,"North-West Facing",2,138.75,111,202020,191919,null,5,0,"available",null,"MVT6 2-Bed Unit 2011 (138.75㎡ G / 111㎡ N · North-West Facing). Free Decor included."],["312","12",3,"3F",null,"South Facing",2,86.25,69,112125,106519,null,5,0,"available",null,"MVT6 2-Bed Unit 312 (86.25㎡ G / 69㎡ N · South Facing) · Active Rental Contract. Free Decor included."],["512","12",5,"5F",null,"South Facing",2,86.25,69,113160,107502,null,5,0,"available",null,"MVT6 2-Bed Unit 512 (86.25㎡ G / 69㎡ N · South Facing). Free Decor included."],["612","12",6,"6F",null,"South Facing",2,86.25,69,114440,108718,null,5,0,"available",null,"MVT6 2-Bed Unit 612 (86.25㎡ G / 69㎡ N · South Facing). Free Decor included."],["712","12",7,"7F",null,"South Facing",2,86.25,69,115920,110124,null,5,0,"available",null,"MVT6 2-Bed Unit 712 (86.25㎡ G / 69㎡ N · South Facing). Free Decor included."],["912","12",9,"9F",null,"South Facing",2,86.25,69,117300,111435,null,5,0,"available",null,"MVT6 2-Bed Unit 912 (86.25㎡ G / 69㎡ N · South Facing). Free Decor included."],["1012","12",10,"10F",null,"South Facing",2,86.25,69,117800,111910,null,5,0,"available",null,"MVT6 2-Bed Unit 1012 (86.25㎡ G / 69㎡ N · South Facing) · Active Rental Contract. Free Decor included."],["1112","12",11,"11F",null,"South Facing",2,86.25,69,118880,112936,null,5,0,"available",null,"MVT6 2-Bed Unit 1112 (86.25㎡ G / 69㎡ N · South Facing) · Active Rental Contract. Free Decor included."],["1212","12",12,"12F",null,"South Facing",2,86.25,69,120060,114057,null,5,0,"available",null,"MVT6 2-Bed Unit 1212 (86.25㎡ G / 69㎡ N · South Facing). Free Decor included."],["216","16",2,"2F",null,"South Facing",2,107.5,86,138460,131537,null,5,0,"available",null,"MVT6 2-Bed Unit 216 (107.5㎡ G / 86㎡ N · South Facing). Free Decor included."],["316","16",3,"3F",null,"South Facing",2,107.5,86,139750,132763,null,5,0,"available",null,"MVT6 2-Bed Unit 316 (107.5㎡ G / 86㎡ N · South Facing) · Active Rental Contract. Free Decor included."],["317","17",3,"3F",null,"South Facing",2,81.25,65,105625,100344,null,5,0,"available",null,"MVT6 2-Bed Unit 317 (81.25㎡ G / 65㎡ N · South Facing). Free Decor included."],["517","17",5,"5F",null,"South Facing",2,81.25,65,106600,101270,null,5,0,"available",null,"MVT6 2-Bed Unit 517 (81.25㎡ G / 65㎡ N · South Facing) · Active Rental Contract. Free Decor included."],["617","17",6,"6F",null,"South Facing",2,81.25,65,107900,102505,null,5,0,"available",null,"MVT6 2-Bed Unit 617 (81.25㎡ G / 65㎡ N · South Facing). Free Decor included."],["717","17",7,"7F",null,"South Facing",2,81.25,65,109200,103740,null,5,0,"available",null,"MVT6 2-Bed Unit 717 (81.25㎡ G / 65㎡ N · South Facing). Free Decor included."],["518","18",5,"5F",null,"South-East Facing",2,131.25,105,178500,169575,null,5,0,"available",null,"MVT6 2-Bed Unit 518 (131.25㎡ G / 105㎡ N · South-East Facing). Free Decor included."],["618","18",6,"6F",null,"South-East Facing",2,131.25,105,182700,173565,null,5,0,"available",null,"MVT6 2-Bed Unit 618 (131.25㎡ G / 105㎡ N · South-East Facing). Free Decor included."],["718","18",7,"7F",null,"South-East Facing",2,131.25,105,183750,174563,null,5,0,"available",null,"MVT6 2-Bed Unit 718 (131.25㎡ G / 105㎡ N · South-East Facing). Free Decor included."],["1018","18",10,"10F",null,"South-East Facing",2,131.25,105,186900,177555,null,5,0,"available",null,"MVT6 2-Bed Unit 1018 (131.25㎡ G / 105㎡ N · South-East Facing) · Active Rental Contract. Free Decor included."],["301","01",3,"3F",null,"East Facing",2,80,64,102400,97280,null,5,0,"available",null,"MVT6 2-Bed Unit 301 (80㎡ G / 64㎡ N · East Facing). Free Decor included."],["302","02",3,"3F",null,"North-East Facing",2,132.5,106,171720,163134,null,5,0,"available",null,"MVT6 2-Bed Unit 302 (132.5㎡ G / 106㎡ N · North-East Facing) · Active Rental Contract. Free Decor included."],["702","02",7,"7F",null,"North-East Facing",2,132.5,106,178080,169176,null,5,0,"available",null,"MVT6 2-Bed Unit 702 (132.5㎡ G / 106㎡ N · North-East Facing). Free Decor included."],["1503","03",15,"15F",null,"North-West Facing",2,117.5,94,161210,153150,null,5,0,"available",null,"MVT6 2-Bed Unit 1503 (117.5㎡ G / 94㎡ N · North-West Facing). Free Decor included."],["2103","03",21,"21F",null,"North-West Facing",2,117.5,94,169200,160740,null,5,0,"available",null,"MVT6 2-Bed Unit 2103 (117.5㎡ G / 94㎡ N · North-West Facing). Free Decor included."],["905","05",9,"9F",null,"West Facing",1,52.5,42,68880,65436,null,5,0,"available",null,"MVT6 1-Bed Unit 905 (52.5㎡ G / 42㎡ N · West Facing). Free Decor included."],["2105","05",21,"21F",null,"West Facing",1,52.5,42,75810,72020,null,5,0,"available",null,"MVT6 1-Bed Unit 2105 (52.5㎡ G / 42㎡ N · West Facing) · Active Rental Contract. Free Decor included."],["706","06",7,"7F",null,"North Facing",2,72.5,58,94540,89813,null,5,0,"available",null,"MVT6 2-Bed Unit 706 (72.5㎡ G / 58㎡ N · North Facing). Free Decor included."],["906","06",9,"9F",null,"North Facing",2,72.5,58,95700,90915,null,5,0,"available",null,"MVT6 2-Bed Unit 906 (72.5㎡ G / 58㎡ N · North Facing) · Active Rental Contract. Free Decor included."],["1006","06",10,"10F",null,"North Facing",2,72.5,58,96550,91723,null,5,0,"available",null,"MVT6 2-Bed Unit 1006 (72.5㎡ G / 58㎡ N · North Facing) · Active Rental Contract. Free Decor included."],["307","07",3,"3F",null,"North Facing",2,81.25,65,102375,97256,null,5,0,"available",null,"MVT6 2-Bed Unit 307 (81.25㎡ G / 65㎡ N · North Facing). Free Decor included."],["707","07",7,"7F",null,"North Facing",2,81.25,65,105950,100653,null,5,0,"available",null,"MVT6 2-Bed Unit 707 (81.25㎡ G / 65㎡ N · North Facing). Free Decor included."],["1107","07",11,"11F",null,"North Facing",2,81.25,65,109200,103740,null,5,0,"available",null,"MVT6 2-Bed Unit 1107 (81.25㎡ G / 65㎡ N · North Facing). Free Decor included."],["1507","07",15,"15F",null,"North Facing",2,81.25,65,110850,105308,null,5,0,"available",null,"MVT6 2-Bed Unit 1507 (81.25㎡ G / 65㎡ N · North Facing). Free Decor included."],["308","08",3,"3F",null,"North Facing",1,55,44,69300,65835,null,5,0,"available",null,"MVT6 1-Bed Unit 308 (55㎡ G / 44㎡ N · North Facing) · Active Rental Contract. Free Decor included."],["508","08",5,"5F",null,"North Facing",1,55,44,69960,66462,null,5,0,"available",null,"MVT6 1-Bed Unit 508 (55㎡ G / 44㎡ N · North Facing) · Active Rental Contract. Free Decor included."],["708","08",7,"7F",null,"North Facing",1,55,44,71720,68134,null,5,0,"available",null,"MVT6 1-Bed Unit 708 (55㎡ G / 44㎡ N · North Facing). Free Decor included."],["509","09",5,"5F",null,"North Facing",1,55,44,69960,66462,null,5,0,"available",null,"MVT6 1-Bed Unit 509 (55㎡ G / 44㎡ N · North Facing) · Active Rental Contract. Free Decor included."],["110A","10A",1,"1F",null,"North-West Facing",1,85,68,103360,98192,null,5,0,"available",null,"MVT6 1-Bed Unit 110A (85㎡ G / 68㎡ N · North-West Facing). Free Decor included."],["1510A","10A",15,"15F",null,"North-West Facing",1,85,68,305170,289912,null,5,0,"available",null,"MVT6 1-Bed Unit 1510A (85㎡ G / 68㎡ N · North-West Facing). Free Decor included."],["616A","16A",6,"6F",null,"South Facing (Rental Attached)",1,52.5,42,69720,66234,null,5,0,"available",null,"MVT6 1-Bed Unit 616A (52.5㎡ G / 42㎡ N · South Facing (Rental Attached)) · Active Rental Contract. Free Decor included."]]}]}};
+
+// ── DEVELOPER PROJECT SCREENS: the same screens as @Nick_Cambodia_Bot (Nick, 7 Dec 2026) ──
+// Copied into NickReakhBot_Cloud.gs by build-cloud-script.cjs. The text and buttons come from the public bot's own code
+// (NB_CORE_LIB = telegram-bot-public/engines/project-core.js, NB_CARDS_LIB = engines/project-cards.js,
+// NB_PROMO = templates/promotions.js, NB_QUOTE_LIB = templates/buyer-quotation.js). REAKH only sends them:
+// the Google Sheet row is the hub data, exactly what @Nick_Cambodia_Bot gets from the NICK Hub.
+// Pictures are Telegram file_ids of this bot (LAYOUT_FILE_IDS, from upload-layout-photos.cjs).
+
+var NB_ENGINE = null;
+var NB_PROJECT_CACHE = {};
+
+function nbLang(userLang) {
+  var l = String(userLang || '').toUpperCase();
+  return l === 'JP' ? 'jp' : (l === 'KH' ? 'kh' : 'en');
+}
+
+// Same as telegram-bot-public/engines/render.js esc()
+function nbEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// "$73,928" grouped by hand (Apps Script has no reliable locale formatting)
+function nbFmtUsd(n) {
+  return '$' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// Japanese clients: LINE; English and Khmer: Nick's Telegram (as contactUrl in the public bot)
+function nbContactUrl(lang) {
+  return (lang && lang !== 'jp' && NB_CONTACT.telegram) || NB_CONTACT.line;
+}
+
+// The project file, unpacked from the compact copy made at build time
+function nbLoadProject(slug) {
+  var key = String(slug || '').toLowerCase();
+  if (NB_PROJECT_CACHE[key]) return NB_PROJECT_CACHE[key];
+  var packed = NB_PROJECT_DATA[key];
+  if (!packed) return null;
+  var proj = JSON.parse(JSON.stringify(packed.p));
+  proj.unitTypes = packed.t.map(function (t) {
+    var type = JSON.parse(JSON.stringify(t.h));
+    type.availableUnits = t.u.map(function (row) {
+      var u = {};
+      for (var i = 0; i < NB_UNIT_KEYS.length; i++) if (row[i] !== null) u[NB_UNIT_KEYS[i]] = row[i];
+      return u;
+    });
+    return type;
+  });
+  NB_PROJECT_CACHE[key] = proj;
+  return proj;
+}
+
+// A picture exists when this bot has its file_id
+function nbAsset(rel) {
+  return rel && LAYOUT_FILE_IDS[rel] ? rel : null;
+}
+function nbFileId(rel) {
+  return rel ? (LAYOUT_FILE_IDS[rel] || null) : null;
+}
+
+function nbEngine() {
+  if (NB_ENGINE) return NB_ENGINE;
+  var core = NB_CORE_LIB.createProjectCore({
+    loadProject: nbLoadProject,
+    existingAsset: nbAsset,
+    PR: NB_PROMO,
+    nowMs: function () { return Date.now(); }
+  });
+  var cards = NB_CARDS_LIB.createProjectCards({
+    projEngine: core,
+    esc: nbEsc,
+    contactUrl: nbContactUrl,
+    nickBtn: function (l) { return NB_MSG.nickBtn[l] || NB_MSG.nickBtn.en; },
+    menuBtn: function (l) { return NB_MSG.menuBtn[l] || NB_MSG.menuBtn.en; },
+    fmtUsd: nbFmtUsd,
+    fmtMoney: psFmtMoney
+  });
+  NB_ENGINE = { core: core, cards: cards };
+  return NB_ENGINE;
+}
+
+// Sheet numbers for a project, as the NICK Hub gives them to @Nick_Cambodia_Bot (projects_summary)
+function nbStats(slug) {
+  return SHEET_PROJECT_TABS[slug] ? (getSheetProjectStats(slug) || null) : null;
+}
+
+// The Sheet row (hub data) and the unit merged with the project file, today's promotions applied
+function nbResolveUnit(slug, unitCode) {
+  var hubMatch = findSheetUnitInTab(slug, unitCode) || null;
+  var rich = nbEngine().core.findUnit(slug, unitCode, hubMatch);
+  return { hubMatch: hubMatch, unit: (rich && rich.unit) || hubMatch };
+}
+
+// Older buttons still sitting in chats open the new screens
+function nbMapLegacyCallback(data) {
+  var s = String(data || '');
+  if (s === 'm:menu') return 'menu_main';
+  if (s === 'g:tour:0') return 'tour';
+  if (s === 'menu_projects' || s === 'proj_dir_menu') return 'pj:menu';
+  var menuSlug = { menu_ts7: 'ts7', menu_ts8: 'ts8', ts8_menu_main: 'ts8', menu_ts9: 'ts9', menu_ts10: 'ts10', menu_ts11: 'ts11', menu_mvt2: 'mvt2', menu_mvt6: 'mvt6' }[s];
+  if (menuSlug) return 'pj:view:' + menuSlug;
+  if (s.indexOf('proj_view_') === 0) return 'pj:view:' + s.slice(10).toLowerCase();
+  if (s.indexOf('proj_units_') === 0) return 'pj:units:' + s.slice(11).toLowerCase();
+  var m;
+  if ((m = s.match(/^unit_pick_([a-z0-9]+)_(.+)$/i))) return 'pj:pick:' + m[1].toLowerCase() + ':' + m[2];
+  if ((m = s.match(/^quote_([a-z0-9]+)_(.+)$/i))) return 'qt:' + m[1].toLowerCase() + ':' + m[2].toUpperCase();
+  if ((m = s.match(/^qspa_(\d+)_([a-z0-9]+)_(.+)$/i))) return 'qt:' + m[2].toLowerCase() + ':' + m[3].toUpperCase() + ':' + m[1];
+  if ((m = s.match(/^adm_set_([a-z0-9]+)_(.+)_(Available|Reserved|Sold)$/))) return 'hu:' + m[1] + ':' + m[2] + ':' + m[3];
+  return s;
+}
+
+// Edit the message in place; a photo or a failed edit gets a new message (as the public bot)
+function nbEditOrSend(chatId, messageId, token, card) {
+  if (!CURRENT_MSG_IS_MEDIA && messageId) {
+    var r = sendTelegram('editMessageText', token, { chat_id: chatId, message_id: messageId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+    if (r && r.ok) return r;
+  }
+  return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
+}
+
+// Unit card: the layout picture carries the card; with the Christmas picture both go first as one album
+function nbSendUnitCard(chatId, card, token) {
+  var rels = [card.layoutPhoto, card.promoPhoto].filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
+  var ids = rels.map(nbFileId).filter(Boolean);
+  return sendSheetUnitCard(chatId, { text: card.text, reply_markup: card.reply_markup, photos: ids }, token);
+}
+
+function nbSendDocument(chatId, token, blob, caption, replyMarkup) {
+  var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendDocument', {
+    method: 'post',
+    payload: { chat_id: String(chatId), caption: caption, parse_mode: 'HTML', reply_markup: JSON.stringify(replyMarkup), document: blob },
+    muteHttpExceptions: true
+  });
+  var out = JSON.parse(res.getContentText());
+  if (!out.ok) throw new Error(out.description || 'sendDocument failed');
+  return out;
+}
+
+function nbClientName(user) {
+  return [user && user.first_name, user && user.last_name].filter(Boolean).join(' ') || 'Client';
+}
+
+// VIP PDF quotation: the VIP desk quotation (templates/buyer-quotation.js, table layout for Google's PDF converter)
+function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
+  var res = nbResolveUnit(slug, unitCode);
+  var picked = res.unit;
+  if (!picked) return { ok: false, error: 'unit_not_found' };
+  var e = nbEngine();
+  try {
+    var found = e.core.findUnit(slug, unitCode, res.hubMatch);
+    if (!found) throw new Error('Unit not found for quotation');
+    var html = NB_QUOTE_LIB.renderBuyerQuotationHTML(found.project, found.unit, found.calc, {
+      lang: lang === 'jp' ? 'ja' : 'en',
+      clientName: String(clientName || (lang === 'jp' ? 'お客様' : 'Valued Client')),
+      issueDate: Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'MMM d, yyyy'),
+      pdfConverter: true
+    });
+    var fileName = 'VIP_Quotation_' + String(slug || 'proj').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() + '_' + String(unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
+    var pdf = Utilities.newBlob(html, 'text/html', 'quotation.html').getAs('application/pdf').setName(fileName);
+    var qr = e.cards.buildQuotationReply(slug, picked, { project: found.project, unit: found.unit, calc: found.calc }, lang);
+    nbSendDocument(chatId, token, pdf, qr.caption, qr.reply_markup);
+    return { ok: true };
+  } catch (err) {
+    Logger.log('Quotation PDF failed: ' + err);
+    var fb = e.cards.buildUnitQuotationCard(picked, lang);
+    sendTelegram('sendMessage', token, { chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true, text: fb.text, reply_markup: fb.reply_markup });
+    return { ok: false, fallback: true, error: String(err) };
+  }
+}
+
+// The dated payment schedule, the same document as telegram-bot-public/engines/projects.js generateScheduleFile
+function nbScheduleGen(slug, unitCode, lang, spa, hubMatch) {
+  var found = nbEngine().core.findUnit(slug, unitCode, hubMatch);
+  if (!found) throw new Error('Unit not found for schedule');
+  var key = String(slug || '').toLowerCase();
+  var isJa = lang === 'jp';
+  var u = found.unit;
+  var net = Number(found.calc && found.calc.netPrice) || Number(u.netPrice) || 0;
+  var months = NB_CARDS_LIB.PLAN_MONTHS[key] || 35;
+  var schedule = buildPaymentSchedule({ net: net, spaPct: spa || 10, months: months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
+  var beds = Number(u.beds) || 1;
+  var bedLbl = isJa ? beds + 'LDK' : beds + ' Bed';
+  var type = String(u.column || String(u.unitCode || '').replace(/^\d+/, '') || '').toUpperCase();
+  var gross = Number(u.grossAreaSqm || u.gross) || 0;
+  var fl = String(u.floorLabel || u.floor || '').trim();
+  var detail = [bedLbl, gross > 0 ? gross + ' sqm' : '', fl ? (isJa ? fl.replace(/F$/i, '') + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
+  var projName = ((found.project && found.project.name) || key.toUpperCase()).replace(/\s*\(.*\)/, '');
+  var html = renderPaymentScheduleHtml({ lang: isJa ? 'ja' : 'en', projName: projName, unitCode: u.unitCode, badge: bedLbl + ' · Type ' + type, detail: detail, schedule: schedule, noLogo: true, noWebFonts: true });
+  var fileName = 'Payment_Schedule_' + key.replace(/[^a-z0-9]/g, '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + schedule.spaPct + '.pdf';
+  var pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
+  return { schedule: schedule, projName: projName, unit: u, pdf: pdf, fileName: fileName };
+}
+
+function nbSendSchedule(chatId, unit, lang, spaPick, hubMatch, token) {
+  var e = nbEngine();
+  var slug = unit.slug;
+  var spa = NB_CARDS_LIB.spaOptions(slug).indexOf(Number(spaPick)) !== -1 ? Number(spaPick) : NB_CARDS_LIB.defaultSpa(slug);
+  var kb = e.cards.buildScheduleKeyboard(slug, unit.unitCode, lang, spa);
+  try {
+    var gen = nbScheduleGen(slug, unit.unitCode, lang, spa, hubMatch);
+    var cap = e.cards.buildScheduleCaption(gen, slug, unit.unitCode, lang);
+    nbSendDocument(chatId, token, gen.pdf, cap, { inline_keyboard: kb });
+    return { ok: true };
+  } catch (err) {
+    Logger.log('Payment schedule PDF failed: ' + err);
+    var card = e.cards.buildUnitQuotationCard(unit, lang, spa);
+    sendTelegram('sendMessage', token, { chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true, text: card.text, reply_markup: card.reply_markup });
+    return { ok: false, fallback: true, error: String(err) };
+  }
+}
+
+// Every project button (pj:, qtpdf:, qt:, hu:). Returns true when the tap was handled here.
+function nbHandleProjectCallback(cbId, data, chatId, messageId, user, userLang, token) {
+  var isAdmin = String((user && user.id) || chatId) === String(NICK_CHAT_ID);
+  var lang = nbLang(userLang);
+  var e;
+
+  // Admin status buttons under a unit card (Nick only)
+  if (data.indexOf('hu:') === 0) {
+    if (!isAdmin) {
+      sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: 'Admin only', show_alert: true });
+      return true;
+    }
+    var hp = data.split(':');
+    var hSlug = hp[1], hCode = hp[2], hStatus = hp[3];
+    var updated = ['Available', 'Reserved', 'Sold'].indexOf(hStatus) !== -1 ? setSheetUnitStatusBySlug(hSlug, hCode, hStatus) : null;
+    if (!updated) {
+      sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: 'Could not update Google Sheet.', show_alert: true });
+      return true;
+    }
+    sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: hCode + ' set to ' + hStatus });
+    var hCard = nbEngine().cards.buildSheetUnitCard(updated, lang, true);
+    if (CURRENT_MSG_IS_MEDIA) {
+      sendTelegram('editMessageCaption', token, { chat_id: chatId, message_id: messageId, caption: hCard.text, parse_mode: 'HTML', reply_markup: hCard.reply_markup });
+    } else {
+      sendTelegram('editMessageText', token, { chat_id: chatId, message_id: messageId, text: hCard.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: hCard.reply_markup });
+    }
+    return true;
+  }
+
+  if (!/^(pj:|qtpdf:|qtimg:|qt:)/.test(data)) return false;
+  sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
+  e = nbEngine();
+
+  if (data === 'pj:menu') {
+    nbEditOrSend(chatId, messageId, token, e.cards.buildProjectsMenuCard(lang));
+    return true;
+  }
+
+  if (data.indexOf('pj:view:') === 0) {
+    var vSlug = data.slice(8);
+    var vCard = e.cards.buildProjectDetailCard(vSlug, lang, nbStats(vSlug));
+    var plainLen = vCard.text.replace(/<[^>]+>/g, '').length;
+    var hero = nbFileId(vCard.heroPhoto);
+    if (hero && plainLen <= 1000) {
+      var pr = sendTelegram('sendPhoto', token, { chat_id: chatId, photo: hero, caption: vCard.text, parse_mode: 'HTML', reply_markup: vCard.reply_markup });
+      if (pr && pr.ok) return true;
+    }
+    nbEditOrSend(chatId, messageId, token, { text: vCard.text, reply_markup: vCard.reply_markup });
+    return true;
+  }
+
+  if (data.indexOf('pj:sheets:') === 0) {
+    var sh = e.cards.buildSheetsMessages(data.slice(10), lang);
+    if (sh.photos.length === 0) {
+      sendTelegram('sendMessage', token, { chat_id: chatId, parse_mode: 'HTML', text: sh.text, reply_markup: sh.reply_markup });
+      return true;
+    }
+    sh.photos.forEach(function (m) {
+      var payload = { chat_id: chatId, photo: nbFileId(m.photo), caption: m.caption, parse_mode: 'HTML' };
+      if (m.reply_markup) payload.reply_markup = m.reply_markup;
+      sendTelegram('sendPhoto', token, payload);
+    });
+    return true;
+  }
+
+  if (data.indexOf('pj:units:') === 0) {
+    var uSlug = data.slice(9);
+    nbEditOrSend(chatId, messageId, token, e.cards.buildProjectUnitsBrowserCard(uSlug, lang, nbStats(uSlug)));
+    return true;
+  }
+
+  if (data.indexOf('pj:pick:') === 0) {
+    var kp = data.split(':');
+    var picked = nbResolveUnit(kp[2], kp[3]).unit;
+    if (picked) nbSendUnitCard(chatId, e.cards.buildSheetUnitCard(picked, lang, isAdmin, true), token);
+    return true;
+  }
+
+  if (data.indexOf('qtpdf:') === 0 || data.indexOf('qtimg:') === 0) {
+    var qp = data.split(':');
+    nbSendQuotation(chatId, qp[1], qp[2], lang, nbClientName(user), token);
+    return true;
+  }
+
+  if (data.indexOf('qt:') === 0) {
+    var sp = data.split(':');
+    var r = nbResolveUnit(sp[1], sp[2]);
+    if (r.unit) nbSendSchedule(chatId, Object.assign({ slug: sp[1] }, r.unit), lang, sp[3], r.hubMatch, token);
+    return true;
+  }
+  return true;
+}
+
+// A unit code typed in the chat (e.g. 29X1, /29X1, #38C1): the same lookup as the public bot
+function findAndSendSheetUnitCard(chatId, rawText, userLang, token) {
+  var text = String(rawText || '').trim();
+  if (!(/^[#/]?[a-z0-9]{2,10}$/i.test(text) && /[a-z]/i.test(text) && /\d/.test(text))) return false;
+  var lang = nbLang(userLang);
+  var e = nbEngine();
+  var cleanCode = text.toUpperCase().replace(/^[/#]/, '');
+  var matches = [];
+  Object.keys(SHEET_PROJECT_TABS).forEach(function (s) {
+    var item = findSheetUnitInTab(s, cleanCode);
+    if (item) matches.push(item);
+  });
+  if (matches.length === 0) {
+    Object.keys(NB_CORE_LIB.SLUG_TO_ID).forEach(function (s) {
+      var hit = e.core.listAllUnits(s).filter(function (x) { return x.unitCode.toUpperCase() === cleanCode; })[0];
+      if (hit) matches.push(hit);
+    });
+  }
+  if (matches.length === 0) return false;
+  var isAdmin = String(chatId) === String(NICK_CHAT_ID);
+  if (matches.length === 1) {
+    nbSendUnitCard(chatId, e.cards.buildSheetUnitCard(matches[0], lang, isAdmin, true), token);
+    return true;
+  }
+  var rows = matches.map(function (x) {
+    return [{ text: x.tabName + ' · ' + x.unitCode + ' (' + x.status + ')', callback_data: 'pj:pick:' + x.slug + ':' + x.unitCode }];
+  });
+  rows.push([{ text: NB_MSG.menuBtn[lang] || NB_MSG.menuBtn.en, callback_data: 'm:menu' }]);
+  sendTelegram('sendMessage', token, { chat_id: chatId, parse_mode: 'HTML', text: '<b>Unit ' + nbEsc(cleanCode) + '</b> found in ' + matches.length + ' projects:', reply_markup: { inline_keyboard: rows } });
+  return true;
+}
+
+// One time check for Nick: Apps Script editor > select testSendQuotationToNick > Run.
+// Sends the TS9 29X1 quotation (English and Japanese) and the payment schedule to Nick's own chat only.
+function testSendQuotationToNick() {
+  var token = getBotToken();
+  if (!token) { Logger.log('Bot token is not set in Script Properties. Nothing sent.'); return; }
+  var q1 = nbSendQuotation(NICK_CHAT_ID, 'ts9', '29X1', 'en', 'Nick (test)', token);
+  var q2 = nbSendQuotation(NICK_CHAT_ID, 'ts9', '29X1', 'jp', 'Nick (test)', token);
+  var r = nbResolveUnit('ts9', '29X1');
+  var s1 = r.unit ? nbSendSchedule(NICK_CHAT_ID, Object.assign({ slug: 'ts9' }, r.unit), 'en', 10, r.hubMatch, token) : { ok: false, error: 'unit_not_found' };
+  Logger.log('Quotation EN: ' + JSON.stringify(q1));
+  Logger.log('Quotation JP: ' + JSON.stringify(q2));
+  Logger.log('Payment schedule EN: ' + JSON.stringify(s1));
+}
+
+
 let CURRENT_MSG_IS_MEDIA = false;
 
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
@@ -478,7 +2209,7 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
 
   if (cmd === '/projects' || cmd === '/directory') {
     clearUserMode(chatId);
-    const card = getProjectsMenu(userLang);
+    const card = nbEngine().cards.buildProjectsMenuCard(nbLang(userLang));
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
       text: card.text,
@@ -626,34 +2357,9 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  if (dataStr.startsWith('adm_set_') && String(userId) === String(NICK_CHAT_ID)) {
-    const parts = dataStr.replace('adm_set_', '').split('_');
-    const slug = parts[0];
-    const nextStatus = parts[parts.length - 1];
-    const unitCode = parts.slice(1, -1).join('_');
-    const updated = setSheetUnitStatusBySlug(slug, unitCode, nextStatus);
-    if (updated) {
-      sendTelegram('answerCallbackQuery', token, {
-        callback_query_id: cbId,
-        text: '✅ ' + slug.toUpperCase() + ' ' + unitCode + ' → ' + nextStatus,
-        show_alert: false
-      });
-      const card = buildSheetUnitCard(updated, userLang, true);
-      if (CURRENT_MSG_IS_MEDIA && messageId) {
-        // The card is the caption of the unit photo: update the caption in place
-        sendTelegram('editMessageCaption', token, { chat_id: chatId, message_id: messageId, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
-      } else {
-        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-      }
-    } else {
-      sendTelegram('answerCallbackQuery', token, {
-        callback_query_id: cbId,
-        text: '⚠️ Could not update Google Sheet for ' + unitCode,
-        show_alert: true
-      });
-    }
-    return;
-  }
+  // Developer projects: the same screens as @Nick_Cambodia_Bot (reakh-project-screens.js); older buttons in chats map to them
+  dataStr = nbMapLegacyCallback(dataStr);
+  if (nbHandleProjectCallback(cbId, dataStr, chatId, messageId, user, userLang, token)) return;
 
   sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
 
@@ -769,46 +2475,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     setUserSearchState(chatId, state);
     const card = renderResultsCard(state, p, userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  // 5. /projects: Directory & Overview Cards
-  if (dataStr === 'menu_projects' || dataStr === 'proj_dir_menu') {
-    const card = getProjectsMenu(userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (['menu_ts7', 'ts8_menu_main', 'menu_ts8', 'menu_ts9', 'menu_ts10', 'menu_ts11', 'menu_mvt2', 'menu_mvt6'].indexOf(dataStr) !== -1 || dataStr.startsWith('proj_view_')) {
-    const slug = dataStr.replace('menu_', '').replace('_menu_main', '').replace('proj_view_', '');
-    const card = getProjectOverviewCard(slug, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (dataStr.startsWith('proj_units_')) {
-    const slug = dataStr.replace('proj_units_', '').toLowerCase();
-    const card = getProjectUnitsBrowserCard(slug, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  // 10% / 20% SPA switch on the payment schedule: sends that version of the PDF
-  if (dataStr.startsWith('qspa_')) {
-    const qp = dataStr.replace('qspa_', '').split('_');
-    const qSlug = (qp[1] || '').toLowerCase();
-    const qUnit = qp.slice(2).join('_').toUpperCase();
-    const qu = findSheetUnitInTab(qSlug, qUnit);
-    if (qu) sendCloudScheduleFile(chatId, qu, userLang, qp[0], token);
-    return;
-  }
-
-  if (dataStr.startsWith('quote_')) {
-    const parts = dataStr.replace('quote_', '').split('_');
-    const slug = (parts[0] || '').toLowerCase();
-    const unitCode = parts.slice(1).join('_').toUpperCase();
-    const u = findSheetUnitInTab(slug, unitCode);
-    if (u) sendCloudScheduleFile(chatId, u, userLang, 10, token);
     return;
   }
 
@@ -1138,21 +2804,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 10. Direct Unit Picker & Admin 1-Tap Sheet Status Update
-  if (dataStr.startsWith('unit_pick_')) {
-    const rest = dataStr.replace('unit_pick_', '');
-    const idx = rest.indexOf('_');
-    if (idx !== -1) {
-      const slug = rest.slice(0, idx);
-      const unitCode = rest.slice(idx + 1);
-      const item = findSheetUnitInTab(slug, unitCode);
-      if (item) {
-        // A fresh card with its photos (an album or a photo cannot replace a text message in place)
-        sendSheetUnitCard(chatId, buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID)), token);
-      }
-    }
-    return;
-  }
 }
 
 // ── 5. MAIN MENU, MORE MENU & LANGUAGE MENU (EXACT ALIGNMENT) ──
@@ -1654,235 +3305,6 @@ function formatListingBlock(l, isJP) {
   }
   block += '🔗 <a href="' + cleanLink + '">' + photoText + '</a></blockquote>';
   return block;
-}
-
-// ── 7. DEVELOPER PROJECTS DIRECTORY ───────────────────────────
-
-function getProjectsMenu(lang) {
-  const isJP = lang === 'JP';
-  const text = isJP ?
-    '<b>開発プロジェクト一覧</b>\n\n▫️ <i>プノンペン・シアヌークビルのデベロッパー直接販売物件（無金利分割対応）</i>\n\n詳細・代表間取りを見るプロジェクトをお選びください：' :
-    '<b>DEVELOPER PROJECTS</b>\n\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh & Sihanoukville.</i>\n\nSelect a development below to view pricing and payment terms:';
-
-  const inline_keyboard = [
-    [{ text: 'Time Square 7 (TK) · From $78.5k', callback_data: 'menu_ts7' }],
-    [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'ts8_menu_main' }],
-    [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
-    [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
-    [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'menu_ts11' }],
-    [
-      { text: 'Mekong View 2 · From $87k', callback_data: 'menu_mvt2' },
-      { text: 'Mekong View 6 · From $94k', callback_data: 'menu_mvt6' }
-    ],
-    [{ text: isJP ? '条件を指定して探す' : 'Other Projects (Custom Search)', callback_data: 'srch_step0_start' }],
-    [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
-  ];
-
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
-}
-
-function getProjectOverviewCard(slug, lang) {
-  const isJP = lang === 'JP';
-  const specs = {
-    ts7: {
-      title: 'TIME SQUARE 7 · TOUL KORK',
-      loc: 'Toul Kork, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $78,500 Net ($1,208 / sqm)',
-      campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    ts8: {
-      title: 'TIME SQUARE 8 · TOUL TOMPOUNG',
-      loc: 'Toul Tompoung (Russian Market), Phnom Penh',
-      handover: 'Q4 2028',
-      price: 'From $84,000 Net ($1,400 / sqm)',
-      campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    ts9: {
-      title: 'TIME SQUARE 9 · BKK1',
-      loc: 'Street 306, BKK1, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $50,058 Net ($1,726 / sqm)',
-      campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off, Buy 5 extra 5% off (excl. Type X 20F+)',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 45% (or 35% with 20% SPA) in the final month'
-    },
-    ts10: {
-      title: 'TIME SQUARE 10 · BEACHFRONT',
-      loc: 'Otres Beachfront, Sihanoukville',
-      handover: 'Q4 2027',
-      price: 'From $67,738 Net ($1,042 / sqm)',
-      campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 45% (or 35% with 20% SPA) in the final month'
-    },
-    ts11: {
-      title: 'TIME SQUARE 11 · BKK3',
-      loc: 'BKK3 / Toul Tompoung, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $38,965 Net ($1,299 / sqm)',
-      campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    mvt2: {
-      title: 'MEKONG VIEW 2 · CHROY CHANGVAR',
-      loc: 'Chroy Changvar Peninsula, Phnom Penh',
-      handover: 'Completed (Ready to Move In)',
-      price: 'From $87,495 Net ($940 / sqm)',
-      campaign: '5% developer discount (or 15% cash discount)',
-      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
-    },
-    mvt6: {
-      title: 'MEKONG VIEW 6 · CHROY CHANGVAR',
-      loc: 'Riverfront Chroy Changvar, Phnom Penh',
-      handover: 'Completed (Ready to Move In)',
-      price: 'From $94,810 Net ($1,243 / sqm)',
-      campaign: '5% developer discount (or 15% cash discount)',
-      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\n▫️ Option 2: 100% Cash with 15% Instant Discount'
-    }
-  };
-
-  const p = specs[slug] || specs.ts8;
-  const sheetStats = getSheetProjectStats(slug);
-  const priceLine = sheetStats && sheetStats.minAvailablePrice
-    ? (sheetStats.maxAvailablePrice && sheetStats.maxAvailablePrice > sheetStats.minAvailablePrice
-        ? fmtUsd(sheetStats.minAvailablePrice) + ' to ' + fmtUsd(sheetStats.maxAvailablePrice) + ' Net'
-        : 'From ' + fmtUsd(sheetStats.minAvailablePrice) + ' Net')
-    : (sheetStats && sheetStats.total > 0 && sheetStats.available === 0 ? 'Sold Out' : p.price);
-  let campaignText = p.campaign;
-  if (sheetStats && (sheetStats.maxDiscount > 0 || sheetStats.maxRebate > 0)) {
-    const cParts = [];
-    if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
-    const maxReb = slug === 'ts9' ? Math.max(4000, Number(sheetStats.maxRebate || 0)) : Number(sheetStats.maxRebate || 0);
-    if (maxReb > 0) cParts.push((isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate'));
-    if (slug === 'ts7') {
-      cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k');
-    }
-    if (slug === 'ts8') {
-      cParts.push(isJP ? '特別価格住戸: 37D $84k · 37Q $100k · 46M $103k · 43G $130k' : 'Special Units: 37D $84k · 37Q $100k · 46M $103k · 43G $130k');
-    }
-    if (slug === 'ts9') {
-      cParts.push(isJP ? 'クリスマス特典：Type X(20F+) さらに$1,000割引 · 3戸で+3% / 5戸で+5%割引' : 'Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off · Buy 5 extra 5% off');
-    } else if (slug === 'ts11') {
-      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引（Sタイプ除く）' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off (excl. S Type)');
-    } else if (['ts7', 'ts8', 'ts10'].indexOf(slug) !== -1) {
-      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off');
-    }
-    campaignText = cParts.join(' · ');
-  }
-  const availabilityRow = sheetStats && sheetStats.total > 0
-    ? '▫️ <b>' + (isJP ? '現在の空き状況' : 'Availability') + ':</b> ' +
-      (isJP
-        ? sheetStats.available + '戸 販売中 / ' + sheetStats.reserved + '戸 商談中 / ' + sheetStats.sold + '戸 成約済み'
-        : sheetStats.available + ' available · ' + sheetStats.reserved + ' reserved · ' + sheetStats.sold + ' sold') + '\n'
-    : '';
-
-  const text = '<b>' + p.title + '</b>\n\n' +
-    '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + p.loc + '\n' +
-    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + p.handover + '\n' +
-    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n' +
-    '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + priceLine + '\n' +
-    '▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + escapeHtml(campaignText) + '\n' +
-    availabilityRow + '\n' +
-    '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer Payment Plan') + ':</b>\n' +
-    p.plan + '</blockquote>\n\n' +
-    '<i>' + (isJP ? '※利回り・価格は参考値であり、将来の収益を保証するものではありません。' : 'Yields and prices are for reference only and do not guarantee future income.') + '</i>';
-
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
-  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickに詳細を聞く ↗' : 'Ask Nick for floor plans & sheets ↗';
-
-  const inline_keyboard = [
-    [{ text: isJP ? '🏠 空室一覧・見積もりを見る' : '🏠 Available Units & Quotations', callback_data: 'proj_units_' + slug }],
-    [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
-    [{ text: contactText, url: contactUrl }],
-    [{ text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + slug.toUpperCase() }],
-    [{ text: isJP ? 'プロジェクト一覧に戻る' : '« Back to All Projects', callback_data: 'menu_projects' }]
-  ];
-
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
-}
-
-function getProjectUnitsBrowserCard(slug, lang) {
-  const isJP = lang === 'JP';
-  const st = getSheetProjectStats(slug);
-  const units = st && Array.isArray(st.topUnits) ? st.topUnits : [];
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
-  if (units.length === 0) {
-    return {
-      text: '<b>' + slug.toUpperCase() + '</b>\n\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
-          [{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]
-        ]
-      }
-    };
-  }
-  const rows = units.map(function(u) {
-    const areaPart = u.gross > 0 ? (' · ' + u.gross + '㎡') : (u.net > 0 ? (' · ' + u.net + '㎡') : '');
-    const bedPart = u.beds ? (' · ' + u.beds + 'BR') : '';
-    return [{
-      text: 'Unit ' + u.unitCode + ' · ' + fmtUsd(u.netPrice) + bedPart + areaPart,
-      callback_data: 'unit_pick_' + slug + '_' + u.unitCode
-    }];
-  });
-  rows.push([{ text: isJP ? '📋 VIP Deskで全' + st.available + '戸を見る ↗' : '📋 View all ' + st.available + ' units in VIP Desk ↗', url: vipUrl }]);
-  rows.push([{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]);
-  const text = isJP
-    ? '🏢 <b>' + slug.toUpperCase() + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると詳細・<b>お支払いスケジュール</b>をご覧いただけます。直接番号（例：<code>' + escapeHtml(units[0].unitCode) + '</code>）を送っても検索できます。'
-    : '🏢 <b>' + slug.toUpperCase() + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view specs and the <b>Payment Schedule</b>, or type any unit code (e.g. <code>' + escapeHtml(units[0].unitCode) + '</code>).';
-  return { text: text, reply_markup: { inline_keyboard: rows } };
-}
-
-// Payment plans (Nick, 7 Dec 2026). Every Time Square project: booking $500 or $1,000, SPA 10% or 20%, 1% a month
-// (35 or 45 months), then the remaining balance in the final month. Same maths as the VIP desk and @Nick_Cambodia_Bot.
-const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
-function cloudPaymentPlan(slug, net, spaPct) {
-  const months = PLAN_MONTHS[slug] || 35;
-  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
-  const bk = Math.min(1000, price);
-  // Exact cents like the VIP desk schedule: SPA less booking, 1% a month, then the remaining percentage
-  const monthly = price / 100;
-  const remPct = 100 - spaPct - months;
-  return { months: months, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly: monthly, instTotal: monthly * months, remPct: remPct, remaining: Math.max(0, (price * remPct) / 100) };
-}
-
-// Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
-function buildCloudUnitQuotationCard(u, lang, spaPick) {
-  const isJP = lang === 'JP';
-  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-  const isTs = cloudIsTimeSquare(u.slug);
-  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
-  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
-  const areaStr = [u.gross > 0 ? (u.gross + ' sqm ' + (isJP ? '総面積' : 'gross')) : '', u.net > 0 ? (u.net + ' sqm ' + (isJP ? '専有面積' : 'net')) : ''].filter(Boolean).join(' · ') || 'See floor plan';
-  const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName;
-  const p = cloudPaymentPlan(u.slug, net, spa);
-  const block = isJP
-    ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n' +
-      '① 予約金: ' + psFmtMoney(p.booking) + '\n' +
-      '② SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(p.spaDue) + '\n' +
-      '③ 分割払い: ' + p.months + 'か月 × 月々' + psFmtMoney(p.monthly) + '（計 ' + psFmtMoney(p.instTotal) + '）\n' +
-      '④ 残金（' + p.remPct + '%・最終月）: ' + psFmtMoney(p.remaining) + '</blockquote>'
-    : '<blockquote><b>' + spa + '% SPA plan</b>\n' +
-      '① Booking: ' + psFmtMoney(p.booking) + '\n' +
-      '② SPA (' + spa + '% less booking): ' + psFmtMoney(p.spaDue) + '\n' +
-      '③ Installments: ' + p.months + ' × ' + psFmtMoney(p.monthly) + ' / mo (' + psFmtMoney(p.instTotal) + ')\n' +
-      '④ Remaining Balance (' + p.remPct + '%, final month): ' + psFmtMoney(p.remaining) + '</blockquote>';
-  const foot = isJP
-    ? (isTs ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
-    : (isTs ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
-  const text = (isJP ? '<b>お支払いスケジュール</b>\n' : '<b>PAYMENT SCHEDULE</b>\n') +
-    '<b>' + escapeHtml(projName) + ' · ' + (isJP ? '' : 'Unit ') + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\n' +
-    '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\n\n' +
-    block + '\n<i>' + foot + '</i>';
-  const c = cloudContact(isJP);
-  const keyboard = [];
-  if (otherSpa) keyboard.push([{ text: isJP ? 'SPA ' + otherSpa + '%プランを見る' : 'View ' + otherSpa + '% SPA plan', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
-  keyboard.push([{ text: c.text, url: c.url }]);
-  keyboard.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
-  keyboard.push([{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
-  return { text: text, reply_markup: { inline_keyboard: keyboard } };
 }
 
 // ── 8. /TOUR 3-STEP HELPERS ───────────────────────────────────
@@ -2484,7 +3906,14 @@ function summarizeVisitorAction(dataStr) {
   if (s === 'lead_flow_rent' || s === 'srch_step1_rent') return 'Browse: Rent';
   if (s.indexOf('srch_bg_') === 0) return 'Budget: ' + s.replace('srch_bg_', '');
   if (s.indexOf('srch_loc_') === 0) return 'District: ' + s.replace('srch_loc_', '').toUpperCase();
-  if (s === 'menu_projects') return 'Projects directory';
+  if (s === 'menu_projects' || s === 'pj:menu') return 'Projects directory';
+  if (s.indexOf('pj:view:') === 0) return 'Project: ' + s.slice(8);
+  if (s.indexOf('pj:sheets:') === 0) return 'Price Sheets: ' + s.slice(10);
+  if (s.indexOf('pj:units:') === 0) return 'Project Units: ' + s.slice(9);
+  if (s.indexOf('pj:pick:') === 0) return 'Unit: ' + s.slice(8).replace(':', ' ');
+  if (s.indexOf('qtpdf:') === 0) return 'PDF Quote: ' + s.slice(6).replace(':', ' ');
+  if (s.indexOf('qt:') === 0) { const q = s.slice(3).split(':'); return 'Payment schedule: ' + q[0] + ' ' + q[1] + (q[2] ? ' ' + q[2] + '%' : ''); }
+  if (s.indexOf('hu:') === 0) return 'Admin status';
   if (s === 'faq_menu' || s.indexOf('faq_') === 0) return 'FAQ: ' + s;
   if (s.indexOf('set_lang_') === 0) return 'Language: ' + s.replace('set_lang_', '');
   if (s.indexOf('adm_set_') === 0) return 'Admin status';
@@ -3042,108 +4471,6 @@ function setSheetUnitStatusBySlug(slug, unitCode, nextStatus) {
   return null;
 }
 
-// The unit card and payment schedule copy @Nick_Cambodia_Bot's clean layout (Nick, 7 Dec 2026):
-// one overview list, one payment plan quote on 10% SPA, and the same four buttons.
-const CLOUD_PROJ_NAMES = { ts7: 'Time Square 7', ts8: 'Time Square 8', ts9: 'Time Square 9', ts10: 'Time Square 10', ts11: 'Time Square 11', mvt2: 'Mekong View 2', mvt6: 'Mekong View 6' };
-const CLOUD_HANDOVER = { ts7: 'Q4 2027', ts8: 'Q4 2028', ts9: 'Q4 2027', ts10: 'Q4 2027', ts11: 'Q4 2027', mvt2: 'Completed (Ready to Move In)', mvt6: 'Completed (Ready to Move In)' };
-function cloudIsTimeSquare(slug) { return /^ts(7|8|9|10|11)$/.test(String(slug || '')); }
-function cloudContact(isJP) {
-  return { url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH', text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗' };
-}
-
-function buildSheetUnitCard(u, lang, isAdmin) {
-  const isJP = lang === 'JP';
-  const projName = (CLOUD_PROJ_NAMES[u.slug] || u.tabName || '').toUpperCase();
-  const stLower = String(u.status || 'Available').toLowerCase();
-  const soldBadge = stLower.indexOf('sold') !== -1 ? (isJP ? ' (成約済み)' : ' (SOLD)') : (stLower.indexOf('reserv') !== -1 ? (isJP ? ' (商談中)' : ' (RESERVED)') : '');
-  const beds = u.beds || 1;
-  const layoutVal = isJP ? beds + 'LDK' : beds + ' Bed';
-  const typeCol = cloudUnitType(u.unitCode, u.floor);
-  const rawFl = String(u.floor || 'TBD').trim();
-  const floorVal = /^\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
-  const areaParts = [];
-  if (u.gross > 0) areaParts.push(u.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')');
-  if (u.net > 0) areaParts.push(u.net + ' sqm (' + (isJP ? '専有面積' : 'Net') + ')');
-  const sizeVal = areaParts.join(' · ') || 'See floor plan';
-  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-  const rawDiscVal = u.discount > 0 ? (u.discount <= 1 ? u.discount * 100 : u.discount) : (u.listPrice > net && u.listPrice > 0 ? ((u.listPrice - net) / u.listPrice) * 100 : 0);
-  const discPct = Number(Number(rawDiscVal || 0).toFixed(2));
-  const savedAmt = Math.max(0, (Number(u.listPrice) || 0) - net);
-  const discParts = [discPct > 0 ? discPct + '% Off' : '', u.rebate > 0 ? fmtUsd(u.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
-  const discRow = (savedAmt > 0 || discParts)
-    ? '\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + (savedAmt > 0 ? fmtUsd(savedAmt) + (isJP ? ' 割引' : ' Saved') : '') + (discParts ? (savedAmt > 0 ? ' (' + discParts + ')' : discParts) : '')
-    : '';
-  const ppsqmVal = u.ppsqm > 0 ? u.ppsqm : (u.gross > 0 && net > 0 ? Math.round(net / u.gross) : 0);
-  const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
-  const uFl = parseInt(u.floor, 10) || 0;
-  let xmasRow = '';
-  if (cloudIsTimeSquare(u.slug)) {
-    if (u.slug === 'ts9' && /^X/.test(typeCol) && uFl >= 20) {
-      xmasRow = '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
-    } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(typeCol))) {
-      xmasRow = '\n\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
-    }
-  }
-  const isTs = cloudIsTimeSquare(u.slug);
-  const pp = cloudPaymentPlan(u.slug, net, 10);
-  const feeBlock = (u.slug === 'mvt2' || u.slug === 'mvt6')
-    ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
-    : '';
-  const text = '<b>' + escapeHtml(projName) + ' · UNIT ' + escapeHtml(u.unitCode) + soldBadge + '</b>\n\n' +
-    '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n' +
-    '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + escapeHtml(layoutVal) + '\n' +
-    (typeCol ? '▫️ <b>' + (isJP ? 'タイプ' : 'Type') + ':</b> ' + escapeHtml(typeCol) + '\n' : '') +
-    '▫️ <b>' + (isJP ? '階数' : 'Floor') + ':</b> ' + escapeHtml(floorVal) + '\n' +
-    '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + escapeHtml(sizeVal) + '\n' +
-    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + escapeHtml(CLOUD_HANDOVER[u.slug] || 'Q4 2027') + '\n' +
-    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n' +
-    '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\n\n' +
-    '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n' +
-    (isJP
-      ? '▫️ 予約金: ' + psFmtMoney(pp.booking) + '\n' +
-        '▫️ SPA（10%・予約金差引）: ' + psFmtMoney(pp.spaDue) + '\n' +
-        '▫️ 分割払い: 月々' + psFmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\n' +
-        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + psFmtMoney(pp.remaining)
-      : '▫️ Booking: ' + psFmtMoney(pp.booking) + '\n' +
-        '▫️ SPA (10% - booking): ' + psFmtMoney(pp.spaDue) + '\n' +
-        '▫️ Installments: ' + psFmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\n' +
-        '▫️ Final Payment (' + pp.remPct + '%): ' + psFmtMoney(pp.remaining)) +
-    '</blockquote>' + feeBlock;
-
-  const c = cloudContact(isJP);
-  const shortProj = String(u.slug || 'project').toUpperCase();
-  const keyboard = [
-    [
-      { text: isJP ? 'お支払いスケジュール' : 'Payment Schedule', callback_data: 'quote_' + u.slug + '_' + u.unitCode },
-      { text: c.text, url: c.url }
-    ],
-    [
-      { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + shortProj + '_' + u.unitCode },
-      { text: isJP ? '« ' + shortProj + 'に戻る' : '« Back to ' + shortProj, callback_data: 'proj_view_' + u.slug }
-    ]
-  ];
-  if (isAdmin) {
-    keyboard.push([
-      { text: 'Set Available', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Available' },
-      { text: 'Set Reserved', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Reserved' },
-      { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
-    ]);
-  }
-  return { text: text, reply_markup: { inline_keyboard: keyboard }, photos: cloudUnitPhotoIds(u, Boolean(xmasRow)) };
-}
-
-// Layout photo of the unit, plus the Christmas picture when the card mentions the offer
-function cloudUnitPhotoIds(u, withPromo) {
-  const ids = [];
-  const cands = cloudLayoutCandidates(u.slug, u.unitCode, u.floor);
-  for (let i = 0; i < cands.length; i++) {
-    if (LAYOUT_FILE_IDS[cands[i]]) { ids.push(LAYOUT_FILE_IDS[cands[i]]); break; }
-  }
-  const promo = LAYOUT_FILE_IDS[CLOUD_XMAS_PROMO];
-  if (withPromo && promo && ids.indexOf(promo) === -1) ids.push(promo);
-  return ids;
-}
-
 // Sends a unit card the way @Nick_Cambodia_Bot does: two photos go first as one album and the card follows
 // (an album cannot carry buttons); one photo carries the card as its caption; no photo sends plain text.
 function sendSheetUnitCard(chatId, card, token) {
@@ -3163,98 +4490,6 @@ function sendSheetUnitCard(chatId, card, token) {
     if (pr && pr.ok) return pr;
   }
   return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
-}
-
-// Payment Schedule button: the dated VIP desk schedule as a PDF (Apps Script turns the HTML into the PDF).
-// The 20% (or 10%) button sends that version. If the PDF cannot be made, the text schedule is sent instead.
-function sendCloudScheduleFile(chatId, u, lang, spaPick, token) {
-  const isJP = lang === 'JP';
-  const isTs = cloudIsTimeSquare(u.slug);
-  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
-  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
-  const c = cloudContact(isJP);
-  const kb = [];
-  if (otherSpa) kb.push([{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
-  kb.push([{ text: c.text, url: c.url }]);
-  kb.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
-  try {
-    const psLang = isJP ? 'ja' : 'en';
-    const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-    const sc = buildPaymentSchedule({ net: net, spaPct: spa, months: PLAN_MONTHS[u.slug] || 35, booking: 1000, slug: u.slug, lang: psLang });
-    const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName || String(u.slug || '').toUpperCase();
-    const beds = Number(u.beds) || 1;
-    const bedLbl = isJP ? beds + 'LDK' : beds + ' Bed';
-    const type = cloudUnitType(u.unitCode, u.floor);
-    const fl = String(u.floor || '').trim();
-    const detail = [bedLbl, u.gross > 0 ? u.gross + ' sqm' : '', fl ? (isJP ? fl + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
-    const html = renderPaymentScheduleHtml({ lang: psLang, projName: projName, unitCode: u.unitCode, badge: bedLbl + (type ? ' · Type ' + type : ''), detail: detail, schedule: sc, noLogo: true, noWebFonts: true });
-    const fileName = 'Payment_Schedule_' + String(u.slug || '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + spa + '.pdf';
-    const pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
-    const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
-    const D = function(ymd, monthOnly) { return psDateLabel(ymd, psLang, monthOnly); };
-    const head = '<b>' + escapeHtml(projName.toUpperCase()) + ' · UNIT ' + escapeHtml(u.unitCode) + '</b>\n';
-    const cap = isJP
-      ? head + '<b>お支払いスケジュール（SPA ' + spa + '%）</b>\n\n' +
-        '▫️ 予約金: ' + psFmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\n' +
-        '▫️ SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\n' +
-        '▫️ 分割払い: 月々' + psFmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\n' +
-        '▫️ 最終お支払い（' + sc.remPct + '%）: ' + psFmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\n\n' +
-        '<i>合計 ' + psFmtMoney(sc.total) + (isTs ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
-      : head + '<b>Payment Schedule (' + spa + '% SPA)</b>\n\n' +
-        '▫️ Booking: ' + psFmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\n' +
-        '▫️ SPA (' + spa + '% - booking): ' + psFmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\n' +
-        '▫️ Installments: ' + psFmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\n' +
-        '▫️ Final Payment (' + sc.remPct + '%): ' + psFmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\n\n' +
-        '<i>Total ' + psFmtMoney(sc.total) + (isTs ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
-    const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendDocument', {
-      method: 'post',
-      payload: { chat_id: String(chatId), caption: cap, parse_mode: 'HTML', reply_markup: JSON.stringify({ inline_keyboard: kb }), document: pdf },
-      muteHttpExceptions: true
-    });
-    const out = JSON.parse(res.getContentText());
-    if (!out.ok) throw new Error(out.description || 'sendDocument failed');
-    return out;
-  } catch (e) {
-    Logger.log('Payment schedule PDF failed: ' + e.toString());
-    const card = buildCloudUnitQuotationCard(u, lang, spa);
-    return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
-  }
-}
-
-function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
-  const ss = getTargetSpreadsheet();
-  if (!ss) return false;
-  const cleanCode = String(rawText || '').trim().toUpperCase().replace(/^[/#]/, '');
-  const slugs = Object.keys(SHEET_PROJECT_TABS);
-  const matches = [];
-
-  for (let s = 0; s < slugs.length; s++) {
-    const item = findSheetUnitInTab(slugs[s], cleanCode);
-    if (item) matches.push(item);
-  }
-
-  if (matches.length === 0) return false;
-
-  const isAdmin = String(chatId) === String(NICK_CHAT_ID);
-  if (matches.length === 1) {
-    sendSheetUnitCard(chatId, buildSheetUnitCard(matches[0], lang, isAdmin), token);
-    return true;
-  }
-
-  const pickerRows = matches.map(function(m) {
-    return [{
-      text: m.tabName + ' · ' + m.unitCode + ' (' + m.status + ')',
-      callback_data: 'unit_pick_' + m.slug + '_' + m.unitCode
-    }];
-  });
-  pickerRows.push([{ text: lang === 'JP' ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
-  sendTelegram('sendMessage', token, {
-    chat_id: chatId,
-    text: '<b>Unit ' + escapeHtml(cleanCode) + '</b> found in ' + matches.length + ' projects. Pick one:',
-    parse_mode: 'HTML',
-    reply_markup: { inline_keyboard: pickerRows }
-  });
-  return true;
 }
 
 // ── 14C. GOOGLE CALENDAR LIVE AVAILABILITY & PENDING HOLD ─────

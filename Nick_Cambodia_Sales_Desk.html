@@ -8017,7 +8017,7 @@
           <div id="christmasPromoBar" class="promo-banner" style="justify-content:space-between;background:linear-gradient(135deg,rgba(7,54,66,0.04),rgba(158,128,82,0.10));border-color:rgba(158,128,82,0.45)">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <span class="promo-tag" style="background:#14532d">CHRISTMAS SPECIAL</span>
-              <span id="christmasPromoDesc" style="color:var(--navy);font-weight:500">Buy 3 Units: Extra 3% Off · Buy 5 Units: Extra 5% Off · TS9 Type X (20F+): Extra $1,000 Off · Excludes TS11 S-Type</span>
+              <span id="christmasPromoDesc" style="color:var(--navy);font-weight:500">Buy 3 Units: Extra 3% Off · Buy 5 Units: Extra 5% Off · TS9 Type X (20F+): Extra $1,000 Off · Excludes TS11 S-Type · Until 31 Dec 2026</span>
             </div>
             <div id="christmasBulkBtns" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <button type="button" class="cpill active" data-xmas-tier="0" onclick="setChristmasBulkTier(0)" style="font-size:10.5px;padding:4px 10px">1 Unit</button>
@@ -12997,9 +12997,12 @@
           if (floor != null && parseInt(floor, 10) >= 20) {
             return {
               types: ["X1", "X2", "X3", "X5"],
-              label: "Christmas Special + New Layout (20–38F) · 15% + $4,000 Off + Free TV/Fridge/Washer",
+              // $3,000 New Layout bonus; the Christmas $1,000 comes on top only until 31 Dec 2026 (Nick, 7 Dec 2026)
+              label: isChristmasLive()
+                ? "New Layout (20–38F) · 15% + $3,000 Bonus + $1,000 Christmas (until 31 Dec 2026) + Free TV/Fridge/Washer"
+                : "New Layout (20–38F) · 15% + $3,000 Bonus + Free TV/Fridge/Washer",
               discPct: 15,
-              extraFlatDiscount: 4000,
+              extraFlatDiscount: isChristmasLive() ? 4000 : 3000,
             };
           }
           return {
@@ -13200,14 +13203,17 @@
         calcROI();
         calcMort();
       }
+      // Christmas Special Promotion runs until 31 Dec 2026, Phnom Penh time (UTC+7); after that it switches off by itself
+      function isChristmasLive() {
+        return Date.now() < Date.UTC(2027, 0, 1, 0, 0, 0) - 7 * 3600 * 1000;
+      }
       function isChristmasProj(projectId) {
-        return ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(projectId);
+        return isChristmasLive() && ["ts7", "ts8", "ts9", "ts10", "ts11"].includes(projectId);
       }
       function isChristmasBulkEligible(projectId, type, floor = null) {
         if (!isChristmasProj(projectId)) return false;
         const t = String(type || "").toUpperCase();
         if (projectId === "ts11" && /^S[1235]?$/.test(t)) return false;
-        if (projectId === "ts9" && /^X/.test(t) && floor != null && parseInt(floor, 10) >= 20) return false;
         if (projectId && t && floor != null && floor !== "") {
           const uidKey = `${displayFloorLabel(projectId, parseInt(floor, 10) || floor)}${t}`;
           if (SPECIAL_UNIT_OFFERS[projectId]?.[uidKey]) return false;
@@ -13237,7 +13243,7 @@
           noteEl.textContent = "Note: TS11 Type S is excluded from the 3-unit (+3%) and 5-unit (+5%) Christmas bulk promotion.";
           noteEl.style.display = "block";
         } else if (activeProjId === "ts9" && /^X/.test(t) && floor != null && floor >= 20) {
-          noteEl.textContent = "TS9 Type X (20F+): Extra $1,000 Off Christmas discount applied ($4,000 total rebate; excluded from 3/5-unit bulk %).";
+          noteEl.textContent = "TS9 Type X (20F+): Christmas extra $1,000 Off included ($3,000 bonus + $1,000 Christmas, until 31 Dec 2026)." + (christmasBulkTier > 0 ? ` Christmas Bulk Active: extra +${christmasBulkTier}% applied.` : "");
           noteEl.style.display = "block";
         } else if (christmasBulkTier > 0) {
           noteEl.textContent = `Christmas Bulk Active: Extra +${christmasBulkTier}% discount applied on top of unit pricing.`;

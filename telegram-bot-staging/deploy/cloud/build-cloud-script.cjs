@@ -17,13 +17,58 @@ const faqFileIds = JSON.parse(fs.readFileSync(FAQ_IDS_PATH, 'utf8'));
 // Unit photos: cached Telegram file_ids (upload-layout-photos.cjs) and the same photo choice as @Nick_Cambodia_Bot
 const LAYOUT_IDS_PATH = path.join(__dirname, 'layout-file-ids.json');
 const layoutFileIds = fs.existsSync(LAYOUT_IDS_PATH) ? JSON.parse(fs.readFileSync(LAYOUT_IDS_PATH, 'utf8')) : {};
-const layoutMap = require('./cloud-layout-map.cjs');
 // The VIP desk payment schedule (same file @Nick_Cambodia_Bot uses), copied in as plain functions
 const PS = require('../../../templates/payment-schedule.js');
 const PS_FUNCS = ['psGroup', 'psFmtUsd', 'psFmtMoney', 'psEsc', 'psPct', 'psToday', 'psEndOfMonth', 'psAddDays', 'psDateLabel', 'buildPaymentSchedule', 'psLogo', 'renderPaymentScheduleHtml'];
 const psSource = 'const PS_MONTHS_EN = ' + JSON.stringify(PS.PS_MONTHS_EN) + ';\n' +
   'const PS_MON_EN = ' + JSON.stringify(PS.PS_MON_EN) + ';\n\n' +
   PS_FUNCS.map(function (n) { return PS[n].toString(); }).join('\n\n');
+
+// The developer project screens of @Nick_Cambodia_Bot, copied in at build time so REAKH shows the same screens
+// (Nick, 7 Dec 2026): promotions with an end date, the project core, the screen builders and the PDF quotation.
+// Each file runs inside its own function so its names cannot clash with the names of this script.
+const PUB_DIR = path.join(__dirname, '..', '..', '..', 'telegram-bot-public');
+const TPL_DIR = path.join(__dirname, '..', '..', '..', 'templates');
+function wrapModule(name, file) {
+  const src = fs.readFileSync(file, 'utf8');
+  return 'const ' + name + ' = (function () {\n  var module = { exports: {} };\n' + src + '\n  return module.exports;\n})();\n';
+}
+const sharedSource = [
+  wrapModule('NB_PROMO', path.join(TPL_DIR, 'promotions.js')),
+  wrapModule('NB_CORE_LIB', path.join(PUB_DIR, 'engines', 'project-core.js')),
+  wrapModule('NB_CARDS_LIB', path.join(PUB_DIR, 'engines', 'project-cards.js')),
+  wrapModule('NB_QUOTE_LIB', path.join(TPL_DIR, 'buyer-quotation.js')),
+].join('\n');
+const screensSource = fs.readFileSync(path.join(__dirname, 'reakh-project-screens.js'), 'utf8');
+// Contact links and button words from the public bot (config/flow.json and MSG in bot.js)
+const publicFlow = JSON.parse(fs.readFileSync(path.join(PUB_DIR, 'config', 'flow.json'), 'utf8'));
+const NB_CONTACT = { line: publicFlow.line, telegram: publicFlow.telegram };
+const PUBLIC_MSG = require(path.join(PUB_DIR, 'bot.js')).MSG;
+const NB_MSG = { nickBtn: PUBLIC_MSG.nickBtn, menuBtn: PUBLIC_MSG.menuBtn };
+// The project files, only the fields the screens and the quotation read; each unit is one row of values
+const { SLUG_TO_ID } = require(path.join(PUB_DIR, 'engines', 'project-core.js'));
+const NB_UNIT_KEYS = ['unitCode', 'column', 'floor', 'floorLabel', 'unitType', 'orientation', 'bedrooms', 'grossAreaSqm', 'netAreaSqm', 'listPrice', 'netPrice', 'price', 'discountPercent', 'cashRebateUsd', 'status', 'specialUnitOffer', 'planNote'];
+function pick(o, keys) { const r = {}; keys.forEach((k) => { if (o && o[k] !== undefined) r[k] = o[k]; }); return r; }
+const projectData = {};
+Object.keys(SLUG_TO_ID).forEach((slug) => {
+  const file = path.join(__dirname, '..', '..', '..', 'data', 'projects', SLUG_TO_ID[slug] + '.json');
+  if (!fs.existsSync(file)) return;
+  const p = JSON.parse(fs.readFileSync(file, 'utf8'));
+  projectData[slug] = {
+    p: Object.assign(pick(p, ['projectId', 'id', 'projectName', 'name']), {
+      location: pick(p.location || {}, ['district']),
+      projectDetails: pick(p.projectDetails || {}, ['handover']),
+      activePromotion: pick(p.activePromotion || {}, ['discountPercent', 'cashRebateUsd', 'standardPaymentPlan']),
+    }),
+    t: (p.unitTypes || []).map((t) => ({
+      h: pick(t, ['typeName', 'bedrooms', 'grossAreaSqm', 'netAreaSqm']),
+      u: (t.availableUnits || []).map((u) => NB_UNIT_KEYS.map((k) => {
+        if (u[k] === null) throw new Error(slug + ' ' + u.unitCode + ': ' + k + ' is null; the compact copy keeps null for a missing value');
+        return u[k] === undefined ? null : u[k];
+      })),
+    })),
+  };
+});
 
 const code = `// ═══════════════════════════════════════════════════════════════
 //  @Nick_REAKH_Bot Cloud Engine (Google Apps Script Webhook)
@@ -45,14 +90,18 @@ const FAQ_FILE_IDS = ${JSON.stringify(faqFileIds, null, 2)};
 
 // Unit layout photos and the Christmas promo, cached as Telegram file_ids of this bot (upload-layout-photos.cjs)
 const LAYOUT_FILE_IDS = ${JSON.stringify(layoutFileIds, null, 2)};
-const CLOUD_HERO_FILES = ${JSON.stringify(layoutMap.CLOUD_HERO_FILES, null, 2)};
-const CLOUD_XMAS_PROMO = ${JSON.stringify(layoutMap.CLOUD_XMAS_PROMO)};
-${layoutMap.cloudUnitType.toString()}
-
-${layoutMap.cloudLayoutCandidates.toString()}
 
 // ── VIP desk payment schedule (copied from phc-tools/templates/payment-schedule.js at build time) ──
 ${psSource}
+
+// ── Shared with @Nick_Cambodia_Bot (copied at build time; edit the originals, then rebuild) ──
+${sharedSource}
+const NB_CONTACT = ${JSON.stringify(NB_CONTACT)};
+const NB_MSG = ${JSON.stringify(NB_MSG)};
+const NB_UNIT_KEYS = ${JSON.stringify(NB_UNIT_KEYS)};
+const NB_PROJECT_DATA = ${JSON.stringify(projectData)};
+
+${screensSource}
 
 let CURRENT_MSG_IS_MEDIA = false;
 
@@ -212,7 +261,7 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
 
   if (cmd === '/projects' || cmd === '/directory') {
     clearUserMode(chatId);
-    const card = getProjectsMenu(userLang);
+    const card = nbEngine().cards.buildProjectsMenuCard(nbLang(userLang));
     sendTelegram('sendMessage', token, {
       chat_id: chatId,
       text: card.text,
@@ -360,34 +409,9 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  if (dataStr.startsWith('adm_set_') && String(userId) === String(NICK_CHAT_ID)) {
-    const parts = dataStr.replace('adm_set_', '').split('_');
-    const slug = parts[0];
-    const nextStatus = parts[parts.length - 1];
-    const unitCode = parts.slice(1, -1).join('_');
-    const updated = setSheetUnitStatusBySlug(slug, unitCode, nextStatus);
-    if (updated) {
-      sendTelegram('answerCallbackQuery', token, {
-        callback_query_id: cbId,
-        text: '✅ ' + slug.toUpperCase() + ' ' + unitCode + ' → ' + nextStatus,
-        show_alert: false
-      });
-      const card = buildSheetUnitCard(updated, userLang, true);
-      if (CURRENT_MSG_IS_MEDIA && messageId) {
-        // The card is the caption of the unit photo: update the caption in place
-        sendTelegram('editMessageCaption', token, { chat_id: chatId, message_id: messageId, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
-      } else {
-        editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-      }
-    } else {
-      sendTelegram('answerCallbackQuery', token, {
-        callback_query_id: cbId,
-        text: '⚠️ Could not update Google Sheet for ' + unitCode,
-        show_alert: true
-      });
-    }
-    return;
-  }
+  // Developer projects: the same screens as @Nick_Cambodia_Bot (reakh-project-screens.js); older buttons in chats map to them
+  dataStr = nbMapLegacyCallback(dataStr);
+  if (nbHandleProjectCallback(cbId, dataStr, chatId, messageId, user, userLang, token)) return;
 
   sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId });
 
@@ -503,46 +527,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     setUserSearchState(chatId, state);
     const card = renderResultsCard(state, p, userLang);
     editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  // 5. /projects: Directory & Overview Cards
-  if (dataStr === 'menu_projects' || dataStr === 'proj_dir_menu') {
-    const card = getProjectsMenu(userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (['menu_ts7', 'ts8_menu_main', 'menu_ts8', 'menu_ts9', 'menu_ts10', 'menu_ts11', 'menu_mvt2', 'menu_mvt6'].indexOf(dataStr) !== -1 || dataStr.startsWith('proj_view_')) {
-    const slug = dataStr.replace('menu_', '').replace('_menu_main', '').replace('proj_view_', '');
-    const card = getProjectOverviewCard(slug, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  if (dataStr.startsWith('proj_units_')) {
-    const slug = dataStr.replace('proj_units_', '').toLowerCase();
-    const card = getProjectUnitsBrowserCard(slug, userLang);
-    editTelegram(chatId, messageId, token, card.text, card.reply_markup);
-    return;
-  }
-
-  // 10% / 20% SPA switch on the payment schedule: sends that version of the PDF
-  if (dataStr.startsWith('qspa_')) {
-    const qp = dataStr.replace('qspa_', '').split('_');
-    const qSlug = (qp[1] || '').toLowerCase();
-    const qUnit = qp.slice(2).join('_').toUpperCase();
-    const qu = findSheetUnitInTab(qSlug, qUnit);
-    if (qu) sendCloudScheduleFile(chatId, qu, userLang, qp[0], token);
-    return;
-  }
-
-  if (dataStr.startsWith('quote_')) {
-    const parts = dataStr.replace('quote_', '').split('_');
-    const slug = (parts[0] || '').toLowerCase();
-    const unitCode = parts.slice(1).join('_').toUpperCase();
-    const u = findSheetUnitInTab(slug, unitCode);
-    if (u) sendCloudScheduleFile(chatId, u, userLang, 10, token);
     return;
   }
 
@@ -872,21 +856,6 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
-  // 10. Direct Unit Picker & Admin 1-Tap Sheet Status Update
-  if (dataStr.startsWith('unit_pick_')) {
-    const rest = dataStr.replace('unit_pick_', '');
-    const idx = rest.indexOf('_');
-    if (idx !== -1) {
-      const slug = rest.slice(0, idx);
-      const unitCode = rest.slice(idx + 1);
-      const item = findSheetUnitInTab(slug, unitCode);
-      if (item) {
-        // A fresh card with its photos (an album or a photo cannot replace a text message in place)
-        sendSheetUnitCard(chatId, buildSheetUnitCard(item, userLang, String(userId) === String(NICK_CHAT_ID)), token);
-      }
-    }
-    return;
-  }
 }
 
 // ── 5. MAIN MENU, MORE MENU & LANGUAGE MENU (EXACT ALIGNMENT) ──
@@ -1388,235 +1357,6 @@ function formatListingBlock(l, isJP) {
   }
   block += '🔗 <a href="' + cleanLink + '">' + photoText + '</a></blockquote>';
   return block;
-}
-
-// ── 7. DEVELOPER PROJECTS DIRECTORY ───────────────────────────
-
-function getProjectsMenu(lang) {
-  const isJP = lang === 'JP';
-  const text = isJP ?
-    '<b>開発プロジェクト一覧</b>\\n\\n▫️ <i>プノンペン・シアヌークビルのデベロッパー直接販売物件（無金利分割対応）</i>\\n\\n詳細・代表間取りを見るプロジェクトをお選びください：' :
-    '<b>DEVELOPER PROJECTS</b>\\n\\n▫️ <i>Official developer inventory and 0% interest payment plans in Phnom Penh & Sihanoukville.</i>\\n\\nSelect a development below to view pricing and payment terms:';
-
-  const inline_keyboard = [
-    [{ text: 'Time Square 7 (TK) · From $78.5k', callback_data: 'menu_ts7' }],
-    [{ text: 'Time Square 8 (TTP) · From $84k', callback_data: 'ts8_menu_main' }],
-    [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'menu_ts9' }],
-    [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'menu_ts10' }],
-    [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'menu_ts11' }],
-    [
-      { text: 'Mekong View 2 · From $87k', callback_data: 'menu_mvt2' },
-      { text: 'Mekong View 6 · From $94k', callback_data: 'menu_mvt6' }
-    ],
-    [{ text: isJP ? '条件を指定して探す' : 'Other Projects (Custom Search)', callback_data: 'srch_step0_start' }],
-    [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
-  ];
-
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
-}
-
-function getProjectOverviewCard(slug, lang) {
-  const isJP = lang === 'JP';
-  const specs = {
-    ts7: {
-      title: 'TIME SQUARE 7 · TOUL KORK',
-      loc: 'Toul Kork, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $78,500 Net ($1,208 / sqm)',
-      campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $500 or $1,000\\n▫️ SPA: 10% or 20% (less booking), within 14 days\\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    ts8: {
-      title: 'TIME SQUARE 8 · TOUL TOMPOUNG',
-      loc: 'Toul Tompoung (Russian Market), Phnom Penh',
-      handover: 'Q4 2028',
-      price: 'From $84,000 Net ($1,400 / sqm)',
-      campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%',
-      plan: '▫️ Booking: $500 or $1,000\\n▫️ SPA: 10% or 20% (less booking), within 14 days\\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    ts9: {
-      title: 'TIME SQUARE 9 · BKK1',
-      loc: 'Street 306, BKK1, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $50,058 Net ($1,726 / sqm)',
-      campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off, Buy 5 extra 5% off (excl. Type X 20F+)',
-      plan: '▫️ Booking: $500 or $1,000\\n▫️ SPA: 10% or 20% (less booking), within 14 days\\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\\n▫️ Remaining Balance: 45% (or 35% with 20% SPA) in the final month'
-    },
-    ts10: {
-      title: 'TIME SQUARE 10 · BEACHFRONT',
-      loc: 'Otres Beachfront, Sihanoukville',
-      handover: 'Q4 2027',
-      price: 'From $67,738 Net ($1,042 / sqm)',
-      campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
-      plan: '▫️ Booking: $500 or $1,000\\n▫️ SPA: 10% or 20% (less booking), within 14 days\\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\\n▫️ Remaining Balance: 45% (or 35% with 20% SPA) in the final month'
-    },
-    ts11: {
-      title: 'TIME SQUARE 11 · BKK3',
-      loc: 'BKK3 / Toul Tompoung, Phnom Penh',
-      handover: 'Q4 2027',
-      price: 'From $38,965 Net ($1,299 / sqm)',
-      campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)',
-      plan: '▫️ Booking: $500 or $1,000\\n▫️ SPA: 10% or 20% (less booking), within 14 days\\n▫️ Installments: 35 Months @ 1%/mo (0% interest)\\n▫️ Remaining Balance: 55% (or 45% with 20% SPA) in the final month'
-    },
-    mvt2: {
-      title: 'MEKONG VIEW 2 · CHROY CHANGVAR',
-      loc: 'Chroy Changvar Peninsula, Phnom Penh',
-      handover: 'Completed (Ready to Move In)',
-      price: 'From $87,495 Net ($940 / sqm)',
-      campaign: '5% developer discount (or 15% cash discount)',
-      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\\n▫️ Option 2: 100% Cash with 15% Instant Discount'
-    },
-    mvt6: {
-      title: 'MEKONG VIEW 6 · CHROY CHANGVAR',
-      loc: 'Riverfront Chroy Changvar, Phnom Penh',
-      handover: 'Completed (Ready to Move In)',
-      price: 'From $94,810 Net ($1,243 / sqm)',
-      campaign: '5% developer discount (or 15% cash discount)',
-      plan: '▫️ Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\\n▫️ Option 2: 100% Cash with 15% Instant Discount'
-    }
-  };
-
-  const p = specs[slug] || specs.ts8;
-  const sheetStats = getSheetProjectStats(slug);
-  const priceLine = sheetStats && sheetStats.minAvailablePrice
-    ? (sheetStats.maxAvailablePrice && sheetStats.maxAvailablePrice > sheetStats.minAvailablePrice
-        ? fmtUsd(sheetStats.minAvailablePrice) + ' to ' + fmtUsd(sheetStats.maxAvailablePrice) + ' Net'
-        : 'From ' + fmtUsd(sheetStats.minAvailablePrice) + ' Net')
-    : (sheetStats && sheetStats.total > 0 && sheetStats.available === 0 ? 'Sold Out' : p.price);
-  let campaignText = p.campaign;
-  if (sheetStats && (sheetStats.maxDiscount > 0 || sheetStats.maxRebate > 0)) {
-    const cParts = [];
-    if (sheetStats.maxDiscount > 0) cParts.push((isJP ? '最大' + sheetStats.maxDiscount + '%割引' : 'Up to ' + sheetStats.maxDiscount + '% discount'));
-    const maxReb = slug === 'ts9' ? Math.max(4000, Number(sheetStats.maxRebate || 0)) : Number(sheetStats.maxRebate || 0);
-    if (maxReb > 0) cParts.push((isJP ? '最大' + fmtUsd(maxReb) + 'キャッシュバック' : 'Up to ' + fmtUsd(maxReb) + ' rebate'));
-    if (slug === 'ts7') {
-      cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k · 41B1 $79.5k · 41E1 $79.5k');
-    }
-    if (slug === 'ts8') {
-      cParts.push(isJP ? '特別価格住戸: 37D $84k · 37Q $100k · 46M $103k · 43G $130k' : 'Special Units: 37D $84k · 37Q $100k · 46M $103k · 43G $130k');
-    }
-    if (slug === 'ts9') {
-      cParts.push(isJP ? 'クリスマス特典：Type X(20F+) さらに$1,000割引 · 3戸で+3% / 5戸で+5%割引' : 'Christmas: Type X (20F+) extra $1,000 off · Buy 3 extra 3% off · Buy 5 extra 5% off');
-    } else if (slug === 'ts11') {
-      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引（Sタイプ除く）' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off (excl. S Type)');
-    } else if (['ts7', 'ts8', 'ts10'].indexOf(slug) !== -1) {
-      cParts.push(isJP ? 'クリスマス特典：3戸購入+3%割引 / 5戸購入+5%割引' : 'Christmas: Buy 3 extra 3% off · Buy 5 extra 5% off');
-    }
-    campaignText = cParts.join(' · ');
-  }
-  const availabilityRow = sheetStats && sheetStats.total > 0
-    ? '▫️ <b>' + (isJP ? '現在の空き状況' : 'Availability') + ':</b> ' +
-      (isJP
-        ? sheetStats.available + '戸 販売中 / ' + sheetStats.reserved + '戸 商談中 / ' + sheetStats.sold + '戸 成約済み'
-        : sheetStats.available + ' available · ' + sheetStats.reserved + ' reserved · ' + sheetStats.sold + ' sold') + '\\n'
-    : '';
-
-  const text = '<b>' + p.title + '</b>\\n\\n' +
-    '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + p.loc + '\\n' +
-    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + p.handover + '\\n' +
-    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\\n' +
-    '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + priceLine + '\\n' +
-    '▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + escapeHtml(campaignText) + '\\n' +
-    availabilityRow + '\\n' +
-    '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer Payment Plan') + ':</b>\\n' +
-    p.plan + '</blockquote>\\n\\n' +
-    '<i>' + (isJP ? '※利回り・価格は参考値であり、将来の収益を保証するものではありません。' : 'Yields and prices are for reference only and do not guarantee future income.') + '</i>';
-
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
-  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickに詳細を聞く ↗' : 'Ask Nick for floor plans & sheets ↗';
-
-  const inline_keyboard = [
-    [{ text: isJP ? '🏠 空室一覧・見積もりを見る' : '🏠 Available Units & Quotations', callback_data: 'proj_units_' + slug }],
-    [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
-    [{ text: contactText, url: contactUrl }],
-    [{ text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + slug.toUpperCase() }],
-    [{ text: isJP ? 'プロジェクト一覧に戻る' : '« Back to All Projects', callback_data: 'menu_projects' }]
-  ];
-
-  return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
-}
-
-function getProjectUnitsBrowserCard(slug, lang) {
-  const isJP = lang === 'JP';
-  const st = getSheetProjectStats(slug);
-  const units = st && Array.isArray(st.topUnits) ? st.topUnits : [];
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
-  if (units.length === 0) {
-    return {
-      text: '<b>' + slug.toUpperCase() + '</b>\\n\\n' + (isJP ? '販売中の部屋はVIP DeskまたはNickへお問い合わせください。' : 'View full availability on VIP Desk or ask Nick directly.'),
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: isJP ? '📋 VIP Deskで全価格表を見る ↗' : '📋 Open Price List (VIP Desk) ↗', url: vipUrl }],
-          [{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]
-        ]
-      }
-    };
-  }
-  const rows = units.map(function(u) {
-    const areaPart = u.gross > 0 ? (' · ' + u.gross + '㎡') : (u.net > 0 ? (' · ' + u.net + '㎡') : '');
-    const bedPart = u.beds ? (' · ' + u.beds + 'BR') : '';
-    return [{
-      text: 'Unit ' + u.unitCode + ' · ' + fmtUsd(u.netPrice) + bedPart + areaPart,
-      callback_data: 'unit_pick_' + slug + '_' + u.unitCode
-    }];
-  });
-  rows.push([{ text: isJP ? '📋 VIP Deskで全' + st.available + '戸を見る ↗' : '📋 View all ' + st.available + ' units in VIP Desk ↗', url: vipUrl }]);
-  rows.push([{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]);
-  const text = isJP
-    ? '🏢 <b>' + slug.toUpperCase() + ' · 販売中ピックアップ（価格順）</b>\\n\\n部屋をタップすると詳細・<b>お支払いスケジュール</b>をご覧いただけます。直接番号（例：<code>' + escapeHtml(units[0].unitCode) + '</code>）を送っても検索できます。'
-    : '🏢 <b>' + slug.toUpperCase() + ' · Available Units (Lowest Net Price)</b>\\n\\nTap any unit to view specs and the <b>Payment Schedule</b>, or type any unit code (e.g. <code>' + escapeHtml(units[0].unitCode) + '</code>).';
-  return { text: text, reply_markup: { inline_keyboard: rows } };
-}
-
-// Payment plans (Nick, 7 Dec 2026). Every Time Square project: booking $500 or $1,000, SPA 10% or 20%, 1% a month
-// (35 or 45 months), then the remaining balance in the final month. Same maths as the VIP desk and @Nick_Cambodia_Bot.
-const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
-function cloudPaymentPlan(slug, net, spaPct) {
-  const months = PLAN_MONTHS[slug] || 35;
-  const price = Math.max(0, Math.round((Number(net) || 0) * 100) / 100);
-  const bk = Math.min(1000, price);
-  // Exact cents like the VIP desk schedule: SPA less booking, 1% a month, then the remaining percentage
-  const monthly = price / 100;
-  const remPct = 100 - spaPct - months;
-  return { months: months, booking: bk, spaDue: Math.max(0, (price * spaPct) / 100 - bk), monthly: monthly, instTotal: monthly * months, remPct: remPct, remaining: Math.max(0, (price * remPct) / 100) };
-}
-
-// Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
-function buildCloudUnitQuotationCard(u, lang, spaPick) {
-  const isJP = lang === 'JP';
-  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-  const isTs = cloudIsTimeSquare(u.slug);
-  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
-  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
-  const areaStr = [u.gross > 0 ? (u.gross + ' sqm ' + (isJP ? '総面積' : 'gross')) : '', u.net > 0 ? (u.net + ' sqm ' + (isJP ? '専有面積' : 'net')) : ''].filter(Boolean).join(' · ') || 'See floor plan';
-  const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName;
-  const p = cloudPaymentPlan(u.slug, net, spa);
-  const block = isJP
-    ? '<blockquote><b>SPA ' + spa + '%プラン</b>\\n' +
-      '① 予約金: ' + psFmtMoney(p.booking) + '\\n' +
-      '② SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(p.spaDue) + '\\n' +
-      '③ 分割払い: ' + p.months + 'か月 × 月々' + psFmtMoney(p.monthly) + '（計 ' + psFmtMoney(p.instTotal) + '）\\n' +
-      '④ 残金（' + p.remPct + '%・最終月）: ' + psFmtMoney(p.remaining) + '</blockquote>'
-    : '<blockquote><b>' + spa + '% SPA plan</b>\\n' +
-      '① Booking: ' + psFmtMoney(p.booking) + '\\n' +
-      '② SPA (' + spa + '% less booking): ' + psFmtMoney(p.spaDue) + '\\n' +
-      '③ Installments: ' + p.months + ' × ' + psFmtMoney(p.monthly) + ' / mo (' + psFmtMoney(p.instTotal) + ')\\n' +
-      '④ Remaining Balance (' + p.remPct + '%, final month): ' + psFmtMoney(p.remaining) + '</blockquote>';
-  const foot = isJP
-    ? (isTs ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
-    : (isTs ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
-  const text = (isJP ? '<b>お支払いスケジュール</b>\\n' : '<b>PAYMENT SCHEDULE</b>\\n') +
-    '<b>' + escapeHtml(projName) + ' · ' + (isJP ? '' : 'Unit ') + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\\n' +
-    '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\\n\\n' +
-    block + '\\n<i>' + foot + '</i>';
-  const c = cloudContact(isJP);
-  const keyboard = [];
-  if (otherSpa) keyboard.push([{ text: isJP ? 'SPA ' + otherSpa + '%プランを見る' : 'View ' + otherSpa + '% SPA plan', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
-  keyboard.push([{ text: c.text, url: c.url }]);
-  keyboard.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
-  keyboard.push([{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
-  return { text: text, reply_markup: { inline_keyboard: keyboard } };
 }
 
 // ── 8. /TOUR 3-STEP HELPERS ───────────────────────────────────
@@ -2218,7 +1958,14 @@ function summarizeVisitorAction(dataStr) {
   if (s === 'lead_flow_rent' || s === 'srch_step1_rent') return 'Browse: Rent';
   if (s.indexOf('srch_bg_') === 0) return 'Budget: ' + s.replace('srch_bg_', '');
   if (s.indexOf('srch_loc_') === 0) return 'District: ' + s.replace('srch_loc_', '').toUpperCase();
-  if (s === 'menu_projects') return 'Projects directory';
+  if (s === 'menu_projects' || s === 'pj:menu') return 'Projects directory';
+  if (s.indexOf('pj:view:') === 0) return 'Project: ' + s.slice(8);
+  if (s.indexOf('pj:sheets:') === 0) return 'Price Sheets: ' + s.slice(10);
+  if (s.indexOf('pj:units:') === 0) return 'Project Units: ' + s.slice(9);
+  if (s.indexOf('pj:pick:') === 0) return 'Unit: ' + s.slice(8).replace(':', ' ');
+  if (s.indexOf('qtpdf:') === 0) return 'PDF Quote: ' + s.slice(6).replace(':', ' ');
+  if (s.indexOf('qt:') === 0) { const q = s.slice(3).split(':'); return 'Payment schedule: ' + q[0] + ' ' + q[1] + (q[2] ? ' ' + q[2] + '%' : ''); }
+  if (s.indexOf('hu:') === 0) return 'Admin status';
   if (s === 'faq_menu' || s.indexOf('faq_') === 0) return 'FAQ: ' + s;
   if (s.indexOf('set_lang_') === 0) return 'Language: ' + s.replace('set_lang_', '');
   if (s.indexOf('adm_set_') === 0) return 'Admin status';
@@ -2776,108 +2523,6 @@ function setSheetUnitStatusBySlug(slug, unitCode, nextStatus) {
   return null;
 }
 
-// The unit card and payment schedule copy @Nick_Cambodia_Bot's clean layout (Nick, 7 Dec 2026):
-// one overview list, one payment plan quote on 10% SPA, and the same four buttons.
-const CLOUD_PROJ_NAMES = { ts7: 'Time Square 7', ts8: 'Time Square 8', ts9: 'Time Square 9', ts10: 'Time Square 10', ts11: 'Time Square 11', mvt2: 'Mekong View 2', mvt6: 'Mekong View 6' };
-const CLOUD_HANDOVER = { ts7: 'Q4 2027', ts8: 'Q4 2028', ts9: 'Q4 2027', ts10: 'Q4 2027', ts11: 'Q4 2027', mvt2: 'Completed (Ready to Move In)', mvt6: 'Completed (Ready to Move In)' };
-function cloudIsTimeSquare(slug) { return /^ts(7|8|9|10|11)$/.test(String(slug || '')); }
-function cloudContact(isJP) {
-  return { url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH', text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗' };
-}
-
-function buildSheetUnitCard(u, lang, isAdmin) {
-  const isJP = lang === 'JP';
-  const projName = (CLOUD_PROJ_NAMES[u.slug] || u.tabName || '').toUpperCase();
-  const stLower = String(u.status || 'Available').toLowerCase();
-  const soldBadge = stLower.indexOf('sold') !== -1 ? (isJP ? ' (成約済み)' : ' (SOLD)') : (stLower.indexOf('reserv') !== -1 ? (isJP ? ' (商談中)' : ' (RESERVED)') : '');
-  const beds = u.beds || 1;
-  const layoutVal = isJP ? beds + 'LDK' : beds + ' Bed';
-  const typeCol = cloudUnitType(u.unitCode, u.floor);
-  const rawFl = String(u.floor || 'TBD').trim();
-  const floorVal = /^\\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
-  const areaParts = [];
-  if (u.gross > 0) areaParts.push(u.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')');
-  if (u.net > 0) areaParts.push(u.net + ' sqm (' + (isJP ? '専有面積' : 'Net') + ')');
-  const sizeVal = areaParts.join(' · ') || 'See floor plan';
-  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-  const rawDiscVal = u.discount > 0 ? (u.discount <= 1 ? u.discount * 100 : u.discount) : (u.listPrice > net && u.listPrice > 0 ? ((u.listPrice - net) / u.listPrice) * 100 : 0);
-  const discPct = Number(Number(rawDiscVal || 0).toFixed(2));
-  const savedAmt = Math.max(0, (Number(u.listPrice) || 0) - net);
-  const discParts = [discPct > 0 ? discPct + '% Off' : '', u.rebate > 0 ? fmtUsd(u.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
-  const discRow = (savedAmt > 0 || discParts)
-    ? '\\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + (savedAmt > 0 ? fmtUsd(savedAmt) + (isJP ? ' 割引' : ' Saved') : '') + (discParts ? (savedAmt > 0 ? ' (' + discParts + ')' : discParts) : '')
-    : '';
-  const ppsqmVal = u.ppsqm > 0 ? u.ppsqm : (u.gross > 0 && net > 0 ? Math.round(net / u.gross) : 0);
-  const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
-  const uFl = parseInt(u.floor, 10) || 0;
-  let xmasRow = '';
-  if (cloudIsTimeSquare(u.slug)) {
-    if (u.slug === 'ts9' && /^X/.test(typeCol) && uFl >= 20) {
-      xmasRow = '\\n\\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
-    } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(typeCol))) {
-      xmasRow = '\\n\\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
-    }
-  }
-  const isTs = cloudIsTimeSquare(u.slug);
-  const pp = cloudPaymentPlan(u.slug, net, 10);
-  const feeBlock = (u.slug === 'mvt2' || u.slug === 'mvt6')
-    ? '\\n\\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\\n▫️ Management: $0.70 / sqm\\n▫️ Parking: $25 / car / mo</blockquote>'
-    : '';
-  const text = '<b>' + escapeHtml(projName) + ' · UNIT ' + escapeHtml(u.unitCode) + soldBadge + '</b>\\n\\n' +
-    '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\\n' +
-    '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + escapeHtml(layoutVal) + '\\n' +
-    (typeCol ? '▫️ <b>' + (isJP ? 'タイプ' : 'Type') + ':</b> ' + escapeHtml(typeCol) + '\\n' : '') +
-    '▫️ <b>' + (isJP ? '階数' : 'Floor') + ':</b> ' + escapeHtml(floorVal) + '\\n' +
-    '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + escapeHtml(sizeVal) + '\\n' +
-    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + escapeHtml(CLOUD_HANDOVER[u.slug] || 'Q4 2027') + '\\n' +
-    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\\n' +
-    '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\\n\\n' +
-    '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\\n' +
-    (isJP
-      ? '▫️ 予約金: ' + psFmtMoney(pp.booking) + '\\n' +
-        '▫️ SPA（10%・予約金差引）: ' + psFmtMoney(pp.spaDue) + '\\n' +
-        '▫️ 分割払い: 月々' + psFmtMoney(pp.monthly) + ' × ' + pp.months + 'か月\\n' +
-        '▫️ 最終お支払い（' + pp.remPct + '%）: ' + psFmtMoney(pp.remaining)
-      : '▫️ Booking: ' + psFmtMoney(pp.booking) + '\\n' +
-        '▫️ SPA (10% - booking): ' + psFmtMoney(pp.spaDue) + '\\n' +
-        '▫️ Installments: ' + psFmtMoney(pp.monthly) + ' x ' + pp.months + ' Months\\n' +
-        '▫️ Final Payment (' + pp.remPct + '%): ' + psFmtMoney(pp.remaining)) +
-    '</blockquote>' + feeBlock;
-
-  const c = cloudContact(isJP);
-  const shortProj = String(u.slug || 'project').toUpperCase();
-  const keyboard = [
-    [
-      { text: isJP ? 'お支払いスケジュール' : 'Payment Schedule', callback_data: 'quote_' + u.slug + '_' + u.unitCode },
-      { text: c.text, url: c.url }
-    ],
-    [
-      { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + shortProj + '_' + u.unitCode },
-      { text: isJP ? '« ' + shortProj + 'に戻る' : '« Back to ' + shortProj, callback_data: 'proj_view_' + u.slug }
-    ]
-  ];
-  if (isAdmin) {
-    keyboard.push([
-      { text: 'Set Available', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Available' },
-      { text: 'Set Reserved', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Reserved' },
-      { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
-    ]);
-  }
-  return { text: text, reply_markup: { inline_keyboard: keyboard }, photos: cloudUnitPhotoIds(u, Boolean(xmasRow)) };
-}
-
-// Layout photo of the unit, plus the Christmas picture when the card mentions the offer
-function cloudUnitPhotoIds(u, withPromo) {
-  const ids = [];
-  const cands = cloudLayoutCandidates(u.slug, u.unitCode, u.floor);
-  for (let i = 0; i < cands.length; i++) {
-    if (LAYOUT_FILE_IDS[cands[i]]) { ids.push(LAYOUT_FILE_IDS[cands[i]]); break; }
-  }
-  const promo = LAYOUT_FILE_IDS[CLOUD_XMAS_PROMO];
-  if (withPromo && promo && ids.indexOf(promo) === -1) ids.push(promo);
-  return ids;
-}
-
 // Sends a unit card the way @Nick_Cambodia_Bot does: two photos go first as one album and the card follows
 // (an album cannot carry buttons); one photo carries the card as its caption; no photo sends plain text.
 function sendSheetUnitCard(chatId, card, token) {
@@ -2897,98 +2542,6 @@ function sendSheetUnitCard(chatId, card, token) {
     if (pr && pr.ok) return pr;
   }
   return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
-}
-
-// Payment Schedule button: the dated VIP desk schedule as a PDF (Apps Script turns the HTML into the PDF).
-// The 20% (or 10%) button sends that version. If the PDF cannot be made, the text schedule is sent instead.
-function sendCloudScheduleFile(chatId, u, lang, spaPick, token) {
-  const isJP = lang === 'JP';
-  const isTs = cloudIsTimeSquare(u.slug);
-  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
-  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
-  const c = cloudContact(isJP);
-  const kb = [];
-  if (otherSpa) kb.push([{ text: isJP ? 'SPA ' + otherSpa + '%のスケジュール' : 'View ' + otherSpa + '% SPA schedule', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
-  kb.push([{ text: c.text, url: c.url }]);
-  kb.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
-  try {
-    const psLang = isJP ? 'ja' : 'en';
-    const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-    const sc = buildPaymentSchedule({ net: net, spaPct: spa, months: PLAN_MONTHS[u.slug] || 35, booking: 1000, slug: u.slug, lang: psLang });
-    const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName || String(u.slug || '').toUpperCase();
-    const beds = Number(u.beds) || 1;
-    const bedLbl = isJP ? beds + 'LDK' : beds + ' Bed';
-    const type = cloudUnitType(u.unitCode, u.floor);
-    const fl = String(u.floor || '').trim();
-    const detail = [bedLbl, u.gross > 0 ? u.gross + ' sqm' : '', fl ? (isJP ? fl + '階' : 'Floor ' + (/^\\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
-    const html = renderPaymentScheduleHtml({ lang: psLang, projName: projName, unitCode: u.unitCode, badge: bedLbl + (type ? ' · Type ' + type : ''), detail: detail, schedule: sc, noLogo: true, noWebFonts: true });
-    const fileName = 'Payment_Schedule_' + String(u.slug || '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + spa + '.pdf';
-    const pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
-    const first = sc.rows[2] ? sc.rows[2].date : sc.finalDate;
-    const D = function(ymd, monthOnly) { return psDateLabel(ymd, psLang, monthOnly); };
-    const head = '<b>' + escapeHtml(projName.toUpperCase()) + ' · UNIT ' + escapeHtml(u.unitCode) + '</b>\\n';
-    const cap = isJP
-      ? head + '<b>お支払いスケジュール（SPA ' + spa + '%）</b>\\n\\n' +
-        '▫️ 予約金: ' + psFmtMoney(sc.booking) + '（' + D(sc.bookingDate) + '）\\n' +
-        '▫️ SPA（' + spa + '%・予約金差引）: ' + psFmtMoney(sc.spaNet) + '（' + D(sc.spaDate) + '）\\n' +
-        '▫️ 分割払い: 月々' + psFmtMoney(sc.monthly) + ' × ' + sc.months + 'か月（' + D(first, true) + 'から）\\n' +
-        '▫️ 最終お支払い（' + sc.remPct + '%）: ' + psFmtMoney(sc.finalAmt) + '（' + D(sc.finalDate) + '）\\n\\n' +
-        '<i>合計 ' + psFmtMoney(sc.total) + (isTs ? '。予約金は$500にもできます（SPAのお支払いが同額増えます）。' : '。') + '</i>'
-      : head + '<b>Payment Schedule (' + spa + '% SPA)</b>\\n\\n' +
-        '▫️ Booking: ' + psFmtMoney(sc.booking) + ' (' + D(sc.bookingDate) + ')\\n' +
-        '▫️ SPA (' + spa + '% - booking): ' + psFmtMoney(sc.spaNet) + ' (' + D(sc.spaDate) + ')\\n' +
-        '▫️ Installments: ' + psFmtMoney(sc.monthly) + ' x ' + sc.months + ' Months (from ' + D(first, true) + ')\\n' +
-        '▫️ Final Payment (' + sc.remPct + '%): ' + psFmtMoney(sc.finalAmt) + ' (' + D(sc.finalDate) + ')\\n\\n' +
-        '<i>Total ' + psFmtMoney(sc.total) + (isTs ? '. Booking can also be $500: the SPA payment is then $500 more.' : '.') + '</i>';
-    const res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendDocument', {
-      method: 'post',
-      payload: { chat_id: String(chatId), caption: cap, parse_mode: 'HTML', reply_markup: JSON.stringify({ inline_keyboard: kb }), document: pdf },
-      muteHttpExceptions: true
-    });
-    const out = JSON.parse(res.getContentText());
-    if (!out.ok) throw new Error(out.description || 'sendDocument failed');
-    return out;
-  } catch (e) {
-    Logger.log('Payment schedule PDF failed: ' + e.toString());
-    const card = buildCloudUnitQuotationCard(u, lang, spa);
-    return sendTelegram('sendMessage', token, { chat_id: chatId, text: card.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: card.reply_markup });
-  }
-}
-
-function findAndSendSheetUnitCard(chatId, rawText, lang, token) {
-  const ss = getTargetSpreadsheet();
-  if (!ss) return false;
-  const cleanCode = String(rawText || '').trim().toUpperCase().replace(/^[/#]/, '');
-  const slugs = Object.keys(SHEET_PROJECT_TABS);
-  const matches = [];
-
-  for (let s = 0; s < slugs.length; s++) {
-    const item = findSheetUnitInTab(slugs[s], cleanCode);
-    if (item) matches.push(item);
-  }
-
-  if (matches.length === 0) return false;
-
-  const isAdmin = String(chatId) === String(NICK_CHAT_ID);
-  if (matches.length === 1) {
-    sendSheetUnitCard(chatId, buildSheetUnitCard(matches[0], lang, isAdmin), token);
-    return true;
-  }
-
-  const pickerRows = matches.map(function(m) {
-    return [{
-      text: m.tabName + ' · ' + m.unitCode + ' (' + m.status + ')',
-      callback_data: 'unit_pick_' + m.slug + '_' + m.unitCode
-    }];
-  });
-  pickerRows.push([{ text: lang === 'JP' ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
-  sendTelegram('sendMessage', token, {
-    chat_id: chatId,
-    text: '<b>Unit ' + escapeHtml(cleanCode) + '</b> found in ' + matches.length + ' projects. Pick one:',
-    parse_mode: 'HTML',
-    reply_markup: { inline_keyboard: pickerRows }
-  });
-  return true;
 }
 
 // ── 14C. GOOGLE CALENDAR LIVE AVAILABILITY & PENDING HOLD ─────

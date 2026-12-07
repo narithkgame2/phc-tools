@@ -13,9 +13,20 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
+  // Grouped by hand (no locale), so Apps Script prints the same text as Node: $73,928.00
   function fUSD(n) {
-    const num = Number(n) || 0;
-    return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const cents = Math.round((Number(n) || 0) * 100);
+    const neg = cents < 0;
+    const abs = Math.abs(cents);
+    const whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-$' : '$') + whole + '.' + String(abs % 100).padStart(2, '0');
+  }
+
+  // Whole dollars grouped by hand ("3,000"), the same text toLocaleString('en-US') gives in Node
+  function fGrp(n) {
+    const v = Number(n) || 0;
+    if (Math.round(v) !== v) return v.toLocaleString('en-US');
+    return (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
   function escHtml(str) {
@@ -131,7 +142,15 @@
     const finalLbl = isJa ? '最終販売価格 (Final Price)' : 'FINAL PRICE';
     const discPct = Number(calculation.discountPercent || 0);
     const rebateUsd = Number(calculation.cashRebateUsd || 0);
-    const saveTags = [discPct > 0 ? `${discPct}% Off` : '', rebateUsd > 0 ? `$${rebateUsd.toLocaleString('en-US')} Rebate` : ''].filter(Boolean).join(' + ');
+    // Bonus or Rebate as on the developer flyer, plus a running promotion with its last day (templates/promotions.js)
+    const xmasUsd = Number(calculation.christmasExtra || 0);
+    const rebateWord = (isJa ? calculation.rebateLabelJP : calculation.rebateLabel) || (isJa ? 'キャッシュバック' : 'Rebate');
+    const saveTags = [
+      discPct > 0 ? (isJa ? `${discPct}%OFF` : `${discPct}% Off`) : '',
+      rebateUsd > 0 ? (isJa ? `${rebateWord}$${fGrp(rebateUsd)}` : `$${fGrp(rebateUsd)} ${rebateWord}`) : '',
+      xmasUsd > 0 ? (isJa ? `クリスマス$${fGrp(xmasUsd)}` : `$${fGrp(xmasUsd)} Christmas`) : '',
+    ].filter(Boolean).join(isJa ? ' ＋ ' : ' + ');
+    const promoUntil = xmasUsd > 0 ? (isJa ? calculation.promoValidUntilJP : calculation.promoValidUntil) : '';
 
     const schHeading = isJa ? 'お支払いスケジュール / PAYMENT SCHEDULE' : 'PAYMENT SCHEDULE';
     const colStage = isJa ? '支払い項目 (STAGE)' : 'STAGE';
@@ -157,10 +176,74 @@
     const totSub = isJa ? '100% 物件取得総額' : '100% full acquisition price';
 
     const promoBanner = saveTags
-      ? `<div class="promo-strip"><span style="font-weight:700;color:#073642;">${escHtml(saveTags)}</span><span style="color:#8A9A9D;">·</span><span>${isJa ? 'デベロッパー承認条件に基づきます' : 'Subject to developer confirmation'}</span></div>`
+      ? `<div class="promo-strip"><span style="font-weight:700;color:#073642;">${escHtml(saveTags)}</span><span style="color:#8A9A9D;">·</span><span>${isJa ? 'デベロッパー承認条件に基づきます' : 'Subject to developer confirmation'}</span>${promoUntil ? `<span style="color:#8A9A9D;">·</span><span>${isJa ? 'クリスマス価格は' + escHtml(promoUntil) + 'まで' : 'Christmas price valid until ' + escHtml(promoUntil)}</span>` : ''}</div>`
       : '';
     const footerName = isJa ? 'Nick' : 'N I C K';
     const footerSubline = isJa ? 'カンボジア不動産アドバイザー · 公式LINE: @615ueovq' : 'Cambodia Property Advisor';
+
+    // @Nick_REAKH_Bot (Apps Script) turns this HTML into a PDF with Google's converter, which ignores flex, grid,
+    // CSS variables, web fonts and inline SVG. options.pdfConverter gives the same document as plain tables with the
+    // same numbers and words (Nick, 7 Dec 2026). The default layout above is unchanged.
+    if (options.pdfConverter) {
+      const navy = '#073642', gold = '#9E8052', tx2 = '#55686C', tx3 = '#8A9A9D', grn = '#15803d', cream = '#FAF8F5', line = '#E2DDD2';
+      const font = "'Plus Jakarta Sans','Noto Sans JP','Hiragino Sans',Arial,sans-serif";
+      const serif = "'Shippori Mincho','Noto Serif JP',Georgia,serif";
+      const cell = 'font-size:10.5px;padding:7px 10px;border-bottom:1px solid ' + line + ';color:' + navy + ';vertical-align:middle;';
+      const row = (num, title, sub, pct, amt, bold) => '<tr>'
+        + '<td style="' + cell + 'text-align:center;font-weight:700;width:36px;">' + num + '</td>'
+        + '<td style="' + cell + '"><div style="font-size:11px;font-weight:600;">' + title + '</div><div style="font-size:9px;color:' + tx3 + ';margin-top:1px;">' + sub + '</div></td>'
+        + '<td style="' + cell + 'text-align:center;width:68px;' + (pct === '—' ? 'color:' + tx3 + ';' : 'font-weight:600;') + '">' + pct + '</td>'
+        + '<td style="' + cell + 'text-align:right;width:132px;font-size:11.5px;font-weight:' + (bold ? '700' : '600') + ';">' + amt + '</td></tr>';
+      const th = 'background:' + navy + ';color:#ffffff;font-size:9px;font-weight:600;letter-spacing:0.9px;padding:7px 10px;';
+      const promoT = saveTags
+        ? '<div style="padding:7px 12px;background:#F6F1E8;border:1px solid #DCCDB3;font-size:9.5px;color:#7a5c1a;margin-bottom:10px;">'
+          + '<b style="color:' + navy + ';">' + escHtml(saveTags) + '</b> · ' + (isJa ? 'デベロッパー承認条件に基づきます' : 'Subject to developer confirmation')
+          + (promoUntil ? ' · ' + (isJa ? 'クリスマス価格は' + escHtml(promoUntil) + 'まで' : 'Christmas price valid until ' + escHtml(promoUntil)) : '')
+          + '</div>'
+        : '';
+      return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>@page{size:A4 portrait;margin:10mm 12mm 10mm;}'
+        + 'body{margin:0;font-family:' + font + ';color:' + navy + ';}table{border-collapse:collapse;width:100%;}</style></head><body>'
+        + '<table style="border-bottom:2px solid ' + gold + ';margin-bottom:15px;"><tr>'
+        + '<td style="padding:0 0 10px 0;vertical-align:middle;"><div style="font-family:' + serif + ';font-size:15.5px;font-weight:700;">' + agencyName + '</div>'
+        + '<div style="font-size:9.5px;color:' + tx2 + ';margin-top:2px;">' + agencyTagline + '</div></td>'
+        + '<td style="padding:0 0 10px 0;text-align:right;vertical-align:top;"><div style="font-size:8px;letter-spacing:1.4px;color:' + tx3 + ';font-weight:700;">' + issueLabel + '</div>'
+        + '<div style="font-size:11px;font-weight:600;margin-top:2px;">' + today + '</div></td></tr></table>'
+        + '<table style="margin-bottom:18px;"><tr><td style="background:' + navy + ';color:#ffffff;text-align:center;padding:34px 10px;font-size:24px;font-weight:600;font-style:italic;">' + docTitle + '</td></tr></table>'
+        + '<div style="font-family:' + serif + ';font-size:22px;font-weight:700;letter-spacing:1.8px;">' + projName + '</div>'
+        + '<div style="font-size:10px;letter-spacing:2.2px;color:' + tx3 + ';margin-bottom:12px;">' + projLoc + '</div>'
+        + '<table style="background:' + cream + ';border:1px solid ' + line + ';border-left:3px solid ' + gold + ';margin-bottom:12px;"><tr>'
+        + '<td style="padding:11px 16px;vertical-align:middle;"><div style="font-size:25px;font-weight:800;">' + unitCode + '</div>'
+        + '<div style="margin:4px 0 3px;"><span style="background:' + navy + ';color:' + cream + ';font-size:10.5px;font-weight:700;padding:3px 10px;">' + escHtml(bedLabel) + ' · ' + typeLabel + '</span></div>'
+        + (metaBits ? '<div style="font-size:9.5px;color:' + tx2 + ';margin-top:3px;">' + metaBits + '</div>' : '') + '</td>'
+        + '<td style="padding:11px 16px;text-align:right;vertical-align:middle;"><div style="font-size:8px;letter-spacing:1.4px;color:' + tx3 + ';margin-bottom:2px;">' + prepForLabel + '</div>'
+        + '<div style="font-weight:700;font-size:15.5px;">' + clientName + '</div></td></tr></table>'
+        + '<table style="margin:12px 0 14px;"><tr>'
+        + '<td style="width:33%;background:' + cream + ';border:1px solid ' + line + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:' + tx3 + ';font-weight:600;margin-bottom:5px;">' + listLbl + '</div>'
+        + '<div style="font-size:16.5px;font-weight:700;color:' + tx2 + ';text-decoration:line-through;">' + fUSD(listPrice) + '</div></td>'
+        + '<td style="width:4px;"></td>'
+        + '<td style="width:33%;background:' + cream + ';border:1px solid ' + line + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:' + tx3 + ';font-weight:600;margin-bottom:5px;">' + saveLbl + '</div>'
+        + '<div style="font-size:16.5px;font-weight:700;color:' + grn + ';">' + fUSD(discountAmt) + '</div></td>'
+        + '<td style="width:4px;"></td>'
+        + '<td style="width:33%;background:' + navy + ';border:1px solid ' + navy + ';padding:12px 10px;text-align:center;"><div style="font-size:8.5px;letter-spacing:1.2px;color:#DCD8D0;font-weight:600;margin-bottom:5px;">' + finalLbl + '</div>'
+        + '<div style="font-size:18px;font-weight:800;color:' + cream + ';">' + fUSD(netPrice) + '</div></td></tr></table>'
+        + '<div style="font-size:9.5px;letter-spacing:1.8px;color:' + gold + ';font-weight:700;margin:12px 0 8px;border-bottom:1px solid ' + line + ';padding-bottom:4px;">' + schHeading + '</div>'
+        + '<table style="border:1px solid ' + line + ';margin-bottom:10px;"><tr>'
+        + '<th style="' + th + 'width:36px;text-align:center;">#</th><th style="' + th + 'text-align:left;">' + colStage + '</th>'
+        + '<th style="' + th + 'width:68px;text-align:center;">%</th><th style="' + th + 'width:132px;text-align:right;">' + colAmt + '</th></tr>'
+        + row(1, row1Title, row1Sub, '—', fUSD(bookingDeposit), false)
+        + row(2, row2Title, row2Sub, formatPct(downPaymentPct), fUSD(downPaymentTotal), false)
+        + row(3, row3Title, row3Sub, formatPct(monthlyPct), fUSD(totalInstallments), true)
+        + row(4, row4Title, row4Sub, formatPct(handoverPct), fUSD(handoverBalance), false)
+        + '<tr style="background:' + cream + ';border-top:1.5px solid ' + gold + ';"><td style="' + cell + '"></td>'
+        + '<td style="' + cell + '"><div style="font-size:11.5px;font-weight:700;">' + totTitle + '</div><div style="font-size:9px;color:' + tx3 + ';margin-top:1px;">' + totSub + '</div></td>'
+        + '<td style="' + cell + 'text-align:center;font-weight:700;">100%</td>'
+        + '<td style="' + cell + 'text-align:right;font-size:13px;font-weight:800;">' + fUSD(netPrice) + '</td></tr></table>'
+        + promoT
+        + '<div style="text-align:center;margin-top:16px;"><div style="color:' + gold + ';font-size:9px;margin-bottom:5px;">———  ◆  ———</div>'
+        + '<div style="font-family:' + serif + ';font-size:15px;font-weight:700;letter-spacing:3px;">' + footerName + '</div>'
+        + '<div style="font-size:9px;color:' + tx2 + ';margin-top:2px;">' + footerSubline + '</div></div>'
+        + '</body></html>';
+    }
 
     return `<!DOCTYPE html>
 <html>

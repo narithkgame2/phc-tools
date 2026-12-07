@@ -377,7 +377,8 @@ async function t(name, fn) {
 
   await t('project hero photo, price sheets, layout photo, and VIP PDF + Image quotations work end to end', async () => {
     const { createProjectEngine } = require('../engines/projects.js');
-    const mockProjects = Object.assign(createProjectEngine(), {
+    // the clock is fixed to 7 Dec 2026 so the Christmas pictures and prices stay in this test after 31 Dec
+    const mockProjects = Object.assign(createProjectEngine({ now: () => Date.parse('2026-12-07T12:00:00+07:00') }), {
       generateQuotationPdf: async () => ({ path: '/tmp/VIP_Quotation_TS8_45AO.pdf', fileName: 'VIP_Quotation_TS8_45AO.pdf', project: { name: 'Time Square 8' }, calc: { netPrice: 101990, discountAmount: 14665 } }),
       generateQuotationImage: async () => ({ path: '/tmp/VIP_Quotation_TS8_45AO.png', fileName: 'VIP_Quotation_TS8_45AO.png', project: { name: 'Time Square 8' }, calc: { netPrice: 101990, discountAmount: 14665 } }),
     });
@@ -447,14 +448,18 @@ async function t(name, fn) {
     assert.ok(/お見積書 \/ Buyer Quotation/.test(jpHtml) && /最終販売価格 \(Final Price\)/i.test(jpHtml) && /@615ueovq/.test(jpHtml));
     assert.ok(!/future income|将来の収益を保証/.test(jpHtml), 'quotation HTML must not carry ROI yield disclaimer');
 
-    // 6. Christmas Special rules: TS8 eligible bulk, TS11 S-Type excluded, TS9 Type X (20F+) gets $4,000 rebate (+$1,000 extra)
-    assert.strictEqual(mockProjects.getChristmasPromoInfo('ts8', { unitCode: '45AO', floor: 45 }).eligibleBulk, true);
-    assert.strictEqual(mockProjects.getChristmasPromoInfo('ts11', { unitCode: '17S1', floor: 17 }).eligibleBulk, false);
-    const ts9x = mockProjects.getChristmasPromoInfo('ts9', { unitCode: '20X2', floor: 20 });
-    assert.strictEqual(ts9x.eligibleBulk, false);
+    // 6. Christmas Special rules (flyer, Nick 7 Dec 2026; the clock is fixed to 7 Dec here, the date switch is in promotions.test.js):
+    //    TS7 to TS11 Buy 3 / Buy 5, TS11 S Type excluded, TS9 Type X 20F+ extra $1,000 on top of the $3,000 New Layout bonus
+    const { createProjectEngine: cpe7 } = require('../engines/projects.js');
+    const dec7 = cpe7({ now: () => Date.parse('2026-12-07T12:00:00+07:00') });
+    assert.strictEqual(dec7.getChristmasPromoInfo('ts8', { unitCode: '45AO', floor: 45 }).eligibleBulk, true);
+    assert.strictEqual(dec7.getChristmasPromoInfo('ts11', { unitCode: '17S1', floor: 17 }).eligibleBulk, false);
+    const ts9x = dec7.getChristmasPromoInfo('ts9', { unitCode: '20X2', floor: 20 });
+    assert.strictEqual(ts9x.eligibleBulk, true, 'the flyer has no Buy 5 exclusion for TS9 Type X');
     assert.strictEqual(ts9x.typeXExtra, 1000);
-    const ts9Unit = mockProjects.findUnit('ts9', '20X2');
-    assert.strictEqual(ts9Unit.unit.rebate, 4000);
+    const ts9Unit = dec7.findUnit('ts9', '20X2');
+    assert.strictEqual(ts9Unit.unit.rebate, 3000);
+    assert.strictEqual(ts9Unit.unit.christmasExtra, 1000);
 
     // 7. Time Square 8 Final Special Unit Offers: 37D ($84k), 37Q ($100k), 46M ($103k vs $129,476 list), 43G ($130k vs $162,981 list)
     const u37d = mockProjects.findUnit('ts8', '37D');
