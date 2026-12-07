@@ -133,8 +133,9 @@ const fmtUsd = (n) => '$' + Math.round(n).toLocaleString('en-US');
 // Same maths as the VIP desk, and every schedule adds up to the price exactly.
 const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
 const isTimeSquare = (slug) => /^ts(7|8|9|10|11)$/.test(slug);
-const defaultSpa = (slug) => (slug === 'ts10' ? 20 : 10);
-const spaOptions = (slug) => (isTimeSquare(slug) ? (slug === 'ts10' ? [20, 10] : [10, 20]) : [10]);
+// Every schedule starts on 10% SPA (Nick, 7 Dec 2026); Time Square clients can switch to 20%.
+const defaultSpa = () => 10;
+const spaOptions = (slug) => (isTimeSquare(slug) ? [10, 20] : [10]);
 function paymentPlan(slug, net, spaPct, booking) {
   const months = PLAN_MONTHS[slug] || 35;
   const price = Math.max(0, Math.round(Number(net) || 0));
@@ -285,7 +286,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2027', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
     ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k · Christmas: Buy 3 +3%, Buy 5 +5%', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
     ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2027', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $4,000 rebate · Christmas: Type X (20F+) extra $1,000 off, Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
-    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $500 or $1,000\nSPA: 20% or 10% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 35% (or 45% with 10% SPA) in the final month' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2027', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
     ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2027', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688 · Christmas: Buy 3 +3%, Buy 5 +5% (excl. S Type)', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
     mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
     mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
@@ -491,13 +492,15 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
   // The text payment schedule: every SPA option of the project, the same numbers as the VIP desk.
   // Sent for the qt: button (the REAKH style text quotation), and instead of the PDF if the PDF cannot be made.
-  function buildUnitQuotationCard(unit, lang) {
+  function buildUnitQuotationCard(unit, lang, spaPick) {
     const isJP = lang === 'jp';
+    const spa = spaOptions(unit.slug).includes(Number(spaPick)) ? Number(spaPick) : defaultSpa(unit.slug);
+    const otherSpa = spaOptions(unit.slug).find((x) => x !== spa);
     const net = Math.round(Number(unit.netPrice || unit.listPrice || 0));
     const projTitle = (PROJECTS[unit.slug] && PROJECTS[unit.slug].title.split(' · ')[0]) || unit.tabName;
     const areaStr = [unit.gross > 0 ? unit.gross + ' sqm ' + (isJP ? '総面積' : 'gross') : '', unit.net > 0 ? unit.net + ' sqm ' + (isJP ? '専有面積' : 'net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
     const ts = isTimeSquare(unit.slug);
-    const blocks = spaOptions(unit.slug).map((spa) => {
+    const blocks = [spa].map(() => {
       const p = paymentPlan(unit.slug, net, spa);
       return isJP
         ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n'
@@ -519,8 +522,9 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       + '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\n\n'
       + blocks + '\n<i>' + foot + '</i>';
     const kb = [
+      ...(otherSpa ? [[{ text: isJP ? 'SPA ' + otherSpa + '%プランを見る' : 'View ' + otherSpa + '% SPA plan', callback_data: 'qt:' + unit.slug + ':' + unit.unitCode + ':' + otherSpa }]] : []),
       [{ text: (MSG.nickBtn[lang] || MSG.nickBtn.en) + ' ↗', url: contactUrl(lang) }],
-      [{ text: isJP ? '物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
+      [{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'pj:pick:' + unit.slug + ':' + unit.unitCode }],
       [{ text: MSG.menuBtn[lang] || MSG.menuBtn.en, callback_data: 'm:menu' }],
     ];
     return { text, reply_markup: { inline_keyboard: kb } };
@@ -1299,12 +1303,17 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       }
     }
     if (data.startsWith('qt:')) {
-      const [, slug, unitCode] = data.split(':');
+      const [, slug, unitCode, spaPick] = data.split(':');
       if (!u.lang) u.lang = 'jp';
       const { unit: picked } = await resolveUnit(slug, unitCode);
       if (picked) {
         hubTrack(u, from, 'Quotation: ' + slug + ' ' + unitCode);
-        const card = buildUnitQuotationCard(picked, u.lang);
+        const card = buildUnitQuotationCard(picked, u.lang, spaPick);
+        // switching between 10% and 20% SPA changes the schedule in place
+        if (spaPick) {
+          const r = await api('editMessageText', Object.assign({ chat_id: chatId, message_id: msg.message_id, parse_mode: 'HTML', disable_web_page_preview: true }, card));
+          if (r && r.ok) return r;
+        }
         return api('sendMessage', Object.assign({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true }, card));
       }
       return;

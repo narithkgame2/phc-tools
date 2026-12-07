@@ -316,10 +316,10 @@ function runTestSuite(engine) {
     });
 
     // Test 19: Settled plans (7 Dec 2026) and wording
-    runTest("Settled plans: TS7/8/11 10%+35mo+55%, TS9 10%+45mo+45%, TS10 20%+45mo+35%, labelled Remaining Balance", () => {
+    runTest("Settled plans: TS7/8/11 10%+35mo+55%, TS9 10%+45mo+45%, TS10 10%+45mo+45% (all open on 10% SPA), labelled Remaining Balance", () => {
       const expected = {
         "time-square-7": [10, 35, 55], "time-square-8": [10, 35, 55], "time-square-11": [10, 35, 55],
-        "time-square-9": [10, 45, 45], "time-square-10": [20, 45, 35],
+        "time-square-9": [10, 45, 45], "time-square-10": [10, 45, 45],
       };
       for (const [pid, [down, months, last]] of Object.entries(expected)) {
         const project = engine.loadProject(pid);

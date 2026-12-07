@@ -12488,7 +12488,7 @@
         });
       }
       function switchProj(id) {
-        // a new project opens on its own usual plan (TS10 20% SPA, the other Time Square projects 10%)
+        // a new project opens on the 10% SPA plan (Nick, 7 Dec 2026), whatever was picked before
         if (id !== activeProjId && (activePlan === "ts_10" || activePlan === "ts_20")) activePlan = tsDefaultPlan(id);
         activeProjId = id;
         try { localStorage.setItem("phc_recent_project", id); } catch(e) {}
@@ -12639,7 +12639,7 @@
       // All Time Square projects share one plan (Nick, 7 Dec 2026): booking $500 or $1,000, SPA 10% or 20%,
       // 1% a month for 35 or 45 months, and the remaining balance in the final month. TS10 opens on 20% SPA.
       const TS_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35 };
-      const tsDefaultPlan = (id) => (id === "ts10" ? "ts_20" : "ts_10");
+      const tsDefaultPlan = () => "ts_10"; // every Time Square schedule opens on 10% SPA (Nick, 7 Dec 2026); 20% is one tap away
       function setTsBookingAmt(amt) {
         tsBookingAmt = Number(amt) || 1000;
         if ($("cBooking")) $("cBooking").value = tsBookingAmt;
@@ -15441,8 +15441,10 @@
           alert("Please select project, unit type, and floor for both properties.");
           return;
         }
-        const rA = computeCalc(tA, fA, dA, "std", { price: "", pct: "", flatAmt: "" }, pA),
-          rB = computeCalc(tB, fB, dB, "std", { price: "", pct: "", flatAmt: "" }, pB);
+        // Time Square units compare on the 10% SPA plan, like every schedule (Nick, 7 Dec 2026)
+        const cmpPlan = (pid) => (TS_MONTHS[pid] ? "ts_10" : "std");
+        const rA = computeCalc(tA, fA, dA, cmpPlan(pA), { price: "", pct: "", flatAmt: "" }, pA),
+          rB = computeCalc(tB, fB, dB, cmpPlan(pB), { price: "", pct: "", flatAmt: "" }, pB);
         if (!rA || !rB) {
           alert("Price data not available for the selected combination.");
           return;

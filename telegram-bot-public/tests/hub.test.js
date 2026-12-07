@@ -292,13 +292,20 @@ async function t(name, fn) {
 
     sent.length = 0;
     await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
-    // Settled plan (Nick, 7 Dec 2026): TS9 offers 10% or 20% SPA, 45 months at 1%, remaining balance in the final month
+    // Settled plan (Nick, 7 Dec 2026): every schedule opens on 10% SPA, one button switches to 20%; 45 months at 1% for TS9
     const q = sent.find((s) => /PAYMENT SCHEDULE/.test(s.body.text || ''));
     assert.ok(q && /Total \$72,000/.test(q.body.text), 'schedule shows the total');
     const qt = q.body.text.replace(/<[^>]+>/g, '');
-    assert.ok(/10% SPA plan[\s\S]*Booking: \$1,000[\s\S]*SPA \(10% less booking\): \$6,200[\s\S]*45 × \$720 \/ mo \(\$32,400\)[\s\S]*Remaining Balance \(45%, final month\): \$32,400/.test(qt), '10% plan adds up');
-    assert.ok(/20% SPA plan[\s\S]*SPA \(20% less booking\): \$13,400[\s\S]*Remaining Balance \(35%, final month\): \$25,200/.test(qt), '20% plan adds up');
+    assert.ok(/Booking: \$1,000[\s\S]*SPA \(10% less booking\): \$6,200[\s\S]*45 × \$720 \/ mo \(\$32,400\)[\s\S]*Remaining Balance \(45%, final month\): \$32,400/.test(qt), '10% plan adds up');
+    assert.ok(!/20% less booking/.test(qt), 'opens on the 10% plan only');
     assert.ok(/\$500 or \$1,000/.test(qt) && !/Handover/i.test(qt), 'booking choice shown, no Handover wording');
+    assert.ok(/qt:ts9:5X1:20/.test(JSON.stringify(q.body.reply_markup)), 'button switches to the 20% plan');
+    sent.length = 0;
+    await bot.handleUpdate({ update_id: 54, callback_query: { id: 'c2', from: en, data: 'qt:ts9:5X1:20', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
+    const q2 = sent.find((s) => s.method === 'editMessageText' && /PAYMENT SCHEDULE/.test(s.body.text || ''));
+    const qt2 = q2 && q2.body.text.replace(/<[^>]+>/g, '');
+    assert.ok(qt2 && /SPA \(20% less booking\): \$13,400[\s\S]*Remaining Balance \(35%, final month\): \$25,200[\s\S]*Total \$72,000/.test(qt2), '20% plan edits in place and adds up');
+    assert.ok(/qt:ts9:5X1:10/.test(JSON.stringify(q2.body.reply_markup)), 'button switches back to 10%');
   });
 
   await t('/projects, unit lookup (5X1), 1-tap admin Sold status toast, and /sheetstatus work cleanly', async () => {

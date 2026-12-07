@@ -65,7 +65,7 @@ const DEFAULT_SCHEDULES = {
   ts7: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
   ts8: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
   ts9: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 45 },
-  ts10: { bookingDeposit: 1000, downPaymentPercent: 20, monthlyPercent: 1, durationMonths: 45 },
+  ts10: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 45 },
   ts11: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 35 },
   mvt2: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },
   mvt6: { bookingDeposit: 1000, downPaymentPercent: 10, monthlyPercent: 1, durationMonths: 24 },

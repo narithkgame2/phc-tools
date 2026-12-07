@@ -506,6 +506,19 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  // 10% / 20% SPA switch on the payment schedule: edits the same message
+  if (dataStr.startsWith('qspa_')) {
+    const qp = dataStr.replace('qspa_', '').split('_');
+    const qSlug = (qp[1] || '').toLowerCase();
+    const qUnit = qp.slice(2).join('_').toUpperCase();
+    const qu = findSheetUnitInTab(qSlug, qUnit);
+    if (qu) {
+      const qCard = buildCloudUnitQuotationCard(qu, userLang, qp[0]);
+      editTelegram(chatId, messageId, token, qCard.text, qCard.reply_markup);
+    }
+    return;
+  }
+
   if (dataStr.startsWith('quote_')) {
     const parts = dataStr.replace('quote_', '').split('_');
     const slug = (parts[0] || '').toLowerCase();
@@ -1426,7 +1439,7 @@ function getProjectOverviewCard(slug, lang) {
       handover: 'Q4 2027',
       price: 'From $67,738 Net ($1,042 / sqm)',
       campaign: '14% developer discount · Christmas: Buy 3 extra 3% off, Buy 5 extra 5% off',
-      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 20% or 10% (less booking), within 14 days\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 35% (or 45% with 10% SPA) in the final month'
+      plan: '▫️ Booking: $500 or $1,000\n▫️ SPA: 10% or 20% (less booking), within 14 days\n▫️ Installments: 45 Months @ 1%/mo (0% interest)\n▫️ Remaining Balance: 45% (or 35% with 20% SPA) in the final month'
     },
     ts11: {
       title: 'TIME SQUARE 11 · BKK3',
@@ -1542,8 +1555,8 @@ function getProjectUnitsBrowserCard(slug, lang) {
   rows.push([{ text: isJP ? '📋 VIP Deskで全' + st.available + '戸を見る ↗' : '📋 View all ' + st.available + ' units in VIP Desk ↗', url: vipUrl }]);
   rows.push([{ text: isJP ? '⬅ プロジェクト詳細へ' : '⬅ Back to Project', callback_data: 'proj_view_' + slug }]);
   const text = isJP
-    ? '🏢 <b>' + slug.toUpperCase() + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると詳細・<b>お見積り作成</b>ができます。直接番号（例：<code>' + escapeHtml(units[0].unitCode) + '</code>）を送っても検索できます。'
-    : '🏢 <b>' + slug.toUpperCase() + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view specs &amp; <b>Generate Quotation</b>, or type any unit code (e.g. <code>' + escapeHtml(units[0].unitCode) + '</code>).';
+    ? '🏢 <b>' + slug.toUpperCase() + ' · 販売中ピックアップ（価格順）</b>\n\n部屋をタップすると詳細・<b>お支払いスケジュール</b>をご覧いただけます。直接番号（例：<code>' + escapeHtml(units[0].unitCode) + '</code>）を送っても検索できます。'
+    : '🏢 <b>' + slug.toUpperCase() + ' · Available Units (Lowest Net Price)</b>\n\nTap any unit to view specs and the <b>Payment Schedule</b>, or type any unit code (e.g. <code>' + escapeHtml(units[0].unitCode) + '</code>).';
   return { text: text, reply_markup: { inline_keyboard: rows } };
 }
 
@@ -1559,46 +1572,41 @@ function cloudPaymentPlan(slug, net, spaPct) {
   return { months: months, booking: bk, spaDue: Math.max(0, spaTotal - bk), monthly: Math.round(instTotal / months), instTotal: instTotal, remPct: 100 - spaPct - months, remaining: Math.max(0, price - spaTotal - instTotal) };
 }
 
-function buildCloudUnitQuotationCard(u, lang) {
+// Opens on 10% SPA; Time Square units get one button that switches to 20% (and back) in the same message.
+function buildCloudUnitQuotationCard(u, lang, spaPick) {
   const isJP = lang === 'JP';
   const net = Math.round(Number(u.netPrice || u.listPrice || 0));
-  const isTs = /^ts(7|8|9|10|11)$/.test(u.slug);
-  const spas = isTs ? (u.slug === 'ts10' ? [20, 10] : [10, 20]) : [10];
-  const areaStr = [u.gross > 0 ? (u.gross + ' sqm gross') : '', u.net > 0 ? (u.net + ' sqm net') : ''].filter(Boolean).join(' · ') || 'See floor plan';
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + u.slug + '&unit=' + encodeURIComponent(u.unitCode);
-  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const blocks = spas.map(function (spa) {
-    const p = cloudPaymentPlan(u.slug, net, spa);
-    return isJP
-      ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n' +
-        '① 予約金: ' + fmtUsd(p.booking) + '\n' +
-        '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\n' +
-        '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\n' +
-        '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
-      : '<blockquote><b>' + spa + '% SPA plan</b>\n' +
-        '① Booking: ' + fmtUsd(p.booking) + '\n' +
-        '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\n' +
-        '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\n' +
-        '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
-  }).join('\n');
+  const isTs = cloudIsTimeSquare(u.slug);
+  const spa = isTs && Number(spaPick) === 20 ? 20 : 10;
+  const otherSpa = isTs ? (spa === 10 ? 20 : 10) : 0;
+  const areaStr = [u.gross > 0 ? (u.gross + ' sqm ' + (isJP ? '総面積' : 'gross')) : '', u.net > 0 ? (u.net + ' sqm ' + (isJP ? '専有面積' : 'net')) : ''].filter(Boolean).join(' · ') || 'See floor plan';
+  const projName = CLOUD_PROJ_NAMES[u.slug] || u.tabName;
+  const p = cloudPaymentPlan(u.slug, net, spa);
+  const block = isJP
+    ? '<blockquote><b>SPA ' + spa + '%プラン</b>\n' +
+      '① 予約金: ' + fmtUsd(p.booking) + '\n' +
+      '② SPA（' + spa + '%・予約金差引）: ' + fmtUsd(p.spaDue) + '\n' +
+      '③ 分割払い: ' + p.months + 'か月 × 月々' + fmtUsd(p.monthly) + '（計 ' + fmtUsd(p.instTotal) + '）\n' +
+      '④ 残金（' + p.remPct + '%・最終月）: ' + fmtUsd(p.remaining) + '</blockquote>'
+    : '<blockquote><b>' + spa + '% SPA plan</b>\n' +
+      '① Booking: ' + fmtUsd(p.booking) + '\n' +
+      '② SPA (' + spa + '% less booking): ' + fmtUsd(p.spaDue) + '\n' +
+      '③ Installments: ' + p.months + ' × ' + fmtUsd(p.monthly) + ' / mo (' + fmtUsd(p.instTotal) + ')\n' +
+      '④ Remaining Balance (' + p.remPct + '%, final month): ' + fmtUsd(p.remaining) + '</blockquote>';
   const foot = isJP
     ? (isTs ? '予約金は$500または$1,000。SPAのお支払いが同額増減し、合計は変わりません。\n' : '') + '無金利の分割プラン・銀行審査不要。合計 ' + fmtUsd(net) + '。'
     : (isTs ? 'Booking can be $500 or $1,000: the SPA payment moves by the same amount and the total stays the same.\n' : '') + '0% developer financing, no bank approval. Total ' + fmtUsd(net) + '.';
-  const text = (isJP ? '📄 <b>お支払いスケジュール</b>\n' : '📄 <b>PAYMENT SCHEDULE</b>\n') +
-    '<b>' + escapeHtml(u.tabName) + ' · ' + (isJP ? '' : 'Unit ') + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\n' +
+  const text = (isJP ? '<b>お支払いスケジュール</b>\n' : '<b>PAYMENT SCHEDULE</b>\n') +
+    '<b>' + escapeHtml(projName) + ' · ' + (isJP ? '' : 'Unit ') + escapeHtml(u.unitCode) + '</b> (' + escapeHtml(areaStr) + ')\n' +
     '▫️ <b>' + (isJP ? '最終価格' : 'Net Price') + ':</b> ' + fmtUsd(net) + '\n\n' +
-    blocks + '\n<i>' + foot + '</i>';
-  return {
-    text: text,
-    reply_markup: {
-      inline_keyboard: [
-        [{ text: isJP ? 'VIP Deskで印刷・詳細 ↗' : 'Print / Customize in VIP Desk ↗', url: vipUrl }],
-        [{ text: isJP ? 'LINEでNickへ相談 ↗' : 'Message Nick on Telegram ↗', url: contactUrl }],
-        [{ text: isJP ? '⬅ 部屋詳細へ戻る' : '⬅ Back to Unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }],
-        [{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]
-      ]
-    }
-  };
+    block + '\n<i>' + foot + '</i>';
+  const c = cloudContact(isJP);
+  const keyboard = [];
+  if (otherSpa) keyboard.push([{ text: isJP ? 'SPA ' + otherSpa + '%プランを見る' : 'View ' + otherSpa + '% SPA plan', callback_data: 'qspa_' + otherSpa + '_' + u.slug + '_' + u.unitCode }]);
+  keyboard.push([{ text: c.text, url: c.url }]);
+  keyboard.push([{ text: isJP ? '« 物件詳細に戻る' : '« Back to unit', callback_data: 'unit_pick_' + u.slug + '_' + u.unitCode }]);
+  keyboard.push([{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
+  return { text: text, reply_markup: { inline_keyboard: keyboard } };
 }
 
 // ── 8. /TOUR 3-STEP HELPERS ───────────────────────────────────
@@ -2204,6 +2212,8 @@ function summarizeVisitorAction(dataStr) {
   if (s === 'faq_menu' || s.indexOf('faq_') === 0) return 'FAQ: ' + s;
   if (s.indexOf('set_lang_') === 0) return 'Language: ' + s.replace('set_lang_', '');
   if (s.indexOf('adm_set_') === 0) return 'Admin status';
+  if (s.indexOf('quote_') === 0) return 'Payment schedule: ' + s.replace('quote_', '');
+  if (s.indexOf('qspa_') === 0) return 'Schedule SPA switch: ' + s.replace('qspa_', '');
   return s.slice(0, 50);
 }
 
@@ -2756,73 +2766,89 @@ function setSheetUnitStatusBySlug(slug, unitCode, nextStatus) {
   return null;
 }
 
+// The unit card and payment schedule copy @Nick_Cambodia_Bot's clean layout (Nick, 7 Dec 2026):
+// one overview list, one payment plan quote on 10% SPA, and the same four buttons.
+const CLOUD_PROJ_NAMES = { ts7: 'Time Square 7', ts8: 'Time Square 8', ts9: 'Time Square 9', ts10: 'Time Square 10', ts11: 'Time Square 11', mvt2: 'Mekong View 2', mvt6: 'Mekong View 6' };
+const CLOUD_HANDOVER = { ts7: 'Q4 2027', ts8: 'Q4 2028', ts9: 'Q4 2027', ts10: 'Q4 2027', ts11: 'Q4 2027', mvt2: 'Completed (Ready to Move In)', mvt6: 'Completed (Ready to Move In)' };
+function cloudIsTimeSquare(slug) { return /^ts(7|8|9|10|11)$/.test(String(slug || '')); }
+function cloudContact(isJP) {
+  return { url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH', text: isJP ? 'LINEでNickへ ↗' : 'Message Nick ↗' };
+}
+
 function buildSheetUnitCard(u, lang, isAdmin) {
   const isJP = lang === 'JP';
-  const projNames = {
-    ts7: 'Time Square 7',
-    ts8: 'Time Square 8',
-    ts9: 'Time Square 9',
-    ts10: 'Time Square 10',
-    ts11: 'Time Square 11',
-    mvt2: 'Mekong View 2',
-    mvt6: 'Mekong View 6'
-  };
-  const projName = projNames[u.slug] || u.tabName;
+  const projName = (CLOUD_PROJ_NAMES[u.slug] || u.tabName || '').toUpperCase();
   const stLower = String(u.status || 'Available').toLowerCase();
-  const statusBadge = stLower.indexOf('sold') !== -1
-    ? (isJP ? '❌ 成約済み (Sold)' : '❌ Sold')
-    : (stLower.indexOf('reserv') !== -1 ? (isJP ? '🟡 商談中 (Reserved)' : '🟡 Reserved') : (isJP ? '✅ 販売中 (Available)' : '✅ Available'));
-
+  const soldBadge = stLower.indexOf('sold') !== -1 ? (isJP ? ' (成約済み)' : ' (SOLD)') : (stLower.indexOf('reserv') !== -1 ? (isJP ? ' (商談中)' : ' (RESERVED)') : '');
+  const beds = u.beds || 1;
+  const layoutVal = isJP ? beds + 'LDK' : beds + ' Bed';
+  const typeCol = String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+  const rawFl = String(u.floor || 'TBD').trim();
+  const floorVal = /^\d+$/.test(rawFl) ? rawFl + 'F' : rawFl;
   const areaParts = [];
-  if (u.gross > 0) areaParts.push(u.gross + ' sqm ' + (isJP ? '総面積' : 'gross'));
-  if (u.net > 0) areaParts.push(u.net + ' sqm ' + (isJP ? '専有面積' : 'net'));
-  const areaLine = areaParts.join(' · ') || 'See floor plan';
-  const bedPart = u.beds ? (' · ' + u.beds + (isJP ? 'LDK' : ' Bed')) : '';
-
-  const rawDiscVal = u.discount > 0 ? (u.discount <= 1 ? u.discount * 100 : u.discount) : (u.listPrice > u.netPrice && u.listPrice > 0 ? ((u.listPrice - u.netPrice) / u.listPrice) * 100 : 0);
+  if (u.gross > 0) areaParts.push(u.gross + ' sqm (' + (isJP ? '総面積' : 'Gross') + ')');
+  if (u.net > 0) areaParts.push(u.net + ' sqm (' + (isJP ? '専有面積' : 'Net') + ')');
+  const sizeVal = areaParts.join(' · ') || 'See floor plan';
+  const net = Math.round(Number(u.netPrice || u.listPrice || 0));
+  const rawDiscVal = u.discount > 0 ? (u.discount <= 1 ? u.discount * 100 : u.discount) : (u.listPrice > net && u.listPrice > 0 ? ((u.listPrice - net) / u.listPrice) * 100 : 0);
   const discPct = Number(Number(rawDiscVal || 0).toFixed(2));
-  let savingsStr = '';
-  if (discPct > 0 || u.rebate > 0) {
-    const parts = [];
-    if (discPct > 0) parts.push(discPct + '% discount');
-    if (u.rebate > 0) parts.push(fmtUsd(u.rebate) + ' rebate');
-    savingsStr = '\n▫️ <b>' + (isJP ? '特典' : 'Incentive') + ':</b> ' + parts.join(' + ');
-  }
-
-  const ppsqmStr = u.ppsqm > 0 ? (' (' + fmtUsd(u.ppsqm) + ' / sqm)') : '';
-  const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + u.slug + '&unit=' + encodeURIComponent(u.unitCode);
-  const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
-  const contactText = isJP ? 'LINEでNickへ相談 ↗' : 'Message Nick on Telegram ↗';
-
-  const noteLine = u.notes
-    ? escapeHtml(u.notes)
-    : (isJP ? '最新のお支払いプランはVIP DeskまたはNickへご確認ください。' : 'View the full payment schedule on VIP Desk or message Nick below.');
-  const uCol = String(u.unitCode || '').replace(/[0-9]/g, '').toUpperCase();
+  const savedAmt = Math.max(0, (Number(u.listPrice) || 0) - net);
+  const discParts = [discPct > 0 ? discPct + '% Off' : '', u.rebate > 0 ? fmtUsd(u.rebate) + ' Rebate' : ''].filter(Boolean).join(' + ');
+  const discRow = (savedAmt > 0 || discParts)
+    ? '\n▫️ <b>' + (isJP ? '割引・特典' : 'Discount') + ':</b> ' + (savedAmt > 0 ? fmtUsd(savedAmt) + (isJP ? ' 割引' : ' Saved') : '') + (discParts ? (savedAmt > 0 ? ' (' + discParts + ')' : discParts) : '')
+    : '';
+  const ppsqmVal = u.ppsqm > 0 ? u.ppsqm : (u.gross > 0 && net > 0 ? Math.round(net / u.gross) : 0);
+  const ppsqm = ppsqmVal > 0 ? ' (' + fmtUsd(ppsqmVal) + ' / sqm)' : '';
   const uFl = parseInt(u.floor, 10) || 0;
-  let xmasLine = '';
-  if (['ts7', 'ts8', 'ts9', 'ts10', 'ts11'].indexOf(u.slug) !== -1) {
-    if (u.slug === 'ts9' && /^X/.test(uCol) && uFl >= 20) {
-      xmasLine = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
-    } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(uCol))) {
-      xmasLine = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
+  let xmasRow = '';
+  if (cloudIsTimeSquare(u.slug)) {
+    if (u.slug === 'ts9' && /^X/.test(typeCol) && uFl >= 20) {
+      xmasRow = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '20階以上 Type X さらに$1,000割引' : 'Extra $1,000 Off (TS9 Type X 20F+)');
+    } else if (!(u.slug === 'ts11' && /^S[1235]?$/.test(typeCol))) {
+      xmasRow = '\n▫️ <b>' + (isJP ? 'クリスマス特典' : 'Christmas Offer') + ':</b> ' + (isJP ? '3戸購入でさらに3%割引・5戸でさらに5%割引' : 'Buy 3 extra 3% off · Buy 5 extra 5% off');
     }
   }
+  const isTs = cloudIsTimeSquare(u.slug);
+  const pp = cloudPaymentPlan(u.slug, net, 10);
+  const optLine = isTs
+    ? '\n▫️ ' + (isJP ? 'SPA 20%の場合: 残金 ' + (100 - 20 - pp.months) + '%' : 'With 20% SPA: ' + (100 - 20 - pp.months) + '% remaining')
+    : '';
+  const feeBlock = (u.slug === 'mvt2' || u.slug === 'mvt6')
+    ? '\n\n<blockquote><b>' + (isJP ? '管理費・駐車場' : 'Building Fees') + ':</b>\n▫️ Management: $0.70 / sqm\n▫️ Parking: $25 / car / mo</blockquote>'
+    : '';
+  const text = '<b>' + escapeHtml(projName) + ' · UNIT ' + escapeHtml(u.unitCode) + soldBadge + '</b>\n\n' +
+    '<b>' + (isJP ? '住戸概要:' : 'Unit Overview:') + '</b>\n' +
+    '▫️ <b>' + (isJP ? '間取り' : 'Layout') + ':</b> ' + escapeHtml(layoutVal) + '\n' +
+    (typeCol ? '▫️ <b>' + (isJP ? 'タイプ' : 'Type') + ':</b> ' + escapeHtml(typeCol) + '\n' : '') +
+    '▫️ <b>' + (isJP ? '階数' : 'Floor') + ':</b> ' + escapeHtml(floorVal) + '\n' +
+    '▫️ <b>' + (isJP ? '面積' : 'Size') + ':</b> ' + escapeHtml(sizeVal) + '\n' +
+    '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + escapeHtml(CLOUD_HANDOVER[u.slug] || 'Q4 2027') + '\n' +
+    '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n' +
+    '▫️ <b>' + (isJP ? '最終価格' : 'Final Price') + ':</b> ' + fmtUsd(net) + ' Net' + ppsqm + discRow + xmasRow + '\n\n' +
+    '<blockquote><b>' + (isJP ? 'お支払いプラン' : 'Payment Plan') + ':</b>\n' +
+    (isJP
+      ? '▫️ 予約金: ' + fmtUsd(pp.booking) + (isTs ? '（または$500）' : '') + '\n' +
+        '▫️ SPA（10%・予約金差引）: ' + fmtUsd(pp.spaDue) + '\n' +
+        '▫️ 分割払い: 月々' + fmtUsd(pp.monthly) + '（' + pp.months + 'か月）\n' +
+        '▫️ 残金（' + pp.remPct + '%・最終月）: ' + fmtUsd(pp.remaining)
+      : '▫️ Booking: ' + fmtUsd(pp.booking) + (isTs ? ' (or $500)' : '') + '\n' +
+        '▫️ SPA (10% less booking): ' + fmtUsd(pp.spaDue) + '\n' +
+        '▫️ Installments: ' + fmtUsd(pp.monthly) + ' / mo (' + pp.months + ' Months)\n' +
+        '▫️ Remaining Balance (' + pp.remPct + '%, final month): ' + fmtUsd(pp.remaining)) +
+    optLine + '</blockquote>' + feeBlock;
 
-  const text = '<b>' + escapeHtml(projName) + ' · Unit ' + escapeHtml(u.unitCode) + '</b>\n\n' +
-    '▫️ <b>' + (isJP ? '状況' : 'Status') + ':</b> ' + statusBadge + '\n' +
-    '▫️ <b>' + (isJP ? '間取り・階数' : 'Specs') + ':</b> ' + escapeHtml(u.floor || 'TBD') + bedPart + '\n' +
-    '▫️ <b>' + (isJP ? '面積' : 'Area') + ':</b> ' + areaLine + '\n' +
-    '▫️ <b>' + (isJP ? '定価' : 'List Price') + ':</b> ' + fmtUsd(u.listPrice) + savingsStr + '\n' +
-    '▫️ <b>' + (isJP ? '割引後価格' : 'Net Price') + ':</b> ' + fmtUsd(u.netPrice) + ppsqmStr + xmasLine + '\n\n' +
-    '<blockquote>' + noteLine + '</blockquote>';
-
+  const c = cloudContact(isJP);
+  const shortProj = String(u.slug || 'project').toUpperCase();
   const keyboard = [
-    [{ text: isJP ? '💰 支払い見積書を作成' : '💰 Generate Quotation', callback_data: 'quote_' + u.slug + '_' + u.unitCode }],
-    [{ text: isJP ? 'VIP Deskで詳細・印刷を開く ↗' : 'Open in VIP Desk ↗', url: vipUrl }],
-    [{ text: isJP ? 'この部屋の内覧を予約する' : 'Book Tour for ' + u.unitCode, callback_data: 'btn_book_' + u.slug.toUpperCase() + '_' + u.unitCode }],
-    [{ text: contactText, url: contactUrl }]
+    [
+      { text: isJP ? 'お支払いスケジュール' : 'Payment Schedule', callback_data: 'quote_' + u.slug + '_' + u.unitCode },
+      { text: c.text, url: c.url }
+    ],
+    [
+      { text: isJP ? '内覧を予約する' : 'Book Private Tour', callback_data: 'btn_book_' + shortProj + '_' + u.unitCode },
+      { text: isJP ? '« ' + shortProj + 'に戻る' : '« Back to ' + shortProj, callback_data: 'proj_view_' + u.slug }
+    ]
   ];
-
   if (isAdmin) {
     keyboard.push([
       { text: 'Set Available', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Available' },
@@ -2830,8 +2856,6 @@ function buildSheetUnitCard(u, lang, isAdmin) {
       { text: 'Set Sold', callback_data: 'adm_set_' + u.slug + '_' + u.unitCode + '_Sold' }
     ]);
   }
-
-  keyboard.push([{ text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }]);
   return { text: text, reply_markup: { inline_keyboard: keyboard } };
 }
 
