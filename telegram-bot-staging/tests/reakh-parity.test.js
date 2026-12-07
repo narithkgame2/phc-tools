@@ -84,7 +84,8 @@ function fakeSpreadsheet() {
 function loadGas(nowMs) {
   const out = [], logs = [], visits = [];
   const cacheMap = {};
-  const props = { TELEGRAM_BOT_TOKEN: 'TEST_TOKEN', SPREADSHEET_ID: 'TEST_SHEET', HUB_API_KEY: 'TEST_HUB_KEY' };
+  const props = { TELEGRAM_BOT_TOKEN: 'TEST_TOKEN', SPREADSHEET_ID: 'TEST_SHEET', HUB_API_KEY: 'TEST_HUB_KEY', PRINT_KEY: 'TEST_PRINT_KEY' };
+  const prints = [];
   const ss = fakeSpreadsheet();
   const pad = (n) => String(n).padStart(2, '0');
   const sandbox = {
@@ -95,6 +96,13 @@ function loadGas(nowMs) {
     CacheService: { getScriptCache: () => ({ get: (k) => (k in cacheMap ? cacheMap[k] : null), put: (k, v) => { cacheMap[k] = String(v); }, remove: (k) => { delete cacheMap[k]; } }) },
     UrlFetchApp: {
       fetch: (url, opts) => {
+        // The print helper on nickcambodia.com: record what REAKH asked for and answer with a PDF
+        if (String(url).indexOf('/api/print') !== -1) {
+          const req = Object.assign({ key: opts.headers && opts.headers['x-print-key'] }, JSON.parse(opts.payload));
+          prints.push(req);
+          return { getResponseCode: () => 200, getHeaders: () => ({ 'Content-Type': 'application/pdf' }), getContentText: () => '',
+            getBlob: () => ({ print: req, name: '', setContentType() { return this; }, setName(n) { this.name = n; return this; } }) };
+        }
         const method = String(url).split('/').pop();
         const json = opts && opts.contentType === 'application/json';
         const body = json ? JSON.parse(opts.payload) : Object.assign({}, opts.payload);
@@ -118,7 +126,7 @@ function loadGas(nowMs) {
   vm.runInContext('Date.now = function () { return __NOW; };', ctx);
   // The visitor log row: record the words instead of writing a Sheet row
   ctx.trackVisitorToSheet = (chatId, user, lang, label) => { visits.push(label); return true; };
-  return { ctx, out, logs, visits };
+  return { ctx, out, logs, visits, prints };
 }
 
 // ── The public bot, its NICK Hub answered by a second copy of the Apps Script (as live) ──
@@ -201,7 +209,9 @@ function norm(call) {
   return o;
 }
 function sameCalls(label, a, b) {
-  const A = a.map(norm), B = b.map(norm);
+  // REAKH shows "sending a file" while the print helper works; the public bot makes its PDF on the Mac
+  const noAction = (c) => c.method !== 'sendChatAction';
+  const A = a.filter(noAction).map(norm), B = b.filter(noAction).map(norm);
   const sa = JSON.stringify(A), sb = JSON.stringify(B);
   if (sa !== sb) {
     let i = 0;
@@ -261,17 +271,16 @@ else (async () => {
           await compare(r, when + ' ' + lang, 'pj:pick:' + slug + ':' + code);
           if (full || i % 7 === 0) {
             const q = await compare(r, when + ' ' + lang, 'qtpdf:' + slug + ':' + code);
-            // the PDF quotation itself: the same document the public bot would make with Google's converter layout
-            const html = q.gasOut.find((c) => c.method === 'sendDocument').body.document.html;
-            const found = r.pub.projects.findUnit(slug, code, (await (async () => {
-              const ctxRow = r.gas.ctx.findSheetUnitInTab(slug, code);
-              return ctxRow ? JSON.parse(JSON.stringify(ctxRow)) : null;
-            })()));
-            const { renderBuyerQuotationHTML } = require(path.join(ROOT, 'templates', 'buyer-quotation.js'));
-            const want = renderBuyerQuotationHTML(found.project, found.unit, found.calc, { lang: lang === 'jp' ? 'ja' : 'en', clientName: 'Ken Sato', issueDate: r.gas.ctx.Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'MMM d, yyyy'), pdfConverter: true });
-            assert.strictEqual(html, want, when + ' ' + lang + ' ' + slug + ' ' + code + ': PDF quotation differs');
-            await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code);
-            if (/^ts/.test(slug)) await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code + ':20');
+            // the PDF quotation itself: the VIP desk's own Buyer Quotation for this unit, from the print helper
+            const want = (doc, spa) => ({ key: 'TEST_PRINT_KEY', project: slug, unit: code, doc, lang: lang === 'jp' ? 'ja' : 'en', client: 'Ken Sato', spa });
+            const sent = (qq) => qq.gasOut.find((c) => c.method === 'sendDocument').body.document.print;
+            assert.deepStrictEqual(sent(q), want('quotation', 10), when + ' ' + lang + ' ' + slug + ' ' + code + ': print request for the quotation');
+            const s10 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code);
+            assert.deepStrictEqual(sent(s10), want('schedule', 10), slug + ' ' + code + ': print request for the schedule');
+            if (/^ts/.test(slug)) {
+              const s20 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code + ':20');
+              assert.deepStrictEqual(sent(s20), want('schedule', 20), slug + ' ' + code + ': print request for the 20% schedule');
+            }
           }
         }
       } catch (e) { err = e; }
@@ -351,7 +360,7 @@ else (async () => {
       out = r.tapGas('qtpdf:ts9:29X1').out;
       const doc = out.find((c) => c.method === 'sendDocument');
       assert.ok(plain(doc.body.caption).includes('Christmas price valid until: 31 Dec 2026') && JSON.parse(doc.body.reply_markup).inline_keyboard.some((row) => row[0].text === 'Payment Schedule'), 'quotation caption and its Payment Schedule button');
-      assert.ok(doc.body.document.html.includes('$73,928.00') && doc.body.document.name === 'VIP_Quotation_TS9_29X1.pdf', 'PDF with the Christmas price');
+      assert.ok(doc.body.document.print.unit === '29X1' && doc.body.document.print.doc === 'quotation' && doc.body.document.name === 'VIP_Quotation_TS9_29X1.pdf', 'the VIP desk quotation for 29X1');
       out = r.tapGas('pj:view:ts9').out;
       const pv = out.find((c) => c.method === 'sendPhoto');
       assert.ok(pv && !/Yields and prices|future income/.test(pv.body.caption), 'project page is the project picture, no disclaimer');

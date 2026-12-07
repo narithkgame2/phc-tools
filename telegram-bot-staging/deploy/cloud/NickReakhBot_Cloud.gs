@@ -1842,7 +1842,28 @@ function nbClientName(user) {
   return [user && user.first_name, user && user.last_name].filter(Boolean).join(' ') || 'Client';
 }
 
-// VIP PDF quotation: the VIP desk quotation (templates/buyer-quotation.js, table layout for Google's PDF converter)
+// The VIP desk's own documents as PDF, from the print helper on nickcambodia.com (print-service in the nickcambodia repo).
+// It opens the live desk for the unit and saves its Buyer Quotation or Payment Schedule, so both look exactly like the desk.
+// Script Properties: PRINT_KEY (the same key as the print helper's PRINT_KEY on Vercel) and, if the address differs, PRINT_URL.
+var NB_PRINT_URL = 'https://nick-print.vercel.app/api/print';
+function nbPrintDesk(slug, unitCode, doc, lang, clientName, spa, fileName) {
+  var props = PropertiesService.getScriptProperties();
+  var key = String(props.getProperty('PRINT_KEY') || '').trim();
+  if (!key) throw new Error('PRINT_KEY is not set in Script Properties');
+  var url = String(props.getProperty('PRINT_URL') || NB_PRINT_URL).trim();
+  var res = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { 'x-print-key': key },
+    payload: JSON.stringify({ project: slug, unit: unitCode, doc: doc, lang: lang === 'jp' ? 'ja' : 'en', client: clientName || '', spa: spa || 10 }),
+    muteHttpExceptions: true
+  });
+  var type = String((res.getHeaders() || {})['Content-Type'] || (res.getHeaders() || {})['content-type'] || '');
+  if (res.getResponseCode() !== 200 || type.indexOf('pdf') === -1) throw new Error('Print helper ' + res.getResponseCode() + ': ' + String(res.getContentText()).slice(0, 150));
+  return res.getBlob().setContentType('application/pdf').setName(fileName);
+}
+
+// VIP PDF quotation: the VIP desk's own Buyer Quotation (print helper). If it cannot be made, the text quotation card.
 function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
   var res = nbResolveUnit(slug, unitCode);
   var picked = res.unit;
@@ -1851,14 +1872,9 @@ function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
   try {
     var found = e.core.findUnit(slug, unitCode, res.hubMatch);
     if (!found) throw new Error('Unit not found for quotation');
-    var html = NB_QUOTE_LIB.renderBuyerQuotationHTML(found.project, found.unit, found.calc, {
-      lang: lang === 'jp' ? 'ja' : 'en',
-      clientName: String(clientName || (lang === 'jp' ? 'お客様' : 'Valued Client')),
-      issueDate: Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'MMM d, yyyy'),
-      pdfConverter: true
-    });
     var fileName = 'VIP_Quotation_' + String(slug || 'proj').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() + '_' + String(unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
-    var pdf = Utilities.newBlob(html, 'text/html', 'quotation.html').getAs('application/pdf').setName(fileName);
+    sendTelegram('sendChatAction', token, { chat_id: chatId, action: 'upload_document' });
+    var pdf = nbPrintDesk(slug, found.unit.unitCode || unitCode, 'quotation', lang, clientName, 10, fileName);
     var qr = e.cards.buildQuotationReply(slug, picked, { project: found.project, unit: found.unit, calc: found.calc }, lang);
     nbSendDocument(chatId, token, pdf, qr.caption, qr.reply_markup);
     return { ok: true };
@@ -1887,13 +1903,11 @@ function nbScheduleGen(slug, unitCode, lang, spa, hubMatch) {
   var fl = String(u.floorLabel || u.floor || '').trim();
   var detail = [bedLbl, gross > 0 ? gross + ' sqm' : '', fl ? (isJa ? fl.replace(/F$/i, '') + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
   var projName = ((found.project && found.project.name) || key.toUpperCase()).replace(/\s*\(.*\)/, '');
-  var html = renderPaymentScheduleHtml({ lang: isJa ? 'ja' : 'en', projName: projName, unitCode: u.unitCode, badge: bedLbl + ' · Type ' + type, detail: detail, schedule: schedule, noLogo: true, noWebFonts: true });
   var fileName = 'Payment_Schedule_' + key.replace(/[^a-z0-9]/g, '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + schedule.spaPct + '.pdf';
-  var pdf = Utilities.newBlob(html, 'text/html', 'schedule.html').getAs('application/pdf').setName(fileName);
-  return { schedule: schedule, projName: projName, unit: u, pdf: pdf, fileName: fileName };
+  return { schedule: schedule, projName: projName, unit: u, fileName: fileName };
 }
 
-function nbSendSchedule(chatId, unit, lang, spaPick, hubMatch, token) {
+function nbSendSchedule(chatId, unit, lang, spaPick, hubMatch, token, clientName) {
   var e = nbEngine();
   var slug = unit.slug;
   var spa = NB_CARDS_LIB.spaOptions(slug).indexOf(Number(spaPick)) !== -1 ? Number(spaPick) : NB_CARDS_LIB.defaultSpa(slug);
@@ -1901,7 +1915,9 @@ function nbSendSchedule(chatId, unit, lang, spaPick, hubMatch, token) {
   try {
     var gen = nbScheduleGen(slug, unit.unitCode, lang, spa, hubMatch);
     var cap = e.cards.buildScheduleCaption(gen, slug, unit.unitCode, lang);
-    nbSendDocument(chatId, token, gen.pdf, cap, { inline_keyboard: kb });
+    sendTelegram('sendChatAction', token, { chat_id: chatId, action: 'upload_document' });
+    var pdf = nbPrintDesk(slug, unit.unitCode, 'schedule', lang, clientName, spa, gen.fileName);
+    nbSendDocument(chatId, token, pdf, cap, { inline_keyboard: kb });
     return { ok: true };
   } catch (err) {
     Logger.log('Payment schedule PDF failed: ' + err);
@@ -1998,7 +2014,7 @@ function nbHandleProjectCallback(cbId, data, chatId, messageId, user, userLang, 
   if (data.indexOf('qt:') === 0) {
     var sp = data.split(':');
     var r = nbResolveUnit(sp[1], sp[2]);
-    if (r.unit) nbSendSchedule(chatId, Object.assign({ slug: sp[1] }, r.unit), lang, sp[3], r.hubMatch, token);
+    if (r.unit) nbSendSchedule(chatId, Object.assign({ slug: sp[1] }, r.unit), lang, sp[3], r.hubMatch, token, nbClientName(user));
     return true;
   }
   return true;
@@ -2038,13 +2054,14 @@ function findAndSendSheetUnitCard(chatId, rawText, userLang, token) {
 
 // One time check for Nick: Apps Script editor > select testSendQuotationToNick > Run.
 // Sends the TS9 29X1 quotation (English and Japanese) and the payment schedule to Nick's own chat only.
+// The PDFs come from the print helper, so they look exactly like the VIP desk's own documents.
 function testSendQuotationToNick() {
   var token = getBotToken();
   if (!token) { Logger.log('Bot token is not set in Script Properties. Nothing sent.'); return; }
   var q1 = nbSendQuotation(NICK_CHAT_ID, 'ts9', '29X1', 'en', 'Nick (test)', token);
   var q2 = nbSendQuotation(NICK_CHAT_ID, 'ts9', '29X1', 'jp', 'Nick (test)', token);
   var r = nbResolveUnit('ts9', '29X1');
-  var s1 = r.unit ? nbSendSchedule(NICK_CHAT_ID, Object.assign({ slug: 'ts9' }, r.unit), 'en', 10, r.hubMatch, token) : { ok: false, error: 'unit_not_found' };
+  var s1 = r.unit ? nbSendSchedule(NICK_CHAT_ID, Object.assign({ slug: 'ts9' }, r.unit), 'en', 10, r.hubMatch, token, 'Nick (test)') : { ok: false, error: 'unit_not_found' };
   Logger.log('Quotation EN: ' + JSON.stringify(q1));
   Logger.log('Quotation JP: ' + JSON.stringify(q2));
   Logger.log('Payment schedule EN: ' + JSON.stringify(s1));
