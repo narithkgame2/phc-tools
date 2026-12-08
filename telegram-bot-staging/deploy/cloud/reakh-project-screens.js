@@ -368,3 +368,20 @@ function testSendQuotationToNick() {
   Logger.log('Quotation JP: ' + JSON.stringify(q2));
   Logger.log('Payment schedule EN: ' + JSON.stringify(s1));
 }
+
+// The ☰ command menu, the same 6 items as @Nick_Cambodia_Bot (Nick, 8 Dec 2026). /nick, /list, /buy, /rent still work when typed.
+// Run once from the editor (choose setReakhMenu, click Run); a new list shows after the chat is reopened.
+var NB_MENU = {
+  jp: [['start', 'メインメニュー'], ['projects', '開発プロジェクト'], ['explore', '物件を探す'], ['tour', '内覧を予約する'], ['guide', '無料ガイド（PDF）'], ['faq', 'よくある質問']],
+  en: [['start', 'Main menu'], ['projects', 'Developer projects'], ['explore', 'Explore properties'], ['tour', 'Book a tour'], ['guide', 'Free guide (PDF)'], ['faq', 'Common questions']]
+};
+function setReakhMenu() {
+  var token = getBotToken();
+  if (!token) { Logger.log('Bot token is not set in Script Properties. Nothing changed.'); return; }
+  var list = function (l) { return NB_MENU[l].map(function (x) { return { command: x[0], description: x[1] }; }); };
+  var r1 = sendTelegram('setMyCommands', token, { commands: list('jp') });
+  var r2 = sendTelegram('setMyCommands', token, { commands: list('en'), language_code: 'en' });
+  var r3 = sendTelegram('setMyCommands', token, { commands: list('jp'), language_code: 'ja' });
+  var r4 = sendTelegram('deleteMyCommands', token, { scope: { type: 'chat', chat_id: Number(NICK_CHAT_ID) } });
+  Logger.log('Menu default: ' + JSON.stringify(r1) + ' · en: ' + JSON.stringify(r2) + ' · ja: ' + JSON.stringify(r3) + ' · Nick chat list cleared: ' + JSON.stringify(r4));
+}

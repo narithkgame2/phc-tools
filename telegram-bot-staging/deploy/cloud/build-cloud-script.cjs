@@ -1276,9 +1276,9 @@ function renderResultsCard(state, page, lang) {
     const contactText = isJP ? 'LINEでNickに相談 ↗' : 'Message Nick on Telegram ↗';
     const keyboard = [
       [{ text: contactText, url: contactUrl }],
-      [{ text: isJP ? '🔔 この条件の新着通知を受け取る' : '🔔 Alert me to new matches', callback_data: 'srch_alert_on' }],
+      [{ text: isJP ? 'この条件の新着通知を受け取る' : 'Alert me to new matches', callback_data: 'srch_alert_on' }],
       [
-        { text: isJP ? '🔄 条件を変更する' : '🔄 Change my search', callback_data: 'srch_step0_start' },
+        { text: isJP ? '条件を変更する' : 'Change my search', callback_data: 'srch_step0_start' },
         { text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }
       ]
     ];
@@ -1301,17 +1301,17 @@ function renderResultsCard(state, page, lang) {
 
   const keyboard = [];
   if (curPage < totalPages) {
-    keyboard.push([{ text: isJP ? '次の3件を見る ➡' : 'Next 3 listings ➡', callback_data: 'srch_pg_' + (curPage + 1) }]);
+    keyboard.push([{ text: isJP ? '次の3件を見る' : 'Next 3 listings', callback_data: 'srch_pg_' + (curPage + 1) }]);
   } else if (totalPages > 1 && curPage === totalPages) {
-    keyboard.push([{ text: isJP ? '最初の3件に戻る ⬅' : 'Back to first 3 ⬅', callback_data: 'srch_pg_1' }]);
+    keyboard.push([{ text: isJP ? '最初の3件に戻る' : 'Back to first 3', callback_data: 'srch_pg_1' }]);
   }
 
   const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
   const contactText = isJP ? 'LINEでNickに相談 ↗' : 'Message Nick on Telegram ↗';
   keyboard.push([{ text: contactText, url: contactUrl }]);
-  keyboard.push([{ text: isJP ? '🔔 この条件の新着通知を受け取る' : '🔔 Alert me to new matches', callback_data: 'srch_alert_on' }]);
+  keyboard.push([{ text: isJP ? 'この条件の新着通知を受け取る' : 'Alert me to new matches', callback_data: 'srch_alert_on' }]);
   keyboard.push([
-    { text: isJP ? '🔄 条件を変更する' : '🔄 Change my search', callback_data: 'srch_step0_start' },
+    { text: isJP ? '条件を変更する' : 'Change my search', callback_data: 'srch_step0_start' },
     { text: isJP ? 'メインメニュー' : 'Main menu', callback_data: 'menu_main' }
   ]);
 
@@ -1369,12 +1369,12 @@ function getTourStep1(lang, unitRef) {
     '📅 <b>Book a Tour</b>\\n<i>Step 1 of 3</i>\\n\\nHow would you like to see the property?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '🏢 プノンペンで現地内覧', callback_data: 'tour_fmt_inperson_' + unit }],
-    [{ text: '🎥 ビデオ通話で内覧', callback_data: 'tour_fmt_video_' + unit }],
+    [{ text: 'プノンペンで現地内覧', callback_data: 'tour_fmt_inperson_' + unit }],
+    [{ text: 'ビデオ通話で内覧', callback_data: 'tour_fmt_video_' + unit }],
     [{ text: 'メインメニュー', callback_data: 'menu_main' }]
   ] : [
-    [{ text: '🏢 In person in Phnom Penh', callback_data: 'tour_fmt_inperson_' + unit }],
-    [{ text: '🎥 Video call', callback_data: 'tour_fmt_video_' + unit }],
+    [{ text: 'In person in Phnom Penh', callback_data: 'tour_fmt_inperson_' + unit }],
+    [{ text: 'Video call', callback_data: 'tour_fmt_video_' + unit }],
     [{ text: 'Main Menu', callback_data: 'menu_main' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -1391,12 +1391,12 @@ function getTourStep2(lang, fmt, unitRef) {
     [{ text: '今日', callback_data: 'tour_day_today_' + fmt + '_' + unit }],
     [{ text: '明日', callback_data: 'tour_day_tomorrow_' + fmt + '_' + unit }],
     [{ text: '今週中', callback_data: 'tour_day_thisweek_' + fmt + '_' + unit }],
-    [{ text: '⬅ 戻る', callback_data: 'tour_back_fmt_' + unit }]
+    [{ text: '戻る', callback_data: 'tour_back_fmt_' + unit }]
   ] : [
     [{ text: 'Today', callback_data: 'tour_day_today_' + fmt + '_' + unit }],
     [{ text: 'Tomorrow', callback_data: 'tour_day_tomorrow_' + fmt + '_' + unit }],
     [{ text: 'This week', callback_data: 'tour_day_thisweek_' + fmt + '_' + unit }],
-    [{ text: '⬅ Back', callback_data: 'tour_back_fmt_' + unit }]
+    [{ text: 'Back', callback_data: 'tour_back_fmt_' + unit }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
@@ -1434,7 +1434,7 @@ function getTourStep3(lang, day, fmt, unitRef) {
       }
       rows.push(row);
     }
-    rows.push([{ text: isJP ? '⬅ 戻る' : '⬅ Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
+    rows.push([{ text: isJP ? '戻る' : 'Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
     const text = isJP
       ? '📅 <b>時間を選択（' + escapeHtml(dayLabel) + '）</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\nご希望の時間帯をお選びください：'
       : '📅 <b>Pick a time (' + escapeHtml(dayLabel) + ')</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nAvailable time windows:';
@@ -1454,18 +1454,18 @@ function getTourStep3(lang, day, fmt, unitRef) {
 function getAskNickStep1(lang) {
   const isJP = lang === 'JP';
   const text = isJP ?
-    '👤 <b>Nickに相談</b>\\n<i>ステップ1/3</i>\\n\\nご利用の目的をお選びください。' :
-    '👤 <b>Ask Nick</b>\\n<i>Step 1 of 3</i>\\n\\nWhat is this for?';
+    '<b>Nickに相談</b>\\n<i>ステップ1/3</i>\\n\\nご利用の目的をお選びください。' :
+    '<b>Ask Nick</b>\\n<i>Step 1 of 3</i>\\n\\nWhat is this for?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '🏠 自分で住む', callback_data: 'ask_goal_live' }],
-    [{ text: '📈 投資する', callback_data: 'ask_goal_invest' }],
-    [{ text: '🔑 賃貸に出す', callback_data: 'ask_goal_rentout' }],
+    [{ text: '自分で住む', callback_data: 'ask_goal_live' }],
+    [{ text: '投資する', callback_data: 'ask_goal_invest' }],
+    [{ text: '賃貸に出す', callback_data: 'ask_goal_rentout' }],
     [{ text: 'メインメニュー', callback_data: 'menu_main' }]
   ] : [
-    [{ text: '🏠 Live in it', callback_data: 'ask_goal_live' }],
-    [{ text: '📈 Invest', callback_data: 'ask_goal_invest' }],
-    [{ text: '🔑 Rent it out', callback_data: 'ask_goal_rentout' }],
+    [{ text: 'Live in it', callback_data: 'ask_goal_live' }],
+    [{ text: 'Invest', callback_data: 'ask_goal_invest' }],
+    [{ text: 'Rent it out', callback_data: 'ask_goal_rentout' }],
     [{ text: 'Main Menu', callback_data: 'menu_main' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -1475,19 +1475,19 @@ function getAskNickStep2(lang, goal) {
   const isJP = lang === 'JP';
   const g = goal || 'invest';
   const text = isJP ?
-    '👤 <b>Nickに相談</b>\\n<i>ステップ2/3</i>\\n\\nいつ頃をご検討ですか？' :
-    '👤 <b>Ask Nick</b>\\n<i>Step 2 of 3</i>\\n\\nWhen are you planning to buy or rent?';
+    '<b>Nickに相談</b>\\n<i>ステップ2/3</i>\\n\\nいつ頃をご検討ですか？' :
+    '<b>Ask Nick</b>\\n<i>Step 2 of 3</i>\\n\\nWhen are you planning to buy or rent?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '⚡ すぐに', callback_data: 'ask_time_now_' + g }],
+    [{ text: 'すぐに', callback_data: 'ask_time_now_' + g }],
     [{ text: '⏳ 3か月から6か月後', callback_data: 'ask_time_mid_' + g }],
-    [{ text: '🗓️ まだ先', callback_data: 'ask_time_later_' + g }],
-    [{ text: '⬅ 戻る', callback_data: 'ask_back_goal' }]
+    [{ text: 'まだ先', callback_data: 'ask_time_later_' + g }],
+    [{ text: '戻る', callback_data: 'ask_back_goal' }]
   ] : [
-    [{ text: '⚡ Now', callback_data: 'ask_time_now_' + g }],
+    [{ text: 'Now', callback_data: 'ask_time_now_' + g }],
     [{ text: '⏳ In 3 to 6 months', callback_data: 'ask_time_mid_' + g }],
-    [{ text: '🗓️ Later', callback_data: 'ask_time_later_' + g }],
-    [{ text: '⬅ Back', callback_data: 'ask_back_goal' }]
+    [{ text: 'Later', callback_data: 'ask_time_later_' + g }],
+    [{ text: 'Back', callback_data: 'ask_back_goal' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
@@ -1497,18 +1497,18 @@ function getAskNickStep3(lang, goal, time) {
   const g = goal || 'invest';
   const t = time || 'now';
   const text = isJP ?
-    '👤 <b>Nickに相談</b>\\n<i>ステップ3/3</i>\\n\\nご希望の連絡方法をお選びください。' :
-    '👤 <b>Ask Nick</b>\\n<i>Step 3 of 3</i>\\n\\nHow should Nick reply?';
+    '<b>Nickに相談</b>\\n<i>ステップ3/3</i>\\n\\nご希望の連絡方法をお選びください。' :
+    '<b>Ask Nick</b>\\n<i>Step 3 of 3</i>\\n\\nHow should Nick reply?';
 
   const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
   const inline_keyboard = isJP ? [
     [{ text: 'LINEで直接相談 ↗', url: contactUrl }],
     [{ text: 'TelegramでNickから連絡', callback_data: 'ask_reply_first_' + g + '_' + t }],
-    [{ text: '⬅ 戻る', callback_data: 'ask_back_time_' + g }]
+    [{ text: '戻る', callback_data: 'ask_back_time_' + g }]
   ] : [
-    [{ text: '💬 Message Nick now on Telegram ↗', url: contactUrl }],
-    [{ text: '📩 Nick messages me first', callback_data: 'ask_reply_first_' + g + '_' + t }],
-    [{ text: '⬅ Back', callback_data: 'ask_back_time_' + g }]
+    [{ text: 'Message Nick now on Telegram ↗', url: contactUrl }],
+    [{ text: 'Nick messages me first', callback_data: 'ask_reply_first_' + g + '_' + t }],
+    [{ text: 'Back', callback_data: 'ask_back_time_' + g }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
@@ -1522,12 +1522,12 @@ function getOwnerIntakeStep1(lang) {
     '🤝 <b>List Your Property</b>\\n<i>Step 1 of 3 · Owner Intake</i>\\n\\nAre you looking to sell or rent out your condominium in Phnom Penh?';
 
   const inline_keyboard = isJP ? [
-    [{ text: '🏷️ コンドミニアム売却', callback_data: 'owner_goal_sell' }],
-    [{ text: '🔑 賃貸募集（入居者募集）', callback_data: 'owner_goal_rent' }],
+    [{ text: 'コンドミニアム売却', callback_data: 'owner_goal_sell' }],
+    [{ text: '賃貸募集（入居者募集）', callback_data: 'owner_goal_rent' }],
     [{ text: 'メインメニュー', callback_data: 'menu_main' }]
   ] : [
-    [{ text: '🏷️ Sell My Condo', callback_data: 'owner_goal_sell' }],
-    [{ text: '🔑 Rent My Condo', callback_data: 'owner_goal_rent' }],
+    [{ text: 'Sell My Condo', callback_data: 'owner_goal_sell' }],
+    [{ text: 'Rent My Condo', callback_data: 'owner_goal_rent' }],
     [{ text: 'Main Menu', callback_data: 'menu_main' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
@@ -1545,13 +1545,13 @@ function getOwnerIntakeStep2(lang, goal) {
     [{ text: 'Mekong View シリーズ', callback_data: 'owner_proj_MV_' + g }],
     [{ text: 'BKK1 / 桑園エリア', callback_data: 'owner_proj_BKK_' + g }],
     [{ text: 'その他プノンペン市内', callback_data: 'owner_proj_OTHER_' + g }],
-    [{ text: '⬅ 戻る', callback_data: 'owner_start_wizard' }]
+    [{ text: '戻る', callback_data: 'owner_start_wizard' }]
   ] : [
-    [{ text: '🏢 Time Square Series', callback_data: 'owner_proj_TS_' + g }],
-    [{ text: '🌊 Mekong View Series', callback_data: 'owner_proj_MV_' + g }],
-    [{ text: '📍 BKK1 / Chamkarmon', callback_data: 'owner_proj_BKK_' + g }],
-    [{ text: '🌐 Other Phnom Penh District', callback_data: 'owner_proj_OTHER_' + g }],
-    [{ text: '⬅ Back', callback_data: 'owner_start_wizard' }]
+    [{ text: 'Time Square Series', callback_data: 'owner_proj_TS_' + g }],
+    [{ text: 'Mekong View Series', callback_data: 'owner_proj_MV_' + g }],
+    [{ text: 'BKK1 / Chamkarmon', callback_data: 'owner_proj_BKK_' + g }],
+    [{ text: 'Other Phnom Penh District', callback_data: 'owner_proj_OTHER_' + g }],
+    [{ text: 'Back', callback_data: 'owner_start_wizard' }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
@@ -1568,12 +1568,12 @@ function getOwnerIntakeStep3(lang, goal, proj) {
     [{ text: '1LDK / スタジオ (30から50㎡)', callback_data: 'owner_bed_1BR_' + p + '_' + g }],
     [{ text: '2LDK (55から80㎡)', callback_data: 'owner_bed_2BR_' + p + '_' + g }],
     [{ text: '3LDK以上 / ペントハウス (90㎡以上)', callback_data: 'owner_bed_3BR_' + p + '_' + g }],
-    [{ text: '⬅ 戻る', callback_data: 'owner_back_proj_' + g }]
+    [{ text: '戻る', callback_data: 'owner_back_proj_' + g }]
   ] : [
     [{ text: 'Studio / 1 bedroom (30 to 50 sqm)', callback_data: 'owner_bed_1BR_' + p + '_' + g }],
     [{ text: '2 bedrooms (55 to 80 sqm)', callback_data: 'owner_bed_2BR_' + p + '_' + g }],
     [{ text: '3+ bedrooms / Penthouse (90+ sqm)', callback_data: 'owner_bed_3BR_' + p + '_' + g }],
-    [{ text: '⬅ Back', callback_data: 'owner_back_proj_' + g }]
+    [{ text: 'Back', callback_data: 'owner_back_proj_' + g }]
   ];
   return { text: text, reply_markup: { inline_keyboard: inline_keyboard } };
 }
@@ -2704,7 +2704,7 @@ function buildRecommendedSlotsKeyboard(slots, fmt, unit, isJP) {
     const contactUrl = isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH';
     rows.push([{ text: isJP ? 'LINEで日程を相談 ↗' : 'Ask Nick for custom time ↗', url: contactUrl }]);
   }
-  rows.push([{ text: isJP ? '⬅ 戻る' : '⬅ Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
+  rows.push([{ text: isJP ? '戻る' : 'Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
   return { inline_keyboard: rows };
 }
 
