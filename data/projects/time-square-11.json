@@ -55,28 +55,40 @@
       "limitedTime": true
     },
     "lastUnitsSpecialOffer": {
-      "title": "Time Square 11 Last Units (Type B, C & S)",
+      "title": "Time Square 11 Last Units (Type A, B, C & S), developer flyers 8 Dec 2026",
       "discountPercent": 10,
       "units": {
+        "10A3": {
+          "listPriceUsd": 97460,
+          "netPriceUsd": 83000
+        },
+        "9A5": {
+          "listPriceUsd": 97185,
+          "netPriceUsd": 82000
+        },
+        "13A5": {
+          "listPriceUsd": 98395,
+          "netPriceUsd": 83500
+        },
         "32B2": {
           "listPriceUsd": 74808,
           "netPriceUsd": 67327
         },
-        "34B2": {
-          "listPriceUsd": 76320,
-          "netPriceUsd": 68688
+        "9C5": {
+          "listPriceUsd": 58311,
+          "netPriceUsd": 52479
         },
-        "37C5": {
-          "listPriceUsd": 71940,
-          "netPriceUsd": 64746
+        "36C1": {
+          "listPriceUsd": 71280,
+          "netPriceUsd": 64152
         },
-        "29S3": {
-          "listPriceUsd": 48666,
-          "netPriceUsd": 43799
+        "9S2": {
+          "listPriceUsd": 54424,
+          "netPriceUsd": 48981
         },
-        "24S1": {
-          "listPriceUsd": 45980,
-          "netPriceUsd": 41382
+        "15S5": {
+          "listPriceUsd": 55440,
+          "netPriceUsd": 49896
         },
         "13S3": {
           "listPriceUsd": 43294,
@@ -129,9 +141,9 @@
           "cashRebateUsd": 0,
           "netPrice": 86922,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "7A2",
@@ -149,9 +161,9 @@
           "cashRebateUsd": 0,
           "netPrice": 86922,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "7A3",
@@ -169,9 +181,9 @@
           "cashRebateUsd": 0,
           "netPrice": 86922,
           "pricePerSqmNet": 1159,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "7A5",
@@ -369,9 +381,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87170,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "8A2",
@@ -389,9 +401,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87170,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "8A3",
@@ -429,9 +441,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87170,
           "pricePerSqmNet": 1162,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "8B1",
@@ -609,9 +621,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87467,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "9A2",
@@ -629,9 +641,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87467,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "9A3",
@@ -649,9 +661,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87467,
           "pricePerSqmNet": 1166,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "9A5",
@@ -807,11 +819,11 @@
           "listPrice": 58311,
           "discountPercent": 10,
           "cashRebateUsd": 0,
-          "netPrice": 52480,
+          "netPrice": 52479,
           "pricePerSqmNet": 1166,
-          "status": "sold",
+          "status": "available",
           "planNote": "Time Castle XI 1-Bed C5 (45㎡ G / 33㎡ N · North Facing).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "9D",
@@ -849,9 +861,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87714,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "10A2",
@@ -869,9 +881,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87714,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "10A3",
@@ -909,9 +921,9 @@
           "cashRebateUsd": 0,
           "netPrice": 87714,
           "pricePerSqmNet": 1170,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "10B1",
@@ -1089,9 +1101,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88011,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "11A2",
@@ -1109,9 +1121,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88011,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "11A3",
@@ -1129,9 +1141,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88011,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "11A5",
@@ -1149,9 +1161,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88011,
           "pricePerSqmNet": 1173,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "11B1",
@@ -1329,9 +1341,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88259,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "12A2",
@@ -1349,9 +1361,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88259,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "12A3",
@@ -1369,9 +1381,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88259,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "12A5",
@@ -1389,9 +1401,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88259,
           "pricePerSqmNet": 1177,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "12B1",
@@ -1569,9 +1581,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88556,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13A2",
@@ -1589,9 +1601,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88556,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13A3",
@@ -1609,9 +1621,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88556,
           "pricePerSqmNet": 1181,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13A5",
@@ -1809,9 +1821,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88803,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "14A2",
@@ -1869,9 +1881,9 @@
           "cashRebateUsd": 0,
           "netPrice": 88803,
           "pricePerSqmNet": 1184,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "14B1",
@@ -2049,9 +2061,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89100,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "15A2",
@@ -2089,9 +2101,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89100,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "15A5",
@@ -2109,9 +2121,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89100,
           "pricePerSqmNet": 1188,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "15B1",
@@ -2274,6 +2286,26 @@
           "lastConfirmedWithDeveloper": "2026-11-26"
         },
         {
+          "unitCode": "15S5",
+          "floor": 15,
+          "floorLabel": "15F",
+          "column": "S5",
+          "displayColumn": "S5",
+          "isOuter": true,
+          "orientation": "South-West Corner (St 113 & 390)",
+          "bedrooms": 1,
+          "grossAreaSqm": 40,
+          "netAreaSqm": 30,
+          "listPrice": 55440,
+          "discountPercent": 10,
+          "cashRebateUsd": 0,
+          "netPrice": 49896,
+          "pricePerSqmNet": 1247,
+          "status": "available",
+          "planNote": "Time Castle XI Special Layout Type S5 (40㎡ G / 30㎡ N · South-West Corner (St 113 & 390)).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
+        },
+        {
           "unitCode": "16A1",
           "floor": 16,
           "floorLabel": "16F",
@@ -2289,9 +2321,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89397,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "16A2",
@@ -2309,9 +2341,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89397,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "16A3",
@@ -2329,9 +2361,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89397,
           "pricePerSqmNet": 1192,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "16A5",
@@ -2529,9 +2561,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89645,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "17A2",
@@ -2549,9 +2581,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89645,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "17A3",
@@ -2569,9 +2601,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89645,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "17A5",
@@ -2589,9 +2621,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89645,
           "pricePerSqmNet": 1195,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "17B1",
@@ -2769,9 +2801,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89942,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "18A2",
@@ -2789,9 +2821,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89942,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "18A3",
@@ -2809,9 +2841,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89942,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "18A5",
@@ -2829,9 +2861,9 @@
           "cashRebateUsd": 0,
           "netPrice": 89942,
           "pricePerSqmNet": 1199,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "18B1",
@@ -3009,9 +3041,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90189,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19A2",
@@ -3029,9 +3061,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90189,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19A3",
@@ -3049,9 +3081,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90189,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19A5",
@@ -3069,9 +3101,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90189,
           "pricePerSqmNet": 1203,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19B1",
@@ -3269,9 +3301,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90486,
           "pricePerSqmNet": 1206,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20A3",
@@ -3289,9 +3321,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90486,
           "pricePerSqmNet": 1206,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20A5",
@@ -3309,9 +3341,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90486,
           "pricePerSqmNet": 1206,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20B1",
@@ -3489,9 +3521,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90734,
           "pricePerSqmNet": 1210,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "21A2",
@@ -3509,9 +3541,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90734,
           "pricePerSqmNet": 1210,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "21A3",
@@ -3529,9 +3561,9 @@
           "cashRebateUsd": 0,
           "netPrice": 90734,
           "pricePerSqmNet": 1210,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "21A5",
@@ -3729,9 +3761,9 @@
           "cashRebateUsd": 0,
           "netPrice": 91872,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "22A2",
@@ -3749,9 +3781,9 @@
           "cashRebateUsd": 0,
           "netPrice": 91872,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "22A3",
@@ -3769,9 +3801,9 @@
           "cashRebateUsd": 0,
           "netPrice": 91872,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "22A5",
@@ -3789,9 +3821,9 @@
           "cashRebateUsd": 0,
           "netPrice": 91872,
           "pricePerSqmNet": 1225,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "22B1",
@@ -3969,9 +4001,9 @@
           "cashRebateUsd": 0,
           "netPrice": 92961,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "23A2",
@@ -3989,9 +4021,9 @@
           "cashRebateUsd": 0,
           "netPrice": 92961,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "23A3",
@@ -4009,9 +4041,9 @@
           "cashRebateUsd": 0,
           "netPrice": 92961,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "23A5",
@@ -4029,9 +4061,9 @@
           "cashRebateUsd": 0,
           "netPrice": 92961,
           "pricePerSqmNet": 1239,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "23B1",
@@ -4209,9 +4241,9 @@
           "cashRebateUsd": 0,
           "netPrice": 94050,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "24A2",
@@ -4229,9 +4261,9 @@
           "cashRebateUsd": 0,
           "netPrice": 94050,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "24A3",
@@ -4249,9 +4281,9 @@
           "cashRebateUsd": 0,
           "netPrice": 94050,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "24A5",
@@ -4269,9 +4301,9 @@
           "cashRebateUsd": 0,
           "netPrice": 94050,
           "pricePerSqmNet": 1254,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "24B1",
@@ -4449,9 +4481,9 @@
           "cashRebateUsd": 0,
           "netPrice": 95139,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "25A2",
@@ -4469,9 +4501,9 @@
           "cashRebateUsd": 0,
           "netPrice": 95139,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "25A3",
@@ -4489,9 +4521,9 @@
           "cashRebateUsd": 0,
           "netPrice": 95139,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "25A5",
@@ -4509,9 +4541,9 @@
           "cashRebateUsd": 0,
           "netPrice": 95139,
           "pricePerSqmNet": 1269,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "25B1",
@@ -4689,9 +4721,9 @@
           "cashRebateUsd": 0,
           "netPrice": 96228,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "26A2",
@@ -4709,9 +4741,9 @@
           "cashRebateUsd": 0,
           "netPrice": 96228,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "26A3",
@@ -4729,9 +4761,9 @@
           "cashRebateUsd": 0,
           "netPrice": 96228,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "26A5",
@@ -4749,9 +4781,9 @@
           "cashRebateUsd": 0,
           "netPrice": 96228,
           "pricePerSqmNet": 1283,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "26B1",
@@ -4929,9 +4961,9 @@
           "cashRebateUsd": 0,
           "netPrice": 97367,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "27A2",
@@ -4949,9 +4981,9 @@
           "cashRebateUsd": 0,
           "netPrice": 97367,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "27A3",
@@ -4969,9 +5001,9 @@
           "cashRebateUsd": 0,
           "netPrice": 97367,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "27A5",
@@ -4989,9 +5021,9 @@
           "cashRebateUsd": 0,
           "netPrice": 97367,
           "pricePerSqmNet": 1298,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "27B1",
@@ -5169,9 +5201,9 @@
           "cashRebateUsd": 0,
           "netPrice": 98456,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "28A2",
@@ -5189,9 +5221,9 @@
           "cashRebateUsd": 0,
           "netPrice": 98456,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "28A3",
@@ -5209,9 +5241,9 @@
           "cashRebateUsd": 0,
           "netPrice": 98456,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "28A5",
@@ -5229,9 +5261,9 @@
           "cashRebateUsd": 0,
           "netPrice": 98456,
           "pricePerSqmNet": 1313,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "28B1",
@@ -5409,9 +5441,9 @@
           "cashRebateUsd": 0,
           "netPrice": 99545,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "29A2",
@@ -5429,9 +5461,9 @@
           "cashRebateUsd": 0,
           "netPrice": 99545,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "29A3",
@@ -5449,9 +5481,9 @@
           "cashRebateUsd": 0,
           "netPrice": 99545,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "29A5",
@@ -5469,9 +5501,9 @@
           "cashRebateUsd": 0,
           "netPrice": 99545,
           "pricePerSqmNet": 1327,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "29B1",
@@ -5649,9 +5681,9 @@
           "cashRebateUsd": 0,
           "netPrice": 100634,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "30A2",
@@ -5669,9 +5701,9 @@
           "cashRebateUsd": 0,
           "netPrice": 100634,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "30A3",
@@ -5689,9 +5721,9 @@
           "cashRebateUsd": 0,
           "netPrice": 100634,
           "pricePerSqmNet": 1342,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "30A5",
@@ -5889,9 +5921,9 @@
           "cashRebateUsd": 0,
           "netPrice": 101772,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31A2",
@@ -5909,9 +5941,9 @@
           "cashRebateUsd": 0,
           "netPrice": 101772,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31A3",
@@ -5929,9 +5961,9 @@
           "cashRebateUsd": 0,
           "netPrice": 101772,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31A5",
@@ -5949,9 +5981,9 @@
           "cashRebateUsd": 0,
           "netPrice": 101772,
           "pricePerSqmNet": 1357,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31B1",
@@ -6129,9 +6161,9 @@
           "cashRebateUsd": 0,
           "netPrice": 102861,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "32A2",
@@ -6149,9 +6181,9 @@
           "cashRebateUsd": 0,
           "netPrice": 102861,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "32A3",
@@ -6169,9 +6201,9 @@
           "cashRebateUsd": 0,
           "netPrice": 102861,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "32A5",
@@ -6189,9 +6221,9 @@
           "cashRebateUsd": 0,
           "netPrice": 102861,
           "pricePerSqmNet": 1371,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "32B1",
@@ -6369,9 +6401,9 @@
           "cashRebateUsd": 0,
           "netPrice": 103950,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "33A2",
@@ -6389,9 +6421,9 @@
           "cashRebateUsd": 0,
           "netPrice": 103950,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "33A3",
@@ -6409,9 +6441,9 @@
           "cashRebateUsd": 0,
           "netPrice": 103950,
           "pricePerSqmNet": 1386,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "33A5",
@@ -6609,9 +6641,9 @@
           "cashRebateUsd": 0,
           "netPrice": 104940,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "34A2",
@@ -6629,9 +6661,9 @@
           "cashRebateUsd": 0,
           "netPrice": 104940,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "34A3",
@@ -6649,9 +6681,9 @@
           "cashRebateUsd": 0,
           "netPrice": 104940,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "34A5",
@@ -6669,9 +6701,9 @@
           "cashRebateUsd": 0,
           "netPrice": 104940,
           "pricePerSqmNet": 1399,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A5 (75㎡ G / 56㎡ N · North-East Corner).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "34B1",
@@ -6709,9 +6741,9 @@
           "cashRebateUsd": 0,
           "netPrice": 68688,
           "pricePerSqmNet": 1374,
-          "status": "available",
+          "status": "sold",
           "planNote": "Last Units Special Release: $76,320 -> $68,688 Net (10% Off)",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "34B3",
@@ -6849,9 +6881,9 @@
           "cashRebateUsd": 0,
           "netPrice": 105930,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "35A2",
@@ -6869,9 +6901,9 @@
           "cashRebateUsd": 0,
           "netPrice": 105930,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "35A3",
@@ -6889,9 +6921,9 @@
           "cashRebateUsd": 0,
           "netPrice": 105930,
           "pricePerSqmNet": 1412,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "35A5",
@@ -7089,9 +7121,9 @@
           "cashRebateUsd": 0,
           "netPrice": 106920,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "36A2",
@@ -7109,9 +7141,9 @@
           "cashRebateUsd": 0,
           "netPrice": 106920,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "36A3",
@@ -7129,9 +7161,9 @@
           "cashRebateUsd": 0,
           "netPrice": 106920,
           "pricePerSqmNet": 1426,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "36A5",
@@ -7229,9 +7261,9 @@
           "cashRebateUsd": 0,
           "netPrice": 64152,
           "pricePerSqmNet": 1426,
-          "status": "sold",
+          "status": "available",
           "planNote": "Time Castle XI 1-Bed C1 (45㎡ G / 33㎡ N · South Facing (Street 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "36C2",
@@ -7329,9 +7361,9 @@
           "cashRebateUsd": 0,
           "netPrice": 107910,
           "pricePerSqmNet": 1439,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "37A2",
@@ -7349,9 +7381,9 @@
           "cashRebateUsd": 0,
           "netPrice": 107910,
           "pricePerSqmNet": 1439,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "37A3",
@@ -7529,9 +7561,9 @@
           "cashRebateUsd": 0,
           "netPrice": 64746,
           "pricePerSqmNet": 1439,
-          "status": "available",
+          "status": "sold",
           "planNote": "Last Units Special Release: $71,940 -> $64,746 Net (10% Off)",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "37D",
@@ -7569,9 +7601,9 @@
           "cashRebateUsd": 0,
           "netPrice": 108900,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A1 (75㎡ G / 56㎡ N · North-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "38A2",
@@ -7589,9 +7621,9 @@
           "cashRebateUsd": 0,
           "netPrice": 108900,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "38A3",
@@ -7609,9 +7641,9 @@
           "cashRebateUsd": 0,
           "netPrice": 108900,
           "pricePerSqmNet": 1452,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "38A5",
@@ -7829,9 +7861,9 @@
           "cashRebateUsd": 0,
           "netPrice": 110385,
           "pricePerSqmNet": 1472,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A2 (75㎡ G / 56㎡ N · South-West Corner (St 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "39A3",
@@ -7849,9 +7881,9 @@
           "cashRebateUsd": 0,
           "netPrice": 110385,
           "pricePerSqmNet": 1472,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Castle XI 2-Bed A3 (75㎡ G / 56㎡ N · South-East Corner (St 390)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "39A5",
@@ -8107,11 +8139,11 @@
           "listPrice": 54424,
           "discountPercent": 10,
           "cashRebateUsd": 0,
-          "netPrice": 48982,
+          "netPrice": 48981,
           "pricePerSqmNet": 1225,
-          "status": "sold",
+          "status": "available",
           "planNote": "Time Castle XI Special Layout Type S2 (40㎡ G / 30㎡ N · West Facing (Street 113)).",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "29S3",
@@ -8129,9 +8161,9 @@
           "cashRebateUsd": 0,
           "netPrice": 43799,
           "pricePerSqmNet": 1460,
-          "status": "available",
+          "status": "sold",
           "planNote": "Last Units Special Release: $48,666 -> $43,799 Net (10% Off)",
-          "lastConfirmedWithDeveloper": "2026-11-26"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31S3",
@@ -8208,8 +8240,9 @@
           "cashRebateUsd": 0,
           "netPrice": 41382,
           "pricePerSqmNet": 1379,
-          "status": "available",
-          "planNote": "Last Units Special Release: $45,980 -> $41,382 Net (10% Off)"
+          "status": "sold",
+          "planNote": "Last Units Special Release: $45,980 -> $41,382 Net (10% Off)",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13S3",

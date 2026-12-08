@@ -2169,6 +2169,54 @@ function getSheetProjectStats(slug) {
   return stats;
 }
 
+// ONE TIME (Nick, 8 Dec 2026): TS11 tab to the developer flyers and availability sheet of 8 Dec 2026.
+// Run it once from the Apps Script editor (choose updateTs11Sheet_2026_12_08, press Run). Safe to run again.
+// Type A, B, C and S: only these units stay Available, every other one becomes Sold. Type D is not touched.
+// Prices stay the normal 10% prices; the Type A3/A5 Christmas price comes off in the bot until 31 Dec.
+function updateTs11Sheet_2026_12_08() {
+  const AVAIL = ['8A3', '9A5', '10A3', '13A5', '14A3', '32B2', '9C5', '36C1', '9S2', '15S5', '13S3'];
+  const PRICE = { '9C5': 52479, '9S2': 48981 };
+  const ss = getTargetSpreadsheet();
+  if (!ss) throw new Error('SPREADSHEET_ID is not set');
+  const resolved = resolveProjectTab(ss, 'ts11');
+  if (!resolved) throw new Error('TS11 tab not found');
+  const sheet = resolved.sheet;
+  const lastRow = sheet.getLastRow();
+  const vals = lastRow >= 2 ? sheet.getRange(2, 1, lastRow - 1, 13).getValues() : [];
+  const now = new Date();
+  let toSold = 0, toAvail = 0, priced = 0, has15S5 = false;
+  for (let i = 0; i < vals.length; i++) {
+    const code = String(vals[i][0] || '').trim().toUpperCase();
+    if (!code) continue;
+    if (code === '15S5') has15S5 = true;
+    const type = code.replace(/^\\d+/, '').charAt(0);
+    if ('ABCS'.indexOf(type) === -1) continue;
+    const want = AVAIL.indexOf(code) !== -1 ? 'Available' : 'Sold';
+    const row = i + 2;
+    let touched = false;
+    if (String(vals[i][10] || '').trim() !== want) {
+      sheet.getRange(row, 11).setValue(want);
+      if (want === 'Sold') toSold++; else toAvail++;
+      touched = true;
+    }
+    if (PRICE[code] && Number(vals[i][8]) !== PRICE[code]) {
+      sheet.getRange(row, 9).setValue(PRICE[code]);
+      const gross = Number(vals[i][3]) || 0;
+      if (gross > 0) sheet.getRange(row, 10).setValue(Math.round(PRICE[code] / gross));
+      priced++;
+      touched = true;
+    }
+    if (touched) sheet.getRange(row, 12).setValue(now);
+  }
+  if (!has15S5) {
+    sheet.appendRow(['15S5', 15, 1, 40, 30, 55440, 0.1, 0, 49896, Math.round(49896 / 40), 'Available', now, 'Last unit Type S, developer flyer 8 Dec 2026']);
+  }
+  clearAllSheetCaches();
+  const msg = 'TS11 updated: ' + toSold + ' to Sold, ' + toAvail + ' to Available, ' + priced + ' prices, 15S5 ' + (has15S5 ? 'already there' : 'added');
+  Logger.log(msg);
+  return msg;
+}
+
 function clearAllSheetCaches() {
   const cache = CacheService.getScriptCache();
   const slugs = Object.keys(SHEET_PROJECT_TABS);

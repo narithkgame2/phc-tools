@@ -491,16 +491,18 @@ async function t(name, fn) {
 
     // 9. Time Square 11 Last Units (Type B, C & S) + 2 new flyers + before/after 10% discount prices
     const ts11Sheets = mockProjects.getPriceListPhotos('ts11');
-    assert.ok(ts11Sheets.some((p) => /2026-12-03_TS11_Last_Units_Type_BC\.jpg/.test(p)));
-    assert.ok(ts11Sheets.some((p) => /2026-12-03_TS11_Last_Units_Type_S\.jpg/.test(p)));
+    assert.ok(ts11Sheets.some((p) => /2026-12-08_TS11_Last_Units_Type_ABC\.jpg/.test(p)));
+    assert.ok(ts11Sheets.some((p) => /2026-12-08_TS11_Last_Units_Type_S\.jpg/.test(p)));
     const ts11Expected = [
       ['32B2', 74808, 67327],
-      ['34B2', 76320, 68688],
-      ['37C5', 71940, 64746],
-      ['29S3', 48666, 43799],
-      ['24S1', 45980, 41382],
+      ['9C5', 58311, 52479],
+      ['36C1', 71280, 64152],
+      ['9S2', 54424, 48981],
+      ['15S5', 55440, 49896],
       ['13S3', 43294, 38965],
     ];
+    // flyers of 8 Dec 2026: these are gone
+    for (const code of ['34B2', '37C5', '29S3', '24S1']) assert.strictEqual(mockProjects.findUnit('ts11', code).unit.status, 'sold', 'TS11 ' + code + ' sold');
     for (const [code, listP, netP] of ts11Expected) {
       const hit = mockProjects.findUnit('ts11', code);
       assert.ok(hit && hit.unit.status === 'available' && hit.calc.listPrice === listP && hit.calc.netPrice === netP && hit.calc.discountPercent === 10, `TS11 ${code} mismatch`);

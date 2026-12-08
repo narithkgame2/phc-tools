@@ -50,8 +50,9 @@ const PRICE_LIST_FILES = {
     'time-square-christmas-promo.jpg',
   ],
   ts11: [
-    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_BC.jpg',
-    'time-square-11/price-lists/2026-12-03_TS11_Last_Units_Type_S.jpg',
+    'time-square-11/price-lists/2026-12-08_TS11_Christmas_Type_A3_A5.jpg',
+    'time-square-11/price-lists/2026-12-08_TS11_Last_Units_Type_ABC.jpg',
+    'time-square-11/price-lists/2026-12-08_TS11_Last_Units_Type_S.jpg',
     'time-square-11/price-lists/Master_Price_List_7F_39F.jpg',
     'time-square-11/price-lists/Special_Layout_Price_List.jpg',
     'time-square-christmas-promo.jpg',
@@ -265,16 +266,23 @@ function createProjectCore(deps) {
         : `<b>🎄 CHRISTMAS SPECIAL PROMOTION</b>\n\n<blockquote>Applicable to <b>TS7, TS8, TS9, TS10 &amp; TS11</b></blockquote>\n\n▫️ <b>Buy 3 Units:</b> Extra 3% OFF\n▫️ <b>Buy 5 Units:</b> Extra 5% OFF\n▫️ <b>TS9 Type X (20F+):</b> Extra $1,000 OFF\n\nExcludes TS11 S Type.\n\nChristmas offers until ${PR.promoValidUntil(false)}.`;
     }
 
-    if (base === '2026-12-03_TS11_Last_Units_Type_BC.jpg') {
+    // TS11 developer flyers of 8 Dec 2026 (Nick): Type A3/A5 Christmas offer, last A/B/C units, last S units
+    if (base === '2026-12-08_TS11_Christmas_Type_A3_A5.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE B &amp; C）</b>\n\n<blockquote>BKK3エリア最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 32B2（50 sqm）：</b> $74,808 → $67,327\n▫️ <b>Unit 34B2（50 sqm）：</b> $76,320 → $68,688\n▫️ <b>Unit 37C5（45 sqm）：</b> $71,940 → $64,746`
-        : `<b>TIME SQUARE 11 · LAST UNITS (TYPE B &amp; C)</b>\n\n<blockquote>Selected final units in BKK3 with 10% developer discount</blockquote>\n\n▫️ <b>Unit 32B2 (50 sqm):</b> $74,808 → $67,327\n▫️ <b>Unit 34B2 (50 sqm):</b> $76,320 → $68,688\n▫️ <b>Unit 37C5 (45 sqm):</b> $71,940 → $64,746`;
+        ? `<b>TIME SQUARE 11 · TYPE A3・A5 クリスマス特典</b>\n\n<blockquote>BKK3, プノンペン · 2LDK 75 sqm · 7階〜39階</blockquote>\n\n▫️ <b>割引特典：</b> 10%OFF ＋ $3,000\n▫️ <b>家電特典：</b> テレビ・エアコン3台・冷蔵庫\n▫️ <b>期間：</b> 12月9日〜${PR.promoValidUntil(true)}`
+        : `<b>TIME SQUARE 11 · TYPE A3 &amp; A5 CHRISTMAS OFFER</b>\n\n<blockquote>BKK3, Phnom Penh · 2 Bed 75 sqm · Floors 7F to 39F</blockquote>\n\n▫️ <b>Discount:</b> 10% + $3,000 OFF\n▫️ <b>Included:</b> TV, 3 Air Conditioners &amp; Fridge\n▫️ <b>Valid:</b> 9 Dec to ${PR.promoValidUntil(false)}`;
     }
 
-    if (base === '2026-12-03_TS11_Last_Units_Type_S.jpg') {
+    if (base === '2026-12-08_TS11_Last_Units_Type_ABC.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>人気の30 sqmコンパクト1LDK最終対象住戸（10%割引適用価格）</blockquote>\n\n▫️ <b>Unit 29S3（30 sqm）：</b> $48,666 → $43,799\n▫️ <b>Unit 24S1（30 sqm）：</b> $45,980 → $41,382\n▫️ <b>Unit 13S3（30 sqm）：</b> $43,294 → $38,965`
-        : `<b>TIME SQUARE 11 · LAST UNIT TYPE S</b>\n\n<blockquote>Selected compact 30 sqm 1 Bedroom units with 10% developer discount</blockquote>\n\n▫️ <b>Unit 29S3 (30 sqm):</b> $48,666 → $43,799\n▫️ <b>Unit 24S1 (30 sqm):</b> $45,980 → $41,382\n▫️ <b>Unit 13S3 (30 sqm):</b> $43,294 → $38,965`;
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE A・B・C）</b>\n\n<blockquote>BKK3, プノンペン · クリスマス価格</blockquote>\n\n▫️ <b>Unit 10A3（75 sqm）：</b> $97,460 → $83,000\n▫️ <b>Unit 9A5（75 sqm）：</b> $97,185 → $82,000\n▫️ <b>Unit 13A5（75 sqm）：</b> $98,395 → $83,500\n▫️ <b>Unit 32B2（50 sqm）：</b> $74,808 → $67,327\n▫️ <b>Unit 9C5（45 sqm）：</b> $58,311 → $52,479\n▫️ <b>Unit 36C1（45 sqm）：</b> $71,280 → $64,152`
+        : `<b>TIME SQUARE 11 · LAST UNITS (TYPE A, B &amp; C)</b>\n\n<blockquote>BKK3, Phnom Penh · Christmas prices</blockquote>\n\n▫️ <b>Unit 10A3 (75 sqm):</b> $97,460 → $83,000\n▫️ <b>Unit 9A5 (75 sqm):</b> $97,185 → $82,000\n▫️ <b>Unit 13A5 (75 sqm):</b> $98,395 → $83,500\n▫️ <b>Unit 32B2 (50 sqm):</b> $74,808 → $67,327\n▫️ <b>Unit 9C5 (45 sqm):</b> $58,311 → $52,479\n▫️ <b>Unit 36C1 (45 sqm):</b> $71,280 → $64,152`;
+    }
+
+    if (base === '2026-12-08_TS11_Last_Units_Type_S.jpg') {
+      return isJP
+        ? `<b>TIME SQUARE 11 · 最終残戸（TYPE S）</b>\n\n<blockquote>BKK3, プノンペン · 10%割引適用価格</blockquote>\n\n▫️ <b>Unit 9S2（40 sqm）：</b> $54,424 → $48,981\n▫️ <b>Unit 15S5（40 sqm）：</b> $55,440 → $49,896\n▫️ <b>Unit 13S3（30 sqm）：</b> $43,294 → $38,965`
+        : `<b>TIME SQUARE 11 · LAST UNIT TYPE S</b>\n\n<blockquote>BKK3, Phnom Penh · 10% developer discount</blockquote>\n\n▫️ <b>Unit 9S2 (40 sqm):</b> $54,424 → $48,981\n▫️ <b>Unit 15S5 (40 sqm):</b> $55,440 → $49,896\n▫️ <b>Unit 13S3 (30 sqm):</b> $43,294 → $38,965`;
     }
 
     const head = escHtml(String(projTitle || '').split(' · ')[0]);

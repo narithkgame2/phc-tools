@@ -61,7 +61,7 @@ const cardOf = (out) => {
       assert.ok(!/excl\. Type X|Yields and prices|future income/.test(pvTxt), 'no invented exclusion, no disclaimer');
       assert.ok(!EMOJI.test(JSON.stringify(pv.body.reply_markup)), 'no emoji in project buttons');
       out = await r.tap('pj:view:ts11');
-      assert.ok(/Christmas Promo \(not S Type\): Buy 3 units extra 3% off · Buy 5 units extra 5% off/.test(plain(out.find((s) => s.method === 'sendMessage' && /TIME SQUARE 11/.test(s.body.text || '')).body.text)));
+      assert.ok(/Christmas Promo \(not S Type\): Type A3 and A5 10% \+ \$3,000 off with TV, 3 air conditioners and fridge · Buy 3 units extra 3% off · Buy 5 units extra 5% off/.test(plain(out.find((s) => s.method === 'sendMessage' && /TIME SQUARE 11/.test(s.body.text || '')).body.text)));
 
       // price sheets: the Christmas picture is there with its end date; the Type X flyer shows $3,000 bonus and the Christmas extra
       out = await r.tap('pj:sheets:ts9');
