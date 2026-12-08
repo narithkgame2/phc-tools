@@ -76,6 +76,36 @@ function createProjectEngine(opts = {}) {
     });
   }
 
+  // The VIP desk's own PDFs from the print helper (print-service in the nickcambodia repo), the same as @Nick_REAKH_Bot
+  // (Nick, 8 Dec 2026). Needs PRINT_KEY in ~/.phc-secrets/nick-cambodia-bot.env; without it, or if the helper fails,
+  // the bot makes its own PDF as before.
+  const PRINT_URL = opts.printUrl || process.env.PRINT_URL || 'https://nick-print.vercel.app/api/print';
+  const printKey = () => String(opts.printKey || process.env.PRINT_KEY || '').trim();
+  // File names Nick chose: "TS9 35X1 - Quotation.pdf", "TS9 35X1 - Payment Schedule (JP).pdf"
+  const docName = (slug, unitCode, kind, lang) => {
+    const clean = (v) => String(v || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+    return clean(slug) + ' ' + clean(unitCode) + ' - ' + kind + (lang === 'jp' ? ' (JP)' : '') + '.pdf';
+  };
+  async function printDesk(slug, unitCode, doc, options, kind) {
+    const key = printKey();
+    if (!key) return null;
+    const doFetch = opts.fetchImpl || fetch;
+    const res = await doFetch(PRINT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-print-key': key },
+      body: JSON.stringify({ project: slug, unit: unitCode, doc, lang: options.lang === 'jp' ? 'ja' : 'en', client: options.clientName || '', spa: options.spaPct || 10 }),
+      signal: AbortSignal.timeout(60000),
+    });
+    const type = String((res.headers && res.headers.get && res.headers.get('content-type')) || '');
+    if (!res.ok || type.indexOf('pdf') === -1) throw new Error('Print helper ' + res.status);
+    const buf = Buffer.from(await res.arrayBuffer());
+    const dir = fs.mkdtempSync(path.join(tmpDir, 'nick-print-'));
+    const fileName = docName(slug, unitCode, kind, options.lang);
+    const outPath = path.join(dir, fileName);
+    fs.writeFileSync(outPath, buf);
+    return { path: outPath, fileName };
+  }
+
   async function generateQuotationFile(kind, slug, unitCode, options = {}) {
     const isPdf = kind === 'pdf';
     const rendered = renderQuotationHtml(slug, unitCode, Object.assign({}, options, { forImage: !isPdf }));
@@ -87,6 +117,14 @@ function createProjectEngine(opts = {}) {
 
     if (isPdf && typeof opts.generatePdf === 'function') {
       return opts.generatePdf({ rendered, outPath, fileName, slug, unitCode, options });
+    }
+    if (isPdf && printKey()) {
+      try {
+        const printed = await printDesk(slug, (rendered.unit && rendered.unit.unitCode) || unitCode, 'quotation', options, 'Quotation');
+        if (printed) return Object.assign(printed, { project: rendered.project, unit: rendered.unit, calc: rendered.calc });
+      } catch (e) {
+        if (typeof opts.onError === 'function') opts.onError(e);
+      }
     }
     if (!isPdf && typeof opts.generateImage === 'function') {
       return opts.generateImage({ rendered, outPath, fileName, slug, unitCode, options });
@@ -139,6 +177,14 @@ function createProjectEngine(opts = {}) {
     if (typeof opts.generatePdf === 'function') {
       const res = await opts.generatePdf({ rendered: { html }, outPath, fileName, slug, unitCode, options });
       return Object.assign({ schedule, projName }, res);
+    }
+    if (printKey()) {
+      try {
+        const printed = await printDesk(key, u.unitCode || unitCode, 'schedule', Object.assign({}, options, { spaPct: schedule.spaPct }), 'Payment Schedule');
+        if (printed) return Object.assign({ schedule, projName, unit: u }, printed);
+      } catch (e) {
+        if (typeof opts.onError === 'function') opts.onError(e);
+      }
     }
     const htmlPath = outPath.replace(/\.pdf$/, '.html');
     fs.writeFileSync(htmlPath, html, 'utf8');
