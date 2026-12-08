@@ -151,7 +151,7 @@ function nbPrintDesk(slug, unitCode, doc, lang, clientName, spa, fileName) {
     method: 'post',
     contentType: 'application/json',
     headers: { 'x-print-key': key },
-    payload: JSON.stringify({ project: slug, unit: unitCode, doc: doc, lang: lang === 'jp' ? 'ja' : 'en', client: clientName || '', spa: spa || 10 }),
+    payload: JSON.stringify({ project: slug, unit: unitCode, doc: doc, lang: lang === 'jp' ? 'ja' : 'en', client: clientName || '', spa: spa || NB_CARDS_LIB.defaultSpa(slug) }),
     muteHttpExceptions: true
   });
   var type = String((res.getHeaders() || {})['Content-Type'] || (res.getHeaders() || {})['content-type'] || '');
@@ -176,7 +176,7 @@ function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
     if (!found) throw new Error('Unit not found for quotation');
     var fileName = nbDocName(slug, found.unit.unitCode || unitCode, 'Quotation', lang);
     sendTelegram('sendChatAction', token, { chat_id: chatId, action: 'upload_document' });
-    var pdf = nbPrintDesk(slug, found.unit.unitCode || unitCode, 'quotation', lang, clientName, 10, fileName);
+    var pdf = nbPrintDesk(slug, found.unit.unitCode || unitCode, 'quotation', lang, clientName, NB_CARDS_LIB.defaultSpa(slug), fileName);
     var qr = e.cards.buildQuotationReply(slug, picked, { project: found.project, unit: found.unit, calc: found.calc }, lang);
     nbSendDocument(chatId, token, pdf, qr.caption, qr.reply_markup);
     return { ok: true };
@@ -197,7 +197,7 @@ function nbScheduleGen(slug, unitCode, lang, spa, hubMatch) {
   var u = found.unit;
   var net = Number(found.calc && found.calc.netPrice) || Number(u.netPrice) || 0;
   var months = NB_CARDS_LIB.PLAN_MONTHS[key] || 35;
-  var schedule = buildPaymentSchedule({ net: net, spaPct: spa || 10, months: months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
+  var schedule = buildPaymentSchedule({ net: net, spaPct: spa || NB_CARDS_LIB.defaultSpa(key), months: months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
   var beds = Number(u.beds) || 1;
   var bedLbl = isJa ? beds + 'LDK' : beds + ' Bed';
   var type = String(u.column || String(u.unitCode || '').replace(/^\d+/, '') || '').toUpperCase();

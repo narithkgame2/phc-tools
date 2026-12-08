@@ -27,7 +27,7 @@ function fakeHelper(calls, opt = {}) {
     const gen = await eng.generateQuotationPdf('ts9', '29X1', { lang: 'en', clientName: 'Yuki' });
     assert.strictEqual(gen.fileName, 'TS9 29X1 - Quotation.pdf');
     assert.ok(gen.path.endsWith('/TS9 29X1 - Quotation.pdf') && fs.readFileSync(gen.path).equals(pdfBytes));
-    assert.deepStrictEqual(calls[0].body, { project: 'ts9', unit: '29X1', doc: 'quotation', lang: 'en', client: 'Yuki', spa: 10 });
+    assert.deepStrictEqual(calls[0].body, { project: 'ts9', unit: '29X1', doc: 'quotation', lang: 'en', client: 'Yuki', spa: 20 });
     assert.strictEqual(calls[0].headers['x-print-key'], 'test-key');
     assert.ok(gen.calc && gen.calc.netPrice > 0 && gen.unit, 'caption data still there');
   });

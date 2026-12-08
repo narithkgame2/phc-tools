@@ -295,8 +295,13 @@ async function t(name, fn) {
     assert.ok(sent.some((s) => /Verified Matching Units/.test(s.body.text || '') && /pj:pick:/.test(JSON.stringify(s.body.reply_markup))));
 
     sent.length = 0;
-    await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
-    // Payment Schedule = the dated VIP desk schedule as a PDF (Nick, 7 Dec 2026); opens on 10% SPA, one button for 20%
+    // Payment Schedule opens on 20% SPA for Time Square (Nick, 8 Dec 2026), with one button for 10%
+    await bot.handleUpdate({ update_id: 52, callback_query: { id: 'c0', from: en, data: 'qt:ts9:5X1', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
+    const q0 = sent.find((s) => s.method === 'sendDocument' && /Payment_Schedule_TS9_5X1_SPA20\.pdf/.test(s.body.document || ''));
+    assert.ok(q0 && /qt:ts9:5X1:10/.test(JSON.stringify(q0.body.reply_markup)), 'default schedule is 20% with a 10% button');
+    sent.length = 0;
+    pdfs.length = 0;
+    await bot.handleUpdate({ update_id: 53, callback_query: { id: 'c1', from: en, data: 'qt:ts9:5X1:10', message: { message_id: 3, chat: { id: 9201, type: 'private' } } } });
     const q = sent.find((s) => s.method === 'sendDocument' && /Payment_Schedule_TS9_5X1_SPA10\.pdf/.test(s.body.document || ''));
     assert.ok(q, 'schedule PDF sent');
     const qt = q.body.caption.replace(/<[^>]+>/g, '');
@@ -432,7 +437,7 @@ async function t(name, fn) {
     assert.ok(!/Yields and prices|future income/i.test(uc.body.caption), 'unit card must not carry ROI yield disclaimer');
     // Payment plan wording Nick set on 7 Dec 2026
     const ucTxt = uc.body.caption.replace(/<[^>]+>/g, '');
-    assert.ok(/Booking: \$1,000\n▫️ SPA \(10% - booking\): \$[\d,.]+\n▫️ Installments: \$[\d,.]+ x 35 Months\n▫️ Final Payment \(55%\): \$[\d,.]+/.test(ucTxt), 'unit card payment plan uses Nick\'s wording');
+    assert.ok(/Booking: \$1,000\n▫️ SPA \(20% - booking\): \$[\d,.]+\n▫️ Installments: \$[\d,.]+ x 35 Months\n▫️ Final Payment \(45%\): \$[\d,.]+/.test(ucTxt), 'unit card payment plan uses Nick\'s wording');
     assert.ok(!/remaining|or \$500/i.test(ucTxt), 'unit card keeps the plan to four lines');
     const ucKb = JSON.stringify(uc.body.reply_markup);
     assert.ok(ucKb.includes('qtpdf:ts8:45AO') && ucKb.includes('Message Nick ↗'));

@@ -276,9 +276,10 @@ else (async () => {
             // the PDF quotation itself: the VIP desk's own Buyer Quotation for this unit, from the print helper
             const want = (doc, spa) => ({ key: 'TEST_PRINT_KEY', project: slug, unit: code, doc, lang: lang === 'jp' ? 'ja' : 'en', client: 'Ken Sato', spa });
             const sent = (qq) => qq.gasOut.find((c) => c.method === 'sendDocument').body.document.print;
-            assert.deepStrictEqual(sent(q), want('quotation', 10), when + ' ' + lang + ' ' + slug + ' ' + code + ': print request for the quotation');
+            const defSpa = /^ts/.test(slug) ? 20 : 10;
+            assert.deepStrictEqual(sent(q), want('quotation', defSpa), when + ' ' + lang + ' ' + slug + ' ' + code + ': print request for the quotation');
             const s10 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code);
-            assert.deepStrictEqual(sent(s10), want('schedule', 10), slug + ' ' + code + ': print request for the schedule');
+            assert.deepStrictEqual(sent(s10), want('schedule', defSpa), slug + ' ' + code + ': print request for the schedule');
             // file names Nick chose: "TS9 35X1 - Quotation.pdf", "TS9 35X1 - Payment Schedule (JP).pdf"
             const fname = (qq) => qq.gasOut.find((c) => c.method === 'sendDocument').body.document.name;
             const base = slug.toUpperCase() + ' ' + code.toUpperCase().replace(/[^A-Z0-9]/g, '') + ' - ';
@@ -286,8 +287,8 @@ else (async () => {
             assert.strictEqual(fname(q), base + 'Quotation' + jp + '.pdf', slug + ' ' + code + ': quotation file name');
             assert.strictEqual(fname(s10), base + 'Payment Schedule' + jp + '.pdf', slug + ' ' + code + ': schedule file name');
             if (/^ts/.test(slug)) {
-              const s20 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code + ':20');
-              assert.deepStrictEqual(sent(s20), want('schedule', 20), slug + ' ' + code + ': print request for the 20% schedule');
+              const s10b = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code + ':10');
+              assert.deepStrictEqual(sent(s10b), want('schedule', 10), slug + ' ' + code + ': print request for the 10% schedule');
             }
           }
         }

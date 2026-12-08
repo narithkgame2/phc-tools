@@ -81,7 +81,7 @@ const cardOf = (out) => {
       assert.ok(card.includes('Discount: $17,752 Saved (15% Off + $3,000 Bonus + $1,000 Christmas)'), card);
       assert.ok(card.includes('Free: TV, AC & Refrigerator'), card);
       assert.ok(card.includes('Christmas Offer: Extra $1,000 Off (TS9 Type X 20F+), included in the price above. Valid until 31 Dec 2026.'), card);
-      assert.ok(card.includes('SPA (10% - booking): $6,392.80'), card);
+      assert.ok(card.includes('SPA (20% - booking): $13,785.60'), card);
       const kb = JSON.stringify(out.find((s) => s.body && s.body.reply_markup && /qtpdf/.test(JSON.stringify(s.body.reply_markup))).body.reply_markup);
       assert.ok(kb.indexOf('Get VIP PDF Quotation') > -1 && kb.indexOf('"Payment Schedule"') === -1, 'unit card offers the quotation, not the schedule');
 
@@ -120,7 +120,7 @@ const cardOf = (out) => {
     out = await r.tap('pj:pick:ts9:29X1');
     assert.ok(!out.some((s) => s.method === 'sendMediaGroup'), 'only the layout picture');
     const card = cardOf(out);
-    assert.ok(card.includes('Final Price: $74,928 Net') && card.includes('Discount: $16,752 Saved (15% Off + $3,000 Bonus)') && card.includes('SPA (10% - booking): $6,492.80'), card);
+    assert.ok(card.includes('Final Price: $74,928 Net') && card.includes('Discount: $16,752 Saved (15% Off + $3,000 Bonus)') && card.includes('SPA (20% - booking): $13,985.60'), card);
     assert.ok(card.includes('Free: TV, AC & Refrigerator') && !/Christmas/.test(card), card);
     out = await r.tap('qtpdf:ts9:29X1');
     const cap = plain(out.find((s) => s.method === 'sendDocument').body.caption);
@@ -139,7 +139,7 @@ const cardOf = (out) => {
     assert.ok(card.includes('$17,752 割引 (15%OFF ＋ ボーナス$3,000 ＋ クリスマス$1,000)'), card);
     assert.ok(card.includes('家電特典: テレビ・エアコン・冷蔵庫'), card);
     assert.ok(card.includes('クリスマス特典: TS9 Type X（20階以上）さらに$1,000OFF、上記価格に反映済み。2026年12月31日まで。'), card);
-    assert.ok(card.includes('SPA（10%・予約金差引）: $6,392.80'), card);
+    assert.ok(card.includes('SPA（20%・予約金差引）: $13,785.60'), card);
   });
 
   console.log(`\nRESULTS: ${passed} / ${total} TESTS PASSED (${Math.round((passed / total) * 100)}%)`);

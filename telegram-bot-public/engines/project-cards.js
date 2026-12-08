@@ -9,8 +9,8 @@ const fmtUsdDefault = (n) => '$' + Math.round(n).toLocaleString('en-US');
 // Same maths as the VIP desk, and every schedule adds up to the price exactly.
 const PLAN_MONTHS = { ts7: 35, ts8: 35, ts9: 45, ts10: 45, ts11: 35, mvt2: 24, mvt6: 24 };
 const isTimeSquare = (slug) => /^ts(7|8|9|10|11)$/.test(slug);
-// Every schedule starts on 10% SPA (Nick, 7 Dec 2026); Time Square clients can switch to 20%.
-const defaultSpa = () => 10;
+// Payment schedules open on 20% SPA where it is offered (Time Square), with one button for 10% (Nick, 8 Dec 2026)
+const defaultSpa = (slug) => (isTimeSquare(slug) ? 20 : 10);
 const spaOptions = (slug) => (isTimeSquare(slug) ? [10, 20] : [10]);
 function paymentPlan(slug, net, spaPct, booking) {
   // The VIP desk maths, to the cent: SPA = price x SPA% less booking, 1% a month, the rest in the final month

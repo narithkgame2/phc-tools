@@ -9,6 +9,9 @@ function resolveDir(custom, candidates) {
   return candidates[0];
 }
 
+// Quotations and schedules open on 20% SPA for Time Square, 10% elsewhere (Nick, 8 Dec 2026); same rule as project-cards.js
+function defaultSpaPct(slug) { return /^ts(7|8|9|10|11)$/.test(String(slug || '').toLowerCase()) ? 20 : 10; }
+
 function createProjectEngine(opts = {}) {
   const dataDir = resolveDir(opts.dataDir, [
     path.join(__dirname, '..', 'data', 'projects'),
@@ -93,7 +96,7 @@ function createProjectEngine(opts = {}) {
     const res = await doFetch(PRINT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-print-key': key },
-      body: JSON.stringify({ project: slug, unit: unitCode, doc, lang: options.lang === 'jp' ? 'ja' : 'en', client: options.clientName || '', spa: options.spaPct || 10 }),
+      body: JSON.stringify({ project: slug, unit: unitCode, doc, lang: options.lang === 'jp' ? 'ja' : 'en', client: options.clientName || '', spa: options.spaPct || defaultSpaPct(slug) }),
       signal: AbortSignal.timeout(60000),
     });
     const type = String((res.headers && res.headers.get && res.headers.get('content-type')) || '');
@@ -161,7 +164,7 @@ function createProjectEngine(opts = {}) {
     const u = found.unit;
     const net = Number(found.calc && found.calc.netPrice) || Number(u.netPrice) || 0;
     const months = Number(options.months) || (DEFAULT_SCHEDULES[key] && DEFAULT_SCHEDULES[key].durationMonths) || 35;
-    const schedule = PS.buildPaymentSchedule({ net, spaPct: options.spaPct || 10, months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
+    const schedule = PS.buildPaymentSchedule({ net, spaPct: options.spaPct || defaultSpaPct(key), months, booking: 1000, slug: key, lang: isJa ? 'ja' : 'en' });
     const beds = Number(u.beds) || 1;
     const bedLbl = isJa ? beds + 'LDK' : beds + ' Bed';
     const type = String(u.column || String(u.unitCode || '').replace(/^\d+/, '') || '').toUpperCase();
