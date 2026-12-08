@@ -665,7 +665,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     if (/^faq[1-5]$/.test(step.id) && byId.faq) noteInt(u, 'faq', (byId.faq.buttons.find((b) => b.to === step.id) || {}).l);
     if (step.id === 'leaddone' && u.keys && u.keys.lead2) { u.int = u.int || {}; u.int.timeline = u.keys.lead2; }
     u.awaiting = step.await || null;
-    if (step.id === 'tourok' && hub && hub.bookTourHold && !isNick(u.id)) {
+    // Nick's own test bookings go to the Calendar too, the same as @Nick_REAKH_Bot (Nick, 8 Dec 2026)
+    if (step.id === 'tourok' && hub && hub.bookTourHold) {
       const a = u.answers || {}, k = u.keys || {};
       const cal = await hub.bookTourHold({
         chatId: u.id,
