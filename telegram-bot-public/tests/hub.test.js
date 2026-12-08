@@ -350,7 +350,7 @@ async function t(name, fn) {
     sent.length = 0;
     await bot.handleUpdate({ update_id: 31, callback_query: { id: 'c1', from: jpClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9001, type: 'private' } } } });
     const pCard = sent.find((s) => /TIME SQUARE 9/i.test(s.body.caption || s.body.text || ''));
-    assert.ok(pCard && /45戸 販売中/.test(pCard.body.caption || pCard.body.text) && JSON.stringify(pCard.body.reply_markup).includes('https://line.me/ti/p/@615ueovq'));
+    assert.ok(pCard && /\$50,058〜[\s\S]*SPA: 20%/.test(pCard.body.caption || pCard.body.text) && JSON.stringify(pCard.body.reply_markup).includes('https://line.me/ti/p/@615ueovq'));
 
     // 2. Client looks up 5X1 -> sees Layout Photo/Unit Card, VIP PDF Quotation, & LINE link (no admin buttons, no extra clutter)
     sent.length = 0;
