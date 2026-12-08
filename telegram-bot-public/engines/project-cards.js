@@ -58,7 +58,8 @@ function createProjectCards(deps) {
       [{ text: 'Time Square 9 (BKK1) · From $50k', callback_data: 'pj:view:ts9' }],
       [{ text: 'Time Square 10 (Beachfront) · From $67k', callback_data: 'pj:view:ts10' }],
       [{ text: 'Time Square 11 (BKK3) · From $38k', callback_data: 'pj:view:ts11' }],
-      [{ text: 'Mekong View 2 · From $87k', callback_data: 'pj:view:mvt2' }, { text: 'Mekong View 6 · From $94k', callback_data: 'pj:view:mvt6' }],
+      [{ text: 'Mekong View 2 · From $87k', callback_data: 'pj:view:mvt2' }],
+      [{ text: 'Mekong View 6 · From $94k', callback_data: 'pj:view:mvt6' }],
       [{ text: menuBtn(lang), callback_data: 'm:menu' }],
     ];
     return { text, reply_markup: { inline_keyboard } };

@@ -597,8 +597,8 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     if (slotWindow && !isTourSlotAvailable(slotWindow.start, slotWindow.end)) {
       const recSlots = findNextOpenTourSlots(1, 4, fmt, unit, isJP);
       const conflictText = isJP
-        ? '⚠️ <b>ご指定の日時（' + escapeHtml(dayLabel) + ' ' + timeLabel + '）は先約が入りました。</b>\\n\\n空きのある別の日時をお選びください：'
-        : '⚠️ <b>' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' is no longer available.</b>\\n\\nHere are the next available times:';
+        ? '<b>ご指定の日時（' + escapeHtml(dayLabel) + ' ' + timeLabel + '）は先約が入りました。</b>\\n\\n空きのある別の日時をお選びください：'
+        : '<b>' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' is no longer available.</b>\\n\\nHere are the next available times:';
       const altKeyboard = buildRecommendedSlotsKeyboard(recSlots, fmt, unit, isJP);
       editTelegram(chatId, messageId, token, conflictText, altKeyboard);
       return;
@@ -610,14 +610,14 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     }
 
     const confirmText = isJP ?
-      '✅ <b>内覧のご希望を受け付けました</b>\\n\\n' +
+      '<b>内覧のご希望を受け付けました</b>\\n\\n' +
       '▫️ <b>形式：</b> ' + fmtLabel + '\\n' +
       '▫️ <b>希望枠：</b> ' + escapeHtml(dayLabel) + ' ' + timeLabel + '（プノンペン時間）\\n' +
       '▫️ <b>対象：</b> ' + escapeHtml(displayName) + '\\n' +
       '▫️ <b>担当：</b> Nick (@Nick_REAKH)\\n\\n' +
       '<blockquote>Nickが日程を確認し、1営業日以内にご連絡いたします。</blockquote>\\n\\n' +
       'お急ぎの場合は、以下のボタンより直接ご連絡いただけます：' :
-      '✅ <b>Tour requested</b>\\n\\n' +
+      '<b>Tour requested</b>\\n\\n' +
       '▫️ <b>Format:</b> ' + fmtLabel + '\\n' +
       '▫️ <b>Requested slot:</b> ' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' (Phnom Penh time)\\n' +
       '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\\n' +
@@ -698,12 +698,12 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const timeLabel = (isJP ? timeMapJP[timeCode] : timeMapEN[timeCode]) || 'Now';
 
     const confirmText = isJP ?
-      '✅ <b>ありがとうございます</b>\\n\\n' +
+      '<b>ありがとうございます</b>\\n\\n' +
       '▫️ <b>目的：</b> ' + goalLabel + '\\n' +
       '▫️ <b>時期：</b> ' + timeLabel + '\\n' +
       '▫️ <b>担当：</b> Nick (@Nick_REAKH)\\n\\n' +
       '<blockquote>Nickが内容を確認し、1営業日以内にご連絡いたします。</blockquote>' :
-      '✅ <b>Thank you</b>\\n\\n' +
+      '<b>Thank you</b>\\n\\n' +
       '▫️ <b>Goal:</b> ' + goalLabel + '\\n' +
       '▫️ <b>Timeline:</b> ' + timeLabel + '\\n' +
       '▫️ <b>Advisor:</b> Nick (@Nick_REAKH)\\n\\n' +
@@ -783,14 +783,14 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     const bedLabel = (isJP ? bedMapJP[bedCode] : bedMapEN[bedCode]) || '1 bedroom';
 
     const confirmText = isJP ?
-      '✅ <b>物件掲載のお申し込みを受け付けました</b>\\n\\n' +
+      '<b>物件掲載のお申し込みを受け付けました</b>\\n\\n' +
       '▫️ <b>目的：</b> ' + goalLabel + '\\n' +
       '▫️ <b>プロジェクト：</b> ' + projLabel + '\\n' +
       '▫️ <b>間取り：</b> ' + bedLabel + '\\n' +
       '▫️ <b>担当窓口：</b> Nick (@Nick_REAKH)\\n\\n' +
       '<blockquote>Nickが近隣相場と成約データを精査し、1営業日以内にご連絡いたします。</blockquote>\\n\\n' +
       'お部屋の写真や希望価格を直接お送りいただく場合は、以下よりご連絡ください：' :
-      '✅ <b>Property intake received</b>\\n\\n' +
+      '<b>Property intake received</b>\\n\\n' +
       '▫️ <b>Goal:</b> ' + goalLabel + '\\n' +
       '▫️ <b>Project:</b> ' + projLabel + '\\n' +
       '▫️ <b>Layout:</b> ' + bedLabel + '\\n' +
@@ -1365,8 +1365,8 @@ function getTourStep1(lang, unitRef) {
   const isJP = lang === 'JP';
   const unit = unitRef || 'PORTFOLIO';
   const text = isJP ?
-    '📅 <b>内覧を予約</b>\\n<i>ステップ1/3</i>\\n\\nどのように物件をご覧になりますか？' :
-    '📅 <b>Book a Tour</b>\\n<i>Step 1 of 3</i>\\n\\nHow would you like to see the property?';
+    '<b>内覧を予約</b>\\n<i>ステップ1/3</i>\\n\\nどのように物件をご覧になりますか？' :
+    '<b>Book a Tour</b>\\n<i>Step 1 of 3</i>\\n\\nHow would you like to see the property?';
 
   const inline_keyboard = isJP ? [
     [{ text: 'プノンペンで現地内覧', callback_data: 'tour_fmt_inperson_' + unit }],
@@ -1384,8 +1384,8 @@ function getTourStep2(lang, fmt, unitRef) {
   const isJP = lang === 'JP';
   const unit = unitRef || 'PORTFOLIO';
   const text = isJP ?
-    '📅 <b>日程を選択</b>\\n<i>ステップ2/3</i>\\n\\nご希望の日程をお選びください：' :
-    '📅 <b>Pick a day</b>\\n<i>Step 2 of 3</i>\\n\\nWhich day works best for your schedule?';
+    '<b>日程を選択</b>\\n<i>ステップ2/3</i>\\n\\nご希望の日程をお選びください：' :
+    '<b>Pick a day</b>\\n<i>Step 2 of 3</i>\\n\\nWhich day works best for your schedule?';
 
   const inline_keyboard = isJP ? [
     [{ text: '今日', callback_data: 'tour_day_today_' + fmt + '_' + unit }],
@@ -1408,8 +1408,8 @@ function getTourStep3(lang, day, fmt, unitRef) {
   if (day === 'thisweek') {
     const weekSlots = findNextOpenTourSlots(1, 4, fmt, unit, isJP);
     const text = isJP
-      ? '📅 <b>空き時間を選択</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n今週の予約可能な時間帯はこちらです：'
-      : '📅 <b>Pick an available time</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nNext open slots this week:';
+      ? '<b>空き時間を選択</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n今週の予約可能な時間帯はこちらです：'
+      : '<b>Pick an available time</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nNext open slots this week:';
     return { text: text, reply_markup: buildRecommendedSlotsKeyboard(weekSlots, fmt, unit, isJP) };
   }
 
@@ -1436,16 +1436,16 @@ function getTourStep3(lang, day, fmt, unitRef) {
     }
     rows.push([{ text: isJP ? '戻る' : 'Back', callback_data: 'tour_back_day_' + fmt + '_' + unit }]);
     const text = isJP
-      ? '📅 <b>時間を選択（' + escapeHtml(dayLabel) + '）</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\nご希望の時間帯をお選びください：'
-      : '📅 <b>Pick a time (' + escapeHtml(dayLabel) + ')</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nAvailable time windows:';
+      ? '<b>時間を選択（' + escapeHtml(dayLabel) + '）</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\nご希望の時間帯をお選びください：'
+      : '<b>Pick a time (' + escapeHtml(dayLabel) + ')</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nAvailable time windows:';
     return { text: text, reply_markup: { inline_keyboard: rows } };
   }
 
   // Chosen day is full or past -> automatically recommend next open slots
   const recSlots = findNextOpenTourSlots(offset + 1, 4, fmt, unit, isJP);
   const text = isJP
-    ? '📅 <b>' + escapeHtml(dayLabel) + ' は満席です</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n代わりに予約可能な直近の候補時間はこちらです：'
-    : '📅 <b>No open slots left for ' + escapeHtml(dayLabel) + '</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nRecommended next available times:';
+    ? '<b>' + escapeHtml(dayLabel) + ' は満席です</b>\\n<i>ステップ3/3 · プノンペン時間</i>\\n\\n代わりに予約可能な直近の候補時間はこちらです：'
+    : '<b>No open slots left for ' + escapeHtml(dayLabel) + '</b>\\n<i>Step 3 of 3 · Phnom Penh time</i>\\n\\nRecommended next available times:';
   return { text: text, reply_markup: buildRecommendedSlotsKeyboard(recSlots, fmt, unit, isJP) };
 }
 
@@ -1518,8 +1518,8 @@ function getAskNickStep3(lang, goal, time) {
 function getOwnerIntakeStep1(lang) {
   const isJP = lang === 'JP';
   const text = isJP ?
-    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ1/3 · 目的</i>\\n\\n所有コンドミニアムの売却または賃貸募集をお選びください：' :
-    '🤝 <b>List Your Property</b>\\n<i>Step 1 of 3 · Owner Intake</i>\\n\\nAre you looking to sell or rent out your condominium in Phnom Penh?';
+    '<b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ1/3 · 目的</i>\\n\\n所有コンドミニアムの売却または賃貸募集をお選びください：' :
+    '<b>List Your Property</b>\\n<i>Step 1 of 3 · Owner Intake</i>\\n\\nAre you looking to sell or rent out your condominium in Phnom Penh?';
 
   const inline_keyboard = isJP ? [
     [{ text: 'コンドミニアム売却', callback_data: 'owner_goal_sell' }],
@@ -1537,8 +1537,8 @@ function getOwnerIntakeStep2(lang, goal) {
   const isJP = lang === 'JP';
   const g = goal || 'sell';
   const text = isJP ?
-    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ2/3 · 物件名</i>\\n\\n所有物件のプロジェクトまたはエリアをお選びください：' :
-    '🤝 <b>List Your Property</b>\\n<i>Step 2 of 3 · Development</i>\\n\\nWhich development or project is your property in?';
+    '<b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ2/3 · 物件名</i>\\n\\n所有物件のプロジェクトまたはエリアをお選びください：' :
+    '<b>List Your Property</b>\\n<i>Step 2 of 3 · Development</i>\\n\\nWhich development or project is your property in?';
 
   const inline_keyboard = isJP ? [
     [{ text: 'Time Square シリーズ', callback_data: 'owner_proj_TS_' + g }],
@@ -1561,8 +1561,8 @@ function getOwnerIntakeStep3(lang, goal, proj) {
   const g = goal || 'sell';
   const p = proj || 'TS';
   const text = isJP ?
-    '🤝 <b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ3/3 · 間取り</i>\\n\\nお部屋の間取り・広さをお選びください：' :
-    '🤝 <b>List Your Property</b>\\n<i>Step 3 of 3 · Unit Layout</i>\\n\\nWhat is the bedroom count or layout of your unit?';
+    '<b>物件掲載・募集（オーナー様専用）</b>\\n<i>ステップ3/3 · 間取り</i>\\n\\nお部屋の間取り・広さをお選びください：' :
+    '<b>List Your Property</b>\\n<i>Step 3 of 3 · Unit Layout</i>\\n\\nWhat is the bedroom count or layout of your unit?';
 
   const inline_keyboard = isJP ? [
     [{ text: '1LDK / スタジオ (30から50㎡)', callback_data: 'owner_bed_1BR_' + p + '_' + g }],
