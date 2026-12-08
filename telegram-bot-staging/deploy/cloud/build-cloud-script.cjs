@@ -2791,7 +2791,19 @@ function buildRecommendedSlotsKeyboard(slots, fmt, unit, isJP) {
   return { inline_keyboard: rows };
 }
 
+// The address that gets every tour as a normal calendar invitation (Nick, 8 Dec 2026): Script property TOUR_INVITE_EMAIL.
+// The tour is still created in this script's own calendar; Nick confirms it from the invite. Empty = no invite.
+function getTourInviteEmail() {
+  try {
+    const v = PropertiesService.getScriptProperties().getProperty('TOUR_INVITE_EMAIL');
+    return v && String(v).trim() ? String(v).trim() : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang, isVideo) {
+  const invite = getTourInviteEmail();
   const idObj = formatClientIdentity(userObj);
   const title = '[Tour - Pending] ' + displayName + ' · ' + idObj.label;
   const desc = [
@@ -2815,6 +2827,7 @@ function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userO
         description: desc,
         start: { dateTime: slotStart.toISOString(), timeZone: 'Asia/Phnom_Penh' },
         end: { dateTime: slotEnd.toISOString(), timeZone: 'Asia/Phnom_Penh' },
+        attendees: invite ? [{ email: invite }] : [],
         conferenceData: {
           createRequest: {
             requestId: 'tour_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
@@ -2822,7 +2835,7 @@ function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userO
           }
         }
       };
-      const ev = Calendar.Events.insert(resource, calId, { conferenceDataVersion: 1 });
+      const ev = Calendar.Events.insert(resource, calId, { conferenceDataVersion: 1, sendUpdates: invite ? 'all' : 'none' });
       const epUri = ev && ev.conferenceData && ev.conferenceData.entryPoints && ev.conferenceData.entryPoints[0]
         ? ev.conferenceData.entryPoints[0].uri
         : '';
@@ -2836,7 +2849,9 @@ function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userO
   const cal = getDefaultCalendarSafe();
   if (!cal) return { created: false, meetLink: '' };
   try {
-    cal.createEvent(title, slotStart, slotEnd, { description: desc });
+    const opts = { description: desc };
+    if (invite) { opts.guests = invite; opts.sendInvites = true; }
+    cal.createEvent(title, slotStart, slotEnd, opts);
     return { created: true, meetLink: '' };
   } catch (e) {
     Logger.log('createPendingTourEvent error: ' + e.toString());
