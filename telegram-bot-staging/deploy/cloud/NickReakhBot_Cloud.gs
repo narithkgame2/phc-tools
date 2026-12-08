@@ -935,7 +935,8 @@ function createProjectCards(deps) {
       : p.price;
     // Christmas comes from templates/promotions.js and disappears by itself after 31 Dec 2026
     const xmas = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(slug) : null;
-    let campaignText = [p.campaign || '', xmas ? (isJP ? xmas.projJP : xmas.projEN) : ''].filter(Boolean).join(' · ');
+    // Each offer on its own line inside a quote block, label in bold (Nick, 8 Dec 2026: same clean style as the quotation)
+    let offers = (p.campaign ? p.campaign.split(' · ') : []).concat(xmas ? [isJP ? xmas.projJP : xmas.projEN] : []);
     if (stats && (stats.maxDiscount > 0 || stats.maxRebate > 0)) {
       const cParts = [];
       if (stats.maxDiscount > 0) cParts.push(isJP ? '最大' + stats.maxDiscount + '%割引' : 'Up to ' + stats.maxDiscount + '% discount');
@@ -944,20 +945,25 @@ function createProjectCards(deps) {
       if (slug === 'ts7') cParts.push(isJP ? '特別価格1BR: 40C2 $78.5k / 41B1 $79.5k / 41E1 $79.5k' : 'Special 1BR: 40C2 $78.5k, 41B1 $79.5k, 41E1 $79.5k');
       if (slug === 'ts8') cParts.push(isJP ? '特別価格住戸: 37D $84k / 37Q $100k / 46M $103k / 43G $130k' : 'Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k');
       if (xmas) cParts.push(isJP ? xmas.projJP : xmas.projEN);
-      campaignText = cParts.join(' · ');
+      offers = cParts;
     }
-    const campRow = campaignText
-      ? '\n▫️ <b>' + (isJP ? '特典・割引' : 'Campaign') + ':</b> ' + esc(campaignText)
+    const boldLabel = (line) => {
+      const m = String(line).match(/^([^:：]{1,60}?)([:：])\s*(.*)$/);
+      return m ? '<b>' + esc(m[1]) + ':</b> ' + esc(m[3]) : esc(line);
+    };
+    const offerBlock = offers.length
+      ? '\n\n<blockquote>' + offers.map((o) => '▫️ ' + boldLabel(o)).join('\n') + '</blockquote>'
       : '';
     const availRow = stats && stats.total > 0
       ? '\n▫️ <b>' + (isJP ? '現在の空室状況' : 'Availability') + ':</b> ' + (isJP ? stats.available + '戸 販売中 / ' + stats.reserved + '戸 商談中 / ' + stats.sold + '戸 成約済み' : stats.available + ' available · ' + stats.reserved + ' reserved · ' + stats.sold + ' sold')
       : '';
-    const text = '<b>' + esc(p.title) + '</b>\n\n'
+    const text = '<b>' + esc(String(p.title).toUpperCase()) + '</b>\n\n'
       + '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + esc(p.loc) + '\n'
       + '▫️ <b>' + (isJP ? '引き渡し' : 'Handover') + ':</b> ' + esc(p.handover) + '\n'
       + '▫️ <b>' + (isJP ? '権利形態' : 'Title') + ':</b> Foreign Freehold Strata Title\n'
-      + '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + esc(priceLine) + campRow + availRow + '\n\n'
-      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Developer payment plan') + ':</b>\n' + esc(p.plan) + '</blockquote>';
+      + '▫️ <b>' + (isJP ? '販売価格帯' : 'Price Range') + ':</b> ' + esc(priceLine) + availRow
+      + offerBlock + '\n\n'
+      + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Payment Plan') + '</b>\n' + String(p.plan).split('\n').map((l) => '▫️ ' + esc(l)).join('\n') + '</blockquote>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
     const anchors = projEngine.getAnchorUnits(slug, stats);
     const inline_keyboard = [];
