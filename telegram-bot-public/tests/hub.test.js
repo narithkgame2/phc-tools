@@ -142,7 +142,7 @@ async function t(name, fn) {
     sent.length = 0;
     await tap('g:tourtime:1');
     const nickCard = sent.find((s) => s.body.chat_id === '353195979');
-    assert.ok(nickCard && /\[Tour - Pending\]/.test(nickCard.body.text), 'expected [Tour - Pending] note on Nick card');
+    assert.ok(nickCard && /Calendar invite sent/.test(nickCard.body.text), 'expected calendar note on Nick card');
   });
 
   await t('NickBot_Backup enforces 60-min handover alert cooldown and quiet hours', () => {

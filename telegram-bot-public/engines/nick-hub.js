@@ -101,6 +101,9 @@ function createNickHub({ url, key, inventoryUrl, fetchImpl, onError, ttlMs, cloc
       slotsCache = null; // invalidate slots cache on booking attempt
       return postHub(Object.assign({ hubAction: 'book_tour' }, info || {}));
     },
+    // Nick confirmed the tour, or asked the client for another time: rename or delete the calendar event
+    tourConfirm: (eventId) => postHub({ hubAction: 'tour_confirm', eventId: String(eventId || '') }),
+    tourCancel: (eventId) => postHub({ hubAction: 'tour_cancel', eventId: String(eventId || '') }),
     getStats: () => postHub({ hubAction: 'stats' }),
     getProjectsSummary: () => postHub({ hubAction: 'projects_summary' }),
     syncSheets: () => postHub({ hubAction: 'sheet_sync' }),

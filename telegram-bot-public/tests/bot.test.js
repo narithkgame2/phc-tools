@@ -173,7 +173,11 @@ const NICK = '353195979';
     const r = rig(), me = r.U(9, 'ja'); await r.say(me, '/tour');
     for (let i = 0; i < 3; i++) await r.tap(me, r.firstLabel(9));
     const done = r.lastTo(9).body.text; assert.ok(!/\[[^\]]+\]/.test(done), done);
-    assert.ok(r.sent.some((s) => s.body.chat_id === NICK && /Tour request/.test(s.body.text)));
+    const nickMsg = r.sent.find((s) => s.body.chat_id === NICK && /New tour request/.test(s.body.text || ''));
+  assert.ok(nickMsg, 'Nick gets the new tour request');
+  const btns = JSON.stringify(nickMsg.body.reply_markup || {});
+  assert.ok(/Confirm tour/.test(btns) && /Ask for another time/.test(btns), 'Nick gets Confirm and Ask buttons');
+  assert.ok(/<blockquote>/.test(nickMsg.body.text), 'calendar note in a quote');;
   });
   await t('check a listing forwards the message to Nick and confirms', async () => {
     const r = rig(), me = r.U(10, 'ja'); await r.say(me, '/start'); await r.tap(me, 'その他'); await r.tap(me, '物件のチェックを依頼');

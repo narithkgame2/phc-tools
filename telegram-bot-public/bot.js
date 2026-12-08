@@ -121,6 +121,21 @@ const MSG = {
     kh: 'បានពិនិត្យម៉ោងទំនេរតាមប្រតិទិនរួចរាល់។',
   },
   tourChangeBtn: { jp: '別の日時を選ぶ', en: 'Pick another time', kh: 'ជ្រើសរើសម៉ោងផ្សេង' },
+  // Tour follow up (Nick, 8 Dec 2026): Nick taps Confirm tour or Ask for another time; the client hears in their language.
+  // Khmer uses the English text until Nick reviews it.
+  tourOkHead: { jp: '内覧が確定しました', en: 'Your tour is confirmed', kh: 'Your tour is confirmed' },
+  tourWhen: { jp: '日時', en: 'When', kh: 'When' },
+  tourFmt: { jp: '形式', en: 'Format', kh: 'Format' },
+  tourWith: { jp: '担当', en: 'With', kh: 'With' },
+  tourPP: { jp: '（プノンペン時間）', en: ' (Phnom Penh time)', kh: ' (Phnom Penh time)' },
+  tourInPerson: { jp: 'プノンペン現地対面内覧', en: 'In person in Phnom Penh', kh: 'In person in Phnom Penh' },
+  tourVideo: { jp: 'ビデオ通話', en: 'Video call', kh: 'Video call' },
+  tourPlaceNote: { jp: '当日の集合場所はNickよりご連絡いたします。', en: 'Nick will send you the meeting point before the tour.', kh: 'Nick will send you the meeting point before the tour.' },
+  tourVideoNote: { jp: 'ビデオ通話のリンクはNickよりお送りします。', en: 'Nick will send you the video call link.', kh: 'Nick will send you the video call link.' },
+  tourSorry: { jp: '申し訳ございません。{when} はご案内が難しくなりました。', en: 'Sorry, {when} no longer works for Nick.', kh: 'Sorry, {when} no longer works for Nick.' },
+  tourPickNew: { jp: '以下の空き時間からお選びください：', en: 'Please pick one of these open times:', kh: 'Please pick one of these open times:' },
+  tourRemindHead: { jp: '明日の内覧のご案内です', en: 'Reminder: your tour is tomorrow', kh: 'Reminder: your tour is tomorrow' },
+  tourRemindNote: { jp: 'ご都合が変わった場合はお知らせください。', en: 'If your plans change, please let Nick know.', kh: 'If your plans change, please let Nick know.' },
 };
 // Nick's Khmer review (2026-11-01) replaces these Khmer texts; the file also feeds the screens (config/build-flow.cjs)
 Object.entries(require('./config/kh-review.cjs').msgs).forEach(([k, v]) => {
@@ -499,10 +514,40 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     return api('sendMessage', Object.assign({ chat_id: chatId }, body));
   }
 
+  // "Wed Dec 9, 11:00" (en) or "12月9日（水） 11:00" (jp) for a recorded tour
+  function tourWhen(t, lang) {
+    if (!t) return '';
+    return (t.date ? tourDayLabel(t.date, lang === 'jp' ? 'jp' : 'en') + (lang === 'jp' ? ' ' : ', ') : '') + (t.time || '');
+  }
+  const LANG_NAME = { jp: 'Japanese', en: 'English', kh: 'Khmer' };
+  // Nick's tour message: the REAKH layout plus Confirm tour / Ask for another time (Nick, 8 Dec 2026)
+  async function notifyNickTour(u, from) {
+    const t = u.tour || {};
+    const a = u.answers || {};
+    const lines = ['<b>New tour request</b>', '',
+      '▫️ <b>Client:</b> ' + R.esc(nameOf(from)) + (from.username ? ' (@' + R.esc(from.username) + ')' : ''),
+      '▫️ <b>Language:</b> ' + (LANG_NAME[u.lang] || String(u.lang || '-').toUpperCase()),
+      '▫️ <b>Tour:</b> ' + R.esc(t.video ? 'Video call' : (t.mode || a.tour || 'In person in Phnom Penh')),
+      '▫️ <b>When:</b> ' + R.esc(tourWhen(t, 'en') || ((a.tourday || '') + ' ' + (a.tourtime || ''))) + ' (Phnom Penh time)'];
+    interestLines(u).forEach((x) => lines.push('▫️ ' + x));
+    if (!from.username) lines.push('▫️ Open chat: tg://user?id=' + u.id);
+    lines.push('', '<blockquote>' + (t.cal ? 'Calendar invite sent. Tap Yes in your calendar for your diary.' : 'Not added to the Calendar. Please check it.') + '</blockquote>');
+    const kb = [[{ text: 'Confirm tour', callback_data: 'tc:' + u.id }], [{ text: 'Ask for another time', callback_data: 'ta:' + u.id }]];
+    if (from.username) kb.push([{ text: 'Open chat with ' + String(nameOf(from)).slice(0, 20) + ' ↗', url: 'https://t.me/' + from.username }]);
+    await api('sendMessage', { chat_id: nickId, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: { inline_keyboard: kb } });
+  }
+
   async function notifyNick(u, from, step) {
     if (!nickId || !step.notify) return;
     if (isNick(u.id)) return;
     if (step.id === 'leaddone') ops.track('lead'); if (step.id === 'tourok') ops.track('tour'); // Nick testing his own bot does not need an alert about himself
+    if (step.id === 'tourok') {
+      delete u._calNote;
+      await notifyNickTour(u, from);
+      const a0 = u.answers || {};
+      await toCrm(u, from, step.notify + ' (tour ' + (a0.tour || '') + ', day ' + (a0.tourday || '') + ', time ' + (a0.tourtime || '') + ')');
+      return;
+    }
     const lines = ['<b>' + R.esc(step.notify) + '</b>', 'Client: ' + R.esc(nameOf(from)) + (from.username ? ' (@' + R.esc(from.username) + ')' : '') + ' (' + u.id + ')',
       'Language: ' + String(u.lang || '-').toUpperCase()];
     const a = u.answers;
@@ -567,6 +612,30 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       createdAt: new Date(clock()).toISOString(), askedAt: '', lastDay: '', seen: Array.from(seen) });
     return true;
   }
+  // The day before a confirmed tour, from 9:00 Phnom Penh time: one reminder to the client (Nick, 8 Dec 2026)
+  async function runTourReminders() {
+    if (!store.all) return 0;
+    const pp = new Date(clock() + 7 * 3600000);
+    if (pp.getUTCHours() < 9) return 0;
+    const tomorrow = new Date(pp.getTime() + DAY).toISOString().slice(0, 10);
+    let sent = 0;
+    for (const c of store.all()) {
+      const t = c && c.tour;
+      if (!t || t.st !== 'confirmed' || t.reminded || t.date !== tomorrow) continue;
+      const lg = c.lang || 'jp';
+      try {
+        await api('sendMessage', {
+          chat_id: c.id, parse_mode: 'HTML',
+          text: '<b>' + MSG.tourRemindHead[lg] + '</b>\n\n▫️ ' + R.esc(tourWhen(t, lg)) + MSG.tourPP[lg] + '\n▫️ ' + MSG.tourFmt[lg] + ': ' + (t.video ? MSG.tourVideo[lg] : MSG.tourInPerson[lg]) + '\n\n<blockquote>' + MSG.tourRemindNote[lg] + '</blockquote>',
+          reply_markup: { inline_keyboard: [[{ text: MSG.nickBtn[lg] || MSG.nickBtn.en, url: contactUrl(lg) }]] },
+        });
+        sent++;
+      } catch (e) { if (onError) onError(e); }
+      t.reminded = true; save(c);
+    }
+    return sent;
+  }
+
   async function runAlerts() {
     const t = clock(), jst = new Date(t + 9 * 3600000), hour = jst.getUTCHours(), day = jst.toISOString().slice(0, 10);
     if (hour < 9 || hour >= 21) return 0;
@@ -717,6 +786,12 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         return;
       }
       if (cal && cal.created) u._calNote = '[Tour - Pending] ' + (cal.date || '') + ' ' + (cal.slotLabel || '');
+      const dayIso = /^\d{4}-\d{2}-\d{2}$/.test(String((cal && cal.date) || '')) ? cal.date : (/^\d{4}-\d{2}-\d{2}$/.test(String(k.tourday || '')) ? k.tourday : '');
+      u.tour = {
+        date: dayIso, time: (cal && cal.slotLabel) || k.tourtime || a.tourtime || '',
+        mode: k.tour || a.tour || '', video: /video|ビデオ/i.test(String(k.tour || a.tour || '')),
+        eventId: (cal && cal.eventId) || '', meet: (cal && cal.meetLink) || '', cal: !!(cal && cal.created), st: 'pending',
+      };
     }
     let stepOut = step;
     if (step.id === 'tourtime' && hub && hub.getTourAvailability) {
@@ -945,6 +1020,42 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
   }
   async function handleCallback(cb) {
     const from = cb.from, data = cb.data || '', msg = cb.message;
+    if (/^t[ca]:\d+$/.test(data) || data === 'tx') {
+      if (!isNick(from.id)) return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'Admin only', show_alert: true });
+      if (data === 'tx') return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'Already done' });
+      const c = store.get(data.slice(3));
+      const t = c && c.tour;
+      if (!t || t.st !== 'pending') return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'This tour was already handled.', show_alert: true });
+      const lg = c.lang || 'jp';
+      const when = tourWhen(t, lg);
+      const nickRow = [{ text: MSG.nickBtn[lg] || MSG.nickBtn.en, url: contactUrl(lg) }];
+      if (data.startsWith('tc:')) {
+        const note = t.video ? (t.meet ? 'Google Meet: ' + t.meet : MSG.tourVideoNote[lg]) : MSG.tourPlaceNote[lg];
+        await api('sendMessage', {
+          chat_id: c.id, parse_mode: 'HTML', disable_web_page_preview: true,
+          text: '<b>' + MSG.tourOkHead[lg] + '</b>\n\n▫️ <b>' + MSG.tourWhen[lg] + ':</b> ' + R.esc(when) + MSG.tourPP[lg] + '\n▫️ <b>' + MSG.tourFmt[lg] + ':</b> ' + (t.video ? MSG.tourVideo[lg] : MSG.tourInPerson[lg]) + '\n▫️ <b>' + MSG.tourWith[lg] + ':</b> Nick\n\n<blockquote>' + R.esc(note) + '</blockquote>',
+          reply_markup: { inline_keyboard: [nickRow, [{ text: MSG.menuBtn[lg], callback_data: 'm:menu' }]] },
+        });
+        t.st = 'confirmed';
+        if (t.eventId && hub && hub.tourConfirm) await hub.tourConfirm(t.eventId).catch(() => null);
+      } else {
+        const avail = hub && hub.getTourAvailability ? await hub.getTourAvailability().catch(() => null) : null;
+        const next = avail && avail.ok && Array.isArray(avail.days) ? tourNextOpen(avail, 0, 4, lg).filter((x) => x.cb !== 'tb:' + t.date + ':' + String(t.time).replace(':', '')) : [];
+        c.keys = c.keys || {}; c.answers = c.answers || {};
+        if (t.mode) { c.keys.tour = t.mode; c.answers.tour = c.answers.tour || t.mode; }
+        await api('sendMessage', {
+          chat_id: c.id, parse_mode: 'HTML',
+          text: '<blockquote>' + R.esc(MSG.tourSorry[lg].replace('{when}', when)) + '</blockquote>\n\n' + MSG.tourPickNew[lg],
+          reply_markup: { inline_keyboard: [...next.map((x) => [{ text: x.label, callback_data: x.cb }]), [{ text: MSG.tourChangeBtn[lg], callback_data: 'g:tourtime:4' }], nickRow] },
+        });
+        t.st = 'moved';
+        if (t.eventId && hub && hub.tourCancel) await hub.tourCancel(t.eventId).catch(() => null);
+      }
+      save(c);
+      await api('answerCallbackQuery', { callback_query_id: cb.id, text: t.st === 'confirmed' ? 'Client told: confirmed' : 'Client asked to pick another time' });
+      if (msg) await api('editMessageReplyMarkup', { chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: [[{ text: t.st === 'confirmed' ? 'Confirmed: ' + tourWhen(t, 'en') : 'Asked for another time', callback_data: 'tx' }]] } });
+      return;
+    }
     if (data.startsWith('hu:')) {
       if (!isNick(from.id)) return api('answerCallbackQuery', { callback_query_id: cb.id, text: 'Admin only', show_alert: true });
       const [, slug, unitCode, nextStatus] = data.split(':');
@@ -1482,7 +1593,7 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       } catch (e2) { /* nothing more to do */ }
     }
   }
-  return { handleUpdate, replay, byId, runAlerts, runOps, runAgentChecks: () => agentArea.runChecks(), botLink, ops, flushWatch: () => agentArea.flushWatch() };
+  return { handleUpdate, replay, byId, runAlerts, runTourReminders, runOps, runAgentChecks: () => agentArea.runChecks(), botLink, ops, flushWatch: () => agentArea.flushWatch() };
 }
 
 module.exports = { createBot, DISCLAIMER, MSG, commandList, MENU_V, GUIDE, MEDIA_BASE };

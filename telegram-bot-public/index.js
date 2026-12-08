@@ -189,6 +189,7 @@ async function run() {
   setInterval(() => bot.runOps().catch((e) => console.error('Ops error:', e.message)), 10 * 60 * 1000);
   setInterval(() => bot.runAgentChecks().catch((e) => console.error('Agent check error:', e.message)), 10 * 60 * 1000);
   setInterval(() => bot.runAlerts().catch((e) => console.error('Alert error:', e.message)), 10 * 60 * 1000);
+  setInterval(() => bot.runTourReminders().catch((e) => console.error('Tour reminder error:', e.message)), 10 * 60 * 1000);
   if (backup) { await backup.beat(); setInterval(() => { if (wake.settled()) backup.beat().catch((e) => console.error('Backup error:', e.message)); }, 60 * 1000); }
   let offset = 0;
   for (;;) {

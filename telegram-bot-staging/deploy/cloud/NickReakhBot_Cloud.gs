@@ -2452,6 +2452,11 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
     return;
   }
 
+  if (/^tc[fa]_\d+$/.test(dataStr) || dataStr === 'tcx') {
+    handleTourDecision(cbId, dataStr, chatId, messageId, user, token);
+    return;
+  }
+
   // Developer projects: the same screens as @Nick_Cambodia_Bot (reakh-project-screens.js); older buttons in chats map to them
   dataStr = nbMapLegacyCallback(dataStr);
   if (nbHandleProjectCallback(cbId, dataStr, chatId, messageId, user, userLang, token)) return;
@@ -2649,7 +2654,7 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
     let calRes = { created: false, meetLink: '' };
     if (String(userId) !== String(NICK_CHAT_ID) && slotWindow) {
-      calRes = createPendingTourEvent(slotWindow.start, slotWindow.end, displayName, fmtLabel, user, userLang, fmt === 'video');
+      calRes = createPendingTourEvent(slotWindow.start, slotWindow.end, displayName, fmtLabel, user, userLang, fmt === 'video', '@Nick_REAKH_Bot');
     }
 
     const confirmText = isJP ?
@@ -2681,17 +2686,26 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
 
     if (String(userId) !== String(NICK_CHAT_ID)) {
       logLeadToSheet('Tour', user, userId, userLang, displayName, dayLabel + ' ' + timeLabel + ' (' + fmtLabel + ')', calRes.meetLink ? ('Meet: ' + calRes.meetLink) : '');
+      const rec = { l: userLang, f: fmt, u: unit, tc: timeCode, d: slotWindow ? Utilities.formatDate(slotWindow.start, 'Asia/Phnom_Penh', 'yyyy-MM-dd') : '', s: slotWindow ? slotWindow.start.getTime() : 0, e: calRes.eventId || '', m: calRes.meetLink || '', st: 'pending' };
+      if (rec.s) tourSaveRecord(userId, rec);
+      const idObj = formatClientIdentity(user);
+      const chatLink = tourChatLink(user);
+      const nickKb = [[{ text: 'Confirm tour', callback_data: 'tcf_' + userId }], [{ text: 'Ask for another time', callback_data: 'tca_' + userId }]];
+      if (user.username) nickKb.push([{ text: 'Open chat with ' + String(user.first_name || user.username).slice(0, 20) + ' ↗', url: chatLink }]);
       sendTelegram('sendMessage', token, {
         chat_id: NICK_CHAT_ID,
-        text: '🚨 <b>NEW TOUR REQUEST</b>\n\n' +
-          '▫️ <b>Client:</b> ' + escapeHtml(userName) + '\n' +
-          '▫️ <b>Slot:</b> ' + escapeHtml(dayLabel) + ' at ' + timeLabel + ' (Phnom Penh time)\n' +
-          '▫️ <b>Format:</b> ' + fmtLabel + '\n' +
-          '▫️ <b>Property:</b> ' + escapeHtml(displayName) + '\n' +
-          (calRes.created ? '▫️ <b>Calendar:</b> Added as [Tour - Pending]\n' : '') +
+        text: '<b>New tour request</b>\n\n' +
+          '▫️ <b>Client:</b> ' + escapeHtml(idObj.label) + '\n' +
+          '▫️ <b>Language:</b> ' + tourLangName(userLang) + '\n' +
+          '▫️ <b>Tour:</b> ' + (fmt === 'video' ? 'Video call' : 'In person in Phnom Penh') + '\n' +
+          '▫️ <b>When:</b> ' + (rec.s ? tourWhenLabel(rec.s, false) : escapeHtml(dayLabel) + ' ' + timeLabel) + ' (Phnom Penh time)\n' +
+          '▫️ <b>Interest:</b> ' + escapeHtml(displayName) + '\n' +
           (calRes.meetLink ? '▫️ <b>Google Meet:</b> ' + escapeHtml(calRes.meetLink) + '\n' : '') +
-          '▫️ <b>Status:</b> Reply within 1 business day',
-        parse_mode: 'HTML'
+          (user.username ? '' : '▫️ <b>Open chat:</b> ' + chatLink + '\n') +
+          '\n<blockquote>' + (calRes.created ? 'Calendar invite sent. Tap Yes in your calendar for your diary.' : 'Not added to the Calendar. Please check it.') + '</blockquote>',
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        reply_markup: { inline_keyboard: nickKb }
       });
     }
     return;
@@ -4762,20 +4776,44 @@ function getTourInviteEmail() {
   }
 }
 
-function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang, isVideo) {
+function tourLangName(userLang) {
+  const l = String(userLang || 'EN').toUpperCase();
+  return l === 'JP' ? 'Japanese' : (l === 'KH' ? 'Khmer' : 'English');
+}
+
+function tourChatLink(userObj) {
+  const uname = userObj && userObj.username ? String(userObj.username).replace(/^@/, '') : '';
+  if (uname) return 'https://t.me/' + uname;
+  const id = userObj && (userObj.id || userObj.chatId);
+  return id ? 'tg://user?id=' + id : '';
+}
+
+// "Wed 9 Dec, 11:00" or "12月9日(水) 11:00", Phnom Penh time
+function tourWhenLabel(ms, isJP) {
+  const d = new Date(Number(ms));
+  if (isJP) {
+    const wd = ['日', '月', '火', '水', '木', '金', '土'][Number(Utilities.formatDate(d, 'Asia/Phnom_Penh', 'u')) % 7];
+    return Utilities.formatDate(d, 'Asia/Phnom_Penh', 'M月d日') + '(' + wd + ') ' + Utilities.formatDate(d, 'Asia/Phnom_Penh', 'HH:mm');
+  }
+  return Utilities.formatDate(d, 'Asia/Phnom_Penh', 'EEE d MMM, HH:mm');
+}
+
+function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userObj, userLang, isVideo, botLabel) {
   const invite = getTourInviteEmail();
   const idObj = formatClientIdentity(userObj);
-  const title = '[Tour - Pending] ' + displayName + ' · ' + idObj.label;
-  const desc = [
+  const fmtEn = isVideo ? 'Video call' : 'In person';
+  const title = 'Tour pending: ' + idObj.label + ' · ' + fmtEn;
+  const chat = tourChatLink(userObj);
+  const descLines = [
     'Client: ' + idObj.label,
-    'Telegram: ' + idObj.tgLink,
-    'Format: ' + fmtLabel,
-    'Property: ' + displayName,
-    'Language: ' + (userLang || 'EN'),
-    '',
-    'Status: Pending confirmation from Nick (booked via @Nick_REAKH_Bot).',
-    'Delete or move this event to free up the time slot automatically.'
-  ].join('\n');
+    'Language: ' + tourLangName(userLang),
+    'Tour: ' + (isVideo ? 'Video call' : 'In person in Phnom Penh')
+  ];
+  if (displayName) descLines.push('Interest: ' + displayName);
+  descLines.push('Booked via: ' + (botLabel || '@Nick_REAKH_Bot'));
+  if (chat) descLines.push('Open chat: ' + chat);
+  descLines.push('', 'To confirm: tap Yes. To cancel: delete this event. The time becomes free again in the bot.');
+  const desc = descLines.join('\n');
 
   // If Video call + Calendar Advanced Service enabled, generate a real Google Meet link
   if (isVideo && typeof Calendar !== 'undefined' && Calendar.Events && typeof Calendar.Events.insert === 'function') {
@@ -4800,7 +4838,7 @@ function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userO
         ? ev.conferenceData.entryPoints[0].uri
         : '';
       const meetLink = (ev && ev.hangoutLink) || epUri || '';
-      return { created: true, meetLink: meetLink };
+      return { created: true, meetLink: meetLink, eventId: (ev && ev.iCalUID) || '' };
     } catch (e) {
       Logger.log('Calendar API Meet error (falling back to CalendarApp): ' + e.toString());
     }
@@ -4811,12 +4849,137 @@ function createPendingTourEvent(slotStart, slotEnd, displayName, fmtLabel, userO
   try {
     const opts = { description: desc };
     if (invite) { opts.guests = invite; opts.sendInvites = true; }
-    cal.createEvent(title, slotStart, slotEnd, opts);
-    return { created: true, meetLink: '' };
+    const ev2 = cal.createEvent(title, slotStart, slotEnd, opts);
+    return { created: true, meetLink: '', eventId: ev2 ? ev2.getId() : '' };
   } catch (e) {
     Logger.log('createPendingTourEvent error: ' + e.toString());
     return { created: false, meetLink: '' };
   }
+}
+
+// ── Tour follow up (Nick, 8 Dec 2026): Confirm tour / Ask for another time / day-before reminder ──
+// One record per client in Script properties: TOURREC_<chatId>
+function tourSaveRecord(chatId, rec) {
+  try { PropertiesService.getScriptProperties().setProperty('TOURREC_' + chatId, JSON.stringify(rec)); } catch (e) { Logger.log('tourSaveRecord: ' + e); }
+}
+
+function tourGetRecord(chatId) {
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty('TOURREC_' + chatId);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+// Confirm renames the event to "Tour confirmed: ..."; cancel deletes it so the time is free again
+function tourSetEventState(eventId, action) {
+  if (!eventId) return false;
+  const cal = getDefaultCalendarSafe();
+  if (!cal) return false;
+  try {
+    const ev = cal.getEventById(String(eventId));
+    if (!ev) return false;
+    if (action === 'confirm') ev.setTitle(String(ev.getTitle()).replace(/^Tour pending:/, 'Tour confirmed:'));
+    else ev.deleteEvent();
+    return true;
+  } catch (e) {
+    Logger.log('tourSetEventState error: ' + e.toString());
+    return false;
+  }
+}
+
+function tourContactRow(isJP) {
+  return [{ text: isJP ? 'LINEでNickへ連絡 ↗' : 'Message Nick on Telegram ↗', url: isJP ? 'https://line.me/ti/p/@615ueovq' : 'https://t.me/Nick_REAKH' }];
+}
+
+function tourConfirmedText(rec) {
+  const isJP = rec.l === 'JP';
+  const when = tourWhenLabel(rec.s, isJP);
+  const video = rec.f === 'video';
+  const note = video
+    ? (rec.m ? 'Google Meet: ' + rec.m : (isJP ? 'ビデオ通話のリンクはNickよりお送りします。' : 'Nick will send you the video call link.'))
+    : (isJP ? '当日の集合場所はNickよりご連絡いたします。' : 'Nick will send you the meeting point before the tour.');
+  return isJP
+    ? '<b>内覧が確定しました</b>\n\n▫️ <b>日時：</b> ' + when + '（プノンペン時間）\n▫️ <b>形式：</b> ' + (video ? 'ビデオ通話' : 'プノンペン現地対面内覧') + '\n▫️ <b>担当：</b> Nick\n\n<blockquote>' + escapeHtml(note) + '</blockquote>'
+    : '<b>Your tour is confirmed</b>\n\n▫️ <b>When:</b> ' + when + ' (Phnom Penh time)\n▫️ <b>Format:</b> ' + (video ? 'Video call' : 'In person in Phnom Penh') + '\n▫️ <b>With:</b> Nick\n\n<blockquote>' + escapeHtml(note) + '</blockquote>';
+}
+
+// Nick's buttons under the tour request: tcf_<chatId> confirm, tca_<chatId> ask for another time
+function handleTourDecision(cbId, dataStr, chatId, messageId, user, token) {
+  if (String(user.id || chatId) !== String(NICK_CHAT_ID)) {
+    sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: 'Admin only', show_alert: true });
+    return;
+  }
+  if (dataStr === 'tcx') {
+    sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: 'Already done' });
+    return;
+  }
+  const confirm = dataStr.indexOf('tcf_') === 0;
+  const clientId = dataStr.slice(4);
+  const rec = tourGetRecord(clientId);
+  if (!rec || rec.st !== 'pending') {
+    sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: 'This tour was already handled.', show_alert: true });
+    return;
+  }
+  const isJP = rec.l === 'JP';
+  const when = tourWhenLabel(rec.s, isJP);
+  if (confirm) {
+    sendTelegram('sendMessage', token, {
+      chat_id: clientId, parse_mode: 'HTML', disable_web_page_preview: true,
+      text: tourConfirmedText(rec),
+      reply_markup: { inline_keyboard: [tourContactRow(isJP), [{ text: isJP ? 'メインメニュー' : 'Main Menu', callback_data: 'menu_main' }]] }
+    });
+    tourSetEventState(rec.e, 'confirm');
+    rec.st = 'confirmed';
+  } else {
+    tourSetEventState(rec.e, 'cancel');
+    const skip = 'tour_time_' + rec.tc + '_' + rec.d + '_';
+    const slots = findNextOpenTourSlots(1, 5, rec.f || 'inperson', rec.u || 'PORTFOLIO', isJP)
+      .filter(function(x) { return String(x.callback_data).indexOf(skip) !== 0; }).slice(0, 4);
+    const kb = buildRecommendedSlotsKeyboard(slots, rec.f || 'inperson', rec.u || 'PORTFOLIO', isJP);
+    kb.inline_keyboard.push(tourContactRow(isJP));
+    sendTelegram('sendMessage', token, {
+      chat_id: clientId, parse_mode: 'HTML',
+      text: (isJP
+        ? '<blockquote>申し訳ございません。' + when + ' はご案内が難しくなりました。</blockquote>\n\n以下の空き時間からお選びください：'
+        : '<blockquote>Sorry, ' + when + ' no longer works for Nick.</blockquote>\n\nPlease pick one of these open times:'),
+      reply_markup: kb
+    });
+    rec.st = 'moved';
+  }
+  tourSaveRecord(clientId, rec);
+  sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId, text: confirm ? 'Client told: confirmed' : 'Client asked to pick another time' });
+  sendTelegram('editMessageReplyMarkup', token, {
+    chat_id: chatId, message_id: messageId,
+    reply_markup: { inline_keyboard: [[{ text: confirm ? 'Confirmed: ' + tourWhenLabel(rec.s, false) : 'Asked for another time', callback_data: 'tcx' }]] }
+  });
+}
+
+// From 9:00 Phnom Penh time: one reminder for each confirmed tour that is tomorrow; old records are cleared
+function sendTourReminders(token) {
+  const props = PropertiesService.getScriptProperties();
+  const all = props.getProperties();
+  const now = Date.now();
+  const hour = Number(Utilities.formatDate(new Date(now), 'Asia/Phnom_Penh', 'H'));
+  const tomorrow = Utilities.formatDate(new Date(now + 86400000), 'Asia/Phnom_Penh', 'yyyy-MM-dd');
+  Object.keys(all).forEach(function(k) {
+    if (k.indexOf('TOURREC_') !== 0) return;
+    let rec = null;
+    try { rec = JSON.parse(all[k]); } catch (e) { props.deleteProperty(k); return; }
+    if (!rec || !rec.s || Number(rec.s) < now - 2 * 86400000) { props.deleteProperty(k); return; }
+    if (hour < 9 || rec.st !== 'confirmed' || rec.r) return;
+    if (Utilities.formatDate(new Date(Number(rec.s)), 'Asia/Phnom_Penh', 'yyyy-MM-dd') !== tomorrow) return;
+    const isJP = rec.l === 'JP';
+    const video = rec.f === 'video';
+    sendTelegram('sendMessage', token, {
+      chat_id: k.slice(8), parse_mode: 'HTML',
+      text: isJP
+        ? '<b>明日の内覧のご案内です</b>\n\n▫️ ' + tourWhenLabel(rec.s, true) + '（プノンペン時間）\n▫️ 形式： ' + (video ? 'ビデオ通話' : 'プノンペン現地対面内覧') + '\n\n<blockquote>ご都合が変わった場合はお知らせください。</blockquote>'
+        : '<b>Reminder: your tour is tomorrow</b>\n\n▫️ ' + tourWhenLabel(rec.s, false) + ' (Phnom Penh time)\n▫️ Format: ' + (video ? 'Video call' : 'In person in Phnom Penh') + '\n\n<blockquote>If your plans change, please let Nick know.</blockquote>',
+      reply_markup: { inline_keyboard: [tourContactRow(isJP)] }
+    });
+    rec.r = 1;
+    props.setProperty(k, JSON.stringify(rec));
+  });
 }
 
 function getUserLang(chatId) {
@@ -5008,6 +5171,7 @@ function cloudModeWatchdog() {
   try {
     const token = getBotToken();
     if (!token) return;
+    try { sendTourReminders(token); } catch (e) { Logger.log('sendTourReminders error: ' + e.toString()); }
     const props = PropertiesService.getScriptProperties();
     const all = props.getProperties();
     const now = Date.now();
@@ -5238,7 +5402,7 @@ function handleHubAction_(body) {
     const idObj = formatClientIdentity(userObj);
     const fmtLabel = String(body.modeLabel || 'Viewing');
     const langUpper = String(body.lang || 'JP').toUpperCase();
-    const res = createPendingTourEvent(win.start, win.end, '@Nick_Cambodia_Bot Tour', fmtLabel, userObj, langUpper, false);
+    const res = createPendingTourEvent(win.start, win.end, '', fmtLabel, userObj, langUpper, /video|ビデオ/i.test(fmtLabel), '@Nick_Cambodia_Bot');
     logLeadToSheet(
       'Tour Request (@Nick_Cambodia_Bot)',
       userObj,
@@ -5255,8 +5419,15 @@ function handleHubAction_(body) {
       conflict: false,
       date: formatYmdIso(ymd),
       slotLabel: win.label,
-      clientLabel: idObj.label
+      clientLabel: idObj.label,
+      eventId: (res && res.eventId) || '',
+      meetLink: (res && res.meetLink) || ''
     };
+  }
+
+  // @Nick_Cambodia_Bot: Nick tapped Confirm tour or Ask for another time
+  if (action === 'tour_confirm' || action === 'tour_cancel') {
+    return { ok: tourSetEventState(String(body.eventId || ''), action === 'tour_confirm' ? 'confirm' : 'cancel') };
   }
 
   return { ok: false, error: 'unknown_hub_action' };
