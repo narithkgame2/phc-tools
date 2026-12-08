@@ -211,7 +211,9 @@ function norm(call) {
 function sameCalls(label, a, b) {
   // REAKH shows "sending a file" while the print helper works; the public bot makes its PDF on the Mac
   const noAction = (c) => c.method !== 'sendChatAction';
-  const A = a.filter(noAction).map(norm), B = b.filter(noAction).map(norm);
+  // The PDF file itself differs until the public bot also uses the print helper (REAKH first); its name is checked below
+  const noFile = (o) => (o.document !== undefined ? Object.assign(o, { document: 'PDF' }) : o);
+  const A = a.filter(noAction).map(norm).map(noFile), B = b.filter(noAction).map(norm).map(noFile);
   const sa = JSON.stringify(A), sb = JSON.stringify(B);
   if (sa !== sb) {
     let i = 0;
@@ -277,6 +279,12 @@ else (async () => {
             assert.deepStrictEqual(sent(q), want('quotation', 10), when + ' ' + lang + ' ' + slug + ' ' + code + ': print request for the quotation');
             const s10 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code);
             assert.deepStrictEqual(sent(s10), want('schedule', 10), slug + ' ' + code + ': print request for the schedule');
+            // file names Nick chose: "TS9 35X1 - Quotation.pdf", "TS9 35X1 - Payment Schedule (JP).pdf"
+            const fname = (qq) => qq.gasOut.find((c) => c.method === 'sendDocument').body.document.name;
+            const base = slug.toUpperCase() + ' ' + code.toUpperCase().replace(/[^A-Z0-9]/g, '') + ' - ';
+            const jp = lang === 'jp' ? ' (JP)' : '';
+            assert.strictEqual(fname(q), base + 'Quotation' + jp + '.pdf', slug + ' ' + code + ': quotation file name');
+            assert.strictEqual(fname(s10), base + 'Payment Schedule' + jp + '.pdf', slug + ' ' + code + ': schedule file name');
             if (/^ts/.test(slug)) {
               const s20 = await compare(r, when + ' ' + lang, 'qt:' + slug + ':' + code + ':20');
               assert.deepStrictEqual(sent(s20), want('schedule', 20), slug + ' ' + code + ': print request for the 20% schedule');
@@ -360,7 +368,7 @@ else (async () => {
       out = r.tapGas('qtpdf:ts9:29X1').out;
       const doc = out.find((c) => c.method === 'sendDocument');
       assert.ok(plain(doc.body.caption).includes('Christmas price valid until: 31 Dec 2026') && JSON.parse(doc.body.reply_markup).inline_keyboard.some((row) => row[0].text === 'Payment Schedule'), 'quotation caption and its Payment Schedule button');
-      assert.ok(doc.body.document.print.unit === '29X1' && doc.body.document.print.doc === 'quotation' && doc.body.document.name === 'VIP_Quotation_TS9_29X1.pdf', 'the VIP desk quotation for 29X1');
+      assert.ok(doc.body.document.print.unit === '29X1' && doc.body.document.print.doc === 'quotation' && doc.body.document.name === 'TS9 29X1 - Quotation.pdf', 'the VIP desk quotation for 29X1');
       out = r.tapGas('pj:view:ts9').out;
       const pv = out.find((c) => c.method === 'sendPhoto');
       assert.ok(pv && !/Yields and prices|future income/.test(pv.body.caption), 'project page is the project picture, no disclaimer');

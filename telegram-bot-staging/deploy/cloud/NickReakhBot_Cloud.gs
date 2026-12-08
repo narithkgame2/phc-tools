@@ -1863,6 +1863,12 @@ function nbPrintDesk(slug, unitCode, doc, lang, clientName, spa, fileName) {
   return res.getBlob().setContentType('application/pdf').setName(fileName);
 }
 
+// File names Nick chose (8 Dec 2026): "TS9 35X1 - Quotation.pdf", "TS9 35X1 - Payment Schedule (JP).pdf"
+function nbDocName(slug, unitCode, kind, lang) {
+  var clean = function (v) { return String(v || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); };
+  return clean(slug) + ' ' + clean(unitCode) + ' - ' + kind + (lang === 'jp' ? ' (JP)' : '') + '.pdf';
+}
+
 // VIP PDF quotation: the VIP desk's own Buyer Quotation (print helper). If it cannot be made, the text quotation card.
 function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
   var res = nbResolveUnit(slug, unitCode);
@@ -1872,7 +1878,7 @@ function nbSendQuotation(chatId, slug, unitCode, lang, clientName, token) {
   try {
     var found = e.core.findUnit(slug, unitCode, res.hubMatch);
     if (!found) throw new Error('Unit not found for quotation');
-    var fileName = 'VIP_Quotation_' + String(slug || 'proj').replace(/[^a-zA-Z0-9]/g, '').toUpperCase() + '_' + String(unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
+    var fileName = nbDocName(slug, found.unit.unitCode || unitCode, 'Quotation', lang);
     sendTelegram('sendChatAction', token, { chat_id: chatId, action: 'upload_document' });
     var pdf = nbPrintDesk(slug, found.unit.unitCode || unitCode, 'quotation', lang, clientName, 10, fileName);
     var qr = e.cards.buildQuotationReply(slug, picked, { project: found.project, unit: found.unit, calc: found.calc }, lang);
@@ -1903,7 +1909,7 @@ function nbScheduleGen(slug, unitCode, lang, spa, hubMatch) {
   var fl = String(u.floorLabel || u.floor || '').trim();
   var detail = [bedLbl, gross > 0 ? gross + ' sqm' : '', fl ? (isJa ? fl.replace(/F$/i, '') + '階' : 'Floor ' + (/^\d+$/.test(fl) ? fl + 'F' : fl)) : ''].filter(Boolean).join(' · ');
   var projName = ((found.project && found.project.name) || key.toUpperCase()).replace(/\s*\(.*\)/, '');
-  var fileName = 'Payment_Schedule_' + key.replace(/[^a-z0-9]/g, '').toUpperCase() + '_' + String(u.unitCode || 'unit').replace(/[^a-zA-Z0-9_-]/g, '_') + '_SPA' + schedule.spaPct + '.pdf';
+  var fileName = nbDocName(key, u.unitCode || unitCode, 'Payment Schedule', lang);
   return { schedule: schedule, projName: projName, unit: u, fileName: fileName };
 }
 
