@@ -654,6 +654,23 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     return api('sendMessage', { chat_id: chatId, text: 'OK, nothing was sent. Reply to them yourself: tg://user?id=' + c.id });
   }
 
+  // Tour times (same slots as @Nick_REAKH_Bot): "Wed Dec 9" / "12月9日（水）", and the next open times from the Calendar
+  function tourDayLabel(iso, lang) {
+    const d = new Date(iso + 'T00:00:00Z');
+    if (isNaN(d)) return iso;
+    if (lang === 'jp') return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日（' + '日月火水木金土'[d.getUTCDay()] + '）';
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCDate();
+  }
+  function tourNextOpen(avail, startOffset, max, lang) {
+    const out = [];
+    avail.days.slice().sort((x, y) => x.offset - y.offset).filter((d) => d.offset >= startOffset).forEach((d) => {
+      (d.openCodes || []).forEach((code, i) => {
+        if (out.length < max && /^\d{4}-\d{2}-\d{2}$/.test(d.date) && /^\d{4}$/.test(code)) out.push({ label: tourDayLabel(d.date, lang) + ' · ' + ((d.openLabels || [])[i] || code), cb: 'tb:' + d.date + ':' + code });
+      });
+    });
+    return out;
+  }
+
   async function goto(chatId, from, u, stepId, edit, extraVars) {
     const step = byId[stepId] || byId.error;
     if (stepId === 'menu') { u.answers = {}; u.keys = {}; }
@@ -674,20 +691,22 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
         lang: String(u.lang || 'jp').toUpperCase(),
         modeLabel: k.tour || a.tour || 'Viewing',
         dayKey: k.tourday || a.tourday || 'Today',
-        timeKey: k.tourtime || a.tourtime || 'Any time',
+        timeKey: k.tourtime || a.tourtime || 'Any time', // "16:00"; a picked open time also sets the exact date (tb:)
       }).catch(() => null);
       if (cal && cal.conflict) {
         const lg = u.lang || 'jp';
-        const nextLine = Array.isArray(cal.nextOpen) && cal.nextOpen.length
-          ? '\n\n<b>' + MSG.tourNextSlots[lg] + '</b>\n' + cal.nextOpen.map((x) => '▫️ ' + R.esc(x)).join('\n')
-          : '';
+        const avail = hub.getTourAvailability ? await hub.getTourAvailability().catch(() => null) : null;
+        const next = avail && avail.ok && Array.isArray(avail.days) ? tourNextOpen(avail, 0, 4, lg) : [];
         save(u);
         await api('sendMessage', {
           chat_id: chatId,
-          text: MSG.tourConflict[lg] + nextLine,
+          // open times as buttons; if none can be made, the hub's list as text (as before)
+          text: MSG.tourConflict[lg] + (next.length ? '\n\n<b>' + MSG.tourNextSlots[lg] + '</b>'
+            : Array.isArray(cal.nextOpen) && cal.nextOpen.length ? '\n\n<b>' + MSG.tourNextSlots[lg] + '</b>\n' + cal.nextOpen.map((x) => '▫️ ' + R.esc(x)).join('\n') : ''),
           parse_mode: 'HTML',
           reply_markup: {
             inline_keyboard: [
+              ...next.map((x) => [{ text: x.label, callback_data: x.cb }]),
               [{ text: MSG.tourChangeBtn[lg], callback_data: 'g:tourtime:4' }],
               [{ text: MSG.nickBtn[lg], url: contactUrl(lg) }],
               [{ text: MSG.menuBtn[lg], callback_data: 'm:menu' }],
@@ -701,26 +720,30 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     }
     let stepOut = step;
     if (step.id === 'tourtime' && hub && hub.getTourAvailability) {
+      // Same as @Nick_REAKH_Bot (Nick, 8 Dec 2026): Today/Tomorrow show only the times free in the Calendar; This week, or a
+      // full day, shows the next open times as buttons. Each time keeps its own button number, so a tap books that time.
       const avail = await hub.getTourAvailability().catch(() => null);
       if (avail && avail.ok && Array.isArray(avail.days) && avail.days.length) {
+        const lg = u.lang || 'jp';
         const dayKey = String((u.keys && u.keys.tourday) || u.answers.tourday || '').toLowerCase();
         const offset = /tomorrow/.test(dayKey) ? 1 : /today/.test(dayKey) ? 0 : -1;
         const matchDay = offset >= 0 ? avail.days.find((d) => d.offset === offset) : null;
-        if (matchDay && Array.isArray(matchDay.openCodes)) {
-          const openMap = { 0: '1000', 1: '1400', 2: '1700' };
-          const filteredBtns = step.buttons.filter((b, idx) => idx > 2 || matchDay.openCodes.includes(openMap[idx]));
-          if (filteredBtns.length >= 2 && filteredBtns.length < step.buttons.length) {
-            const trCopy = {};
-            Object.keys(step.tr || {}).forEach((lg) => {
-              const orig = step.tr[lg];
-              trCopy[lg] = {
-                t: (orig.t || step.text) + '\n\n<i>' + (MSG.tourOpenNote[lg] || MSG.tourOpenNote.en) + '</i>',
-                b: step.buttons.map((b, idx) => ({ idx, label: (orig.b && orig.b[idx]) || b.l })).filter((x) => filteredBtns.includes(step.buttons[x.idx])).map((x) => x.label),
-              };
-            });
-            stepOut = Object.assign({}, step, { text: step.text + '\n\n<i>' + MSG.tourOpenNote.en + '</i>', buttons: filteredBtns, tr: trCopy });
-          }
+        const backIdx = step.buttons.length - 1;
+        const label = (idx) => (lg !== 'en' && step.tr && step.tr[lg] && step.tr[lg].b && step.tr[lg].b[idx]) || step.buttons[idx].l;
+        let btns = null, note = MSG.tourOpenNote[lg] || MSG.tourOpenNote.en;
+        if (matchDay) {
+          const open = matchDay.openLabels || [];
+          const times = step.buttons.map((b, idx) => ({ b, idx })).filter((x) => x.idx < backIdx && open.includes(x.b.l));
+          if (times.length) btns = times.map((x) => ({ l: label(x.idx), half: true, cb: 'g:tourtime:' + x.idx }));
         }
+        if (!btns) {
+          btns = tourNextOpen(avail, offset >= 0 ? offset + 1 : 1, 4, lg).map((x) => ({ l: x.label, cb: x.cb }));
+          note = MSG.tourNextSlots[lg] || MSG.tourNextSlots.en;
+          if (!btns.length) btns.push({ l: MSG.nickBtn[lg], url: contactUrl(lg) });
+        }
+        btns.push({ l: label(backIdx), cb: 'g:tourtime:' + backIdx });
+        const text = (lg !== 'en' && step.tr && step.tr[lg] && step.tr[lg].t) || step.text;
+        stepOut = Object.assign({}, step, { text: text + '\n\n<i>' + note + '</i>', buttons: btns, tr: {} });
       }
     }
     save(u);
@@ -1169,6 +1192,15 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
     }
     if (data === 'm:menu') { if (!u.lang) u.lang = 'jp'; return goto(chatId, from, u, 'menu', msg); }
     if (data.startsWith('v:')) return handleVerdict(cb);
+    if (/^tb:\d{4}-\d{2}-\d{2}:\d{4}$/.test(data)) {
+      const [, date, code] = data.split(':');
+      if (!u.lang) u.lang = 'jp';
+      const time = code.slice(0, 2) + ':' + code.slice(2);
+      u.answers = u.answers || {}; u.keys = u.keys || {};
+      u.answers.tourday = tourDayLabel(date, u.lang); u.keys.tourday = date;
+      u.answers.tourtime = time; u.keys.tourtime = time;
+      return goto(chatId, from, u, 'tourok', msg);
+    }
     if (!data.startsWith('g:')) return;
     const [, fromId, idx] = data.split(':');
     const step = byId[fromId], btn = step && step.buttons[Number(idx)];

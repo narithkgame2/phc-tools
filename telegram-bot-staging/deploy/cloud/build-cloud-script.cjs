@@ -3066,6 +3066,12 @@ function mapHubDayToYmd_(dayKey) {
 
 function mapHubTimeCode_(timeKey) {
   const k = String(timeKey || '').toLowerCase();
+  // An exact time from @Nick_Cambodia_Bot ("16:00" or "1600") is that slot (Nick, 8 Dec 2026: 16:00 used to become 10:00)
+  const hm = k.match(/^\\s*(\\d{1,2}):?(\\d{2})\\s*$/);
+  if (hm) {
+    const code = ('0' + hm[1]).slice(-2) + hm[2];
+    if (TOUR_TIME_SLOTS.some(function(s) { return s.code === code; })) return code;
+  }
   if (/afternoon|午後|រសៀល|13|14|15/.test(k)) return '1400';
   if (/evening|夕方|ល្ងាច|17|18|19/.test(k)) return '1700';
   if (/morning|午前|ព្រឹក|10|11/.test(k)) return '1000';
