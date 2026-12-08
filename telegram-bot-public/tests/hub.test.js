@@ -300,7 +300,8 @@ async function t(name, fn) {
     const q = sent.find((s) => s.method === 'sendDocument' && /Payment_Schedule_TS9_5X1_SPA10\.pdf/.test(s.body.document || ''));
     assert.ok(q, 'schedule PDF sent');
     const qt = q.body.caption.replace(/<[^>]+>/g, '');
-    assert.ok(/Booking: \$1,000 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)\n▫️ SPA \(10% - booking\): \$6,200 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)\n▫️ Installments: \$720 x 45 Months \(from [A-Z][a-z]+ \d{4}\)\n▫️ Final Payment \(45%\): \$32,400 \([A-Z][a-z]{2} \d{1,2}, \d{4}\)/.test(qt), 'caption has the dated plan');
+    // Caption layout Nick chose (8 Dec 2026): amounts only (dates are in the PDF), total in a quote block
+    assert.ok(/Payment Schedule\n▫️ Booking: \$1,000\n▫️ SPA \(10% - booking\): \$6,200\n▫️ Installments: \$720 x 45 Months\n▫️ Final Payment \(45%\): \$32,400\n\n▫️ Total \$72,000/.test(qt) && /<blockquote>▫️ Total \$72,000<\/blockquote>/.test(q.body.caption), 'caption has the plan and the total in a quote block');
     assert.ok(/Total \$72,000/.test(qt) && !/Handover/i.test(qt), 'total shown, no Handover wording');
     const html = pdfs[0] || '';
     assert.ok(/PAYMENT SCHEDULE/.test(html) && /Instalment 45\/45/.test(html) && /Remaining Balance \(45% · Final Month\)/.test(html) && /\$72,000\.00/.test(html), 'PDF has every row and the total');
@@ -437,7 +438,7 @@ async function t(name, fn) {
     sent.length = 0;
     await bot.handleUpdate({ update_id: 64, callback_query: { id: 'c4', from: enClient, data: 'qtpdf:ts8:45AO', message: { message_id: 3, chat: { id: 9301, type: 'private' } } } });
     const pdfMsg = sent.find((s) => s.method === 'sendDocument' && /VIP_Quotation_TS8_45AO\.pdf/.test(s.body.document || ''));
-    assert.ok(pdfMsg && /Official Quotation File:/.test(pdfMsg.body.caption) && /\$101,990 USD/.test(pdfMsg.body.caption), 'PDF quotation sent');
+    assert.ok(pdfMsg && !/Official Quotation File:/.test(pdfMsg.body.caption) && /\$101,990 USD/.test(pdfMsg.body.caption) && /<blockquote>▫️ <b>Discount:/.test(pdfMsg.body.caption), 'PDF quotation sent, discount in a quote block');
     assert.ok(!/Yields and prices|future income/i.test(pdfMsg.body.caption), 'PDF caption must not carry ROI yield disclaimer');
     assert.ok(JSON.stringify(pdfMsg.body.reply_markup).includes('« Back to Time Square 8'));
     assert.ok(JSON.stringify(pdfMsg.body.reply_markup).includes('"Payment Schedule","callback_data":"qt:ts8:45AO"'), 'Payment Schedule button under the PDF');
