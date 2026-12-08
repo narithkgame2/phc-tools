@@ -681,19 +681,19 @@ function createProjectCore(deps) {
     if (base === '2026-11-20_TS8_Special_Discount_Flyer.jpg') {
       return isJP
         ? `<b>TIME SQUARE 8 · デュプレックス特別キャンペーン</b>\n\n<blockquote>📍 トゥールトンポン（Toul Tompoung）, プノンペン</blockquote>\n\n▫️ <b>スタンダード デュプレックス（1/2/3LDK）：</b> 10%OFF ＋ $3,000割引\n▫️ <b>プレミアム デュプレックス 1LDK（85 sqm）：</b> 10%OFF ＋ $5,000割引\n▫️ <b>お支払いプラン：</b> 無金利40ヶ月分割対応`
-        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1% per month (0% interest)`;
     }
 
     if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg') {
       return isJP
         ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · $50,058〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
     if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg') {
       return isJP
         ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階〜38階：</b> 15%OFF ＋ ボーナス$3,000 ＋ テレビ・冷蔵庫・洗濯機\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>クリスマス特典：</b> 20階以上 さらに$1,000OFF（' + PR.promoValidUntil(true) + 'まで）\n' : ''}▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
     if (base === 'time-square-christmas-promo.jpg') {
@@ -900,13 +900,13 @@ function createProjectCards(deps) {
 
   // Handover follows the nickcambodia VIP desk (Nick, 7 Dec 2026)
   const PROJECTS = {
-    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2028', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
-    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
-    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2029', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $3,000 bonus', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
-    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2029', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1%/mo (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
-    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3 / Toul Tompoung, Phnom Penh', handover: 'Q4 2030', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1%/mo (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
-    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
-    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1%/mo · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    ts7: { title: 'Time Square 7 · Toul Kork', loc: 'Toul Kork, Phnom Penh', handover: 'Q4 2028', price: 'From $78,500 Net ($1,208 / sqm)', campaign: 'Special 1BR Duplex: 40C2 $78.5k, 41B1 & 41E1 $79.5k · 12% + $3,000 duplex promo', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1% per month (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts8: { title: 'Time Square 8 · Toul Tompoung', loc: 'Toul Tompoung, Phnom Penh', handover: 'Q4 2028', price: 'From $84,000 Net ($1,400 / sqm)', campaign: '10% + $3k–$5k rebate · Special Units: 37D $84k, 37Q $100k, 46M $103k, 43G $130k', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1% per month (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    ts9: { title: 'Time Square 9 · BKK1', loc: 'Street 306, BKK1, Phnom Penh', handover: 'Q4 2029', price: 'From $50,058 Net ($1,726 / sqm)', campaign: '10% to 15% + up to $3,000 bonus', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1% per month (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
+    ts10: { title: 'Time Square 10 · Beachfront', loc: 'Otres Beachfront, Sihanoukville', handover: 'Q4 2029', price: 'From $67,738 Net ($1,042 / sqm)', campaign: '14% developer discount', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 45 Months @ 1% per month (0% interest)\nRemaining Balance: 45% (or 35% with 20% SPA) in the final month' },
+    ts11: { title: 'Time Square 11 · BKK3', loc: 'BKK3, Phnom Penh', handover: 'Q4 2030', price: 'From $38,965 Net ($1,299 / sqm)', campaign: '10% developer discount · Last Type B/C/S Units: 13S3 $38,965, 24S1 $41,382, 29S3 $43,799, 37C5 $64,746, 32B2 $67,327, 34B2 $68,688', plan: 'Booking: $500 or $1,000\nSPA: 10% or 20% (less booking), within 14 days\nInstallments: 35 Months @ 1% per month (0% interest)\nRemaining Balance: 55% (or 45% with 20% SPA) in the final month' },
+    mvt2: { title: 'Mekong View 2 · Chroy Changvar', loc: 'Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $87,495 Net ($940 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1% per month · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
+    mvt6: { title: 'Mekong View 6 · Chroy Changvar', loc: 'Riverfront Chroy Changvar, Phnom Penh', handover: 'Completed (Ready to Move In)', price: 'From $94,810 Net ($1,243 / sqm)', campaign: '5% developer discount (or 15% cash discount)', plan: 'Option 1: 10% Down · 24 Months @ 1% per month · 66% Handover\nOption 2: 100% Cash with 15% Discount' },
   };
   function buildProjectsMenuCard(lang) {
     const isJP = lang === 'jp';
@@ -930,7 +930,10 @@ function createProjectCards(deps) {
     const isJP = lang === 'jp';
     // Short overview in Nick's own layout (8 Dec 2026): lowest price only, no unit lists or availability counts
     // (the unit buttons show those), Christmas without the date, and the payment plan on 20% SPA.
-    const minPrice = stats && stats.minAvailablePrice ? fmtUsd(stats.minAvailablePrice) : (String(p.price).match(/\$[\d,]+/) || [''])[0];
+    // "From" is always the Entry button's price, so the two never disagree (Nick, 8 Dec 2026)
+    const anchors = projEngine.getAnchorUnits(slug, stats);
+    const entryPrice = anchors.length && anchors[0].unit && anchors[0].unit.netPrice;
+    const minPrice = entryPrice ? fmtUsd(entryPrice) : stats && stats.minAvailablePrice ? fmtUsd(stats.minAvailablePrice) : (String(p.price).match(/\$[\d,]+/) || [''])[0];
     const priceLine = isJP ? minPrice + '〜' : 'From ' + minPrice;
     // Christmas comes from templates/promotions.js and disappears by itself after 31 Dec 2026
     const xmas = projEngine.getChristmasPromoInfo ? projEngine.getChristmasPromoInfo(slug) : null;
@@ -954,7 +957,7 @@ function createProjectCards(deps) {
     const planRows = isTimeSquare(slug)
       ? (isJP
           ? ['予約金: $1,000〜', 'SPA: 20%', '分割払い: ' + months + 'か月 × 月1%（無金利）', '最終残金: ' + (80 - months) + '%']
-          : ['Booking: From $1,000', 'SPA: 20%', 'Installments: ' + months + ' Months @ 1%/mo (0% interest)', 'Remaining Balance: ' + (80 - months) + '%'])
+          : ['Booking: From $1,000', 'SPA: 20%', 'Installments: ' + months + ' Months @ 1% per month (0% interest)', 'Remaining Balance: ' + (80 - months) + '%'])
       : String(p.plan).split('\n');
     const text = '<b>' + esc(String(p.title).toUpperCase()) + '</b>\n\n'
       + '▫️ <b>' + (isJP ? '所在地' : 'Location') + ':</b> ' + esc(p.loc) + '\n'
@@ -964,7 +967,6 @@ function createProjectCards(deps) {
       + offerBlock + '\n\n'
       + '<blockquote><b>' + (isJP ? '支払いプラン' : 'Payment Plan') + '</b>\n' + planRows.map((l) => '▫️ ' + esc(l)).join('\n') + '</blockquote>';
     const vipUrl = 'https://www.nickcambodia.com/vip-desk/?project=' + encodeURIComponent(slug);
-    const anchors = projEngine.getAnchorUnits(slug, stats);
     const inline_keyboard = [];
     anchors.forEach((a) => {
       const uItem = a.unit;
@@ -984,7 +986,9 @@ function createProjectCards(deps) {
     ]);
     inline_keyboard.push([{ text: isJP ? 'プロジェクト一覧に戻る' : 'Back to projects', callback_data: 'pj:menu' }]);
     const heroPhoto = projEngine.getHeroPhoto(slug);
-    return { text, reply_markup: { inline_keyboard }, heroPhoto };
+    // While Christmas runs, its picture goes with the project picture so the offer lines make sense (Nick, 8 Dec 2026)
+    const promoPhoto = xmas && projEngine.getChristmasPromoPhoto ? projEngine.getChristmasPromoPhoto() : null;
+    return { text, reply_markup: { inline_keyboard }, heroPhoto, promoPhoto };
   }
 
   function buildProjectUnitsBrowserCard(slug, lang, stats) {
@@ -1980,6 +1984,11 @@ function nbHandleProjectCallback(cbId, data, chatId, messageId, user, userLang, 
     var vCard = e.cards.buildProjectDetailCard(vSlug, lang, nbStats(vSlug));
     var plainLen = vCard.text.replace(/<[^>]+>/g, '').length;
     var hero = nbFileId(vCard.heroPhoto);
+    // Christmas: project picture and Christmas picture as one album, then the card (same as the unit card)
+    if (hero && vCard.promoPhoto) {
+      nbSendUnitCard(chatId, { text: vCard.text, reply_markup: vCard.reply_markup, layoutPhoto: vCard.heroPhoto, promoPhoto: vCard.promoPhoto }, token);
+      return true;
+    }
     if (hero && plainLen <= 1000) {
       var pr = sendTelegram('sendPhoto', token, { chat_id: chatId, photo: hero, caption: vCard.text, parse_mode: 'HTML', reply_markup: vCard.reply_markup });
       if (pr && pr.ok) return true;

@@ -960,6 +960,8 @@ function createBot({ api, store, flow, nickId, onError, getListings, listingStat
       const card = buildProjectDetailCard(slug, u.lang, stats);
       hubTrack(u, from, 'Project: ' + slug);
       const plainLen = card.text.replace(/<[^>]+>/g, '').length;
+      // Christmas: project picture and Christmas picture as one album, then the card (same as the unit card)
+      if (card.heroPhoto && card.promoPhoto) return sendUnitCard(chatId, { text: card.text, reply_markup: card.reply_markup, layoutPhoto: card.heroPhoto, promoPhoto: card.promoPhoto });
       if (card.heroPhoto && plainLen <= 1000) {
         const pr = await api('sendPhoto', { chat_id: chatId, photo: 'local://' + card.heroPhoto, caption: card.text, parse_mode: 'HTML', reply_markup: card.reply_markup });
         if (pr && pr.ok !== false) return pr;

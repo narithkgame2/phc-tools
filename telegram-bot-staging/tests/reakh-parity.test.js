@@ -370,9 +370,13 @@ else (async () => {
       assert.ok(plain(doc.body.caption).includes('Christmas price valid until: 31 Dec 2026') && JSON.parse(doc.body.reply_markup).inline_keyboard.some((row) => row[0].text === 'Payment Schedule'), 'quotation caption and its Payment Schedule button');
       assert.ok(doc.body.document.print.unit === '29X1' && doc.body.document.print.doc === 'quotation' && doc.body.document.name === 'TS9 29X1 - Quotation.pdf', 'the VIP desk quotation for 29X1');
       out = r.tapGas('pj:view:ts9').out;
-      const pv = out.find((c) => c.method === 'sendPhoto');
-      assert.ok(pv && !/Yields and prices|future income/.test(pv.body.caption), 'project page is the project picture, no disclaimer');
+      // Christmas: project picture + Christmas picture as one album, then the card (Nick, 8 Dec 2026)
+      const pvAlbum = out.find((c) => c.method === 'sendMediaGroup');
+      const pv = out.find((c) => c.method === 'sendMessage' && /TIME SQUARE 9/.test(c.body.text || ''));
+      assert.ok(pvAlbum && pvAlbum.body.media.length === 2 && pv && !/Yields and prices|future income/.test(pv.body.text), 'project page: album with the Christmas picture, then the card, no disclaimer');
       const r2 = rig('2027-01-01T00:00:00', 'en', 'client');
+      const pv2 = r2.tapGas('pj:view:ts9').out;
+      assert.ok(!pv2.some((c) => c.method === 'sendMediaGroup') && pv2.some((c) => c.method === 'sendPhoto' && /TIME SQUARE 9/.test(c.body.caption || '') && !/Christmas/.test(c.body.caption)), 'from 1 Jan 2027 the project page is one picture again, no Christmas');
       card = plain(r2.tapGas('pj:pick:ts9:29X1').out.find((c) => /UNIT 29X1/.test(c.body.text || c.body.caption || '')).body.caption);
       assert.ok(card.includes('Final Price: $74,928 Net') && !/Christmas/.test(card), card);
     } catch (e) { err = e; }

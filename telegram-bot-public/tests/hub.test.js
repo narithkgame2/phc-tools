@@ -393,7 +393,11 @@ async function t(name, fn) {
     // 1. pj:view:ts8 -> sends clean Hero Photo (no REAKH/IPS watermark) + Campaign + Anchors + Price Sheets button
     sent.length = 0;
     await bot.handleUpdate({ update_id: 61, callback_query: { id: 'c1', from: enClient, data: 'pj:view:ts8', message: { message_id: 2, chat: { id: 9301, type: 'private' } } } });
-    const ov = sent.find((s) => s.method === 'sendPhoto' && /Time Square 8/i.test(s.body.caption || ''));
+    // While Christmas runs the project picture and the Christmas picture go as one album, then the card (Nick, 8 Dec 2026)
+    const ovAlbum = sent.find((s) => s.method === 'sendMediaGroup');
+    const ovMsg = sent.find((s) => s.method === 'sendMessage' && /Time Square 8/i.test(s.body.text || ''));
+    const ov = sent.find((s) => s.method === 'sendPhoto' && /Time Square 8/i.test(s.body.caption || ''))
+      || (ovAlbum && ovMsg ? { body: { photo: ovAlbum.body.media[0].media, caption: ovMsg.body.text, reply_markup: ovMsg.body.reply_markup } } : null);
     assert.ok(ov, 'TS8 hero photo + caption dispatched');
     assert.ok(/2026-11-20_TS8_Special_Discount_Flyer\.jpg/.test(ov.body.photo), 'uses unwatermarked TS8 promo flyer');
     assert.ok(!/Yields and prices|future income/i.test(ov.body.caption), 'project card must not carry ROI yield disclaimer');

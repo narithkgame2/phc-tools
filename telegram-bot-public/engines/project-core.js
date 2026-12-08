@@ -244,19 +244,19 @@ function createProjectCore(deps) {
     if (base === '2026-11-20_TS8_Special_Discount_Flyer.jpg') {
       return isJP
         ? `<b>TIME SQUARE 8 · デュプレックス特別キャンペーン</b>\n\n<blockquote>📍 トゥールトンポン（Toul Tompoung）, プノンペン</blockquote>\n\n▫️ <b>スタンダード デュプレックス（1/2/3LDK）：</b> 10%OFF ＋ $3,000割引\n▫️ <b>プレミアム デュプレックス 1LDK（85 sqm）：</b> 10%OFF ＋ $5,000割引\n▫️ <b>お支払いプラン：</b> 無金利40ヶ月分割対応`
-        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1% per month (0% interest)`;
     }
 
     if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg') {
       return isJP
         ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · $50,058〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
     if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg') {
       return isJP
         ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1（Street 306）, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階〜38階：</b> 15%OFF ＋ ボーナス$3,000 ＋ テレビ・冷蔵庫・洗濯機\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>クリスマス特典：</b> 20階以上 さらに$1,000OFF（' + PR.promoValidUntil(true) + 'まで）\n' : ''}▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1%/mo (0% interest)`;
+        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1 (Street 306), Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
     if (base === 'time-square-christmas-promo.jpg') {

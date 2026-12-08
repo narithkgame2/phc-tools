@@ -53,14 +53,15 @@ const cardOf = (out) => {
 
       // project page: hero photo, short Christmas line (no date, Nick 8 Dec 2026), TS9 has no Buy 5 exclusion, no disclaimer, no emoji buttons
       let out = await r.tap('pj:view:ts9');
-      const pv = out.find((s) => s.method === 'sendPhoto');
-      assert.ok(pv, 'project page goes out as the project picture');
-      const pvTxt = plain(pv.body.caption);
+      const pvAlbum = out.find((s) => s.method === 'sendMediaGroup');
+      const pv = out.find((s) => s.method === 'sendMessage' && /TIME SQUARE 9/.test(s.body.text || ''));
+      assert.ok(pvAlbum && pvAlbum.body.media.length === 2 && /christmas/i.test(pvAlbum.body.media[1].media) && pv, 'project page: project picture and Christmas picture as one album, then the card');
+      const pvTxt = plain(pv.body.text);
       assert.ok(/Christmas Promo: Type X \(20F\+\) extra \$1,000 off · Buy 3 units extra 3% off · Buy 5 units extra 5% off/.test(pvTxt), pvTxt);
       assert.ok(!/excl\. Type X|Yields and prices|future income/.test(pvTxt), 'no invented exclusion, no disclaimer');
       assert.ok(!EMOJI.test(JSON.stringify(pv.body.reply_markup)), 'no emoji in project buttons');
       out = await r.tap('pj:view:ts11');
-      assert.ok(/Christmas Promo \(not S Type\): Buy 3 units extra 3% off · Buy 5 units extra 5% off/.test(plain(out.find((s) => s.method === 'sendPhoto').body.caption)));
+      assert.ok(/Christmas Promo \(not S Type\): Buy 3 units extra 3% off · Buy 5 units extra 5% off/.test(plain(out.find((s) => s.method === 'sendMessage' && /TIME SQUARE 11/.test(s.body.text || '')).body.text)));
 
       // price sheets: the Christmas picture is there with its end date; the Type X flyer shows $3,000 bonus and the Christmas extra
       out = await r.tap('pj:sheets:ts9');

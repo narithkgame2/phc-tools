@@ -272,6 +272,11 @@ function nbHandleProjectCallback(cbId, data, chatId, messageId, user, userLang, 
     var vCard = e.cards.buildProjectDetailCard(vSlug, lang, nbStats(vSlug));
     var plainLen = vCard.text.replace(/<[^>]+>/g, '').length;
     var hero = nbFileId(vCard.heroPhoto);
+    // Christmas: project picture and Christmas picture as one album, then the card (same as the unit card)
+    if (hero && vCard.promoPhoto) {
+      nbSendUnitCard(chatId, { text: vCard.text, reply_markup: vCard.reply_markup, layoutPhoto: vCard.heroPhoto, promoPhoto: vCard.promoPhoto }, token);
+      return true;
+    }
     if (hero && plainLen <= 1000) {
       var pr = sendTelegram('sendPhoto', token, { chat_id: chatId, photo: hero, caption: vCard.text, parse_mode: 'HTML', reply_markup: vCard.reply_markup });
       if (pr && pr.ok) return true;
