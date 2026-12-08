@@ -350,7 +350,7 @@ async function t(name, fn) {
     sent.length = 0;
     await bot.handleUpdate({ update_id: 31, callback_query: { id: 'c1', from: jpClient, data: 'pj:view:ts9', message: { message_id: 2, chat: { id: 9001, type: 'private' } } } });
     const pCard = sent.find((s) => /TIME SQUARE 9/i.test(s.body.caption || s.body.text || ''));
-    assert.ok(pCard && /\$50,058〜[\s\S]*SPA: 20%/.test(pCard.body.caption || pCard.body.text) && JSON.stringify(pCard.body.reply_markup).includes('https://line.me/ti/p/@615ueovq'));
+    assert.ok(pCard && /\$48,450〜[\s\S]*SPA: 20%/.test(pCard.body.caption || pCard.body.text) && JSON.stringify(pCard.body.reply_markup).includes('https://line.me/ti/p/@615ueovq'));
 
     // 2. Client looks up 5X1 -> sees Layout Photo/Unit Card, VIP PDF Quotation, & LINE link (no admin buttons, no extra clutter)
     sent.length = 0;
@@ -478,13 +478,13 @@ async function t(name, fn) {
 
     // 8. Time Square 9 Gatsby 5-39F update (24 white available units + separated X/M special units + 2 new price sheets)
     const ts9Sheets = mockProjects.getPriceListPhotos('ts9');
-    assert.ok(ts9Sheets.some((p) => /2026-12-03_TS9_Gatsby_5F_24F_PriceList\.jpg/.test(p)));
-    assert.ok(ts9Sheets.some((p) => /2026-12-03_TS9_Gatsby_25F_39F_PriceList\.jpg/.test(p)));
+    assert.ok(ts9Sheets.some((p) => /2026-12-08_TS9_Gatsby_5F_24F_PriceList\.jpg/.test(p)));
+    assert.ok(ts9Sheets.some((p) => /2026-12-08_TS9_Gatsby_25F_39F_PriceList\.jpg/.test(p)));
     const u36j = mockProjects.findUnit('ts9', '36J');
     const u8s = mockProjects.findUnit('ts9', '8S');
     const u34c = mockProjects.findUnit('ts9', '34C');
     const u5h = mockProjects.findUnit('ts9', '5H');
-    assert.ok(u36j && u36j.unit.status === 'available' && u36j.calc.listPrice === 164150 && u36j.calc.netPrice === 147735);
+    assert.ok(u36j && u36j.unit.status === 'sold' && u36j.calc.listPrice === 164150 && u36j.calc.netPrice === 147735);
     assert.ok(u8s && u8s.unit.status === 'available' && u8s.calc.listPrice === 101120 && u8s.calc.netPrice === 91008);
     assert.ok(u34c && u34c.unit.status === 'available' && u34c.calc.listPrice === 418210 && u34c.calc.netPrice === 376389);
     assert.ok(u5h && u5h.unit.status === 'sold', 'sold Gatsby units stay marked sold');

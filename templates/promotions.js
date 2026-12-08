@@ -11,7 +11,7 @@
 //   with a TV, 3 air conditioners and a fridge. 10A3, 9A5 and 13A5 have lower flyer prices ($83,000, $82,000, $83,500);
 //   their extra is the gap from the normal 10% price. After 31 Dec the normal 10% price comes back by itself.
 // TS9 New Layout promotion (flyer), no end date: Type X1, X2, X3, X5. 20F to 38F: 15% + $3,000 bonus + free TV,
-// refrigerator and washing machine. 5F to 19F: 15% only.
+// AC and refrigerator (TV, AC and Refrigerator per the 8 Dec 2026 flyer, Nick). 5F to 19F: 15% only.
 
 var PROMO_CHRISTMAS_LAST_DAY = '2026-12-31';
 var PROMO_TS_SLUGS = ['ts7', 'ts8', 'ts9', 'ts10', 'ts11'];
@@ -74,7 +74,7 @@ function promoFreeItems(slug, unit, isJP, nowMs) {
   }
   var fl = promoUnitFloor(unit);
   if (!promoIsTs9TypeX(slug, unit) || fl < 20 || fl > 38) return '';
-  return isJP ? 'テレビ・冷蔵庫・洗濯機' : 'TV, Refrigerator & Washing Machine';
+  return isJP ? 'テレビ・エアコン・冷蔵庫' : 'TV, AC & Refrigerator';
 }
 
 // What the flyer calls the fixed amount off: Bonus for TS9 Type X, Rebate everywhere else.

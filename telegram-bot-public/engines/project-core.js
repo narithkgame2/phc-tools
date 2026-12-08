@@ -37,10 +37,12 @@ const PRICE_LIST_FILES = {
     'time-square-christmas-promo.jpg',
   ],
   ts9: [
-    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_5F_24F_PriceList.jpg',
-    'time-square-9/price-lists/2026-12-03_TS9_Gatsby_25F_39F_PriceList.jpg',
-    'time-square-9/price-lists/2026-11-20_TS9_Type_M_PriceList.jpg',
-    'time-square-9/price-lists/2026-11-20_TS9_1Bed_Type_X_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_Gatsby_5F_24F_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_Gatsby_25F_39F_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_Type_M_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_1Bed_Type_X_PriceList.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_Type_M_Flyer_Christmas.jpg',
+    'time-square-9/price-lists/2026-12-08_TS9_Type_X_Flyer_Christmas.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
     'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
     'time-square-christmas-promo.jpg',
@@ -219,9 +221,15 @@ function createProjectCore(deps) {
     return null;
   }
 
+  const XMAS_REPLACED_FILES = [
+    'time-square-9/price-lists/2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg',
+    'time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg',
+  ];
   function getPriceListPhotos(slug) {
     const xmasOn = PR.promoChristmasActive(nowMs());
-    const list = (PRICE_LIST_FILES[String(slug || '').toLowerCase()] || []).filter((rel) => xmasOn || rel !== 'time-square-christmas-promo.jpg');
+    // Christmas pictures show until 31 Dec only; the older flyers they replace come back after it (Nick, 8 Dec 2026)
+    const list = (PRICE_LIST_FILES[String(slug || '').toLowerCase()] || [])
+      .filter((rel) => (xmasOn ? !XMAS_REPLACED_FILES.includes(rel) : !/christmas/i.test(rel)));
     return list.map(existingAsset).filter(Boolean);
   }
 
@@ -248,16 +256,16 @@ function createProjectCore(deps) {
         : `<b>TIME SQUARE 8 · DUPLEX SUPER DISCOUNT</b>\n\n<blockquote>📍 Toul Tompoung, Phnom Penh</blockquote>\n\n▫️ <b>Duplex 1, 2 &amp; 3 Bed:</b> 10% OFF + $3,000 Rebate\n▫️ <b>Premium Duplex 1 Bed (85 sqm):</b> 10% OFF + $5,000 Rebate\n▫️ <b>Payment Plan:</b> 40 Months @ 1% per month (0% interest)`;
     }
 
-    if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg') {
+    if (base === '2026-11-20_TS9_Type_M_Flyer_Starting_50k.jpg' || base === '2026-12-08_TS9_Type_M_Flyer_Christmas.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1, プノンペン · $50,058〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1, Phnom Penh · From $50,058 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
+        ? `<b>TIME SQUARE 9 · 新レイアウト TYPE M1 &amp; M2</b>\n\n<blockquote>📍 BKK1, プノンペン · $48,450〜</blockquote>\n\n▫️ <b>割引特典：</b> 特別15%OFF\n▫️ <b>対象タイプ：</b> Type M2（29 sqm）・Type M1（50 sqm）\n▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · NEW SPECIAL LAYOUT TYPE M</b>\n\n<blockquote>📍 BKK1, Phnom Penh · From $48,450 Net</blockquote>\n\n▫️ <b>Campaign:</b> 15% Developer Discount\n▫️ <b>Available Types:</b> Type M2 (29 sqm) · Type M1 (50 sqm)\n▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
-    if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg') {
+    if (base === '2026-11-20_TS9_Type_X_Flyer_Promo.jpg' || base === '2026-12-08_TS9_Type_X_Flyer_Christmas.jpg') {
       return isJP
-        ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階〜38階：</b> 15%OFF ＋ ボーナス$3,000 ＋ テレビ・冷蔵庫・洗濯機\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>クリスマス特典：</b> 20階以上 さらに$1,000OFF（' + PR.promoValidUntil(true) + 'まで）\n' : ''}▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
-        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1, Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, Refrigerator &amp; Washing Machine\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
+        ? `<b>TIME SQUARE 9 · TYPE X 1ベッド特別プロモ</b>\n\n<blockquote>📍 BKK1, プノンペン · 総面積 43 sqm</blockquote>\n\n▫️ <b>5階〜19階：</b> 15%OFF\n▫️ <b>20階〜38階：</b> 15%OFF ＋ ボーナス$3,000 ＋ テレビ・エアコン・冷蔵庫\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>クリスマス特典：</b> 20階以上 さらに$1,000OFF（' + PR.promoValidUntil(true) + 'まで）\n' : ''}▫️ <b>お支払いプラン：</b> 無金利38ヶ月分割対応`
+        : `<b>TIME SQUARE 9 · TYPE X 1 BED SPECIAL PROMO</b>\n\n<blockquote>📍 BKK1, Phnom Penh · 43 sqm Gross</blockquote>\n\n▫️ <b>Floors 5F to 19F:</b> 15% Developer Discount\n▫️ <b>Floors 20F to 38F:</b> 15% OFF + $3,000 Bonus + Free TV, AC &amp; Refrigerator\n${PR.promoChristmasActive(nowMs()) ? '▫️ <b>Christmas:</b> 20F+ extra $1,000 OFF (until ' + PR.promoValidUntil(false) + ')\n' : ''}▫️ <b>Payment Plan:</b> 38 Months @ 1% per month (0% interest)`;
     }
 
     if (base === 'time-square-christmas-promo.jpg') {
@@ -322,7 +330,7 @@ function createProjectCore(deps) {
           || getHeroPhoto(key);
       }
       if (['N', 'O', 'P', 'Q', 'R', 'S', 'T'].includes(col)) return existingAsset('time-square-9/layouts/TS9 Unit Layout Type NOPQRST.webp') || getHeroPhoto(key);
-      if (/^X/.test(col)) return existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg') || getHeroPhoto(key);
+      if (/^X/.test(col)) return (PR.promoChristmasActive(nowMs()) ? existingAsset('time-square-9/price-lists/2026-12-08_TS9_Type_X_Flyer_Christmas.jpg') : null) || existingAsset('time-square-9/price-lists/2026-11-20_TS9_Type_X_Flyer_Promo.jpg') || getHeroPhoto(key);
       return getHeroPhoto(key);
     }
     if (key === 'ts11') {

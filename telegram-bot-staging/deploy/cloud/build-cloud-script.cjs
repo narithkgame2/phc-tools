@@ -2217,6 +2217,41 @@ function updateTs11Sheet_2026_12_08() {
   return msg;
 }
 
+// ONE TIME (Nick, 8 Dec 2026): TS9 tab to the developer availability sheets of 8 Dec 2026.
+// Run it once from the Apps Script editor (choose updateTs9Sheet_2026_12_08, press Run). Safe to run again.
+// Only the units below change; prices are not touched.
+function updateTs9Sheet_2026_12_08() {
+  const SOLD = ['38X2', '33X3', '32X5', '31X1', '31X3', '31X5', '30X1', '30X5', '28X1', '22X5', '21X5', '20X2', '20X3',
+    '19X2', '19X3', '19X5', '14X2', '14X3', '13X2', '13X3', '10X2', '7X1', '14M2', '13M1', '12M2', '10M1', '36J'];
+  const AVAIL = ['7M2'];
+  const ss = getTargetSpreadsheet();
+  if (!ss) throw new Error('SPREADSHEET_ID is not set');
+  const resolved = resolveProjectTab(ss, 'ts9');
+  if (!resolved) throw new Error('TS9 tab not found');
+  const sheet = resolved.sheet;
+  const lastRow = sheet.getLastRow();
+  const vals = lastRow >= 2 ? sheet.getRange(2, 1, lastRow - 1, 11).getValues() : [];
+  const now = new Date();
+  let toSold = 0, toAvail = 0;
+  const found = {};
+  for (let i = 0; i < vals.length; i++) {
+    const code = String(vals[i][0] || '').trim().toUpperCase();
+    const want = SOLD.indexOf(code) !== -1 ? 'Sold' : (AVAIL.indexOf(code) !== -1 ? 'Available' : '');
+    if (!want) continue;
+    found[code] = true;
+    if (String(vals[i][10] || '').trim() !== want) {
+      sheet.getRange(i + 2, 11).setValue(want);
+      sheet.getRange(i + 2, 12).setValue(now);
+      if (want === 'Sold') toSold++; else toAvail++;
+    }
+  }
+  const missing = SOLD.concat(AVAIL).filter(function(c) { return !found[c]; });
+  clearAllSheetCaches();
+  const msg = 'TS9 updated: ' + toSold + ' to Sold, ' + toAvail + ' to Available' + (missing.length ? ', not in the tab: ' + missing.join(' ') : '');
+  Logger.log(msg);
+  return msg;
+}
+
 function clearAllSheetCaches() {
   const cache = CacheService.getScriptCache();
   const slugs = Object.keys(SHEET_PROJECT_TABS);

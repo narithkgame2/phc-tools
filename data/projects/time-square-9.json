@@ -179,9 +179,9 @@
           "cashRebateUsd": 0,
           "netPrice": 63750,
           "pricePerSqmNet": 1483,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "7X2",
@@ -341,9 +341,9 @@
           "cashRebateUsd": 0,
           "netPrice": 65866,
           "pricePerSqmNet": 1532,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "10X3",
@@ -557,9 +557,9 @@
           "cashRebateUsd": 0,
           "netPrice": 67728,
           "pricePerSqmNet": 1575,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13X3",
@@ -575,9 +575,9 @@
           "cashRebateUsd": 0,
           "netPrice": 67728,
           "pricePerSqmNet": 1575,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13X5",
@@ -629,9 +629,9 @@
           "cashRebateUsd": 0,
           "netPrice": 68289,
           "pricePerSqmNet": 1588,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "14X3",
@@ -647,9 +647,9 @@
           "cashRebateUsd": 0,
           "netPrice": 68289,
           "pricePerSqmNet": 1588,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "14X5",
@@ -845,9 +845,9 @@
           "cashRebateUsd": 0,
           "netPrice": 71119,
           "pricePerSqmNet": 1654,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19X3",
@@ -863,9 +863,9 @@
           "cashRebateUsd": 0,
           "netPrice": 71119,
           "pricePerSqmNet": 1654,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "19X5",
@@ -881,9 +881,9 @@
           "cashRebateUsd": 0,
           "netPrice": 71119,
           "pricePerSqmNet": 1654,
-          "status": "available",
+          "status": "sold",
           "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 5-19). Includes 15% developer discount.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20X1",
@@ -900,7 +900,7 @@
           "netPrice": 68681,
           "pricePerSqmNet": 1597,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -917,9 +917,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 68681,
           "pricePerSqmNet": 1597,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20X3",
@@ -935,9 +935,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 68681,
           "pricePerSqmNet": 1597,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "20X5",
@@ -954,7 +954,7 @@
           "netPrice": 68681,
           "pricePerSqmNet": 1597,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -972,7 +972,7 @@
           "netPrice": 69242,
           "pricePerSqmNet": 1610,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -990,7 +990,7 @@
           "netPrice": 69242,
           "pricePerSqmNet": 1610,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1008,7 +1008,7 @@
           "netPrice": 69242,
           "pricePerSqmNet": 1610,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1025,9 +1025,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 69242,
           "pricePerSqmNet": 1610,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "22X1",
@@ -1044,7 +1044,7 @@
           "netPrice": 69956,
           "pricePerSqmNet": 1627,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1062,7 +1062,7 @@
           "netPrice": 69956,
           "pricePerSqmNet": 1627,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1080,7 +1080,7 @@
           "netPrice": 69956,
           "pricePerSqmNet": 1627,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1097,9 +1097,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 69956,
           "pricePerSqmNet": 1627,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "23X1",
@@ -1116,7 +1116,7 @@
           "netPrice": 70670,
           "pricePerSqmNet": 1643,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1134,7 +1134,7 @@
           "netPrice": 70670,
           "pricePerSqmNet": 1643,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1152,7 +1152,7 @@
           "netPrice": 70670,
           "pricePerSqmNet": 1643,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1170,7 +1170,7 @@
           "netPrice": 70670,
           "pricePerSqmNet": 1643,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1187,9 +1187,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 74257,
           "pricePerSqmNet": 1727,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "28X2",
@@ -1206,7 +1206,7 @@
           "netPrice": 74257,
           "pricePerSqmNet": 1727,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1224,7 +1224,7 @@
           "netPrice": 74257,
           "pricePerSqmNet": 1727,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1242,7 +1242,7 @@
           "netPrice": 74257,
           "pricePerSqmNet": 1727,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1260,7 +1260,7 @@
           "netPrice": 74928,
           "pricePerSqmNet": 1743,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1278,7 +1278,7 @@
           "netPrice": 74928,
           "pricePerSqmNet": 1743,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1296,7 +1296,7 @@
           "netPrice": 74928,
           "pricePerSqmNet": 1743,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1314,7 +1314,7 @@
           "netPrice": 74928,
           "pricePerSqmNet": 1743,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1331,9 +1331,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 75540,
           "pricePerSqmNet": 1757,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "30X2",
@@ -1350,7 +1350,7 @@
           "netPrice": 75540,
           "pricePerSqmNet": 1757,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1368,7 +1368,7 @@
           "netPrice": 75540,
           "pricePerSqmNet": 1757,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1385,9 +1385,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 75540,
           "pricePerSqmNet": 1757,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31X1",
@@ -1403,9 +1403,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 76484,
           "pricePerSqmNet": 1779,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31X2",
@@ -1422,7 +1422,7 @@
           "netPrice": 76484,
           "pricePerSqmNet": 1779,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1439,9 +1439,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 76484,
           "pricePerSqmNet": 1779,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "31X5",
@@ -1457,9 +1457,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 76484,
           "pricePerSqmNet": 1779,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "32X1",
@@ -1476,7 +1476,7 @@
           "netPrice": 77325,
           "pricePerSqmNet": 1798,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1494,7 +1494,7 @@
           "netPrice": 77325,
           "pricePerSqmNet": 1798,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1512,7 +1512,7 @@
           "netPrice": 77325,
           "pricePerSqmNet": 1798,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1529,9 +1529,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 77325,
           "pricePerSqmNet": 1798,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "33X1",
@@ -1548,7 +1548,7 @@
           "netPrice": 78167,
           "pricePerSqmNet": 1818,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1566,7 +1566,7 @@
           "netPrice": 78167,
           "pricePerSqmNet": 1818,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1583,9 +1583,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 78167,
           "pricePerSqmNet": 1818,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "33X5",
@@ -1602,7 +1602,7 @@
           "netPrice": 78167,
           "pricePerSqmNet": 1818,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1620,7 +1620,7 @@
           "netPrice": 79034,
           "pricePerSqmNet": 1838,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1638,7 +1638,7 @@
           "netPrice": 79034,
           "pricePerSqmNet": 1838,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1656,7 +1656,7 @@
           "netPrice": 79034,
           "pricePerSqmNet": 1838,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1674,7 +1674,7 @@
           "netPrice": 79034,
           "pricePerSqmNet": 1838,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1692,7 +1692,7 @@
           "netPrice": 79875,
           "pricePerSqmNet": 1858,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1710,7 +1710,7 @@
           "netPrice": 79875,
           "pricePerSqmNet": 1858,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1728,7 +1728,7 @@
           "netPrice": 79875,
           "pricePerSqmNet": 1858,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1746,7 +1746,7 @@
           "netPrice": 79875,
           "pricePerSqmNet": 1858,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1764,7 +1764,7 @@
           "netPrice": 80717,
           "pricePerSqmNet": 1877,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1782,7 +1782,7 @@
           "netPrice": 80717,
           "pricePerSqmNet": 1877,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1800,7 +1800,7 @@
           "netPrice": 80717,
           "pricePerSqmNet": 1877,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1818,7 +1818,7 @@
           "netPrice": 80717,
           "pricePerSqmNet": 1877,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1836,7 +1836,7 @@
           "netPrice": 83420,
           "pricePerSqmNet": 1940,
           "status": "sold",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1853,9 +1853,9 @@
           "cashRebateUsd": 3000,
           "netPrice": 83420,
           "pricePerSqmNet": 1940,
-          "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "status": "sold",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "38X3",
@@ -1872,7 +1872,7 @@
           "netPrice": 83420,
           "pricePerSqmNet": 1940,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1890,7 +1890,7 @@
           "netPrice": 83420,
           "pricePerSqmNet": 1940,
           "status": "available",
-          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, Refrigerator, Washing Machine). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
+          "planNote": "Prime BKK1 43 sqm 1-Bed (Floor 20-38). Includes 15% discount + $3,000 bonus + full home appliances package (TV, AC, Refrigerator). Christmas: extra $1,000 off until 31 Dec 2026, added by the bot (templates/promotions.js).",
           "lastConfirmedWithDeveloper": "2026-11-20"
         },
         {
@@ -1961,9 +1961,9 @@
           "cashRebateUsd": 0,
           "netPrice": 51899,
           "pricePerSqmNet": 1790,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13M1",
@@ -1979,9 +1979,9 @@
           "cashRebateUsd": 0,
           "netPrice": 83983,
           "pricePerSqmNet": 1680,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "13M2",
@@ -2033,9 +2033,9 @@
           "cashRebateUsd": 0,
           "netPrice": 51027,
           "pricePerSqmNet": 1760,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "11M1",
@@ -2087,9 +2087,9 @@
           "cashRebateUsd": 0,
           "netPrice": 81675,
           "pricePerSqmNet": 1634,
-          "status": "available",
+          "status": "sold",
           "planNote": "Time Square 9 New Special Layout M1 (50 sqm 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "10M2",
@@ -2213,9 +2213,9 @@
           "cashRebateUsd": 0,
           "netPrice": 48450,
           "pricePerSqmNet": 1671,
-          "status": "reserved",
+          "status": "available",
           "planNote": "Time Square 9 New Special Layout M2 (29 sqm compact 1-Bed, Floors 5F-15F). Water Festival 15% discount campaign starting from $50k.",
-          "lastConfirmedWithDeveloper": "2026-11-20"
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "6M1",
@@ -5591,7 +5591,8 @@
           "cashRebateUsd": 0,
           "netPrice": 147735,
           "pricePerSqmNet": 1970,
-          "status": "available"
+          "status": "sold",
+          "lastConfirmedWithDeveloper": "2026-12-08"
         },
         {
           "unitCode": "8S",

@@ -68,8 +68,8 @@ const cardOf = (out) => {
       const pics = out.filter((s) => s.method === 'sendPhoto');
       const xmasPic = pics.find((s) => /time-square-christmas-promo\.jpg/.test(s.body.photo));
       assert.ok(xmasPic && /Christmas offers until 31 Dec 2026\./.test(plain(xmasPic.body.caption)), 'Christmas picture with its end date');
-      const xPic = pics.find((s) => /TS9_Type_X_Flyer_Promo/.test(s.body.photo));
-      assert.ok(xPic && /Floors 20F to 38F: 15% OFF \+ \$3,000 Bonus \+ Free TV, Refrigerator & Washing Machine/.test(plain(xPic.body.caption)) && /Christmas: 20F\+ extra \$1,000 OFF \(until 31 Dec 2026\)/.test(plain(xPic.body.caption)), plain(xPic.body.caption));
+      const xPic = pics.find((s) => /TS9_Type_X_Flyer_Christmas/.test(s.body.photo));
+      assert.ok(xPic && /Floors 20F to 38F: 15% OFF \+ \$3,000 Bonus \+ Free TV, AC & Refrigerator/.test(plain(xPic.body.caption)) && /Christmas: 20F\+ extra \$1,000 OFF \(until 31 Dec 2026\)/.test(plain(xPic.body.caption)), plain(xPic.body.caption));
 
       // unit card: layout + Christmas picture as an album, then the card with the Christmas price
       out = await r.tap('pj:pick:ts9:29X1');
@@ -79,7 +79,7 @@ const cardOf = (out) => {
       assert.ok(card.includes('Type: X1'), 'Type X1');
       assert.ok(card.includes('Final Price: $73,928 Net ($1,719 / sqm)'), card);
       assert.ok(card.includes('Discount: $17,752 Saved (15% Off + $3,000 Bonus + $1,000 Christmas)'), card);
-      assert.ok(card.includes('Free: TV, Refrigerator & Washing Machine'), card);
+      assert.ok(card.includes('Free: TV, AC & Refrigerator'), card);
       assert.ok(card.includes('Christmas Offer: Extra $1,000 Off (TS9 Type X 20F+), included in the price above. Valid until 31 Dec 2026.'), card);
       assert.ok(card.includes('SPA (10% - booking): $6,392.80'), card);
       const kb = JSON.stringify(out.find((s) => s.body && s.body.reply_markup && /qtpdf/.test(JSON.stringify(s.body.reply_markup))).body.reply_markup);
@@ -121,7 +121,7 @@ const cardOf = (out) => {
     assert.ok(!out.some((s) => s.method === 'sendMediaGroup'), 'only the layout picture');
     const card = cardOf(out);
     assert.ok(card.includes('Final Price: $74,928 Net') && card.includes('Discount: $16,752 Saved (15% Off + $3,000 Bonus)') && card.includes('SPA (10% - booking): $6,492.80'), card);
-    assert.ok(card.includes('Free: TV, Refrigerator & Washing Machine') && !/Christmas/.test(card), card);
+    assert.ok(card.includes('Free: TV, AC & Refrigerator') && !/Christmas/.test(card), card);
     out = await r.tap('qtpdf:ts9:29X1');
     const cap = plain(out.find((s) => s.method === 'sendDocument').body.caption);
     assert.ok(cap.includes('Final Price: $74,928 USD') && !/Christmas/.test(cap), cap);
@@ -137,7 +137,7 @@ const cardOf = (out) => {
     const card = cardOf(await r.tap('pj:pick:ts9:29X1'));
     assert.ok(card.includes('最終価格: $73,928 Net'), card);
     assert.ok(card.includes('$17,752 割引 (15%OFF ＋ ボーナス$3,000 ＋ クリスマス$1,000)'), card);
-    assert.ok(card.includes('家電特典: テレビ・冷蔵庫・洗濯機'), card);
+    assert.ok(card.includes('家電特典: テレビ・エアコン・冷蔵庫'), card);
     assert.ok(card.includes('クリスマス特典: TS9 Type X（20階以上）さらに$1,000OFF、上記価格に反映済み。2026年12月31日まで。'), card);
     assert.ok(card.includes('SPA（10%・予約金差引）: $6,392.80'), card);
   });
