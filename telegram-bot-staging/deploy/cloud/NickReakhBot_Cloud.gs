@@ -2150,8 +2150,8 @@ function setReakhMenu() {
 // Nick's July design (@PHC_ClientCare_Bot), now for NICK clients and fed by the VIP desk Pipeline.
 // 1. The VIP desk posts its deals here (hubAction pay_sync / pay_remove, key PAY_SYNC_KEY).
 // 2. One row per deal in the Payments tab of the Master Sheet. Nick only types Language and Group ID.
-// 3. From 9:00 Phnom Penh time, once a day: a payment due in 5 days, due today, or overdue
-//    (then once a week) sends Nick a review message. Nothing reaches a client until Nick taps.
+// 3. From 9:00 Phnom Penh time, once a day: on the 1st of the due month, 7 days before the due date,
+//    and every 7 days while overdue, Nick gets a review message. Nothing reaches a client until Nick taps.
 // 4. Send to group posts in the client's Telegram group; Copy message sends Nick plain text to paste.
 // This file is copied into NickReakhBot_Cloud.gs as is by build-cloud-script.cjs.
 
@@ -2272,6 +2272,8 @@ function handlePaySyncAction_(body) {
 }
 
 // ── the message, the same words as the VIP desk Remind button ──
+// Nick, 9 Dec 2026: before the due date a friendly notice (no warning, no signature, no LINE request);
+// after the due date a separate overdue notice that mentions the SPA late payment charge.
 function payBuildMessage_(info, row, lang, daysUntil) {
   var ja = payIsJa_(lang);
   var projName = info.projName || '';
@@ -2280,25 +2282,35 @@ function payBuildMessage_(info, row, lang, daysUntil) {
   var date = payFmtDate(row.date);
   var amount = payUsd(row.amount);
   var kind = row.kind.indexOf('installment-') === 0 ? 'installment' : (row.kind === 'payoff' ? 'spa' : row.kind);
+  var overdue = daysUntil < 0;
+  var late = Math.abs(daysUntil);
   if (ja) {
-    var sigJa = '\n\n**お問い合わせ**\nNICK | カンボジア不動産投資\n公式LINE: https://line.me/ti/p/@615ueovq';
-    var statusJa = daysUntil < 0 ? 'お支払い期限を' + Math.abs(daysUntil) + '日過ぎています' : (daysUntil === 0 ? '本日がお支払い期日です' : 'お支払い期限まであと' + daysUntil + '日');
+    if (overdue) {
+      var labelJa = { booking: 'ご予約金のお支払い', spa: 'SPAお支払い', installment: '分割お支払い', handover: '残代金のお支払い' }[kind] || 'お支払い';
+      return '**' + projName + ' | お支払い期日経過のご連絡**\n\n' + client + ' 様\n\n' + labelJa + 'の期日（' + date + '）を過ぎておりますが、現在までにご入金の確認ができておりません。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + info.uid + '\n▫️ お支払い額: ' + amount + '\n▫️ ステータス: 期日を' + late + '日経過\n\n売買契約書（SPA）の規定により、延滞金が発生する場合がございます。至急お手続きをお願いいたします。\nすでにお振込み済みの場合は、送金控えをお送りください。行き違いの際はご容赦ください。';
+    }
+    var statusJa = daysUntil === 0 ? '本日がお支払い期日です' : 'お支払い期限まであと' + daysUntil + '日';
+    var thanksJa = '\n\nお手続き完了後、送金控えをお送りいただけますと幸いです。';
     var t = {
-      booking: '**' + projName + ' | ご予約金のご案内**\n\n' + client + ' 様\n\nご予約金のお支払いについてご案内いたします。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + unitDesc + '\n▫️ お支払い額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + sigJa,
-      spa: '**' + projName + ' | SPAお支払いのご案内**\n\n' + client + ' 様\n\nSPA（売買契約書）お支払いの時期が近づいております。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + info.uid + '\n▫️ お支払い予定額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + '\n\n🔎 お手続きや送金方法についてご不明点がございましたら、公式LINEよりお気軽にご連絡ください。' + sigJa,
-      installment: '**' + projName + ' | 分割お支払いのご案内**\n\n' + client + ' 様\n\n分割お支払いスケジュールの状況をお知らせいたします。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + info.uid + '\n▫️ お支払い額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + '\n\n🔎 お手続き完了後、送金控えを公式LINEにてお送りください。' + sigJa,
-      handover: '**' + projName + ' | お引き渡しのご案内**\n\n' + client + ' 様\n\nご購入物件のお引き渡し時期が近づいております。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + unitDesc + '\n▫️ 残代金: ' + amount + '\n▫️ 予定時期: ' + date + '\n\n🔎 鍵のお引き渡しおよび現地確認の日程調整のため、残代金のご準備をお願いいたします。' + sigJa
+      booking: '**' + projName + ' | ご予約金のご案内**\n\n' + client + ' 様\n\nご予約金のお支払いについてご案内いたします。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + unitDesc + '\n▫️ お支払い額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + thanksJa,
+      spa: '**' + projName + ' | SPAお支払いのご案内**\n\n' + client + ' 様\n\nSPA（売買契約書）お支払いの時期が近づいております。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + info.uid + '\n▫️ お支払い予定額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + thanksJa,
+      installment: '**' + projName + ' | 分割お支払いのご案内**\n\n' + client + ' 様\n\n今月の分割お支払いについてご案内いたします。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + info.uid + '\n▫️ お支払い額: ' + amount + '\n▫️ お支払い期日: ' + date + '\n▫️ ステータス: ' + statusJa + thanksJa,
+      handover: '**' + projName + ' | お引き渡しのご案内**\n\n' + client + ' 様\n\nご購入物件のお引き渡し時期が近づいております。\n\n▫️ 物件名: ' + projName + '\n▫️ 号室: ' + unitDesc + '\n▫️ 残代金: ' + amount + '\n▫️ 予定時期: ' + date + '\n\n鍵のお引き渡しおよび現地確認の日程調整のため、残代金のご準備をお願いいたします。'
     };
     return t[kind] || t.installment;
   }
   var upper = projName.toUpperCase();
-  var sigEn = '\n\n**CONTACT**\nNICK | Cambodia Property Investment\nTelegram: https://t.me/Nick_REAKH';
-  var status = daysUntil < 0 ? 'Overdue by ' + Math.abs(daysUntil) + ' days' : (daysUntil === 0 ? 'Due today' : 'Due in ' + daysUntil + ' days');
+  if (overdue) {
+    var labelEn = { booking: 'booking fee', spa: 'SPA payment', installment: 'installment', handover: 'handover balance' }[kind] || 'payment';
+    return '**' + upper + ' | PAYMENT OVERDUE NOTICE**\n\nDear ' + client + ',\n\nOur records show that your ' + labelEn + ' due on ' + date + ' has not yet been received.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + info.uid + '\n▫️ Amount Due: ' + amount + '\n▫️ Status: Overdue by ' + late + ' days\n\nUnder your SPA, late payments may be subject to a late payment charge. Please arrange the payment as soon as possible. If you have already paid, please share your transfer confirmation and kindly disregard this message.';
+  }
+  var status = daysUntil === 0 ? 'Due today' : 'Due in ' + daysUntil + ' days';
+  var thanksEn = '\n\nOnce the transfer is completed, kindly share your transfer confirmation.';
   var e = {
-    booking: '**' + upper + ' | BOOKING FEE REMINDER**\n\nDear ' + client + ',\n\nThis is a reminder regarding your booking fee.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + unitDesc + '\n▫️ Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + sigEn,
-    spa: '**' + upper + ' | SPA PAYMENT REMINDER**\n\nDear ' + client + ',\n\nThis is a reminder regarding your upcoming SPA payment.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + info.uid + '\n▫️ SPA Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + '\n\n🔎 Please arrange the payment at your earliest convenience and let us know if you need any assistance.' + sigEn,
-    installment: '**' + upper + ' | INSTALLMENT REMINDER**\n\nDear ' + client + ',\n\nPlease find your installment schedule update below.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + info.uid + '\n▫️ Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + '\n\n🔎 Kindly arrange payment and share your transfer confirmation once completed.' + sigEn,
-    handover: '**' + upper + ' | HANDOVER NOTICE**\n\nDear ' + client + ',\n\nYour unit is approaching handover.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + unitDesc + '\n▫️ Handover Balance: ' + amount + '\n▫️ Target Date: ' + date + '\n\n🔎 Please prepare the final payment so we can schedule your key handover and inspection.' + sigEn
+    booking: '**' + upper + ' | BOOKING FEE REMINDER**\n\nDear ' + client + ',\n\nThis is a reminder regarding your booking fee.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + unitDesc + '\n▫️ Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + thanksEn,
+    spa: '**' + upper + ' | SPA PAYMENT REMINDER**\n\nDear ' + client + ',\n\nThis is a reminder regarding your upcoming SPA payment.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + info.uid + '\n▫️ SPA Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + thanksEn,
+    installment: '**' + upper + ' | INSTALLMENT REMINDER**\n\nDear ' + client + ',\n\nPlease find your installment details for this month below.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + info.uid + '\n▫️ Amount Due: ' + amount + '\n▫️ Due Date: ' + date + '\n▫️ Status: ' + status + thanksEn,
+    handover: '**' + upper + ' | HANDOVER NOTICE**\n\nDear ' + client + ',\n\nYour unit is approaching handover.\n\n▫️ Project: ' + projName + '\n▫️ Unit: ' + unitDesc + '\n▫️ Handover Balance: ' + amount + '\n▫️ Target Date: ' + date + '\n\nPlease prepare the final payment so we can schedule your key handover and inspection.'
   };
   return e[kind] || e.installment;
 }
@@ -2325,13 +2337,15 @@ function payReadDeals_(sh) {
   return out;
 }
 
-// Which reminder is due today for this deal, if any: 5 days before, on the day, then weekly while overdue
+// Which reminder is due today for this deal, if any (Nick, 9 Dec 2026; clients pay from the 1st to the due date):
+// on the 1st of the due month, 7 days before the due date, then every 7 days while overdue
 function payDueReminder_(deal, todayIso, force) {
   var next = payNextRow_(deal.info.rows);
   if (!next || !next.date) return null;
   if (deal.last.indexOf('paid:' + next.kind) >= 0) return null;
   var days = payDaysBetween_(todayIso, next.date);
-  var hit = days === 5 || days === 0 || (days < 0 && (-days) % 7 === 0);
+  var firstOfDueMonth = todayIso.slice(8, 10) === '01' && todayIso.slice(0, 7) === String(next.date).slice(0, 7) && days > 0;
+  var hit = firstOfDueMonth || days === 7 || (days < 0 && (-days) % 7 === 0);
   if (!force) {
     if (!hit) return null;
     if (deal.last.indexOf(todayIso + '|' + next.kind) >= 0) return null;

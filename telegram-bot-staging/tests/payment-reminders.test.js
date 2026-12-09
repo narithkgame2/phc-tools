@@ -120,13 +120,13 @@ const g = loadGas();
 g.setNow(T0);
 
 test('sync with a wrong key is refused and writes nothing', () => {
-  const r = post(g, { hubAction: 'pay_sync', payKey: 'WRONG', deals: [deal(isoPlus(5))] });
+  const r = post(g, { hubAction: 'pay_sync', payKey: 'WRONG', deals: [deal(isoPlus(7))] });
   assert.strictEqual(r.ok, false);
   assert.strictEqual(g.sheets.Payments, undefined);
 });
 
 test('sync with the key makes the Payments tab and one row', () => {
-  const r = post(g, { hubAction: 'pay_sync', payKey: 'PAYKEY', deals: [deal(isoPlus(5))] });
+  const r = post(g, { hubAction: 'pay_sync', payKey: 'PAYKEY', deals: [deal(isoPlus(7))] });
   assert.strictEqual(r.ok, true);
   const rows = g.sheets.Payments.rows();
   assert.strictEqual(rows.length, 2);
@@ -146,14 +146,17 @@ test('before 9:00 nothing is checked', () => {
   g.setNow(T0);
 });
 
-test('at 9:30 a payment due in 5 days sends Nick one review, copy only (no group yet)', () => {
+test('at 9:30 a payment due in 7 days sends Nick one review, copy only (no group yet)', () => {
   g.ctx.sendPaymentReminders('REAKH_TOKEN');
   const reviews = g.out.filter((o) => o.method === 'sendMessage' && o.body.chat_id === NICK && /Payment reminder ready/.test(o.body.text));
   assert.strictEqual(reviews.length, 1);
   const m = reviews[0].body;
-  assert.ok(/in 5 days/.test(m.text));
+  assert.ok(/in 7 days/.test(m.text));
   assert.ok(/分割お支払いのご案内/.test(m.text), 'client message in Japanese');
-  assert.ok(/お支払い期限まであと5日/.test(m.text));
+  assert.ok(/お支払い期限まであと7日/.test(m.text));
+  assert.ok(/今月の分割お支払いについてご案内いたします。/.test(m.text));
+  assert.ok(/お手続き完了後、送金控えをお送りいただけますと幸いです。/.test(m.text));
+  assert.ok(!/お問い合わせ|公式LINE|line\.me|🔎|延滞金/.test(m.text), 'no signature, no LINE request, no warning before the due date');
   assert.ok(/<b>Time Square 11 \| 分割お支払いのご案内<\/b>/.test(m.text), 'bold converted to HTML');
   const labels = m.reply_markup.inline_keyboard.flat().map((b) => b.text);
   assert.deepStrictEqual(labels, ['Copy message', 'Already paid', 'Skip']);
@@ -232,15 +235,39 @@ test('a new sync keeps the Group ID and Language Nick typed; English then gives 
   assert.ok(/Status: Due today/.test(review.body.text));
 });
 
-test('when reminders go out: 5 days, the day, then weekly while overdue', () => {
-  const base = { last: '', info: { rows: [{ kind: 'installment-1', stage: 'x', date: '2026-12-20', amount: 1, status: 'unpaid' }] } };
+test('when reminders go out: the 1st of the due month, 7 days before, then weekly while overdue', () => {
+  const base = { last: '', info: { rows: [{ kind: 'installment-1', stage: 'x', date: '2027-01-31', amount: 1, status: 'unpaid' }] } };
   const due = (today) => !!g.ctx.payDueReminder_(base, today, false);
-  assert.strictEqual(due('2026-12-15'), true);
-  assert.strictEqual(due('2026-12-16'), false);
-  assert.strictEqual(due('2026-12-20'), true);
-  assert.strictEqual(due('2026-12-21'), false);
-  assert.strictEqual(due('2026-12-27'), true);
-  assert.strictEqual(due('2027-01-03'), true);
+  assert.strictEqual(due('2026-12-01'), false, 'the 1st of an earlier month');
+  assert.strictEqual(due('2027-01-01'), true, 'the 1st of the due month');
+  assert.strictEqual(due('2027-01-02'), false);
+  assert.strictEqual(due('2027-01-24'), true, '7 days before');
+  assert.strictEqual(due('2027-01-26'), false, 'no longer 5 days before');
+  assert.strictEqual(due('2027-01-31'), false, 'no message on the due day itself');
+  assert.strictEqual(due('2027-02-01'), false);
+  assert.strictEqual(due('2027-02-07'), true, '7 days overdue');
+  assert.strictEqual(due('2027-02-14'), true, '14 days overdue');
+  assert.strictEqual(due('2027-02-10'), false);
+});
+
+test('the overdue message is a separate notice that mentions the SPA charge, in Japanese and English', () => {
+  const info = { projName: 'Time Square 11', client: 'Mr. Test', uid: '13D', rows: [] };
+  const row = { kind: 'installment-10', stage: 'x', date: '2027-01-31', amount: 450, status: 'unpaid' };
+  const ja = g.ctx.payBuildMessage_(info, row, 'Japanese', -7);
+  assert.ok(/お支払い期日経過のご連絡/.test(ja));
+  assert.ok(/分割お支払いの期日（Jan 31, 2027）を過ぎておりますが/.test(ja));
+  assert.ok(/期日を7日経過/.test(ja));
+  assert.ok(/売買契約書（SPA）の規定により、延滞金が発生する場合がございます。/.test(ja));
+  assert.ok(/すでにお振込み済みの場合は、送金控えをお送りください。行き違いの際はご容赦ください。/.test(ja));
+  assert.ok(!/お問い合わせ|公式LINE|🔎/.test(ja));
+  const en = g.ctx.payBuildMessage_(info, row, 'English', -7);
+  assert.ok(/PAYMENT OVERDUE NOTICE/.test(en));
+  assert.ok(/your installment due on Jan 31, 2027 has not yet been received/.test(en));
+  assert.ok(/Overdue by 7 days/.test(en));
+  assert.ok(/Under your SPA, late payments may be subject to a late payment charge/.test(en));
+  assert.ok(!/CONTACT|t\.me|🔎/.test(en));
+  const enBefore = g.ctx.payBuildMessage_(info, row, 'English', 7);
+  assert.ok(/INSTALLMENT REMINDER/.test(enBefore) && !/late payment|CONTACT|🔎/.test(enBefore));
 });
 
 test('Already paid stops further reminders for that payment', () => {
