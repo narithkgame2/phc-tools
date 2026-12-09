@@ -40,6 +40,8 @@ const sharedSource = [
   wrapModule('NB_QUOTE_LIB', path.join(TPL_DIR, 'buyer-quotation.js')),
 ].join('\n');
 const screensSource = fs.readFileSync(path.join(__dirname, 'reakh-project-screens.js'), 'utf8');
+// Payment reminders from the VIP desk Pipeline (Nick, 9 Dec 2026), copied in as is
+const paySource = fs.readFileSync(path.join(__dirname, 'payment-reminders.gs.js'), 'utf8');
 // Contact links and button words from the public bot (config/flow.json and MSG in bot.js)
 const publicFlow = JSON.parse(fs.readFileSync(path.join(PUB_DIR, 'config', 'flow.json'), 'utf8'));
 const NB_CONTACT = { line: publicFlow.line, telegram: publicFlow.telegram };
@@ -103,6 +105,8 @@ const NB_PROJECT_DATA = ${JSON.stringify(projectData)};
 
 ${screensSource}
 
+${paySource}
+
 let CURRENT_MSG_IS_MEDIA = false;
 
 // ── 1. WEBHOOK ENTRY POINTS ───────────────────────────────────
@@ -131,6 +135,10 @@ function doPost(e) {
       return HtmlService.createHtmlOutput('');
     }
     const update = JSON.parse(e.postData.contents);
+    if (update && (update.hubAction === 'pay_sync' || update.hubAction === 'pay_remove')) {
+      return ContentService.createTextOutput(JSON.stringify(handlePaySyncAction_(update)))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     if (update && update.hubAction) {
       return ContentService.createTextOutput(JSON.stringify(handleHubAction_(update)))
         .setMimeType(ContentService.MimeType.JSON);
@@ -161,6 +169,11 @@ function handleUpdate(update) {
 
   if (update.message) {
     const msg = update.message;
+    // In a client group the bot only answers /groupid (payment reminders) and stays quiet otherwise
+    if (msg.chat && (msg.chat.type === 'group' || msg.chat.type === 'supergroup')) {
+      handlePayGroupMessage(msg, token);
+      return;
+    }
     const chatId = String(msg.chat.id);
     const text = (msg.text || msg.caption || '').trim();
     const senderName = msg.from ? (msg.from.first_name || 'Client') : 'Client';
@@ -367,6 +380,10 @@ function handleMessage(chatId, text, senderName, userName, userLang, token, rawM
   }
 
   // Admin-only Google Sheet Two-Way Inventory, Stats & Mode Watchdog Commands (Nick ID: 353195979)
+  if (String(chatId) === String(NICK_CHAT_ID) && cmd === '/paytest') {
+    sendTelegram('sendMessage', token, { chat_id: chatId, text: payTestNow_(token) });
+    return;
+  }
   if (String(chatId) === String(NICK_CHAT_ID) && cmd === '/botmode') {
     handleBotModeCommand(chatId, token);
     return;
@@ -406,6 +423,12 @@ function handleCallback(cbId, dataStr, chatId, messageId, user, userLang, token)
       text: isJP ? '🔔 登録しました。条件に合う新着物件が出次第ご連絡します。' : '🔔 Match alert enabled! Nick will notify you when new listings are added.',
       show_alert: true
     });
+    return;
+  }
+
+  if (dataStr.indexOf('pr:') === 0 || dataStr === 'prx') {
+    if (dataStr === 'prx') { sendTelegram('answerCallbackQuery', token, { callback_query_id: cbId }); return; }
+    handlePayReminderCallback(cbId, dataStr, chatId, messageId, user, token);
     return;
   }
 
@@ -3129,6 +3152,7 @@ function cloudModeWatchdog() {
     const token = getBotToken();
     if (!token) return;
     try { sendTourReminders(token); } catch (e) { Logger.log('sendTourReminders error: ' + e.toString()); }
+    try { sendPaymentReminders(token); } catch (e) { Logger.log('sendPaymentReminders error: ' + e.toString()); }
     const props = PropertiesService.getScriptProperties();
     const all = props.getProperties();
     const now = Date.now();
